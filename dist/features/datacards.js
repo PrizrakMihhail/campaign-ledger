@@ -65,7 +65,7 @@ function datacard(profile, unit, renown, entry, { printControls = false, warlord
 }
 
 function hasWarbandDatacards(warband, battles = CampaignStore.data.battles) {
-  return Boolean(warband && (warband.units.some(unit => Ledger.battleReady(unit, warband.id, battles)) || warband.lores?.some(lore => lore.entries.length) || warband.battleTraits?.length));
+  return Boolean(warband && (warband.units.some(unit => Ledger.battleReady(unit, warband.id, battles)) || warband.lores?.some(lore => enabledLoreEntries(lore).length) || warband.battleTraits?.length));
 }
 
 function cardRules(entry) {
@@ -93,7 +93,7 @@ function factionTraitCards(warband, printControls = false) {
 
 function arcanaActionCards(warband, printControls = false) {
   return Ledger.loreKinds.flatMap(kind => (warband.lores ?? []).filter(lore => lore.kind === kind)
-    .flatMap(lore => lore.entries.map(entry => loreDatacard(lore, entry, printControls))));
+    .flatMap(lore => enabledLoreEntries(lore).map(entry => loreDatacard(lore, entry, printControls))));
 }
 
 function warbandCardList(warband, battles, { unit, printControls = false } = {}) {

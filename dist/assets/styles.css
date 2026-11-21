@@ -125,6 +125,18 @@ h3 { font-size: 1.19rem; line-height: 1.25; }
 .panel-head, .page-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .panel-head { margin-bottom: 12px; flex-wrap: wrap; }
 .panel-head h2 > .icon, .arcane-lore h3 > .icon, .battle-trait-card h3 > .icon { color: var(--gold); margin-inline-end: .45em; }
+.lore-entry-toggles { display: grid; gap: 6px; min-width: 0; margin: 8px 0 0; padding: 10px; border: 1px solid var(--line-strong); border-radius: 6px; }
+.lore-entry-toggle { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 6px 9px; background: var(--inset); border-radius: 5px; cursor: pointer; overflow-wrap: anywhere; }
+.lore-entry-toggle input { position: absolute; opacity: 0; }
+.lore-entry-toggle:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lore-toggle-state { flex: 0 0 3.2rem; padding: 4px; text-align: center; border: 1px solid var(--line-strong); border-radius: 20px; color: var(--muted); }
+.lore-toggle-state::after { content: 'Off'; }
+.lore-entry-toggle input:checked + .lore-toggle-state { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+.lore-entry-toggle input:checked + .lore-toggle-state::after { content: 'On'; }
+.lore-custom-entry > summary { cursor: pointer; }
+.lore-custom-entry > .form-grid { margin-top: 10px; }
+.lore-entry-management:has([role="switch"]:checked) .manifestation-removal-option { display: none; }
+.manifestation-removal-option { margin: 6px 0; }
 .page-head { align-items: end; margin: 6px 0 22px; }
 .page-head .meta { margin-top: 7px; font-size: 1rem; }
 .row { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -228,13 +240,13 @@ body:has(dialog[open]) { overflow: hidden; }
 .battle-view-unit { min-width: 0; }
 .battle-view-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .battle-view-tabs [aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
-.battle-tracker-fullscreen.button, .battle-tracker-fullscreen .fullscreen-exit, .battle-tracker-fullscreen .expanded-exit { display: none; }
-.battle-tracker-expanded, :is(:fullscreen) .battle-view-shell { display: block; }
-.battle-tracker-expanded .sidebar, .battle-tracker-expanded .topbar, .battle-tracker-expanded .footer,
+.battle-view-fullscreen.button, .battle-view-fullscreen .fullscreen-exit, .battle-view-fullscreen .expanded-exit { display: none; }
+.battle-view-expanded, :is(:fullscreen) .battle-view-shell { display: block; }
+.battle-view-expanded .sidebar, .battle-view-expanded .topbar, .battle-view-expanded .footer,
 :is(:fullscreen) .battle-view-shell .sidebar, :is(:fullscreen) .battle-view-shell .topbar, :is(:fullscreen) .battle-view-shell .footer { display: none; }
-.battle-tracker-expanded .battle-tracker-fullscreen.button, :is(:fullscreen) .battle-tracker-fullscreen.button { display: inline-flex; }
-.battle-tracker-expanded .fullscreen-enter, :is(:fullscreen) .battle-tracker-fullscreen .fullscreen-enter { display: none; }
-.battle-tracker-expanded .battle-tracker-fullscreen .expanded-exit, :is(:fullscreen) .battle-tracker-fullscreen .fullscreen-exit { display: inline; }
+.battle-view-expanded .battle-view-fullscreen.button, :is(:fullscreen) .battle-view-fullscreen.button { display: inline-flex; }
+.battle-view-expanded .fullscreen-enter, :is(:fullscreen) .battle-view-fullscreen .fullscreen-enter { display: none; }
+.battle-view-expanded .battle-view-fullscreen .expanded-exit, :is(:fullscreen) .battle-view-fullscreen .fullscreen-exit { display: inline; }
 .battle-tracker-summary { display: flex; align-items: end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .battle-quest-counter { width: min(100%, 13rem); }
 .counter-field { display: grid; gap: 5px; min-width: 0; }
@@ -268,7 +280,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 1000px) {
-  .battle-tracker-fullscreen.button { display: inline-flex; }
+  .battle-view-fullscreen.button { display: inline-flex; }
   .battle-view-shell #battle-tab-panel .dc-cards { grid-template-columns: minmax(0, 1fr); }
   .battle-view-shell #battle-tab-panel { touch-action: pan-y pinch-zoom; }
   .battle-view-shell .content { overflow-x: clip; }

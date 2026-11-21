@@ -164,22 +164,30 @@ assert.match(battleWorkflow.run('warbandCardList(warband, battleLog)'), /Test su
 assert.equal(battleWorkflow.run('sortedWarbandUnits(warband).at(-1).id'), 'manifestation');
 battleWorkflow.run("selectBattleViewTab('tracker')");
 const tracker = battleWorkflow.run('battleView()');
-assert.doesNotMatch(liveView, /data-action="battle-tracker-fullscreen"/);
-assert.match(tracker, /data-action="battle-tracker-fullscreen"/);
-await battleWorkflow.run('actions["battle-tracker-fullscreen"]()');
-assert.equal(battleWorkflow.run('battleTrackerExpanded'), true);
-battleWorkflow.run("selectBattleViewTab('units')");
-assert.equal(battleWorkflow.run('battleTrackerExpanded'), false);
+assert.match(liveView, /data-action="battle-view-fullscreen"/);
+assert.match(tracker, /data-action="battle-view-fullscreen"/);
+await battleWorkflow.run('actions["battle-view-fullscreen"]()');
+assert.equal(battleWorkflow.run('battleViewExpanded'), true);
+for (const tab of ['units', 'traits', 'arcana', 'tracker']) {
+  battleWorkflow.run(`selectBattleViewTab('${tab}')`);
+  assert.equal(battleWorkflow.run('battleViewExpanded'), true);
+  assert.match(battleWorkflow.elements.get('#main').innerHTML, /data-action="battle-view-fullscreen"/);
+}
+battleWorkflow.run("location.hash = '#warbands'; render(); location.hash = '#battle-view'; render();");
+assert.equal(battleWorkflow.run('battleViewExpanded'), false);
 await battleWorkflow.run(`
-  selectBattleViewTab('tracker');
+  selectBattleViewTab('arcana');
   document.fullscreenEnabled = true;
   document.documentElement = { async requestFullscreen() { document.fullscreenElement = this; } };
   document.exitFullscreen = async () => { document.fullscreenElement = null; };
-  actions['battle-tracker-fullscreen']();
+  actions['battle-view-fullscreen']();
 `);
 assert.equal(battleWorkflow.run('document.fullscreenElement === document.documentElement'), true);
-await battleWorkflow.run('actions["battle-tracker-fullscreen"]()');
+battleWorkflow.run("selectBattleViewTab('units')");
+assert.equal(battleWorkflow.run('document.fullscreenElement === document.documentElement'), true);
+await battleWorkflow.run('actions["battle-view-fullscreen"]()');
 assert.equal(battleWorkflow.run('document.fullscreenElement'), null);
+battleWorkflow.run("selectBattleViewTab('tracker')");
 assert.match(tracker, /name="battleViewQuestPoints"[\s\S]*data-action="adjust-battle-quest"/);
 assert.match(tracker, /data-action="adjust-battle-round" data-delta="5"[\s\S]*data-delta="1"[\s\S]*data-delta="-1"[\s\S]*data-delta="-5"/);
 assert.equal((tracker.match(/type="radio" name="initiative-/g) || []).length, 14);
@@ -488,10 +496,15 @@ tome.run(`
   actions['remove-lore-entry'](entryRef);
   dialogEditor()();
   actions['edit-lore'](spellLore.id);
-  dialogEditor()({ name: 'Ember Lore', points: '30' });
 `);
+assert.match(tome.elements.get('#dialog').innerHTML, /Watchfire[\s\S]*name="keep-entry-0">/);
+assert.equal(tome.run('Ledger.normalize(CampaignStore.data).armies[0].lores[0].entries[0].enabled'), false);
+assert.doesNotMatch(tome.run('arcaneTome()'), /Watchfire/);
+assert.doesNotMatch(tome.run('warbandCardList(firstArmy, CampaignStore.data.battles)'), /Watchfire/);
+tome.run(`dialogEditor()({ name: 'Ember Lore', points: '30', 'keep-entry-0': 'on' });`);
 assert.equal(tome.run('Ledger.points(firstArmy) - firstArmyBasePoints'), 50);
-assert.equal(tome.run('spellLore.entries.length'), 0);
+assert.equal(tome.run('spellLore.entries[0].value'), '7');
+assert.match(tome.run('warbandCardList(firstArmy, CampaignStore.data.battles)'), /Watchfire/);
 tome.run(`
   actions['remove-lore'](spellLore.id);
   dialogEditor()();
@@ -654,12 +667,14 @@ assert.equal(importEditor.run('referenceRules.battleTraits[0].effect'), 'Origina
 importEditor.run(`
   loreForm(activeArmy(), 'spell');
   useReference(0);
-  dialogEditor()({ name: 'My customized lore', points: '25' });
+  if (!editorStatus.innerHTML.includes('Second spell')) throw new Error('Reference entries are missing from the lore dialog');
+  dialogEditor()({ name: 'My customized lore', points: '25', 'add-entry-0': 'on' });
   const myLore = activeArmy().lores.at(-1);
+  if (myLore.entries.length !== 1) throw new Error('An unchecked spell was imported');
   myLore.entries[0].effect = 'Keep my spell edit';
   loreForm(activeArmy(), 'spell', myLore);
   useReference(0);
-  dialogEditor()({ name: myLore.name, points: '25' });
+  dialogEditor()({ name: myLore.name, points: '25', 'keep-entry-0': 'on', 'add-entry-1': 'on' });
 `);
 assert.equal(importEditor.run('myLore.entries.length'), 2);
 assert.equal(importEditor.run('myLore.entries[0].effect'), 'Keep my spell edit');
@@ -672,6 +687,14 @@ importEditor.run(`
 assert.equal(importEditor.run('myLore.entries[1].value'), '8');
 assert.equal(importEditor.run('myLore.entries[1].name'), 'Custom spell name');
 assert.equal(importEditor.run('Ledger.normalize(CampaignStore.data).armies[0].lores.at(-1).entries[0].effect'), 'Keep my spell edit');
+importEditor.run(`
+  loreForm(activeArmy(), 'spell', myLore);
+  dialogEditor()({ name: myLore.name, points: '25', 'keep-entry-0': 'on', customName: 'Path spell', customEffect: 'A homebrew spell' });
+`);
+assert.deepEqual(JSON.parse(importEditor.run('JSON.stringify(enabledLoreEntries(myLore).map(entry => entry.name))')), ['Imported spell', 'Path spell']);
+assert.equal(importEditor.run('myLore.entries[1].enabled'), false);
+importEditor.run("loreForm(activeArmy(), 'spell', myLore)");
+assert.match(importEditor.elements.get('#dialog').innerHTML, /name="keep-entry-0" checked[\s\S]*name="keep-entry-2" checked[\s\S]*name="keep-entry-1">/);
 
 const manifestationApp = boot();
 assert.doesNotMatch(manifestationApp.run('battleTraitsSection(activeArmy())'), /Import faction rules/);
@@ -683,17 +706,20 @@ manifestationApp.run(`
   const privateIndex = shared.findIndex(lore => lore.name === 'Magmic Invocations');
   if (sharedIndex < 0 || privateIndex < 0) throw new Error('Missing shared or faction manifestation lores');
   const manifestationArmy = activeArmy();
-  const manifestationSettings = { includeFactionRules: 'on', 'import-manifestation': String(sharedIndex), includeManifestationUnits: 'on' };
+  const manifestationSettings = { includeFactionRules: 'on', 'import-manifestation': String(sharedIndex), includeManifestationUnits: 'on', 'import-manifestation-entry-0': 'on' };
   // Emulate an older warband with no optional collections.
   delete manifestationArmy.battleTraits;
   delete manifestationArmy.lores;
   applyWarbandImport(manifestationArmy, manifestationSettings);
+  if (manifestationArmy.lores[0].entries.length !== 1 || manifestationArmy.units.filter(unit => unit.type === 'Manifestation').length !== 1) throw new Error('An unchecked manifestation was imported');
   manifestationArmy.battleTraits[0].effect = 'Keep trait customization';
   manifestationArmy.lores[0].entries[0].effect = 'Keep summon customization';
   const counts = [manifestationArmy.battleTraits.length, manifestationArmy.lores.length, manifestationArmy.units.length];
   applyWarbandImport(manifestationArmy, manifestationSettings);
   if (JSON.stringify(counts) !== JSON.stringify([manifestationArmy.battleTraits.length, manifestationArmy.lores.length, manifestationArmy.units.length])) throw new Error('Repeated import created duplicate records');
-  applyWarbandImport(manifestationArmy, { 'import-manifestation': String(privateIndex), includeManifestationUnits: 'on' });
+  const selectAll = index => Object.fromEntries(shared[index].entries.map((_, entry) => ['import-manifestation-entry-' + entry, 'on']));
+  applyWarbandImport(manifestationArmy, { ...manifestationSettings, ...selectAll(sharedIndex) });
+  applyWarbandImport(manifestationArmy, { 'import-manifestation': String(privateIndex), includeManifestationUnits: 'on', ...selectAll(privateIndex) });
 `);
 assert.equal(manifestationApp.run('manifestationArmy.battleTraits[0].effect'), 'Keep trait customization');
 assert.equal(manifestationApp.run('manifestationArmy.lores[0].entries[0].effect'), 'Keep summon customization');
@@ -703,6 +729,43 @@ assert.ok(manifestationApp.run('catalogueProfile(unitCatalogueEntry(manifestatio
 assert.ok(manifestationApp.run('catalogueProfile(unitCatalogueEntry(manifestationArmy, manifestationArmy.units.find(unit => unit.warscroll === "Runic Fyrewall")))?.health'));
 assert.equal(manifestationApp.run('Ledger.normalize(CampaignStore.data).armies[0].lores[0].entries[0].effect'), 'Keep summon customization');
 assert.match(manifestationApp.run('warbandDatacards(CampaignStore.data.campaign, manifestationArmy, CampaignStore.data.battles)'), /Purple Sun of Shyish/);
+
+manifestationApp.run(`
+  const summonLore = manifestationArmy.lores[0];
+  const summonEntry = summonLore.entries.find(entry => entry.manifestationWarscroll === 'Purple Sun of Shyish');
+  const summonUnit = manifestationArmy.units.find(unit => unit.warscroll === 'Purple Sun of Shyish');
+  const summonRef = JSON.stringify([summonLore.id, summonEntry.id]);
+  delete summonEntry.manifestationWarscroll;
+  actions['remove-lore-entry'](summonRef);
+`);
+assert.match(manifestationApp.elements.get('#dialog').innerHTML, /Delete manifestation\?[\s\S]*name="remove-unit-0"> Remove Purple Sun of Shyish from the roster too/);
+manifestationApp.run(`
+  dialogEditor()({});
+  if (!manifestationArmy.units.includes(summonUnit)) throw new Error('Unchecked roster removal deleted a unit');
+  const spellLore = { id: Ledger.id(), kind: 'spell', name: 'Linked spells', points: 0,
+    entries: [{ ...summonEntry, name: 'Renamed summoning spell', manifestationWarscroll: summonUnit.warscroll }] };
+  manifestationArmy.lores.push(spellLore);
+  const award = { id: Ledger.id(), armyId: manifestationArmy.id, unitId: summonUnit.id, unitName: 'Old name' };
+  CampaignStore.data.battles[0].awards.push(award);
+  manifestationArmy.battleView.push({ id: summonUnit.id });
+  actions['remove-lore-entry'](JSON.stringify([spellLore.id, spellLore.entries[0].id]));
+`);
+assert.match(manifestationApp.elements.get('#dialog').innerHTML, /Delete spell\?[\s\S]*Remove Purple Sun of Shyish from the roster too/);
+manifestationApp.run(`dialogEditor()({ 'remove-unit-0': 'on' });`);
+assert.equal(manifestationApp.run('manifestationArmy.units.includes(summonUnit)'), false);
+assert.equal(manifestationApp.run('manifestationArmy.battleView.some(row => row.id === summonUnit.id)'), false);
+assert.equal(manifestationApp.run('award.unitName'), 'Purple Sun of Shyish');
+manifestationApp.run(`
+  const privateLore = manifestationArmy.lores[1];
+  const wallIndex = privateLore.entries.findIndex(entry => entry.manifestationWarscroll === 'Runic Fyrewall');
+  const wall = manifestationArmy.units.find(unit => unit.warscroll === 'Runic Fyrewall');
+  const keepOtherEntries = Object.fromEntries(privateLore.entries.flatMap((_, index) => index === wallIndex ? [] : [['keep-entry-' + index, 'on']]));
+  loreForm(manifestationArmy, privateLore.kind, privateLore);
+  dialogEditor()({ name: privateLore.name, points: '0', ...keepOtherEntries, ['remove-unit-' + wallIndex]: 'on' });
+  actions['remove-lore'](privateLore.id);
+`);
+assert.equal(manifestationApp.run('manifestationArmy.units.includes(wall)'), false);
+assert.match(manifestationApp.elements.get('#dialog').innerHTML, /Delete lore\?[\s\S]*from the roster too/);
 
 assert.equal(manifestationApp.run(`optionTitle('THORGRIM’S BEARD! mixed CASE')`), 'Thorgrim’s Beard! Mixed Case');
 assert.match(manifestationApp.run(`select('Test', 'test', [['RAW_ID', 'ALL CAPS mixed']], 'RAW_ID')`), /value="RAW_ID" selected>All Caps Mixed/);

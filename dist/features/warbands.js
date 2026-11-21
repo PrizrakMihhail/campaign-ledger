@@ -122,6 +122,7 @@ function warbandForm(existing) {
     return ['Warband saved.', 'warbands'];
   }, { label: existing ? 'Save warband' : 'Create warband' });
   const form = dialog.querySelector('#editor-form');
+  mountWarbandLoreToggles(form, () => form.elements.faction.value);
   mountTextPicker(form, 'faction', BattleCatalogue.factions.map(name => ({ name })));
   const formationPicker = mountTextPicker(form, 'formation', []);
   const factionField = form.elements?.faction;
@@ -141,9 +142,30 @@ function warbandForm(existing) {
 function warbandImportFields(faction, includeTraits = true) {
   const checkbox = (name, label, checked) => `<label class="full"><input type="checkbox" name="${name}"${checked ? ' checked' : ''}> ${label}</label>`;
   return checkbox('includeFactionRules', 'Add missing faction traits and selected formation abilities', includeTraits) +
-    Ledger.loreKinds.map(kind => select(`${loreLabels[kind].title} to import`, `import-${kind}`, [['', 'None — do not add a lore'], ...BattleCatalogue.lores(faction, kind).map((lore, index) => [String(index), `${lore.name}${lore.scope === 'shared' ? ' (Shared)' : ''}`])], '')).join('') +
+    Ledger.loreKinds.map(kind => `<div class="full">${select(`${loreLabels[kind].title} to import`, `import-${kind}`, [['', 'None — do not add a lore'], ...BattleCatalogue.lores(faction, kind).map((lore, index) => [String(index), `${lore.name}${lore.scope === 'shared' ? ' (Shared)' : ''}`])], '')}
+      <div id="import-${kind}-entries" aria-live="polite"></div></div>`).join('') +
     checkbox('includeManifestationUnits', 'Add linked manifestation units to the roster', true) +
     '<p class="meta full">Imported items are editable copies. Existing items and customizations are kept; only missing traits, lore entries, and units are added. Shared lores may have army eligibility restrictions; check their Declare text.</p>';
+}
+
+function mountWarbandLoreToggles(form, faction) {
+  form.addEventListener?.('change', event => {
+    const kind = event.target.name?.replace(/^import-/, '');
+    if (!Ledger.loreKinds.includes(kind)) return;
+    const source = event.target.value === '' ? undefined : BattleCatalogue.lores(faction(), kind)[Number(event.target.value)];
+    form.querySelector(`#import-${kind}-entries`).innerHTML = loreImportToggles(source, `import-${kind}-entry`);
+  });
+}
+
+function removeRosterUnit(warband, unit) {
+  const index = warband.units.indexOf(unit);
+  if (index < 0) return;
+  if (warband.warlordId === unit.id) warband.warlordId = '';
+  warband.battleView = warband.battleView.filter(row => row.id !== unit.id);
+  for (const battle of CampaignStore.data.battles) {
+    for (const award of battle.awards) if (award.armyId === warband.id && award.unitId === unit.id) award.unitName = unit.name;
+  }
+  warband.units.splice(index, 1);
 }
 
 function addManifestationUnits(warband, lore) {
@@ -177,10 +199,11 @@ function applyWarbandImport(warband, values) {
       lore = { id: Ledger.id(), name: source.name, kind, points: source.points || 0, entries: [] };
       warband.lores.push(lore);
     }
-    for (const entry of source.entries) {
-      if (!lore.entries.some(saved => sameName(saved.name, entry.name))) lore.entries.push({ id: Ledger.id(), name: entry.name, value: entry.value || '', declare: entry.declare || '', effect: entry.effect || '' });
+    const selected = source.entries.filter((_, index) => values[`import-${kind}-entry-${index}`] === 'on');
+    for (const entry of selected) {
+      if (!lore.entries.some(saved => sameName(saved.name, entry.name))) lore.entries.push(copyLoreEntry(entry));
     }
-    if (values.includeManifestationUnits === 'on') addManifestationUnits(warband, source);
+    if (kind === 'manifestation' && values.includeManifestationUnits === 'on') addManifestationUnits(warband, { entries: selected });
   }
 }
 
@@ -190,6 +213,7 @@ function warbandImportForm(warband) {
     applyWarbandImport(warband, values);
     return ['Missing faction rules imported.', 'warbands'];
   }, { label: 'Import selected rules', description: `Add rules to ${warband.name} · ${warband.faction}. The current formation is ${warband.formation || 'not selected'}.` });
+  mountWarbandLoreToggles(dialog.querySelector('#editor-form'), () => warband.faction);
 }
 
 function importedWarbandRules(faction, formation) {

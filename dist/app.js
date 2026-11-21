@@ -26,7 +26,7 @@ function currentPage() {
 
 function render() {
   const page = currentPage();
-  if ((battleTrackerExpanded || document.fullscreenElement) && !isBattleTracker(page)) closeBattleTrackerFullscreen();
+  if ((battleViewExpanded || document.fullscreenElement) && !canUseBattleViewFullscreen(page)) closeBattleViewFullscreen();
   const shell = document.querySelector('.shell');
   shell.classList.toggle('setup-shell', page === 'campaigns');
   shell.classList.toggle('battle-view-shell', page === 'battle-view');
@@ -92,7 +92,7 @@ document.addEventListener('keydown', event => {
 const actions = {
   ...arcaneTomeActions,
   'leave-battle-view': leaveBattleView,
-  'battle-tracker-fullscreen': toggleBattleTrackerFullscreen,
+  'battle-view-fullscreen': toggleBattleViewFullscreen,
   'adjust-battle-unit': (_id, trigger) => adjustBattleCounter(trigger, updateBattleView),
   'adjust-battle-round': (_id, trigger) => adjustBattleCounter(trigger, updateBattleRound),
   'adjust-battle-quest': (_id, trigger) => adjustBattleCounter(trigger, updateBattleQuestPoints),
@@ -210,12 +210,9 @@ const actions = {
     const a = viewedArmy();
     const u = a.units.find(unit => unit.id === id);
     if (!u) return;
-    removeRecord(a.units, u, `Remove ${u.name}?`, 'The unit will be removed from the roster. Its Renown and Battle Scars will remain in the battle history.', () => {
-      if (a.warlordId === id) a.warlordId = '';
-      a.battleView = a.battleView.filter(row => row.id !== id);
-      for (const battle of CampaignStore.data.battles) {
-        for (const award of battle.awards) if (award.armyId === a.id && award.unitId === id) award.unitName = u.name;
-      }
+    confirmDialog(`Remove ${u.name}?`, 'The unit will be removed from the roster. Its Renown and Battle Scars will remain in the battle history.', 'Remove unit', () => {
+      removeRosterUnit(a, u);
+      return ['Record deleted.'];
     });
   },
   'new-resource': kind => resourceForm(viewedArmy(), undefined, kind),

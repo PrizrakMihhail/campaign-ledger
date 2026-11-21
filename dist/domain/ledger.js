@@ -93,6 +93,8 @@ const Ledger = (() => {
       entries: records(lore.entries, entry => ({
         name: str(entry.name) || 'Unnamed entry',
         declare: str(entry.declare ?? entry.timing), value: str(entry.value), effect: str(entry.effect),
+        ...(entry.enabled === false ? { enabled: false } : {}),
+        ...(str(entry.manifestationWarscroll) ? { manifestationWarscroll: str(entry.manifestationWarscroll) } : {}),
       })),
     };
   }
