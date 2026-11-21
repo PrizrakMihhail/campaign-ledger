@@ -228,6 +228,13 @@ body:has(dialog[open]) { overflow: hidden; }
 .battle-view-unit { min-width: 0; }
 .battle-view-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .battle-view-tabs [aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.battle-tracker-fullscreen.button, .battle-tracker-fullscreen .fullscreen-exit, .battle-tracker-fullscreen .expanded-exit { display: none; }
+.battle-tracker-expanded, :is(:fullscreen) .battle-view-shell { display: block; }
+.battle-tracker-expanded .sidebar, .battle-tracker-expanded .topbar, .battle-tracker-expanded .footer,
+:is(:fullscreen) .battle-view-shell .sidebar, :is(:fullscreen) .battle-view-shell .topbar, :is(:fullscreen) .battle-view-shell .footer { display: none; }
+.battle-tracker-expanded .battle-tracker-fullscreen.button, :is(:fullscreen) .battle-tracker-fullscreen.button { display: inline-flex; }
+.battle-tracker-expanded .fullscreen-enter, :is(:fullscreen) .battle-tracker-fullscreen .fullscreen-enter { display: none; }
+.battle-tracker-expanded .battle-tracker-fullscreen .expanded-exit, :is(:fullscreen) .battle-tracker-fullscreen .fullscreen-exit { display: inline; }
 .battle-tracker-summary { display: flex; align-items: end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .battle-quest-counter { width: min(100%, 13rem); }
 .counter-field { display: grid; gap: 5px; min-width: 0; }
@@ -261,6 +268,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 1000px) {
+  .battle-tracker-fullscreen.button { display: inline-flex; }
   .battle-view-shell #battle-tab-panel .dc-cards { grid-template-columns: minmax(0, 1fr); }
   .battle-view-shell #battle-tab-panel { touch-action: pan-y pinch-zoom; }
   .battle-view-shell .content { overflow-x: clip; }

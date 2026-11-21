@@ -5,6 +5,42 @@ const battleViewIcons = { tracker: 'flag', traits: 'shield', units: 'battle', ar
 let battleViewTab = 'units';
 let battleViewChanged = false;
 let battleViewExitHash = '';
+let battleTrackerExpanded = false;
+
+function isBattleTracker(page = currentPage()) {
+  if (page !== 'battle-view' || battleViewTab !== 'tracker') return false;
+  const warband = viewedArmy();
+  return Boolean(warband && !warband.archived);
+}
+
+function setBattleTrackerExpanded(expanded) {
+  battleTrackerExpanded = expanded;
+  document.querySelector('.shell').classList.toggle('battle-tracker-expanded', expanded);
+}
+
+async function closeBattleTrackerFullscreen() {
+  setBattleTrackerExpanded(false);
+  if (document.fullscreenElement && document.fullscreenElement === document.documentElement) {
+    try { await document.exitFullscreen(); }
+    catch { tell('Use your browser controls to exit full screen.', true); }
+  }
+}
+
+async function toggleBattleTrackerFullscreen() {
+  if (!isBattleTracker()) return;
+  if (battleTrackerExpanded || document.fullscreenElement) {
+    await closeBattleTrackerFullscreen();
+    return;
+  }
+  if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+    try {
+      await document.documentElement.requestFullscreen();
+      if (!isBattleTracker()) await closeBattleTrackerFullscreen();
+      return;
+    } catch { /* Expand within the page if browser fullscreen is unavailable. */ }
+  }
+  if (isBattleTracker()) setBattleTrackerExpanded(true);
+}
 
 function markBattleViewChanged() {
   battleViewChanged = true;
@@ -89,8 +125,10 @@ function navigateBattleViewTabs(event) {
 function battleView() {
   const warband = viewedArmy();
   const back = pageLink('Warbands', 'warbands');
+  const fullscreen = isBattleTracker('battle-view') ? `<button type="button" class="button secondary battle-tracker-fullscreen" data-action="battle-tracker-fullscreen">
+    <span class="fullscreen-enter">Full screen</span><span class="fullscreen-exit">Exit full screen</span><span class="expanded-exit">Exit expanded view</span></button>` : '';
   const title = heading('Battle View', warband?.name, back +
-    (warband && !warband.archived ? button('Record the battle', 'record-battle-view', { type: 'primary', glyph: 'battle' }) : ''));
+    fullscreen + (warband && !warband.archived ? button('Record the battle', 'record-battle-view', { type: 'primary', glyph: 'battle' }) : ''));
   if (!warband || warband.archived) return title + empty('No playable warband selected', 'Select an unarchived warband.');
 
   const battles = CampaignStore.data.battles;

@@ -164,6 +164,22 @@ assert.match(battleWorkflow.run('warbandCardList(warband, battleLog)'), /Test su
 assert.equal(battleWorkflow.run('sortedWarbandUnits(warband).at(-1).id'), 'manifestation');
 battleWorkflow.run("selectBattleViewTab('tracker')");
 const tracker = battleWorkflow.run('battleView()');
+assert.doesNotMatch(liveView, /data-action="battle-tracker-fullscreen"/);
+assert.match(tracker, /data-action="battle-tracker-fullscreen"/);
+await battleWorkflow.run('actions["battle-tracker-fullscreen"]()');
+assert.equal(battleWorkflow.run('battleTrackerExpanded'), true);
+battleWorkflow.run("selectBattleViewTab('units')");
+assert.equal(battleWorkflow.run('battleTrackerExpanded'), false);
+await battleWorkflow.run(`
+  selectBattleViewTab('tracker');
+  document.fullscreenEnabled = true;
+  document.documentElement = { async requestFullscreen() { document.fullscreenElement = this; } };
+  document.exitFullscreen = async () => { document.fullscreenElement = null; };
+  actions['battle-tracker-fullscreen']();
+`);
+assert.equal(battleWorkflow.run('document.fullscreenElement === document.documentElement'), true);
+await battleWorkflow.run('actions["battle-tracker-fullscreen"]()');
+assert.equal(battleWorkflow.run('document.fullscreenElement'), null);
 assert.match(tracker, /name="battleViewQuestPoints"[\s\S]*data-action="adjust-battle-quest"/);
 assert.match(tracker, /data-action="adjust-battle-round" data-delta="5"[\s\S]*data-delta="1"[\s\S]*data-delta="-1"[\s\S]*data-delta="-5"/);
 assert.equal((tracker.match(/type="radio" name="initiative-/g) || []).length, 14);

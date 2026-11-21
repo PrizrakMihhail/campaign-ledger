@@ -26,6 +26,7 @@ function currentPage() {
 
 function render() {
   const page = currentPage();
+  if ((battleTrackerExpanded || document.fullscreenElement) && !isBattleTracker(page)) closeBattleTrackerFullscreen();
   const shell = document.querySelector('.shell');
   shell.classList.toggle('setup-shell', page === 'campaigns');
   shell.classList.toggle('battle-view-shell', page === 'battle-view');
@@ -91,6 +92,7 @@ document.addEventListener('keydown', event => {
 const actions = {
   ...arcaneTomeActions,
   'leave-battle-view': leaveBattleView,
+  'battle-tracker-fullscreen': toggleBattleTrackerFullscreen,
   'adjust-battle-unit': (_id, trigger) => adjustBattleCounter(trigger, updateBattleView),
   'adjust-battle-round': (_id, trigger) => adjustBattleCounter(trigger, updateBattleRound),
   'adjust-battle-quest': (_id, trigger) => adjustBattleCounter(trigger, updateBattleQuestPoints),
