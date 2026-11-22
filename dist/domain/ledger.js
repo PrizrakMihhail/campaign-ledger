@@ -134,6 +134,9 @@ const Ledger = (() => {
     return {
       name: unitName(unit), warscroll: str(unit.warscroll), type: anvil ? 'Hero' : unitType(unit.type),
       points: Math.max(0, integer(unit.points)), size: Math.max(0, integer(unit.size)) || null, renown: integer(unit.renown),
+      ...(unit.lockBasePoints === true ? { lockBasePoints: true } : {}),
+      ...(typeof unit.reviewedBasePoints?.key === 'string' && Number.isSafeInteger(unit.reviewedBasePoints.points) && unit.reviewedBasePoints.points >= 0
+        ? { reviewedBasePoints: { key: unit.reviewedBasePoints.key, points: unit.reviewedBasePoints.points } } : {}),
       rank: str(unit.rank), path: str(unit.path), reinforced: unit.reinforced === true,
       upgrades: (Array.isArray(unit.upgrades) ? unit.upgrades : []).filter(upgrade => str(upgrade?.name).trim()).map(upgrade => ({
         type: str(upgrade.type), name: str(upgrade.name), cost: Math.max(0, integer(upgrade.cost)), description: str(upgrade.description),
@@ -165,6 +168,8 @@ const Ledger = (() => {
     const armies = records(value.armies, a => ({
       name: str(a.name) || 'Unnamed warband', faction: str(a.faction), warlord: str(a.warlord), warlordId: a.warlordId == null ? null : str(a.warlordId),
       formation: str(a.formation).trim(),
+      ...(a.lockBasePoints === true ? { lockBasePoints: true } : {}),
+      ...(str(a.checkedPointsVersion ?? a.reviewedPointsVersion) ? { checkedPointsVersion: str(a.checkedPointsVersion ?? a.reviewedPointsVersion) } : {}),
       notes: str(a.notes), color: validColor(a.color), archived: a.archived === true,
       units: records(a.units, normalizeUnit),
       lores: records(a.lores, normalizeLore),

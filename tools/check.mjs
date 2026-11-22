@@ -102,6 +102,48 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
 }
 
 const app = boot();
+const pointsStorage = new Map();
+const pointsReview = boot({ saved: pointsStorage });
+pointsReview.run(`
+  const reviewArmy = activeArmy();
+  const profile = BattleCatalogue.list(reviewArmy.faction).find(item => Number.isSafeInteger(item.points) && item.points > 0);
+  const makeReviewUnit = (name, points) => ({ ...reviewArmy.units[0], id: Ledger.id(), name,
+    warscroll: profile.name, points, reinforced: true, upgrades: [{ name: 'Upgrade', cost: 15 }] });
+  const equalBase = makeReviewUnit('Equal base', profile.points);
+  const updateBase = makeReviewUnit('Update base', profile.points + 10);
+  const keepBase = makeReviewUnit('Keep base', profile.points + 20);
+  reviewArmy.units = [equalBase, updateBase, keepBase];
+  location.hash = '#warbands';
+  render();
+`);
+await Promise.resolve();
+assert.match(pointsReview.elements.get('#dialog').innerHTML, /Review points changes[\s\S]*Update base[\s\S]*Keep base/);
+assert.doesNotMatch(pointsReview.elements.get('#dialog').innerHTML, /Equal base/);
+const pendingPointsReview = boot({ page: 'warbands', saved: pointsStorage });
+await Promise.resolve();
+assert.equal(pendingPointsReview.run('activeArmy().checkedPointsVersion'), pointsReview.run('BattleCatalogue.pointsVersion'));
+assert.match(pendingPointsReview.elements.get('#dialog').innerHTML, /Review points changes[\s\S]*Update base[\s\S]*Keep base/);
+pointsReview.run(`dialogEditor()({ 'base-points-0': 'apply', 'base-points-1': 'keep' }); dialog.close();`);
+assert.equal(pointsReview.run('updateBase.points === profile.points && Ledger.unitPoints(updateBase) === profile.points * 2 + 15'), true);
+assert.equal(pointsReview.run('keepBase.points === profile.points + 20'), true);
+assert.equal(pointsReview.run('basePointChanges(reviewArmy).length'), 0);
+assert.equal(pointsReview.run('Ledger.normalize(CampaignStore.data).armies[0].checkedPointsVersion'), pointsReview.run('BattleCatalogue.pointsVersion'));
+assert.equal(pointsReview.run('Ledger.normalize(CampaignStore.data).armies[0].units[2].reviewedBasePoints.points'), pointsReview.run('profile.points'));
+pointsReview.run(`BattleCatalogue.find = () => ({ ...profile, points: profile.points + 30 }); keepBase.lockBasePoints = true;`);
+assert.equal(pointsReview.run('basePointChanges(reviewArmy).map(({unit}) => unit.name).join()'), 'Equal base,Update base');
+const matchingPointsStorage = new Map();
+const matchingPoints = boot({ saved: matchingPointsStorage });
+matchingPoints.run(`
+  const armyToCheck = activeArmy();
+  const matchingProfile = BattleCatalogue.list(armyToCheck.faction).find(item => Number.isSafeInteger(item.points) && item.points > 0);
+  armyToCheck.units = [{ ...armyToCheck.units[0], warscroll: matchingProfile.name, points: matchingProfile.points }];
+  location.hash = '#warbands';
+  render();
+`);
+await Promise.resolve();
+assert.equal(matchingPoints.run('activeArmy().checkedPointsVersion'), matchingPoints.run('BattleCatalogue.pointsVersion'));
+assert.doesNotMatch(matchingPoints.elements.get('#dialog').innerHTML ?? '', /Review points changes/);
+assert.equal(boot({ saved: matchingPointsStorage }).run('activeArmy().checkedPointsVersion'), matchingPoints.run('BattleCatalogue.pointsVersion'));
 const menu = app.elements.get('#menu-toggle');
 assert.equal(menu.getAttribute('aria-expanded'), 'false');
 menu.eventHandlers.get('click')();

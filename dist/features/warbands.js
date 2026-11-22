@@ -1,5 +1,60 @@
 'use strict';
 
+const shownPointsReview = new WeakMap();
+
+function basePointsReference(warband, unit) {
+  if (!unit.warscroll?.trim() || unit.anvil) return;
+  const entry = unitCatalogueEntry(warband, unit);
+  if (Number.isSafeInteger(entry?.points) && entry.points >= 0) {
+    return { key: BattleCatalogue.pointsKey(entry), points: entry.points };
+  }
+}
+
+function basePointChanges(warband) {
+  if (!warband || warband.archived || warband.lockBasePoints) return [];
+  const battles = CampaignStore.data.battles;
+  return warband.units.flatMap(unit => {
+    if (unit.lockBasePoints || Ledger.rosterStatus(unit, warband.id, battles) === 'Retired') return [];
+    const reference = basePointsReference(warband, unit);
+    const reviewed = unit.reviewedBasePoints;
+    if (!reference || reference.points === unit.points || (reference.key === reviewed?.key && reference.points === reviewed.points)) return [];
+    return [{ unit, reference }];
+  });
+}
+
+function reviewBasePointChanges(warband, { automatic = false } = {}) {
+  if (!warband) return;
+  const changes = basePointChanges(warband);
+  const version = BattleCatalogue.pointsVersion;
+  if (warband.checkedPointsVersion !== version && CampaignStore.available) {
+    const previousVersion = warband.checkedPointsVersion;
+    warband.checkedPointsVersion = version;
+    // A catalogue check alone should not mark a cloud campaign as locally edited.
+    if (!CampaignStore.save(false)) {
+      if (previousVersion === undefined) delete warband.checkedPointsVersion;
+      else warband.checkedPointsVersion = previousVersion;
+    }
+  }
+  if (!changes.length) return;
+  if (automatic && (dialog.open || shownPointsReview.get(warband) === version)) return;
+  shownPointsReview.set(warband, version);
+  const fields = changes.map(({ unit, reference }, index) => `<div class="full panel stack">
+    <h3>${escape(Ledger.unitName(unit))}</h3>
+    <p class="meta">${escape(unit.warscroll)} · Saved ${fmt(unit.points)} pts · Catalogue ${fmt(reference.points)} pts</p>
+    ${select('Action', `base-points-${index}`, [['keep', 'Keep current cost'], ['apply', 'Apply catalogue cost'], ['lock', 'Lock campaign cost']], 'keep')}</div>`).join('');
+  formDialog('Review points changes', fields, values => {
+    for (const [index, { unit, reference }] of changes.entries()) {
+      if (!warband.units.includes(unit)) continue;
+      const decision = values[`base-points-${index}`];
+      if (decision === 'apply') unit.points = reference.points;
+      if (decision === 'lock') unit.lockBasePoints = true;
+      unit.reviewedBasePoints = reference;
+    }
+    warband.checkedPointsVersion = version;
+    return ['Points review saved.'];
+  }, { label: 'Save decisions', description: 'Compare base points for each unit. Reinforcement and upgrades are calculated separately.' });
+}
+
 function warbandRow(a) {
   return `<div class="list-item"><a class="list-button row" href="#warbands">${tile('shield', a.color)}<span class="row-main"><strong class="row-title">${escape(a.name)}</strong><span class="meta row-sub">${escape([a.faction, `${fmt(Ledger.points(a, CampaignStore.data.battles))} pts`].filter(Boolean).join(' · '))}</span></span>${a.archived ? badge('Archived', 'retired') : ''}</a></div>`;
 }
@@ -17,12 +72,13 @@ function warbands() {
   const lorePoints = Ledger.lorePoints(a);
   const cap = CampaignStore.data.campaign.pointsLimit;
   const isActive = a.id === CampaignStore.data.activeWarbandId;
+  const review = basePointChanges(a).length ? button('Review points changes', 'review-base-points') : '';
   const summary = `<section class="panel stack"><div class="split">${tile('shield', a.color)}<div class="row-main"><h2>${escape(a.name)}</h2><p class="meta">${escape(a.faction)}</p></div>${a.archived ? badge('Archived', 'retired') : isActive ? badge('Active') : ''}</div>
     <div class="facts meta"><span><strong class="${points > cap ? 'negative' : ''}">${fmt(points)} / ${fmt(cap)}</strong> roster pts</span><span><strong>${rec.Victory}–${rec.Defeat}–${rec.Draw}</strong> W–L–D</span>${warlord ? `<span>Warlord · <strong>${escape(Ledger.unitName(warlord))}</strong></span>` : ''}</div>
     <progress class="progress" max="${cap}" value="${Math.min(points, cap)}" aria-label="Roster points reference"></progress>
     ${span('Battle Formation', a.formation)}
     ${lorePoints ? `<p class="meta">Includes ${fmt(lorePoints)} battle pts from Arcane Tome.</p>` : ''}
-    ${a.notes ? `<p class="copy muted">${escape(a.notes)}</p>` : ''}<div class="actions">${button('Edit warband', 'edit-warband')}${button('Import faction rules', 'import-warband-rules')}${!a.archived && !isActive ? button('Make Active', 'make-active-warband', { type: 'primary' }) : ''}${button(a.archived ? 'Restore warband' : 'Archive warband', 'archive-warband', { type: 'link' })}${button('Remove warband', 'remove-warband', { type: 'danger' })}</div></section>`;
+    ${a.notes ? `<p class="copy muted">${escape(a.notes)}</p>` : ''}<div class="actions">${button('Edit warband', 'edit-warband')}${review}${button('Import faction rules', 'import-warband-rules')}${!a.archived && !isActive ? button('Make Active', 'make-active-warband', { type: 'primary' }) : ''}${button(a.archived ? 'Restore warband' : 'Archive warband', 'archive-warband', { type: 'link' })}${button('Remove warband', 'remove-warband', { type: 'danger' })}</div></section>`;
   const sorted = sortedWarbandUnits(a);
   const unitCards = (units, emptyTitle) => units.length ? `<div class="cards">${units.map(unit => unitCard(a, unit)).join('')}</div>` : empty(emptyTitle, '');
   const resource = CampaignStore.data.campaign.resource;
@@ -105,8 +161,9 @@ function warbandForm(existing) {
   formDialog(existing ? 'Edit warband' : 'New warband', field('Warband name', 'name', a.name, { required: true }) + textPicker('Faction', 'faction', a.faction, { required: true }) +
     textPicker('Battle Formation', 'formation', a.formation) +
     `<div class="full" id="warband-import-options">${warbandImportFields(a.faction, !existing)}</div>` +
-    select('Warlord or general', 'warlordId', warlordOptions, a.warlordId || '') + field('Banner color', 'color', Ledger.validColor(a.color), { type: 'color' }) + area('Warband notes', 'notes', a.notes), v => {
-    const values = { name: required(v.name, 'Warband name'), faction: required(v.faction, 'Faction'), formation: v.formation?.trim() ?? '', warlordId: heroes.some(unit => unit.id === v.warlordId) ? v.warlordId : '', warlord: '', notes: v.notes.trim(), color: Ledger.validColor(v.color) };
+    select('Warlord or general', 'warlordId', warlordOptions, a.warlordId || '') + field('Banner color', 'color', Ledger.validColor(a.color), { type: 'color' }) +
+    `<label class="full"><input type="checkbox" name="lockBasePoints"${a.lockBasePoints ? ' checked' : ''}> Keep campaign base costs for this warband</label>` + area('Warband notes', 'notes', a.notes), v => {
+    const values = { name: required(v.name, 'Warband name'), faction: required(v.faction, 'Faction'), formation: v.formation?.trim() ?? '', warlordId: heroes.some(unit => unit.id === v.warlordId) ? v.warlordId : '', warlord: '', notes: v.notes.trim(), color: Ledger.validColor(v.color), lockBasePoints: v.lockBasePoints === 'on' };
     if (existing) {
       Object.assign(existing, values);
       applyWarbandImport(existing, v);
@@ -249,6 +306,7 @@ function unitForm(a, existing, { anvilHero = false } = {}) {
     warscrollField + field('Unit name', 'name', u.name, { placeholder: 'Defaults to the warscroll name' }) +
     `<div class="full" id="unit-catalogue-values" hidden><div class="actions"><p class="meta" id="unit-catalogue-summary"></p><button type="button" class="button secondary" id="apply-unit-catalogue">Apply listed values</button></div></div>` +
     typeField + field(pointsLabel, 'points', u.points ?? 0, { type: 'number', min: 0 }) +
+    (!usesAnvil ? `<label class="full"><input type="checkbox" name="lockBasePoints"${u.lockBasePoints ? ' checked' : ''}> Lock campaign base cost</label>` : '') +
     field('Base model count', 'size', u.size ?? entry?.size ?? '', { type: 'number', min: 1 }) + field('Base Renown', 'renown', u.renown ?? 0, { type: 'number', min: 0 }) +
     `<div class="full reinforcement"><label><input type="checkbox" name="reinforced" value="on"${u.reinforced ? ' checked' : ''}> Reinforced</label><p class="meta" id="unit-totals" aria-live="polite"></p></div>` +
     select('Status', 'status', Ledger.unitStatuses, u.status || 'Active') + field('Rank', 'rank', u.rank) + field('Path', 'path', u.path) +
@@ -264,6 +322,8 @@ function unitForm(a, existing, { anvilHero = false } = {}) {
     const values = { type: usesAnvil ? 'Hero' : Ledger.unitType(type), status: Ledger.unitStatus(statusBeforeRetirement ?? status, battleScars), rank, path, enhancements, scars, notes, name: required(v.name.trim() || warscroll, 'Unit name or warscroll'), warscroll, points: whole(v.points, pointsLabel, 0),
       size, reinforced, battleScars,
       renown: whole(v.renown, 'Base Renown', 0), profileEdits: profileEditor.changes(), anvil: anvilEditor?.read() ?? null, upgrades: upgradeEditor.read(true) };
+    values.lockBasePoints = v.lockBasePoints === 'on';
+    if (!existing || values.points !== u.points || warscroll !== u.warscroll) values.reviewedBasePoints = basePointsReference(a, values) ?? null;
     if (existing) Object.assign(existing, values);
     else a.units.push({ id: Ledger.id(), ...values });
     if (!Ledger.warlord(a)) a.warlordId = '';

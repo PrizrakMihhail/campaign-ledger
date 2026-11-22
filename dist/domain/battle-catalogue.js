@@ -2,11 +2,12 @@
 
 const BattleCatalogue = (() => {
   const key = value => (value ?? '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const pointsKey = entry => `${key(entry.faction)}:${key(entry.name)}:${key(entry.kind)}`;
   // Deployment data replaces matching bundled records, while unmatched bundled
   // profiles remain available for custom and legacy campaign factions.
   const merged = new Map();
   for (const entry of [...BattleCatalogueData.entries, ...WahapediaCatalogueData.entries]) {
-    merged.set(`${key(entry.faction)}:${key(entry.name)}:${key(entry.kind)}`, entry);
+    merged.set(pointsKey(entry), entry);
   }
   const entries = [...merged.values()].map((entry, index) => ({ ...entry, id: String(index) }));
   const allGroups = [...new Set(entries.map(entry => entry.faction))].sort((a, b) => a.localeCompare(b));
@@ -23,10 +24,15 @@ const BattleCatalogue = (() => {
     }
   }
   for (const list of byGroup.values()) list.sort((a, b) => a.name.localeCompare(b.name));
+  const pointsSnapshot = JSON.stringify(entries.map(entry => [pointsKey(entry), entry.points]).sort());
+  let pointsHash = 2166136261;
+  for (const character of pointsSnapshot) pointsHash = Math.imul(pointsHash ^ character.charCodeAt(0), 16777619);
 
   return {
     edition: WahapediaCatalogueData.entries.length ? WahapediaCatalogueData.edition : BattleCatalogueData.edition,
     warscrollDate: WahapediaCatalogueData.warscrollDate || BattleCatalogueData.warscrollDate,
+    pointsVersion: (pointsHash >>> 0).toString(16).padStart(8, '0'),
+    pointsKey,
     factions,
     groups: allGroups,
     groupName: value => groupNames.get(key(value)),

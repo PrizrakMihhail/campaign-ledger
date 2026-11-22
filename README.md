@@ -76,7 +76,9 @@ You can also print the campaign overview from **Settings**.
 
 ## Imported rules and profiles
 
-The faction catalogue includes Age of Sigmar factions, unit profiles, Battle Formations, Battle Traits, Armies of Renown, spell and prayer lores, and shared or faction-specific manifestation lores and profiles. GitHub Pages publishes the checked-in catalogue by default. To deploy with fresh data from [Wahapedia](https://wahapedia.ru/), enable the catalogue refresh when manually running the **Deploy to GitHub Pages** workflow. To carry the refresh forward into future deployments, run the sync locally and commit the generated files.
+The faction catalogue includes Age of Sigmar factions, unit profiles, Battle Formations, Battle Traits, Armies of Renown, spell and prayer lores, and shared or faction-specific manifestation lores and profiles. GitHub Pages publishes the checked-in catalogue by default.
+
+The **Refresh Wahapedia catalogue** workflow checks for updates every Friday at 18:23 Tallinn time. It runs the [Wahapedia](https://wahapedia.ru/) importer and site checks, then opens or updates a pull request if the generated files differ from the default branch. Merge that pull request to publish the update. For the first run, enable **Allow GitHub Actions to create and approve pull requests** under **Settings → Actions → General**, then use **Run workflow** on the default branch to verify the setup.
 
 Imported content is copied into your warband. You can edit or remove it without changing the catalogue, and a later catalogue refresh will not overwrite your saved customizations. Existing warbands are not changed automatically; use **Import faction rules** to choose which new catalogue entries to add.
 

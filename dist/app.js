@@ -50,6 +50,9 @@ function render() {
   document.querySelector('#sidebar-bottom').innerHTML = `<p class="save-info${CampaignStore.available && !cloudError ? '' : ' unsaved'}"${cloudError ? ` title="${escape(CampaignCloud.error)}"` : ''}>${escape(status)}</p>`;
   main.innerHTML = pages[page][2]();
   document.title = `${pages[page][0]} · Path to Glory`;
+  if (page === 'warbands' && selected) queueMicrotask(() => {
+    if (currentPage() === 'warbands' && viewedArmy() === selected) reviewBasePointChanges(selected, { automatic: true });
+  });
 }
 
 function removeRecord(records, record, title, description, beforeRemove) {
@@ -90,6 +93,7 @@ document.addEventListener('keydown', event => {
 });
 
 const actions = {
+  'review-base-points': () => reviewBasePointChanges(viewedArmy()),
   ...arcaneTomeActions,
   'leave-battle-view': leaveBattleView,
   'battle-view-fullscreen': toggleBattleViewFullscreen,
