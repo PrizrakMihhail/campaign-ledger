@@ -102,9 +102,6 @@ function mountAnvilEditor(form, saved) {
 
 function anvilCard(anvil) {
   if (!anvil) return '';
-  const choices = anvil.choices.map(item => `<li>
-    <strong>${escape(item.name)}</strong><span>${escape([item.stage, `${fmt(item.cost)} DP`].filter(Boolean).join(' · '))}</span>
-    ${item.notes ? `<p>${escape(item.notes)}</p>` : ''}</li>`).join('');
-  return `<section class="dc-detail dc-anvil"><h3>Anvil of Apotheosis</h3><p>${escape(anvilSummary(anvil))}</p>
-    ${anvil.rules ? `<p>${escape(anvil.rules)}</p>` : ''}${choices ? `<ul>${choices}</ul>` : ''}</section>`;
+  return `<section class="dc-detail"><h3>Anvil of Apotheosis</h3><p>${escape(anvilSummary(anvil))}</p>
+    ${anvil.rules ? `<p>${escape(anvil.rules)}</p>` : ''}</section>`;
 }

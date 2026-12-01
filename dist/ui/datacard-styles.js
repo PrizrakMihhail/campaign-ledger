@@ -69,9 +69,6 @@ const datacardStyles = `
   .dc-details { display: flex; flex-wrap: wrap; gap: 8px 15px; padding-top: 10px; font-size: .9rem; }
   .dc-detail { border-top: 1px solid var(--card-rule); padding-top: 9px; margin-top: 11px; }
   .dc-detail p { white-space: pre-wrap; margin-top: 4px; line-height: 1.52; font-size: .92rem; }
-  .dc-anvil ul { padding: 0; margin: 8px 0 0; list-style: none; }
-  .dc-anvil li { padding: 6px 0; border-top: 1px solid #c6d0c5; overflow-wrap: anywhere; }
-  .dc-anvil li > span { margin-inline-start: 6px; color: #3d5a50; font-size: .8rem; }
   .dc-ability { --phase-ink: #39574a; border: 1px solid var(--card-rule); border-inline-start: 3px solid var(--phase-ink); border-radius: 5px; padding: 9px 11px; margin-top: 10px; background: #fffdf45c; }
   .dc-ability[data-phase="shooting"], .dc-ability[data-phase="movement"] { --phase-ink: #285a76; }
   .dc-ability[data-phase="charge"], .dc-ability[data-phase="combat"] { --phase-ink: #813d31; }

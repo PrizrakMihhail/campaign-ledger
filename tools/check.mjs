@@ -652,7 +652,15 @@ app.run(`checkedUnit.type = 'Hero';
 assert.equal(app.run('Ledger.destinySpent(checkedUnit.anvil)'), 2);
 assert.equal(app.run('Ledger.unitPoints(checkedUnit)'), 120);
 assert.match(app.run('anvilSummary(checkedUnit.anvil)'), /2 \/ 20 Destiny Points spent · 18 remaining/);
-assert.match(app.run('warbandDatacards(CampaignStore.data.campaign, activeArmy(), CampaignStore.data.battles)'), /Anvil of Apotheosis[\s\S]*Stone-born[\s\S]*Oathbound/);
+app.run('viewWarbandDatacards(activeArmy(), checkedUnit)');
+for (const card of [
+  app.elements.get('#dialog').innerHTML,
+  app.run('battleViewUnitCards(activeArmy(), [checkedUnit], CampaignStore.data.battles).join("")'),
+  app.run('warbandDatacards(CampaignStore.data.campaign, activeArmy(), CampaignStore.data.battles)'),
+]) {
+  assert.match(card, /Anvil of Apotheosis/);
+  assert.doesNotMatch(card, /Stone-born|Oathbound|Original origin/);
+}
 assert.equal(app.run('JSON.stringify(Ledger.normalize(CampaignStore.data).armies[0].units[0].anvil)'), app.run('JSON.stringify(checkedUnit.anvil)'));
 app.run(`checkedUnit.warscroll = 'Anvil of Apotheosis - Veteran'; checkedUnit.points = 260; checkedUnit.anvil.limit = 32;`);
 assert.deepEqual(JSON.parse(app.run(`JSON.stringify((() => {
