@@ -90,7 +90,10 @@ function render() {
   const managementPage = managed ? `campaign-management/${managed.id}` : 'campaign-management';
   document.querySelector('.brand').setAttribute('href', ledgerHash('overview'));
   document.querySelector('#nav').innerHTML = Object.entries(pages).filter(([, [, glyph]]) => glyph)
-    .map(([key, [label, glyph]]) => `<a class="nav-link" href="${ledgerHash(key)}"${navPage === key ? ' aria-current="page"' : ''}>${icon(glyph)}${label}</a>`).join('') +
+    .map(([key, [label, glyph]]) => {
+      const pending = key === 'battles' && pendingBattleReviews().length;
+      return `<a class="nav-link${pending ? ' pending-aftermath' : ''}" href="${ledgerHash(key)}"${navPage === key ? ' aria-current="page"' : ''}>${icon(glyph)}${label}${pending ? '<span class="meta">Review pending</span>' : ''}</a>`;
+    }).join('') +
     `<a class="nav-link" href="#${managementPage}">${icon('settings')}Campaign Management</a>` +
     button('Export backup', 'export', { type: 'secondary mobile-menu-backup', glyph: 'download' });
   const selected = viewedArmy();
@@ -102,6 +105,7 @@ function render() {
     ${managed ? '<div id="managed-ledger-status"></div>' : ''}`;
   updateLedgerStatus();
   main.innerHTML = pages[page][2]();
+  if (managed) void loadConnectedCampaign();
   document.title = `${pages[page][0]} · Path to Glory`;
   if (page === 'warbands' && selected) queueMicrotask(() => {
     if (currentPage() === 'warbands' && viewedArmy() === selected) reviewBasePointChanges(selected, { automatic: true });
@@ -125,6 +129,7 @@ function selectWarband(id) {
 }
 
 function resetCampaignView() {
+  connectedOpponent = '';
   viewedArmyId = '';
   battleViewTab = 'units';
   resetBattleFilters();
@@ -297,7 +302,9 @@ const actions = {
     const list = viewedArmy().ledger;
     removeRecord(list, list.find(item => item.id === id), 'Delete adjustment?', 'The warband’s balance will be recalculated.');
   },
-  'new-battle': () => battleForm(),
+  'new-battle': (_id, trigger) => openBattleForm(undefined, undefined, trigger),
+  'review-shared-battle': reviewConnectedBattle,
+  'preview-connected-opponent': previewConnectedOpponent,
   'edit-battle': (id, trigger) => openBattleForm(CampaignStore.data.battles.find(b => b.id === id), undefined, trigger),
   'view-battle': id => viewBattle(CampaignStore.data.battles.find(b => b.id === id)),
   'remove-battle': id => removeRecord(CampaignStore.data.battles, CampaignStore.data.battles.find(b => b.id === id), 'Delete battle?', 'This removes the result and its linked resource changes, Renown awards, and Battle Scars.'),
@@ -331,7 +338,7 @@ const actions = {
 
 async function openBattleForm(existing, seed, trigger) {
   const managed = managedLedgerRoute();
-  if (!managed || !(seed || existing?.shared)) {
+  if (!managed || existing?.reviewKey) {
     battleForm(existing, seed);
     return;
   }
@@ -339,10 +346,11 @@ async function openBattleForm(existing, seed, trigger) {
   const openHash = location.hash;
   let members = [];
   if (trigger) trigger.disabled = true;
-  try { members = await ManagedCampaigns.listOpponents(managed.id); }
+  let campaign;
+  try { [members, campaign] = await Promise.all([ManagedCampaigns.listOpponents(managed.id), loadConnectedCampaign(true)]); }
   catch { tell('Campaign opponents could not be loaded. You can enter an external opponent.', true); }
   finally { if (trigger) trigger.disabled = false; }
-  if (location.hash === openHash && CampaignStore.data === data) battleForm(existing, seed, members);
+  if (location.hash === openHash && CampaignStore.data === data) battleForm(existing, seed, members, undefined, campaign);
 }
 
 async function resolveManagedLedger(useLocal) {
@@ -431,6 +439,11 @@ main.addEventListener('input', event => {
 
 document.addEventListener('change', event => {
   const input = event.target;
+  if (input.name === 'connected-opponent') {
+    connectedOpponent = input.value;
+    const preview = document.querySelector('[data-action="preview-connected-opponent"]');
+    if (preview) preview.disabled = !connectedOpponent;
+  }
   if (input.hasAttribute('data-battle-quest-points')) updateBattleQuestPoints(input);
   if (input.hasAttribute('data-battle-counter')) updateBattleView(input, true);
   if (input.closest('[data-battle-round]')) updateBattleRound(input);
@@ -457,6 +470,8 @@ importFile.addEventListener('change', async () => {
         delete battle.shared;
         delete battle.opponentMemberId;
         delete battle.opponentCampaignArmyId;
+        delete battle.pairingId;
+        delete battle.reviewKey;
       }
       CampaignStore.add(incoming);
       resetCampaignView();
@@ -474,6 +489,9 @@ importFile.addEventListener('change', async () => {
 });
 
 let openLedgerId = managedLedgerRoute()?.id;
+window.setInterval?.(() => {
+  if (!document.hidden && !dialog.open && managedLedgerRoute()) void loadConnectedCampaign(true);
+}, 30000);
 window.addEventListener('hashchange', () => {
   if (battleViewShouldWarn(location.hash)) {
     const target = location.hash || '#campaigns';

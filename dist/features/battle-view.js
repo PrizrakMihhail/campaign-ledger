@@ -152,7 +152,11 @@ function battleView() {
     cards = arcana ? [...arcanaActionCards(warband), ...battleViewUnitCards(warband, units, battles)] : battleViewUnitCards(warband, units, battles);
     emptyTitle = arcana ? 'No arcana added' : 'No battle-ready units';
   }
-  return title + `<div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>
+  const opponents = connectedCampaign()?.members.filter(member => member.id !== Account.user?.id) ?? [];
+  const picker = opponents.length ? `<div class="actions battle-opponent-picker">
+    ${select('Campaign opponent', 'connected-opponent', [['', 'Choose an opponent'], ...opponents.map(member => [member.id, member.name])], connectedOpponent)}
+    ${button('Preview opponent warband', 'preview-connected-opponent', { disabled: !connectedOpponent })}</div>` : '';
+  return title + picker + `<div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>
     <section id="battle-tab-panel" role="tabpanel" aria-labelledby="battle-tab-${battleViewTab}" tabindex="0">
       ${battleViewTab === 'tracker' ? battleRoundTracker(warband) : cards.length ? `<style>${datacardStyles}</style><div class="dc-cards">${cards.join('')}</div>` : empty(emptyTitle, '')}
     </section>`;

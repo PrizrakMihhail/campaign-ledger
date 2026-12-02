@@ -19,8 +19,9 @@ function overview() {
     : empty('No battles recorded', canBattle ? 'Log the first result and its aftermath.' : '');
   const quests = activeQuests.length ? activeQuests.map(q => `<div class="list-item"><a href="${ledgerHash('quests')}" class="list-button row">${tile('flag')}<strong class="row-title">${escape(q.title)}</strong></a>${questProgress(a, q)}</div>`).join('') : empty('No active quests', '');
   const start = !a ? add('Create warband', 'new-warband') : canBattle ? add('Record battle', 'new-battle') : '';
-  return `<section class="hero"><div class="hero-content"><div class="hero-kicker">${escape(c.pack)}</div><h1>${escape(c.name)}</h1>${c.location ? `<p class="meta">${escape(c.location)}</p>` : ''}<div class="actions">${start}${pageLink('Campaign selection', 'campaigns')}</div></div></section>
+  return `<section class="hero"><div class="hero-content"><div class="hero-kicker">${escape(c.pack)}</div><h1>${escape(c.name)}</h1>${c.location ? `<p class="meta">${escape(c.location)}</p>` : ''}<div class="actions">${start}${canBattle ? pageLink('Battle View', 'battle-view', 'battle') : ''}${pageLink('Campaign selection', 'campaigns')}</div></div></section>
     <div class="stats">${stats}</div>
+    ${pendingBattleSection()}${connectedOverview()}
     <div class="layout overview-layout"><div class="stack">${section('Recent battles', recent, pageLink('View battles', 'battles'))}${section('Warband', a ? warbandRow(a) : empty('No warband selected', 'Select or create a warband.'), pageLink('View warband', 'warbands'))}</div>
     <div class="stack">${section('Active quests', quests, pageLink('All quests', 'quests'))}${c.notes ? section('Campaign notes', `<p class="copy muted">${escape(c.notes)}</p>`) : ''}</div></div>`;
 }

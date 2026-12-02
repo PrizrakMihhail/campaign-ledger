@@ -75,6 +75,12 @@ h3 { font-size: 1.19rem; line-height: 1.25; }
 .nav-link { min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid transparent; border-radius: 6px; color: var(--muted); font-size: .92rem; font-weight: 600; }
 .nav-link:hover { background: var(--raised); color: var(--ink); text-decoration: none; }
 .nav-link[aria-current] { background: #30271b; border-color: #5b442c; color: #f1c789; }
+.nav-link.pending-aftermath { border-color: var(--gold); }
+.battle-opponent-picker { margin-bottom: 12px; align-items: end; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link.pending-aftermath { animation: aftermath-reminder 2.8s ease-in-out infinite alternate; }
+}
+@keyframes aftermath-reminder { from { background-color: #30271b; } to { background-color: #60462a; } }
 .sidebar-bottom { margin-top: auto; border-top: 1px solid var(--line); padding: 15px 4px 0; }
 .save-info { display: flex; gap: 7px; align-items: center; margin: 13px 3px 0; color: var(--muted); font-size: .81rem; }
 .save-info::before { content: ''; border-radius: 50%; width: 7px; height: 7px; background: var(--green); flex: 0 0 auto; }

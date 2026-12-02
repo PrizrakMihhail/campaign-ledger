@@ -360,7 +360,7 @@ shared.context.testClient = { async rpc(name, args) {
     case 'managed_campaign_get':
       return { data: {
         id: sharedId, settings: createRequest.p_settings, startingPlayers: 4, role: 'master',
-        joinCode: 'ABCD-EF01-2345-6789', members: [{ id: shared.context.testAccount.id }],
+        joinCode: 'ABCD-EF01-2345-6789', members: [{ id: shared.context.testAccount.id, name: 'Owner', armies: [] }],
         provinces: createRequest.p_provinces, mapStyle: createRequest.p_map_style, battles: [],
         stages: { active: null, next: { id: 'opening', name: 'Opening', pairings: [] }, previous: null },
       } };
@@ -423,6 +423,11 @@ for (const size of [2, 4, 5, 12, 32]) {
     assert.ok(fixed.some(({ one, two }) => [one, two].sort().join(',') === '0,1'));
   } else assert.throws(() => shared.run("CampaignStages.generate(plannerPlayers, 'fixed', 1)"), /even roster/);
 }
+shared.context.plannerPlayers = [1, 2, 3, 4].map(rank => ({
+  id: String(rank), armies: [{ active: true, points: rank * 250, wins: rank, battles: 4 }],
+}));
+assert.deepEqual(Array.from(shared.run("CampaignStages.generate(plannerPlayers, 'close-points')"), p => p.one + p.two), ['43', '21']);
+assert.deepEqual(Array.from(shared.run("CampaignStages.generate(plannerPlayers, 'high-low')"), p => p.one + p.two), ['41', '32']);
 const planner = shared.elements.get('#main').children[0];
 await planner.eventHandlers.get('click')({ target: { closest: () => ({ dataset: { action: 'cm-tab', id: 'stages' } }) } });
 assert.match(planner.children[0].innerHTML, /No stage in progress[\s\S]*Opening[\s\S]*Start now/);
@@ -453,13 +458,15 @@ assert.match(reportDialog.innerHTML, /value="member:player-two">Briar Guard · S
 shared.run(`
   const reportResult = dialogEditor()({
     title: 'The Cinderfall Crossing', date: '2026-11-14', armyId: 'forge', opponentArmyId: 'member:player-two',
-    result: 'Victory', battleplan: 'Hold the Crossing', notes: '', delta: '4',
+    result: 'Victory', battleplan: 'Hold the Crossing', notes: '', delta: '4', victoryPoints: '21', opponentVictoryPoints: '18',
   }, testBattleForm);
   commit(...reportResult);
 `);
 await shared.run(`ManagedLedger.flush('${sharedId}')`);
 assert.equal(saveRequest.p_ledger.battles[0].shared, true);
 assert.equal(saveRequest.p_ledger.battles[0].opponentCampaignArmyId, 'warband-two');
+assert.equal(saveRequest.p_ledger.battles[0].victoryPoints, 21);
+assert.equal(saveRequest.p_ledger.battles[0].opponentVictoryPoints, 18);
 assert.equal(saveRequest.p_armies.find(army => army.active).wins, 1);
 assert.equal(shared.run('ManagedLedger.current.dirty'), false);
 assert.equal(sharedStorage.get(key), originalCampaigns, 'Managed edits must not change legacy local storage');
@@ -482,6 +489,26 @@ await shared.run(`ManagedLedger.importArmy('${sharedId}', importCandidate)`);
 assert.equal(shared.run('CampaignStore.data.armies.length'), 3);
 assert.equal(shared.run('CampaignStore.data.activeWarbandId'), 'forge');
 assert.doesNotMatch(shared.run('settings()'), /Import a warband from another campaign/);
+shared.run(`
+  const connected = ManagedLedger.current.campaign;
+  connected.members.push({ id: 'player-two', name: 'Second Player', armies: [] });
+  connected.stages.active = { pairings: [{ id: 'fixture', playerOne: testAccount.id, playerTwo: 'player-two' }] };
+  connected.provinces[0].ownerId = testAccount.id;
+  connected.battles.push({ id: 'reported', submittedBy: 'player-two', submittedByName: 'Second Player',
+    title: 'Reported Crossing', date: '2026-11-15', result: 'Victory', opponentMemberId: testAccount.id,
+    opponentCampaignArmyId: 'forge', victoryPoints: 28, opponentVictoryPoints: 23, opponentGlory: 2 });
+`);
+assert.match(shared.run('overview()'), /Review aftermath[\s\S]*1 province held/);
+assert.equal(shared.run('openStagePairings(connectedCampaign()).map(pair => pair.id).join()'), 'fixture');
+shared.run("reviewConnectedBattle('player-two/reported')");
+assert.match(reportDialog.innerHTML, /name="victoryPoints" value="23"[\s\S]*name="opponentVictoryPoints" value="28"/);
+shared.run(`
+  const aftermath = dialogEditor()({ title: 'Reported Crossing', date: '2026-11-15', armyId: 'forge',
+    opponentArmyId: 'member:player-two', result: 'Defeat', battleplan: '', notes: '', delta: '2' }, testBattleForm);
+  commit(...aftermath);
+`);
+assert.equal(shared.run('pendingBattleReviews().length'), 0);
+assert.equal(shared.run('CampaignStore.data.battles.at(-1).shared'), undefined);
 
 const selectedSave = new Map();
 const selection = boot({ page: 'warbands', saved: selectedSave });

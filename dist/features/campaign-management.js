@@ -413,6 +413,7 @@ const CampaignManagement = (() => {
     if (!battle) return;
     viewDialog(battle.title || 'Battle', `<div class="split"><p class="meta">${battleDate(battle.date)}${battle.battleplan ? ` · ${escape(battle.battleplan)}` : ''}</p>
       ${battleResult(battle.result)}</div><p class="copy">${escape(battleParticipants(battle))}</p>
+      ${battle.victoryPoints != null && battle.opponentVictoryPoints != null ? span('Victory points', `${battle.victoryPoints} – ${battle.opponentVictoryPoints}`) : ''}
       ${battle.submittedByName ? span('Submitted by', battle.submittedByName) : ''}${battle.notes ? `<p class="copy">${escape(battle.notes)}</p>` : ''}`);
   }
 

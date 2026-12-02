@@ -5,12 +5,43 @@ const CampaignStages = (() => {
   const stageButton = (label, action, id, options = {}) => button(label, `stage-${action}`, { id, ...options });
   const roster = campaign => [...campaign.members, ...(campaign.placeholders || [])];
 
+  function shuffle(players, random) {
+    const shuffled = [...players];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  function rankedRound(players, mode, random) {
+    const ordered = shuffle(players, random);
+    const active = player => player.armies?.find(army => army.active);
+    const rank = player => {
+      const army = active(player);
+      if (mode === 'close-points') return army?.points ?? 0;
+      return army?.battles ? (army.wins ?? 0) / army.battles : -1;
+    };
+    const joined = ordered.filter(player => !player.placeholder).sort((a, b) => rank(b) - rank(a));
+    const slots = ordered.filter(player => player.placeholder);
+    const pairs = [];
+    if (joined.length % 2) joined.push(slots.shift());
+    if (mode === 'high-low') {
+      while (joined.length) pairs.push({ one: joined.shift().id, two: joined.pop().id, round: 1 });
+    } else {
+      for (let i = 0; i < joined.length; i += 2) pairs.push({ one: joined[i].id, two: joined[i + 1].id, round: 1 });
+    }
+    for (let i = 0; i < slots.length; i += 2) pairs.push({ one: slots[i].id, two: slots[i + 1].id, round: 1 });
+    return pairs;
+  }
+
   function generate(players, mode, count, random = Math.random) {
     const size = players.length;
     if (size < 2) throw new Error('At least two players or slots are needed.');
     const full = mode === 'everyone';
     const odd = size % 2;
-    if (!full && odd) throw new Error('A fixed number of battles per player needs an even roster so everyone can play each round.');
+    if (!full && odd) throw new Error('This format needs an even roster so everyone can play each round.');
+    if (mode === 'close-points' || mode === 'high-low') return rankedRound(players, mode, random);
     if (!full && (!Number.isInteger(count) || count < 1 || count >= size)) {
       throw new Error(`Enter between 1 and ${size - 1} battles without repeat opponents.`);
     }
@@ -18,11 +49,7 @@ const CampaignStages = (() => {
     let best;
     let bestScore = -1;
     for (let attempt = 0; attempt < 48; attempt++) {
-      let circle = [...players];
-      for (let i = circle.length - 1; i > 0; i--) {
-        const j = Math.floor(random() * (i + 1));
-        [circle[i], circle[j]] = [circle[j], circle[i]];
-      }
+      let circle = shuffle(players, random);
       if (odd) circle.push(null);
       if (attempt % 2 === 0) {
         // Seat joined players together for at least one candidate round, then let the rotation cover every opponent.
@@ -147,10 +174,16 @@ const CampaignStages = (() => {
       case 'stage-randomize': {
         if (!stage) return;
         const players = roster(campaign);
-        const modes = [['everyone', 'Each player fights everyone once'], ['fixed', 'Each player fights X battles', players.length % 2 === 1]];
+        const odd = players.length % 2 === 1;
+        const modes = [
+          ['everyone', 'Each player fights everyone once'],
+          ['fixed', 'Each player fights X battles', odd],
+          ['close-points', 'Closest army points (one round)', odd],
+          ['high-low', 'Highest vs lowest win rate (one round)', odd],
+        ];
         const modal = form('Randomize stage pairings', select('Pairing format', 'mode', modes, 'everyone') +
           field('Battles per player (X)', 'count', 1, { type: 'number', min: 1, max: players.length - 1 }) +
-          (players.length % 2 ? '<p class="meta">An odd roster gets one bye each round. Add another player to use the fixed battle count.</p>' : '') +
+          (odd ? '<p class="meta">An odd roster gets one bye each round in a round robin. The other formats need an even roster.</p>' : '') +
           (stage.pairings.length ? '<label><input type="checkbox" name="replace" required> Replace all existing pairings and battleplans for this stage</label>' : ''),
           'Generate rounds', values => {
             if (stage.pairings.length && !values.replace) throw new Error('Confirm replacement of the existing pairings.');

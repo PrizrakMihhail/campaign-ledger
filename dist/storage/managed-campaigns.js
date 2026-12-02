@@ -37,6 +37,7 @@ const ManagedCampaigns = (() => {
     list: () => rpc('list'),
     get: id => rpc('get', { p_campaign: id }),
     listOpponents: id => rpc('opponents', { p_campaign: id }),
+    opponentRoster: (id, memberId) => rpc('opponent_roster', { p_campaign: id, p_member: memberId }),
     create({ settings: value, startingPlayers, mapStyle, provinces }) {
       if (!Number.isInteger(startingPlayers) || startingPlayers < 1 || startingPlayers > maxStartingPlayers) {
         throw new Error(`Starting players must be between 1 and ${maxStartingPlayers}.`);

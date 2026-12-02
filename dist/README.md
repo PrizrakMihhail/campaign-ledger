@@ -18,6 +18,8 @@ Apply the [Stage Planner migration](../supabase/migrations/20261202010000_campai
 
 Apply the [player slots and battle rounds migration](../supabase/migrations/20261202020000_campaign_slots_and_rounds.sql) next. It fills open seats in existing shared campaigns, stores generated rounds, and records warband imports.
 
+Apply the [connected battle ledger migration](../supabase/migrations/20261202030000_connected_battle_ledger.sql) to publish victory points and pairing references in shared battle reports and authorize active opponent roster previews.
+
 Campaigns are stored in the browser. Export a **JSON backup** and import it at the new address when moving from a local copy or the private hosted site to GitLab Pages. Backups contain campaign data, so keep them outside `dist/` and the public repository.
 
 ## Source map
