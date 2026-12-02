@@ -191,7 +191,7 @@ const renderCampaignMap = (() => {
     const themeLabel = CampaignMap.themeLabel(theme);
     const regionName = settings?.location?.trim() || themeLabel;
     const kingdoms = provinces.filter(province => province.kingdom);
-    const available = kingdoms.filter(province => !province.ownerId).length;
+    const available = CampaignMap.freeKingdoms(provinces);
     const minWidth = Math.round(width * .86);
     const maxWidth = Math.max(580, Math.round(width * 1.55));
     const { coast, borders } = mapLines(regions);

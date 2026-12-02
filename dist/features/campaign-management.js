@@ -5,6 +5,7 @@ const CampaignManagement = (() => {
     ['overview', 'Overview', 'overview'],
     ['map', 'Map', 'terrain'],
     ['players', 'Players', 'shield'],
+    ['stages', 'Stage Planner', 'flag'],
     ['battles', 'Battles Ledger', 'swords'],
     ['settings', 'Campaign Settings', 'settings'],
   ];
@@ -77,7 +78,7 @@ const CampaignManagement = (() => {
   }
 
   function overviewOf({ settings, startingPlayers, role, joinCode, members, provinces, battles }) {
-    const openKingdoms = provinces.filter(p => p.kingdom && !p.ownerId).length;
+    const openKingdoms = CampaignMap.freeKingdoms(provinces);
     const claimed = provinces.filter(p => p.ownerId).length;
     const details = [
       ['Battlepack', settings.pack],
@@ -171,13 +172,10 @@ const CampaignManagement = (() => {
     return section('Battles Ledger', rows || empty('No battles submitted yet', 'Battles submitted through a player’s Battle View appear here.'), '', 'swords');
   }
 
-  function settingsOf({ settings, startingPlayers }) {
+  function settingsOf({ settings, startingPlayers, mapStyle }) {
     return `<section class="panel cm-settings"><div class="panel-head"><h2>${icon('settings')}Campaign Settings</h2></div>
       <form id="cm-settings-form" class="stack">
-        <div class="form-grid">${campaignFields(settings, { managed: true })}
-          <div class="field"><label for="cm-stage">Current stage</label>
-            <input id="cm-stage" name="stage" value="${escape(settings.stage || 'Opening')}" required maxlength="80">
-          </div>
+        <div class="form-grid">${campaignFields(settings, { managed: true, worldType: mapStyle?.worldType })}
           <div class="field"><label for="cm-starting-players">Starting player count</label>
             <input id="cm-starting-players" value="${escape(startingPlayers)}" readonly aria-describedby="cm-starting-players-help">
             <p class="meta" id="cm-starting-players-help">Set at creation to size the campaign map.</p>
@@ -231,6 +229,9 @@ const CampaignManagement = (() => {
       case 'battles':
         content = battlesOf(campaign);
         break;
+      case 'stages':
+        content = CampaignStages.render(campaign, staff(role));
+        break;
       case 'settings':
         content = settingsOf(campaign);
         break;
@@ -245,6 +246,7 @@ const CampaignManagement = (() => {
       </header>
       <nav class="cm-tabs" aria-label="Campaign sections">${tabMarkup}</nav>
       <div class="cm-tab-content">${content}</div>`;
+    scheduleStageRefresh(state);
   }
 
   function draw(state) {
@@ -252,7 +254,20 @@ const CampaignManagement = (() => {
     else drawHome(state);
   }
 
-  async function load(state) {
+  function scheduleStageRefresh(state) {
+    clearTimeout(state.stageRefresh);
+    if (!['stages', 'overview'].includes(state.tab)) return;
+    const stages = state.campaign?.stages;
+    const next = CampaignStages.nextChange(stages);
+    if (!Number.isFinite(next)) return;
+    const clockOffset = state.stagesLoadedAt - Date.parse(stages.asOf);
+    const delay = Math.min(2147483647, Math.max(1000, next + (clockOffset || 0) - Date.now() + 250));
+    state.stageRefresh = setTimeout(() => {
+      if (isCurrent(state)) load(state, { automatic: true });
+    }, delay);
+  }
+
+  async function load(state, { automatic = false } = {}) {
     if (!state.userId) return;
     const request = {};
     state.request = request;
@@ -261,18 +276,20 @@ const CampaignManagement = (() => {
       if (state.request !== request || !isCurrent(state)) return;
       const result = await (state.campaignId ? ManagedCampaigns.get(state.campaignId) : ManagedCampaigns.list());
       if (state.request !== request || !isCurrent(state)) return;
-      if (state.campaignId) state.campaign = result;
-      else state.campaigns = result;
+      if (state.campaignId) {
+        state.campaign = result;
+        state.stagesLoadedAt = Date.now();
+      } else state.campaigns = result;
       state.error = '';
     } catch (error) {
       if (state.request !== request || !isCurrent(state)) return;
       state.error = error.message || 'Try again in a moment.';
       if (state.campaign) {
-        tell(`Campaign could not be refreshed. ${state.error}`, true);
+        if (!automatic) tell(`Campaign could not be refreshed. ${state.error}`, true);
         return;
       }
     }
-    draw(state);
+    if (!automatic || ['stages', 'overview'].includes(state.tab)) draw(state);
   }
 
   function openForm(state, title, fields, label, onSubmit) {
@@ -481,6 +498,15 @@ const CampaignManagement = (() => {
       case 'cm-conquest-access':
         memberChange(state, action.slice(3), id);
         break;
+      default:
+        if (action.startsWith('stage-') && staff(state.campaign?.role)) {
+          CampaignStages.act(action, id, {
+            campaign: state.campaign,
+            form: (...args) => openForm(state, ...args),
+            confirm: (...args) => confirmChange(state, ...args),
+            change: (...args) => change(state, ...args),
+          });
+        }
     }
   }
 
@@ -495,7 +521,7 @@ const CampaignManagement = (() => {
     message.hidden = true;
     try {
       const values = Object.fromEntries(new FormData(form));
-      const settings = { ...campaignValues(values), stage: required(values.stage, 'Current stage') };
+      const settings = campaignValues(values);
       await change(state, () => ManagedCampaigns.updateSettings(state.campaignId, settings), 'Campaign settings saved.');
     } catch (error) {
       message.textContent = error.message;
@@ -518,6 +544,7 @@ const CampaignManagement = (() => {
     const view = document.createElement('div');
     view.className = 'cm-portal stack';
     const state = { host, view, userId, auth, campaignId, options, tab: 'overview' };
+    clearTimeout(current?.stageRefresh);
     current = state;
     host.append(view);
     main.replaceChildren(host);

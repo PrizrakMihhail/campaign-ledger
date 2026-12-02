@@ -62,10 +62,14 @@ function settings() {
     ${section('Your data', `<p class="copy muted">Campaign records are stored in this browser. Export a JSON backup to keep a copy or move the campaign to another browser.</p><div class="actions" style="margin-top:13px">${button('Export backup', 'export', { glyph: 'download' })}${button('Import backup', 'import')}${button('Print overview', 'print')}</div>`)}</div>`;
 }
 
-function campaignFields(c, { managed = false } = {}) {
+function campaignFields(c, { managed = false, creating = false, worldType } = {}) {
   const packs = [...Ledger.packs.keys()];
   if (!packs.includes(c.pack)) packs.push(c.pack);
-  return field('Campaign name', 'name', c.name, { required: true, maxLength: managed ? 120 : 160 }) + select('Battlepack', 'pack', packs, c.pack) + field('Region', 'location', c.location) +
+  const region = managed && creating ? select('World type', 'location', CampaignMap.worldOptions, 'classic')
+    : managed ? `<div class="field"><label for="field-location">${worldType ? 'World type' : 'Region'}</label>
+      <input id="field-location" name="location" value="${escape(CampaignMap.worldLabel(worldType) || c.location)}" readonly>
+      <p class="meta">Set by the generated map.</p></div>` : field('Region', 'location', c.location);
+  return field('Campaign name', 'name', c.name, { required: true, maxLength: managed ? 120 : 160 }) + select('Battlepack', 'pack', packs, c.pack) + region +
     field('Campaign Resource', 'resource', c.resource, { placeholder: 'Optional' }) + field('Roster points reference', 'pointsLimit', c.pointsLimit, { type: 'number', min: 1, required: true }) + area('Campaign notes and house rules', 'notes', c.notes, 4);
 }
 
@@ -106,9 +110,12 @@ function createCampaign(values) {
 }
 
 async function createManagedCampaign(values) {
-  const settings = { ...campaignValues(values), stage: 'Opening' };
+  const worldType = values.location;
+  const world = CampaignMap.worldLabel(worldType);
+  if (!world) throw new Error('Choose a world type.');
+  const settings = { ...campaignValues({ ...values, location: world }), stage: 'Opening' };
   const startingPlayers = whole(values.startingPlayers, 'Starting player count', 1);
-  const map = CampaignMap.generate(startingPlayers, settings.pack);
+  const map = CampaignMap.generate(startingPlayers, settings.pack, undefined, worldType);
   const userId = Account.user?.id;
   const id = await ManagedCampaigns.create({ settings, startingPlayers, ...map });
   if (Account.user?.id === userId) {
@@ -121,11 +128,11 @@ function startCampaign({ managed = false } = {}) {
   const startingPlayers = managed ? field('Starting player count', 'startingPlayers', 4, {
     type: 'number', min: 1, max: ManagedCampaigns.maxStartingPlayers, required: true,
   }) : '';
-  formDialog('Start a new campaign', campaignFields(newCampaignDefaults(), { managed }) + startingPlayers,
+  formDialog('Start a new campaign', campaignFields(newCampaignDefaults(), { managed, creating: true }) + startingPlayers,
     managed ? createManagedCampaign : createCampaign,
     {
       label: 'Create campaign',
-      description: managed ? 'Include yourself in the starting player count. The map has four provinces per starting player, including one starting Kingdom.' : '',
+      description: managed ? 'Include yourself in the starting player count. Each starting Kingdom contains four provinces.' : '',
     });
 }
 

@@ -28,7 +28,25 @@ const CampaignMap = (() => {
     },
   };
   const packThemes = new Map([['Ravaged Coast', 'ravaged-coast'], ['Blighted Wilds', 'blighted-wilds'], ['The Grymmpeaks', 'grymmpeaks']]);
+  const worlds = new Map([
+    ['classic', { label: 'Classic', grounds: ['fields', 'fields', 'woods', 'hills', 'crags', 'marsh', 'ruins'], shore: 'coast' }],
+    ['old-world', themes['old-world']],
+    ['aqshy', { label: 'Aqshy · Realm of Fire', grounds: ['crags', 'crags', 'ruins', 'hills', 'fields'], shore: 'crags', stems: ['Ash', 'Basalt', 'Brand', 'Cinder', 'Ember', 'Flint', 'Sear', 'Soot'] }],
+    ['azyr', { label: 'Azyr · Realm of Heavens', grounds: ['hills', 'hills', 'fields', 'crags', 'ruins'], shore: 'hills', stems: ['Bright', 'Cloud', 'Dawn', 'Gold', 'Moon', 'Sky', 'Star', 'Thunder'] }],
+    ['chamon', { label: 'Chamon · Realm of Metal', grounds: ['crags', 'crags', 'ruins', 'hills', 'marsh'], shore: 'coast', stems: ['Anvil', 'Brass', 'Bronze', 'Copper', 'Iron', 'Lead', 'Silver', 'Steel'] }],
+    ['ghur', { label: 'Ghur · Realm of Beasts', grounds: ['crags', 'hills', 'hills', 'woods', 'fields'], shore: 'crags', stems: ['Antler', 'Boar', 'Claw', 'Fang', 'Hide', 'Horn', 'Talon', 'Wolf'] }],
+    ['ghyran', { label: 'Ghyran · Realm of Life', grounds: ['woods', 'woods', 'woods', 'marsh', 'fields', 'hills'], shore: 'marsh', stems: ['Alder', 'Bramble', 'Elder', 'Fern', 'Ivy', 'Moss', 'Root', 'Willow'] }],
+    ['hysh', { label: 'Hysh · Realm of Light', grounds: ['fields', 'fields', 'hills', 'crags', 'woods'], shore: 'coast', stems: ['Clear', 'Dawn', 'Glass', 'Gleam', 'Ivory', 'Light', 'Pearl', 'Sun'] }],
+    ['shyish', { label: 'Shyish · Realm of Death', grounds: ['ruins', 'ruins', 'marsh', 'hills', 'crags'], shore: 'marsh', stems: ['Barrow', 'Bone', 'Dusk', 'Ghost', 'Grave', 'Pale', 'Raven', 'Wraith'] }],
+    ['ulgu', { label: 'Ulgu · Realm of Shadow', grounds: ['marsh', 'woods', 'woods', 'ruins', 'crags'], shore: 'coast', stems: ['Dusk', 'Fog', 'Gloom', 'Mist', 'Shade', 'Smoky', 'Veil', 'Whisper'] }],
+  ]);
+  const worldOptions = [...worlds].map(([key, world]) => [key, world.label]);
   const coordinate = (q, r) => `${q},${r}`;
+
+  function freeKingdoms(provinces) {
+    const occupied = new Set(provinces.filter(p => p.ownerId && p.kingdomId != null).map(p => p.kingdomId));
+    return provinces.filter(p => p.kingdom && !p.ownerId && p.kingdomId !== null && !occupied.has(p.kingdomId)).length;
+  }
 
   function randomFrom(seed) {
     let value = seed >>> 0;
@@ -99,13 +117,14 @@ const CampaignMap = (() => {
     };
   }
 
-  function generate(startingPlayers, pack, seed = Math.floor(Math.random() * 4294967296)) {
+  function generate(startingPlayers, pack, seed = Math.floor(Math.random() * 4294967296), worldType) {
     if (!Number.isInteger(startingPlayers) || startingPlayers < 1 || startingPlayers > maxPlayers) {
       throw new Error(`Starting players must be between 1 and ${maxPlayers}.`);
     }
     const random = randomFrom(seed);
-    const themeKey = packThemes.get(pack) ?? 'old-world';
-    const theme = themes[themeKey];
+    if (worldType && !worlds.has(worldType)) throw new Error('Choose a world type.');
+    const themeKey = worldType || packThemes.get(pack) || 'old-world';
+    const theme = { ...themes['old-world'], ...(worldType ? worlds.get(worldType) : themes[themeKey]) };
     const names = shuffled(theme.stems.flatMap(stem => theme.endings.map(ending => stem + ending)), random);
     const cells = new Map();
     const kingdomOffset = random() < .5 ? 1 : 2;
@@ -116,18 +135,18 @@ const CampaignMap = (() => {
         const x = 2 * q + dq;
         const y = 2 * r + dr;
         const id = cells.size + 1;
-        cells.set(coordinate(x, y), { id, q: x, r: y, kingdom: index === kingdomOffset });
+        cells.set(coordinate(x, y), { id, q: x, r: y, kingdom: index === kingdomOffset, kingdomId: id - index + kingdomOffset });
       }
     }
 
     const edge = sharedGeometry(random);
-    const provinces = [...cells.values()].map(({ id, q, r, kingdom }) => {
+    const provinces = [...cells.values()].map(({ id, q, r, kingdom, kingdomId }) => {
       const center = [92 * q + 46 * r, 81 * r];
       const vertices = corners.map(([x, y]) => [center[0] + x, center[1] + y]);
       const points = vertices.flatMap((point, index) => edge(point, vertices[(index + 1) % vertices.length]));
       const neighbors = directions.map(([dq, dr]) => cells.get(coordinate(q + dq, r + dr))?.id).filter(Boolean);
       const ground = neighbors.length < 6 && random() < .65 ? theme.shore : theme.grounds[Math.floor(random() * theme.grounds.length)];
-      return { id, name: names[id - 1], kingdom, ownerId: null, points, neighbors, terrain: ground, center };
+      return { id, name: names[id - 1], kingdom, kingdomId, ownerId: null, points, neighbors, terrain: ground, center };
     });
 
     const boundary = provinces.flatMap(province => province.points);
@@ -142,8 +161,9 @@ const CampaignMap = (() => {
       province.points = province.points.map(translate);
       province.center = translate(province.center);
     }
-    return { mapStyle: { theme: themeKey, width, height }, provinces };
+    return { mapStyle: { theme: themeKey, width, height, ...(worldType ? { worldType } : {}) }, provinces };
   }
 
-  return { maxPlayers, generate, terrain, themeLabel: key => Object.hasOwn(themes, key) ? themes[key].label : themes['old-world'].label };
+  const themeLabel = key => worlds.get(key)?.label ?? (Object.hasOwn(themes, key) ? themes[key].label : 'Old World');
+  return { maxPlayers, generate, terrain, worldOptions, themeLabel, freeKingdoms, worldLabel: key => worlds.get(key)?.label };
 })();

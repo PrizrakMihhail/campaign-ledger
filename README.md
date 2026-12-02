@@ -21,9 +21,11 @@ Personal ledgers work in your browser without an account or installation. Sign i
 ### Manage a shared campaign
 
 - Sign in with Google and open **Campaign Management**. Start a campaign, join one by code, or open a campaign you already belong to.
-- Set the starting player count when you create the campaign. It includes the creator and determines the number of starting Kingdoms and provinces. Players receive an available Kingdom on joining. A Campaign Master or Moderator can assign a province or enable first conquest when the Kingdoms are taken.
+- Set the starting player count and world type when you create the campaign. The count includes the creator and determines the number of starting Kingdoms. The world type determines the atlas palette and terrain.
+- Players gain all four provinces of a free Kingdom on joining. A Kingdom is free while all four provinces are unclaimed. A Campaign Master or Moderator can assign a province or enable first conquest when no complete Kingdom is available.
 - Bring a warband from another campaign when you join. Its roster and unit progression carry over. The new campaign starts with its own battles, quests, and resource balances.
 - Campaign Masters can update settings and appoint a Moderator to help manage players and provinces. The owner can appoint a second Campaign Master or transfer ownership to another member.
+- Use **Stage Planner** to name the current or next stage and arrange battle pairings. Masters and Moderators can start and end stages manually or set dates and times. Scheduled stages start once the current stage has ended.
 - Record a result through **Battle View** to add it to the shared **Battles Ledger**. Have one player submit each battle.
 
 ### Build and develop warbands

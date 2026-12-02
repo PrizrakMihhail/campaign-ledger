@@ -203,6 +203,11 @@
   margin-bottom: 12px;
 }
 
+.cm-stage-heading,
+.cm-pairing { flex-wrap: wrap; align-items: flex-start; }
+.cm-stage-heading .meta,
+.cm-pairing .meta { margin-top: 5px; }
+
 .cm-dialog-fields .field .meta,
 .cm-settings .field .meta {
   margin-top: 6px;

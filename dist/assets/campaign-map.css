@@ -64,6 +64,96 @@
   --atlas-ruins: #c8af97;
 }
 
+.campaign-map[data-map-theme="classic"] {
+  --atlas-paper-light: #f0e9ce;
+  --atlas-paper-middle: #d3cbaf;
+  --atlas-paper-edge: #aa9d80;
+  --atlas-accent: #514435;
+  --atlas-fields: #e5d9af;
+  --atlas-coast: #c9cdb6;
+}
+
+.campaign-map[data-map-theme="aqshy"] {
+  --atlas-paper-light: #ffdfb4;
+  --atlas-paper-middle: #da9a6f;
+  --atlas-paper-edge: #a55338;
+  --atlas-accent: #842e20;
+  --atlas-fields: #deb275;
+  --atlas-crags: #c99276;
+  --atlas-ruins: #cd825e;
+}
+
+.campaign-map[data-map-theme="azyr"] {
+  --atlas-paper-light: #e1ecec;
+  --atlas-paper-middle: #a6bdc8;
+  --atlas-paper-edge: #7185a6;
+  --atlas-accent: #303e74;
+  --atlas-wave: #4a6789;
+  --atlas-crags: #c4cbd7;
+  --atlas-hills: #c3ccce;
+}
+
+.campaign-map[data-map-theme="chamon"] {
+  --atlas-paper-light: #ebdfb1;
+  --atlas-paper-middle: #bdad7d;
+  --atlas-paper-edge: #8d7964;
+  --atlas-accent: #674723;
+  --atlas-wave: #485e64;
+  --atlas-crags: #c7c7bd;
+  --atlas-ruins: #b6a17f;
+}
+
+.campaign-map[data-map-theme="ghur"] {
+  --atlas-paper-light: #eed29c;
+  --atlas-paper-middle: #be9b61;
+  --atlas-paper-edge: #886346;
+  --atlas-accent: #704523;
+  --atlas-crags: #bda181;
+  --atlas-hills: #d7b884;
+  --atlas-woods: #abb27d;
+}
+
+.campaign-map[data-map-theme="ghyran"] {
+  --atlas-paper-light: #e5e9ba;
+  --atlas-paper-middle: #bfc69a;
+  --atlas-paper-edge: #7e9c70;
+  --atlas-accent: #385742;
+  --atlas-wave: #366e5e;
+  --atlas-woods: #a6bd8b;
+  --atlas-marsh: #a6c2a8;
+}
+
+.campaign-map[data-map-theme="hysh"] {
+  --atlas-paper-light: #fff3d5;
+  --atlas-paper-middle: #e8d5a5;
+  --atlas-paper-edge: #bfa475;
+  --atlas-accent: #885828;
+  --atlas-fields: #f1e4b7;
+  --atlas-hills: #e3d3b1;
+  --atlas-coast: #dbdcd0;
+}
+
+.campaign-map[data-map-theme="shyish"] {
+  --atlas-paper-light: #e1d5cd;
+  --atlas-paper-middle: #bfaeb6;
+  --atlas-paper-edge: #917f92;
+  --atlas-accent: #5e3b58;
+  --atlas-wave: #5e566d;
+  --atlas-ruins: #c9b0a7;
+  --atlas-marsh: #b4b6a2;
+}
+
+.campaign-map[data-map-theme="ulgu"] {
+  --atlas-paper-light: #d1d6dc;
+  --atlas-paper-middle: #a6abb6;
+  --atlas-paper-edge: #777987;
+  --atlas-accent: #45445b;
+  --atlas-wave: #4d5068;
+  --atlas-woods: #aeb8aa;
+  --atlas-marsh: #b0bec0;
+  --atlas-coast: #bcc3c8;
+}
+
 .campaign-map-caption {
   display: flex;
   flex-wrap: wrap;

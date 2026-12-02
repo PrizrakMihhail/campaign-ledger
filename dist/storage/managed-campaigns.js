@@ -57,6 +57,16 @@ const ManagedCampaigns = (() => {
       return rpc('save_ledger', { p_campaign: id, p_ledger: ledger, p_armies: summaries(ledger), p_revision: expectedRevision });
     },
     updateSettings: (id, value) => rpc('update_settings', { p_campaign: id, p_settings: settings(value) }),
+    saveStage: (id, stageId, { name, start, end }) => rpc('save_stage', {
+      p_campaign: id, p_stage: stageId || null, p_name: name, p_start: start, p_end: end,
+    }),
+    transitionStage: (id, stageId, action) => rpc('transition_stage', {
+      p_campaign: id, p_stage: stageId, p_action: action,
+    }),
+    savePairing: (id, stageId, pairingId, { one, two, battleplan }) => rpc('save_pairing', {
+      p_campaign: id, p_stage: stageId, p_pairing: pairingId || null, p_one: one, p_two: two, p_battleplan: battleplan,
+    }),
+    removePairing: (id, stageId, pairingId) => rpc('remove_pairing', { p_campaign: id, p_stage: stageId, p_pairing: pairingId }),
     updateProvince: (id, provinceId, { name, ownerId }) => rpc('update_province', {
       p_campaign: id, p_province: provinceId, p_name: name, p_owner: ownerId || null,
     }),

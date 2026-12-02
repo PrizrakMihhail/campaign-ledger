@@ -344,6 +344,7 @@ let sharedRevision = 1;
 let sharedData = { ...fixture, campaign: { ...fixture.campaign, name: 'Shared Marches' }, battles: [] };
 let createRequest;
 let saveRequest;
+let stageRequest;
 shared.context.testAccount = { id: '60efa421-6b59-4711-88c4-4798ecac0733' };
 shared.context.testClient = { async rpc(name, args) {
   switch (name) {
@@ -352,11 +353,15 @@ shared.context.testClient = { async rpc(name, args) {
       return { data: sharedId };
     case 'managed_campaign_list':
       return { data: [{ id: sharedId }] };
+    case 'managed_campaign_save_stage':
+      stageRequest = args;
+      return { data: null };
     case 'managed_campaign_get':
       return { data: {
         id: sharedId, settings: createRequest.p_settings, startingPlayers: 4, role: 'master',
         joinCode: 'ABCD-EF01-2345-6789', members: [{ id: shared.context.testAccount.id }],
         provinces: createRequest.p_provinces, mapStyle: createRequest.p_map_style, battles: [],
+        stages: { active: null, next: { id: 'opening', name: 'Opening', pairings: [] }, previous: null },
       } };
     case 'managed_campaign_get_ledger':
       return { data: { data: sharedData, revision: sharedRevision } };
@@ -376,18 +381,32 @@ shared.run(`Object.defineProperties(Account, {
   client: { get: () => testClient },
 }); actions.start();`);
 assert.match(shared.elements.get('#dialog').innerHTML, /name="startingPlayers"[^>]+max="32"/);
-await shared.run(`dialogEditor()({ name: 'Shared Marches', pack: 'Ascension', location: '', resource: '', notes: '', pointsLimit: '1000', startingPlayers: '4' })`);
+assert.match(shared.elements.get('#dialog').innerHTML, /<select[^>]+name="location"[\s\S]*value="classic" selected[\s\S]*value="aqshy"/);
+await shared.run(`dialogEditor()({ name: 'Shared Marches', pack: 'Ascension', location: 'aqshy', resource: '', notes: '', pointsLimit: '1000', startingPlayers: '4' })`);
 assert.equal(shared.run('currentPage()'), 'campaign-management');
 shared.events.get('hashchange')();
 await new Promise(setImmediate);
 assert.match(shared.elements.get('#main').children[0].children[0].innerHTML, /Shared Marches[\s\S]*ABCD-EF01-2345-6789/);
 assert.equal(createRequest.p_settings.stage, 'Opening');
+assert.equal(createRequest.p_map_style.worldType, 'aqshy');
+assert.match(createRequest.p_settings.location, /Realm of Fire/);
 assert.equal(createRequest.p_provinces.length, 16);
 const kingdoms = createRequest.p_provinces.filter(province => province.kingdom);
 assert.equal(kingdoms.length, 4);
 for (const province of kingdoms) {
   assert.ok(province.neighbors.filter(id => !kingdoms.some(kingdom => kingdom.id === id)).length >= 3);
+  const holding = createRequest.p_provinces.filter(other => other.kingdomId === province.id);
+  assert.equal(holding.length, 4);
+  assert.ok(holding.every(other => other === province || province.neighbors.includes(other.id)));
 }
+assert.match(shared.run("campaignFields(Ledger.blank().campaign, { managed: true, worldType: 'aqshy' })"), /name="location" value="Aqshy · Realm of Fire" readonly/);
+const planner = shared.elements.get('#main').children[0];
+await planner.eventHandlers.get('click')({ target: { closest: () => ({ dataset: { action: 'cm-tab', id: 'stages' } }) } });
+assert.match(planner.children[0].innerHTML, /No stage in progress[\s\S]*Opening[\s\S]*Start now/);
+await shared.run("ManagedCampaigns.saveStage('" + sharedId + "', 'opening', { name: 'First Muster', start: '2027-01-05T15:00:00.000Z', end: null })");
+assert.equal(stageRequest.p_stage, 'opening');
+assert.equal(stageRequest.p_start, '2027-01-05T15:00:00.000Z');
+assert.equal(stageRequest.p_end, null);
 shared.run(`openManagedLedger('${sharedId}'); render();`);
 await shared.run('ManagedLedger.current.loading');
 assert.match(shared.elements.get('#main').innerHTML, /<h1>Shared Marches<\/h1>/);
