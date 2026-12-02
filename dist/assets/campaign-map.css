@@ -1,72 +1,147 @@
 .campaign-map {
-  --atlas-water: #403c31;
-  --atlas-rim: #bca577;
-  --atlas-border: #8d754f;
-  --atlas-ink: #302619;
-  --atlas-lettering: #f5e4bd;
-  --atlas-fields: #c6ad7c;
-  --atlas-woods: #a7aa78;
-  --atlas-hills: #b9a376;
-  --atlas-crags: #aaa295;
-  --atlas-marsh: #a0a38b;
-  --atlas-coast: #c7b590;
-  --atlas-ruins: #b89a79;
+  --atlas-paper-light: #f0dfb6;
+  --atlas-paper-middle: #d9bf8a;
+  --atlas-paper-edge: #b48b55;
+  --atlas-ink: #3b2b1d;
+  --atlas-accent: #763c2a;
+  --atlas-wave: #4a6058;
+  --atlas-type-halo: #ead7ac;
+  --atlas-serif: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --atlas-fields: #decc91;
+  --atlas-woods: #bbc08c;
+  --atlas-hills: #d5bd85;
+  --atlas-crags: #cbbda3;
+  --atlas-marsh: #bdc197;
+  --atlas-coast: #daceab;
+  --atlas-ruins: #d1ad81;
   display: grid;
   gap: 12px;
   min-width: 0;
 }
+
 .campaign-map[data-map-theme="ravaged-coast"] {
-  --atlas-water: #333f42;
-  --atlas-rim: #bd9c80;
-  --atlas-border: #896f59;
-  --atlas-fields: #c1a17f;
-  --atlas-woods: #aaa286;
-  --atlas-hills: #b59a8a;
-  --atlas-crags: #a59c9d;
-  --atlas-marsh: #9fa899;
-  --atlas-coast: #b4aa91;
-  --atlas-ruins: #bf957c;
+  --atlas-paper-light: #f1dbb7;
+  --atlas-paper-middle: #d5bb94;
+  --atlas-paper-edge: #ac8159;
+  --atlas-wave: #455e65;
+  --atlas-accent: #82412d;
+  --atlas-fields: #ddbd90;
+  --atlas-woods: #bfc099;
+  --atlas-hills: #d9b895;
+  --atlas-crags: #c7b5a7;
+  --atlas-marsh: #bfc3ad;
+  --atlas-coast: #d4cbad;
+  --atlas-ruins: #d1a183;
 }
+
 .campaign-map[data-map-theme="blighted-wilds"] {
-  --atlas-water: #363d32;
-  --atlas-rim: #a5a374;
-  --atlas-border: #6d7253;
-  --atlas-fields: #b4b17f;
-  --atlas-woods: #97a076;
-  --atlas-hills: #b3a87c;
-  --atlas-crags: #a9a38e;
-  --atlas-marsh: #909d7f;
-  --atlas-coast: #b4b794;
-  --atlas-ruins: #b6a281;
+  --atlas-paper-light: #ede0ae;
+  --atlas-paper-middle: #d4c393;
+  --atlas-paper-edge: #9c8b59;
+  --atlas-wave: #4e6247;
+  --atlas-accent: #623e31;
+  --atlas-fields: #d5c996;
+  --atlas-woods: #aab991;
+  --atlas-hills: #cdb991;
+  --atlas-crags: #c8bfa5;
+  --atlas-marsh: #aeb995;
+  --atlas-coast: #cbd0a9;
+  --atlas-ruins: #c7ac85;
 }
+
 .campaign-map[data-map-theme="grymmpeaks"] {
-  --atlas-water: #393941;
-  --atlas-rim: #b8afa0;
-  --atlas-border: #7e786e;
-  --atlas-fields: #c2b9a0;
-  --atlas-woods: #a3ac9d;
-  --atlas-hills: #bcac96;
-  --atlas-crags: #b8b2ae;
-  --atlas-marsh: #a2aaa0;
-  --atlas-coast: #c4bdab;
-  --atlas-ruins: #ad9f8c;
+  --atlas-paper-light: #ece0c8;
+  --atlas-paper-middle: #d2c3ad;
+  --atlas-paper-edge: #a4947b;
+  --atlas-wave: #545d69;
+  --atlas-accent: #63434a;
+  --atlas-fields: #d8c99e;
+  --atlas-woods: #b9c3aa;
+  --atlas-hills: #d2bd9e;
+  --atlas-crags: #d1cbc5;
+  --atlas-marsh: #bcc7bb;
+  --atlas-coast: #d7cebe;
+  --atlas-ruins: #c8af97;
 }
-.campaign-map-caption { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
-.campaign-map-viewport { max-height: min(76vh, 780px); overflow: auto; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--atlas-water); }
+
+.campaign-map-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+}
+
+.campaign-map-viewport {
+  max-height: min(76vh, 780px);
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #281f17;
+  scrollbar-color: #9a805c #281f17;
+}
+
 .campaign-map-atlas {
   display: block;
   width: 100%;
   min-width: var(--map-min-width);
-  background: radial-gradient(ellipse at center, #ffffff10, #00000017), var(--atlas-water);
+  max-width: min(var(--map-max-width), calc(min(76vh, 780px) * var(--map-aspect) - 2px));
+  margin-inline: auto;
+  background: var(--atlas-paper-middle);
+  box-shadow: 0 0 26px #100a07b3;
+  isolation: isolate;
 }
-.campaign-map-frame, .campaign-map-coast, .campaign-map-shore, .campaign-map-watermark, .campaign-map-landmark { fill: none; }
-.campaign-map-frame, .campaign-map-watermark, .campaign-map-coast, .campaign-map-shore { stroke: var(--atlas-rim); }
-.campaign-map-frame { stroke-width: 1; opacity: .46; }
-.campaign-map-watermark { stroke-width: .8; opacity: .24; }
-.campaign-map-coast, .campaign-map-shore { stroke-linecap: round; }
-.campaign-map-shore { stroke-width: 17; opacity: .13; }
-.campaign-map-coast { stroke-width: 7; opacity: .6; }
-.campaign-map-ground { fill: var(--atlas-fields); stroke: var(--atlas-ink); stroke-width: 1.15; stroke-linejoin: round; }
+
+.campaign-map-paper-light { stop-color: var(--atlas-paper-light); }
+.campaign-map-paper-middle { stop-color: var(--atlas-paper-middle); }
+.campaign-map-paper-edge { stop-color: var(--atlas-paper-edge); }
+.campaign-map-wash { pointer-events: none; }
+.campaign-map-grain { opacity: .21; mix-blend-mode: multiply; }
+
+.campaign-map-wave,
+.campaign-map-coast,
+.campaign-map-borders,
+.campaign-map-tide-outer,
+.campaign-map-tide-inner,
+.campaign-map-landmark,
+.campaign-map-frame,
+.campaign-map-compass {
+  fill: none;
+  pointer-events: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campaign-map-wave {
+  stroke: var(--atlas-wave);
+  stroke-width: .8;
+  opacity: .44;
+}
+
+.campaign-map-tide-outer {
+  stroke: var(--atlas-wave);
+  stroke-width: 17;
+  opacity: .2;
+}
+
+.campaign-map-tide-inner {
+  stroke: var(--atlas-paper-light);
+  stroke-width: 9;
+  opacity: .7;
+}
+
+.campaign-map-coast {
+  stroke: var(--atlas-ink);
+  stroke-width: 2;
+}
+
+.campaign-map-borders {
+  stroke: var(--atlas-ink);
+  stroke-width: 1.15;
+  stroke-dasharray: 1.3 2.6;
+  opacity: .7;
+}
+
+.campaign-map-ground { fill: var(--atlas-fields); }
 .campaign-map-ground[data-terrain="woods"] { fill: var(--atlas-woods); }
 .campaign-map-ground[data-terrain="hills"] { fill: var(--atlas-hills); }
 .campaign-map-ground[data-terrain="crags"] { fill: var(--atlas-crags); }
@@ -74,31 +149,83 @@
 .campaign-map-ground[data-terrain="coast"] { fill: var(--atlas-coast); }
 .campaign-map-ground[data-terrain="ruins"] { fill: var(--atlas-ruins); }
 .campaign-map-region.editable { cursor: pointer; }
-.campaign-map-region.editable:hover .campaign-map-ground { filter: brightness(1.13); }
-.campaign-map-ownership {
-  fill: none;
-  stroke: var(--province-owner);
-  stroke-width: 3.4;
+.campaign-map-region.editable:hover .campaign-map-ground { filter: brightness(1.11); }
+
+.campaign-map-ownership,
+.campaign-map-ownership-keyline {
   stroke-linejoin: round;
   transform: scale(.914);
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 0 1px #2c2313) drop-shadow(0 0 1px #2c2313);
   pointer-events: none;
 }
-.campaign-map-landmark { stroke: var(--atlas-ink); stroke-width: 1.25; opacity: .86; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+.campaign-map-ownership-keyline {
+  fill: none;
+  stroke: var(--atlas-ink);
+  stroke-width: 5.2;
+  opacity: .78;
+}
+
+.campaign-map-ownership {
+  fill: var(--province-owner);
+  fill-opacity: .13;
+  stroke: var(--province-owner);
+  stroke-width: 3.2;
+}
+
+.campaign-map-landmark { stroke: var(--atlas-ink); stroke-width: 1.22; }
+.campaign-map-landmark-detail { stroke-width: .9; opacity: .74; }
+.campaign-map-region.kingdom .campaign-map-landmark { stroke: var(--atlas-accent); stroke-width: 1.5; }
+
 .campaign-map-label {
-  font: 700 10.5px var(--serif);
+  font: italic 700 11.5px var(--atlas-serif);
   text-anchor: middle;
   fill: var(--atlas-ink);
-  stroke: var(--atlas-lettering);
-  stroke-width: 1.9;
+  stroke: var(--atlas-type-halo);
+  stroke-width: 2.2;
   stroke-linejoin: round;
   paint-order: stroke;
   pointer-events: none;
 }
-.campaign-map-compass { fill: none; stroke: var(--atlas-rim); stroke-width: 1; pointer-events: none; }
-.campaign-map-compass text { fill: var(--atlas-lettering); stroke: none; font: 700 9px var(--serif); text-anchor: middle; }
+
+.campaign-map-region.kingdom .campaign-map-label {
+  fill: var(--atlas-accent);
+  font-style: normal;
+  font-variant: small-caps;
+  font-size: 13px;
+}
+
+.campaign-map-frame { stroke: var(--atlas-accent); stroke-width: 1.25; opacity: .82; }
+.campaign-map-frame-inner { stroke-width: .7; }
+
+.campaign-map-cartouche {
+  fill: var(--atlas-paper-light);
+  stroke: var(--atlas-accent);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.campaign-map-cartouche-rule { fill: none; stroke-width: .55; opacity: .75; }
+.campaign-map-cartouche text {
+  fill: var(--atlas-accent);
+  stroke: none;
+  font: 700 17px var(--atlas-serif);
+  font-variant: small-caps;
+  text-anchor: middle;
+  letter-spacing: .3px;
+}
+
+.campaign-map-compass { stroke: var(--atlas-accent); stroke-width: 1; }
+.campaign-map-compass-inner { stroke-width: .55; }
+.campaign-map-compass-ink { fill: var(--atlas-accent); }
+.campaign-map-compass text {
+  fill: var(--atlas-accent);
+  stroke: none;
+  font: 700 11px var(--atlas-serif);
+  text-anchor: middle;
+}
+
 .campaign-map-directory { border: 1px solid var(--line); border-radius: 7px; background: var(--inset); }
 .campaign-map-directory summary { padding: 12px 14px; cursor: pointer; color: var(--gold); font-weight: 650; }
 .campaign-map-directory ul { margin: 0; padding: 0 14px 4px; list-style: none; }
