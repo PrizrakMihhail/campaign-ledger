@@ -56,7 +56,7 @@ function reviewBasePointChanges(warband, { automatic = false } = {}) {
 }
 
 function warbandRow(a) {
-  return `<div class="list-item"><a class="list-button row" href="#warbands">${tile('shield', a.color)}<span class="row-main"><strong class="row-title">${escape(a.name)}</strong><span class="meta row-sub">${escape([a.faction, `${fmt(Ledger.points(a, CampaignStore.data.battles))} pts`].filter(Boolean).join(' · '))}</span></span>${a.archived ? badge('Archived', 'retired') : ''}</a></div>`;
+  return `<div class="list-item"><a class="list-button row" href="${ledgerHash('warbands')}">${tile('shield', a.color)}<span class="row-main"><strong class="row-title">${escape(a.name)}</strong><span class="meta row-sub">${escape([a.faction, `${fmt(Ledger.points(a, CampaignStore.data.battles))} pts`].filter(Boolean).join(' · '))}</span></span>${a.archived ? badge('Archived', 'retired') : ''}</a></div>`;
 }
 
 function warbands() {

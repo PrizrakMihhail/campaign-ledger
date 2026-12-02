@@ -206,6 +206,10 @@ const Ledger = (() => {
       battles: records(value.battles, b => ({
         title: str(b.title) || 'Unnamed battle', date: cleanDate(b.date), battleplan: str(b.battleplan),
         armyId: str(b.armyId), opponentArmyId: str(b.opponentArmyId), opponent: str(b.opponent),
+        ...(b.shared === true ? { shared: true,
+          ...(str(b.opponentMemberId) ? { opponentMemberId: str(b.opponentMemberId) } : {}),
+          ...(str(b.opponentCampaignArmyId) ? { opponentCampaignArmyId: str(b.opponentCampaignArmyId) } : {}),
+        } : {}),
         result: choice(b.result, resultOptions, 'Other'), notes: str(b.notes),
         delta: legacyResource ? 0 : integer(b.delta), oppDelta: legacyResource ? 0 : integer(b.oppDelta),
         resourceDelta: integer(legacyResource ? b.delta : b.resourceDelta), oppResourceDelta: integer(legacyResource ? b.oppDelta : b.oppResourceDelta),

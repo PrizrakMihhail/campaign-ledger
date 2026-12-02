@@ -1,0 +1,69 @@
+'use strict';
+
+const ManagedCampaigns = (() => {
+  const maxStartingPlayers = 32;
+
+  async function rpc(name, args) {
+    if (!Account.user || !Account.client) throw new Error('Sign in to manage shared campaigns.');
+    const { data, error } = await Account.client.rpc(`managed_campaign_${name}`, args);
+    if (!error) return data;
+    const missing = error.code === 'PGRST202' || error.code === '42883';
+    throw Object.assign(new Error(missing
+      ? 'Shared campaigns are unavailable until the Campaign Management migration is installed.'
+      : error.message || 'The campaign request failed.'), { code: error.code });
+  }
+
+  function settings(value) {
+    const { campaign } = Ledger.normalize({ ...Ledger.blank(), campaign: value });
+    return { ...campaign, stage: String(value.stage || '').trim() || 'Opening' };
+  }
+
+  function summaries(data) {
+    return data.armies.map(a => {
+      const results = Ledger.record(data, a.id);
+      const warlord = Ledger.warlord(a);
+      return {
+        id: a.id, name: a.name, faction: a.faction, glory: Ledger.balance(data, a), points: Ledger.points(a, data.battles),
+        battles: Object.values(results).reduce((total, count) => total + count, 0), wins: results.Victory,
+        warlord: warlord ? Ledger.unitName(warlord) : a.warlord,
+        color: a.color, active: a.id === data.activeWarbandId, archived: a.archived,
+      };
+    }).sort((a, b) => Number(b.active) - Number(a.active) || Number(a.archived) - Number(b.archived));
+  }
+
+  return {
+    maxStartingPlayers,
+    list: () => rpc('list'),
+    get: id => rpc('get', { p_campaign: id }),
+    listOpponents: id => rpc('opponents', { p_campaign: id }),
+    create({ settings: value, startingPlayers, mapStyle, provinces }) {
+      if (!Number.isInteger(startingPlayers) || startingPlayers < 1 || startingPlayers > maxStartingPlayers) {
+        throw new Error(`Starting players must be between 1 and ${maxStartingPlayers}.`);
+      }
+      return rpc('create', { p_settings: settings(value), p_starting_players: startingPlayers, p_map_style: mapStyle, p_provinces: provinces });
+    },
+    join(code, importedLedger) {
+      const cleanCode = String(code || '').trim().toUpperCase().replace(/[-\s]/g, '');
+      if (!/^[0-9A-F]{16}$/.test(cleanCode)) throw new Error('Enter the campaign’s 16-character join code.');
+      const ledger = importedLedger ? Ledger.normalize(importedLedger) : null;
+      return rpc('join', { p_code: cleanCode, p_ledger: ledger, p_armies: ledger ? summaries(ledger) : [] });
+    },
+    async getLedger(id) {
+      const { data, revision } = await rpc('get_ledger', { p_campaign: id });
+      return { data: Ledger.normalize(data), revision };
+    },
+    saveLedger(id, data, expectedRevision) {
+      const ledger = Ledger.normalize(data);
+      return rpc('save_ledger', { p_campaign: id, p_ledger: ledger, p_armies: summaries(ledger), p_revision: expectedRevision });
+    },
+    updateSettings: (id, value) => rpc('update_settings', { p_campaign: id, p_settings: settings(value) }),
+    updateProvince: (id, provinceId, { name, ownerId }) => rpc('update_province', {
+      p_campaign: id, p_province: provinceId, p_name: name, p_owner: ownerId || null,
+    }),
+    setModerator: (id, memberId, enabled) => rpc('set_moderator', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
+    setCoMaster: (id, memberId, enabled) => rpc('set_co_master', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
+    transferMaster: (id, memberId) => rpc('transfer_master', { p_campaign: id, p_member: memberId }),
+    allowFirstConquest: (id, memberId, enabled) => rpc('allow_first_conquest', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
+    claimProvince: (id, provinceId) => rpc('claim_province', { p_campaign: id, p_province: provinceId }),
+  };
+})();

@@ -53,7 +53,10 @@ function clearBattleViewChanges() {
 
 function battleViewShouldWarn(targetHash) {
   const target = String(targetHash || '#campaigns').replace(/^#/, '');
-  return battleViewChanged && !['battle-view', 'main'].includes(target);
+  const managed = managedLedgerRoute(target);
+  return battleViewChanged && target !== 'main' && (managed
+    ? managed.id !== openLedgerId || managed.page !== 'battle-view'
+    : Boolean(openLedgerId) || target !== 'battle-view');
 }
 
 function requestBattleViewExit(targetHash) {
@@ -66,7 +69,7 @@ function requestBattleViewExit(targetHash) {
 }
 
 function leaveBattleView() {
-  const target = battleViewExitHash || '#warbands';
+  const target = battleViewExitHash || ledgerHash('warbands');
   clearBattleViewChanges();
   dialog.close();
   location.hash = target;

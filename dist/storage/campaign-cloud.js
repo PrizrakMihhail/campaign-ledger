@@ -83,7 +83,7 @@ const CampaignCloud = (() => {
       }
     }
     for (const row of remote.values()) localEntries.push(cloudEntry(row));
-    if (!CampaignStore.save(false)) throw new Error('Cloud campaigns loaded, but browser storage could not be updated.');
+    if (!CampaignStore.saveLocal(false)) throw new Error('Cloud campaigns loaded, but browser storage could not be updated.');
     for (const entry of uploads) {
       if (!await saveEntry(entry)) break;
     }
@@ -136,7 +136,7 @@ const CampaignCloud = (() => {
     entry.revision = result.data.revision;
     entry.updatedAt = result.data.updated_at;
     entry.dirty = serialized(entry.data) !== payload;
-    if (!CampaignStore.save(false)) throw new Error('Campaign reached the cloud, but its local sync state could not be saved.');
+    if (!CampaignStore.saveLocal(false)) throw new Error('Campaign reached the cloud, but its local sync state could not be saved.');
     if (entry.dirty) queueSave(entry.id);
     return true;
   }
@@ -175,7 +175,7 @@ const CampaignCloud = (() => {
       if (!conflict) return;
       if (choice === 'cloud') {
         applyCloud(conflict.local, conflict.row);
-        if (!CampaignStore.save(false)) throw new Error('The cloud version could not be saved in this browser.');
+        if (!CampaignStore.saveLocal(false)) throw new Error('The cloud version could not be saved in this browser.');
       } else {
         const latest = await currentCloudRow(conflict.id);
         if (!latest) throw new Error('The cloud campaign was deleted before the conflict was resolved.');

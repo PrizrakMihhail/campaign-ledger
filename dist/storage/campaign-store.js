@@ -59,6 +59,11 @@ const CampaignStore = (() => {
   }
 
   function save(markDirty = true) {
+    if (managedLedgerRoute()) return ManagedLedger.save(markDirty);
+    return saveLocal(markDirty);
+  }
+
+  function saveLocal(markDirty = true) {
     if (markDirty) {
       const selected = campaigns.find(entry => entry.id === selectedId);
       if (selected) selected.dirty = true;
@@ -83,6 +88,7 @@ const CampaignStore = (() => {
 
   return {
     get data() {
+      if (managedLedgerRoute()) return ManagedLedger.current?.data ?? null;
       const ownerId = typeof Account !== 'undefined' ? Account.user?.id ?? '' : '';
       const entry = campaigns.find(item => item.id === selectedId);
       return entry && (!ownerId || !entry.ownerId || entry.ownerId === ownerId) ? entry.data : null;
@@ -110,10 +116,10 @@ const CampaignStore = (() => {
         if (fallback) select(fallback.id);
         else try { sessionStorage.setItem(selectionKey, ''); } catch { /* No selection needs to be remembered. */ }
       }
-      return save(false);
+      return saveLocal(false);
     },
-    get available() { return available; },
-    get conflict() { return conflict; },
+    get available() { return managedLedgerRoute() ? ManagedLedger.current?.available ?? true : available; },
+    get conflict() { return managedLedgerRoute() ? Boolean(ManagedLedger.current?.conflict) : conflict; },
     matchesStorageKey: changedKey => changedKey === key || changedKey === null,
     flagConflict() { conflict = true; },
     acceptExternalValue(value) {
@@ -125,6 +131,7 @@ const CampaignStore = (() => {
       if (selection !== selectedId) select(selection);
     },
     save,
-    migrate() { if (needsMigration) save(false); },
+    saveLocal,
+    migrate() { if (needsMigration) saveLocal(false); },
   };
 })();

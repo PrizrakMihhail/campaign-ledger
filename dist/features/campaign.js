@@ -17,7 +17,7 @@ function overview() {
   const canBattle = a && !a.archived;
   const recent = recentBattles.length ? recentBattles.slice(0, 4).map(b => battleRow(b, a.id)).join('')
     : empty('No battles recorded', canBattle ? 'Log the first result and its aftermath.' : '');
-  const quests = activeQuests.length ? activeQuests.map(q => `<div class="list-item"><a href="#quests" class="list-button row">${tile('flag')}<strong class="row-title">${escape(q.title)}</strong></a>${questProgress(a, q)}</div>`).join('') : empty('No active quests', '');
+  const quests = activeQuests.length ? activeQuests.map(q => `<div class="list-item"><a href="${ledgerHash('quests')}" class="list-button row">${tile('flag')}<strong class="row-title">${escape(q.title)}</strong></a>${questProgress(a, q)}</div>`).join('') : empty('No active quests', '');
   const start = !a ? add('Create warband', 'new-warband') : canBattle ? add('Record battle', 'new-battle') : '';
   return `<section class="hero"><div class="hero-content"><div class="hero-kicker">${escape(c.pack)}</div><h1>${escape(c.name)}</h1>${c.location ? `<p class="meta">${escape(c.location)}</p>` : ''}<div class="actions">${start}${pageLink('Campaign selection', 'campaigns')}</div></div></section>
     <div class="stats">${stats}</div>
@@ -53,15 +53,19 @@ function chronicle() {
 
 function settings() {
   const c = CampaignStore.data.campaign;
+  const managed = managedLedgerRoute();
+  const details = managed ? `<p class="copy muted">${escape(c.name)} · ${escape(c.pack)}${c.location ? ` · ${escape(c.location)}` : ''}</p>
+    <div class="actions">${pageLink('Campaign Management', `campaign-management/${managed.id}`, 'settings')}</div>`
+    : `<form id="settings-form" class="form-grid">${campaignFields(c)}<div class="actions full"><button type="submit" class="button primary">Save campaign details</button></div></form>`;
   return heading('Settings', 'Campaign details and backups.') + `<div class="stack setting-panels">
-    ${section('Campaign details', `<form id="settings-form" class="form-grid">${campaignFields(c)}<div class="actions full"><button type="submit" class="button primary">Save campaign details</button></div></form>`)}
+    ${section('Campaign details', details)}
     ${section('Your data', `<p class="copy muted">Campaign records are stored in this browser. Export a JSON backup to keep a copy or move the campaign to another browser.</p><div class="actions" style="margin-top:13px">${button('Export backup', 'export', { glyph: 'download' })}${button('Import backup', 'import')}${button('Print overview', 'print')}</div>`)}</div>`;
 }
 
-function campaignFields(c) {
+function campaignFields(c, { managed = false } = {}) {
   const packs = [...Ledger.packs.keys()];
   if (!packs.includes(c.pack)) packs.push(c.pack);
-  return field('Campaign name', 'name', c.name, { required: true }) + select('Battlepack', 'pack', packs, c.pack) + field('Region', 'location', c.location) +
+  return field('Campaign name', 'name', c.name, { required: true, maxLength: managed ? 120 : 160 }) + select('Battlepack', 'pack', packs, c.pack) + field('Region', 'location', c.location) +
     field('Campaign Resource', 'resource', c.resource, { placeholder: 'Optional' }) + field('Roster points reference', 'pointsLimit', c.pointsLimit, { type: 'number', min: 1, required: true }) + area('Campaign notes and house rules', 'notes', c.notes, 4);
 }
 
@@ -79,7 +83,7 @@ function campaignSelection() {
   return `<div class="campaign-selection stack">
     <header class="campaign-banner"><img src="assets/fortress.jpg" alt=""><div class="campaign-banner-title">
       <p class="hero-kicker">Path to Glory</p><h1>Campaigns</h1></div></header>
-    <div class="campaign-toolbar"><div class="actions">${button('Create campaign', 'start', { type: 'primary', glyph: 'plus' })}${button('Import backup', 'import')}</div><div class="account-controls">${accountControls()}</div></div>
+    <div class="campaign-toolbar"><div class="actions">${button('Create campaign', 'start', { type: 'primary', glyph: 'plus' })}${button('Import backup', 'import')}${pageLink('Campaign Management', 'campaign-management', 'settings')}</div><div class="account-controls">${accountControls()}</div></div>
     ${cards ? `<div class="campaign-options">${cards}</div>` : empty('No campaigns yet', 'Create a campaign or import a backup.')}
   </div>`;
 }
@@ -101,9 +105,48 @@ function createCampaign(values) {
   return ['Campaign created.', 'overview'];
 }
 
-function startCampaign() {
-  formDialog('Start a new campaign', campaignFields(newCampaignDefaults()), createCampaign,
-    { label: 'Create campaign' });
+async function createManagedCampaign(values) {
+  const settings = { ...campaignValues(values), stage: 'Opening' };
+  const startingPlayers = whole(values.startingPlayers, 'Starting player count', 1);
+  const map = CampaignMap.generate(startingPlayers, settings.pack);
+  const userId = Account.user?.id;
+  const id = await ManagedCampaigns.create({ settings, startingPlayers, ...map });
+  if (Account.user?.id === userId) {
+    location.hash = `#campaign-management/${id}`;
+    tell('Campaign created.');
+  }
+}
+
+function startCampaign({ managed = false } = {}) {
+  const startingPlayers = managed ? field('Starting player count', 'startingPlayers', 4, {
+    type: 'number', min: 1, max: ManagedCampaigns.maxStartingPlayers, required: true,
+  }) : '';
+  formDialog('Start a new campaign', campaignFields(newCampaignDefaults(), { managed }) + startingPlayers,
+    managed ? createManagedCampaign : createCampaign,
+    {
+      label: 'Create campaign',
+      description: managed ? 'Include yourself in the starting player count. The map has four provinces per starting player, including one starting Kingdom.' : '',
+    });
+}
+
+async function managedWarbandImportChoices() {
+  const existing = CampaignStore.campaigns.map(({ data }) => data);
+  const managed = await ManagedCampaigns.list();
+  const ledgers = await Promise.all(managed.map(async ({ id }) =>
+    ManagedLedger.get(id)?.data ?? (await ManagedCampaigns.getLedger(id)).data));
+  return [...ledgers, ...existing].flatMap(data => data.armies.map(army => {
+    const roster = {
+      ...army, archived: false, battleView: [], battleViewQuestPoints: 0,
+      battleRounds: [], quests: [], ledger: [],
+      units: army.units.map(unit => ({
+        ...unit,
+        renown: unit.renown + Ledger.battleRenown(data, army.id, unit.id),
+        battleScars: Ledger.unitBattleScars(unit, army.id, data.battles),
+      })),
+    };
+    const ledger = Ledger.normalize({ ...Ledger.blank(), activeWarbandId: roster.id, armies: [roster] });
+    return { campaignName: data.campaign.name, armyName: army.name, ledger };
+  }));
 }
 
 function questForm(a, existing) {

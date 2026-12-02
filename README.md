@@ -6,7 +6,7 @@ A browser-based campaign companion for Warhammer Age of Sigmar: Path to Glory. K
 
 **[Launch the Path to Glory Campaign Ledger](https://prizrakmihhail.github.io/campaign-ledger/)**
 
-No account or installation is required. Your campaign is saved in the browser you use to open the app.
+Personal ledgers work in your browser without an account or installation. Sign in with Google to use shared campaigns.
 
 ## What you can do
 
@@ -17,6 +17,14 @@ No account or installation is required. Your campaign is saved in the browser yo
 - Keep a dated campaign chronicle with campaign-wide or warband-specific notes.
 - Manage several warbands in the same campaign, archive those no longer in play, or permanently remove a warband when it is no longer needed.
 - Create, switch between, import, and delete separate campaigns from the Campaigns page.
+
+### Manage a shared campaign
+
+- Sign in with Google and open **Campaign Management**. Start a campaign, join one by code, or open a campaign you already belong to.
+- Set the starting player count when you create the campaign. It includes the creator and determines the number of starting Kingdoms and provinces. Players receive an available Kingdom on joining. A Campaign Master or Moderator can assign a province or enable first conquest when the Kingdoms are taken.
+- Bring a warband from another campaign when you join. Its roster and unit progression carry over. The new campaign starts with its own battles, quests, and resource balances.
+- Campaign Masters can update settings and appoint a Moderator to help manage players and provinces. The owner can appoint a second Campaign Master or transfer ownership to another member.
+- Record a result through **Battle View** to add it to the shared **Battles Ledger**. Have one player submit each battle.
 
 ### Build and develop warbands
 
@@ -57,7 +65,7 @@ No account or installation is required. Your campaign is saved in the browser yo
 
 ## Saving and moving your campaign
 
-Campaign data is always stored locally in your browser. When Supabase is configured, signing in with Google also synchronizes each campaign to the account's protected cloud records. Signed-out use remains local-only.
+Personal ledgers are saved in your browser. With Google sign-in, they also synchronize to protected Supabase records. Shared campaigns keep membership, map ownership, and submitted battle reports in Supabase. Older campaigns stay accessible from the Campaigns page and the portal's existing ledgers list.
 
 If a campaign changes independently in the browser and in the cloud, synchronization pauses and asks which complete version should replace the other. Export a backup before resolving a conflict when both versions need to be retained.
 

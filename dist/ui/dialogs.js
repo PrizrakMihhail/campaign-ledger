@@ -50,6 +50,7 @@ const { formDialog, confirmDialog, viewDialog, dialogEditor, requestDialogClose 
   function requestDialogClose() {
     if (!dialog.open || unsavedDialog.open) return;
     const form = dialog.querySelector('#editor-form');
+    if (form?.dataset?.saving) return;
     if (form && initialFormState !== undefined && formState(form) !== initialFormState) {
       promptedForm = form;
       unsavedDialog.returnValue = '';

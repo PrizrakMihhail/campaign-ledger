@@ -75,7 +75,22 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
   const elements = new Map();
   const events = new Map();
   const element = () => ({
-    classList: { toggle() {} }, eventHandlers: new Map(), attributes: new Map(), focus() {},
+    classList: { toggle() {} }, eventHandlers: new Map(), attributes: new Map(), focus() {}, children: [],
+    replaceChildren(...children) {
+      for (const child of this.children) {
+        child.parentNode = null;
+        child.isConnected = false;
+      }
+      this.children = [];
+      this.append(...children);
+    },
+    append(...children) {
+      this.children.push(...children);
+      for (const child of children) {
+        child.parentNode = this;
+        child.isConnected = true;
+      }
+    },
     setAttribute(name, value) { this.attributes.set(name, value); },
     getAttribute(name) { return this.attributes.get(name) ?? null; },
     addEventListener(name, callback) { this.eventHandlers.set(name, callback); },
@@ -84,6 +99,7 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
   const context = createContext({
     fixture,
     document: {
+      createElement: element,
       querySelector(id) {
         if (!elements.has(id)) elements.set(id, element());
         return elements.get(id);
@@ -315,6 +331,109 @@ assert.equal(legacyPicker.run('CampaignStore.campaigns.length'), 2);
 assert.equal(legacyPicker.run('CampaignStore.data.campaign.name'), 'A New Campaign');
 legacyPicker.run("actions['open-campaign'](CampaignStore.campaigns[0].id)");
 assert.equal(legacyPicker.run('CampaignStore.data.battles.length'), fixture.battles.length);
+
+const sharedId = 'c7305d59-edae-4bd6-9aa4-91a2d993ac0b';
+const signedOutPortal = boot({ page: 'campaign-management', fresh: true });
+await Promise.resolve();
+assert.match(signedOutPortal.elements.get('#main').children[0].children[0].innerHTML, /Campaign Management[\s\S]*Sign in to manage campaigns/);
+const sharedStorage = new Map(freshStorage);
+const originalCampaigns = sharedStorage.get(key);
+const shared = boot({ page: 'campaigns', saved: sharedStorage });
+await Promise.resolve();
+let sharedRevision = 1;
+let sharedData = { ...fixture, campaign: { ...fixture.campaign, name: 'Shared Marches' }, battles: [] };
+let createRequest;
+let saveRequest;
+shared.context.testAccount = { id: '60efa421-6b59-4711-88c4-4798ecac0733' };
+shared.context.testClient = { async rpc(name, args) {
+  switch (name) {
+    case 'managed_campaign_create':
+      createRequest = args;
+      return { data: sharedId };
+    case 'managed_campaign_list':
+      return { data: [{ id: sharedId }] };
+    case 'managed_campaign_get':
+      return { data: {
+        id: sharedId, settings: createRequest.p_settings, startingPlayers: 4, role: 'master',
+        joinCode: 'ABCD-EF01-2345-6789', members: [{ id: shared.context.testAccount.id }],
+        provinces: createRequest.p_provinces, mapStyle: createRequest.p_map_style, battles: [],
+      } };
+    case 'managed_campaign_get_ledger':
+      return { data: { data: sharedData, revision: sharedRevision } };
+    case 'managed_campaign_opponents':
+      return { data: [{ id: 'player-two', name: 'Second Player', armies: [{ id: 'warband-two', name: 'Briar Guard', active: true }] }] };
+    case 'managed_campaign_save_ledger':
+      if (args.p_revision !== sharedRevision) return { error: { code: 'P0002', message: 'Conflict' } };
+      saveRequest = args;
+      sharedData = args.p_ledger;
+      return { data: { revision: ++sharedRevision } };
+    default:
+      assert.fail(`Unexpected RPC ${name}`);
+  }
+} };
+shared.run(`Object.defineProperties(Account, {
+  user: { get: () => testAccount },
+  client: { get: () => testClient },
+}); actions.start();`);
+assert.match(shared.elements.get('#dialog').innerHTML, /name="startingPlayers"[^>]+max="32"/);
+await shared.run(`dialogEditor()({ name: 'Shared Marches', pack: 'Ascension', location: '', resource: '', notes: '', pointsLimit: '1000', startingPlayers: '4' })`);
+assert.equal(shared.run('currentPage()'), 'campaign-management');
+shared.events.get('hashchange')();
+await new Promise(setImmediate);
+assert.match(shared.elements.get('#main').children[0].children[0].innerHTML, /Shared Marches[\s\S]*ABCD-EF01-2345-6789/);
+assert.equal(createRequest.p_settings.stage, 'Opening');
+assert.equal(createRequest.p_provinces.length, 16);
+const kingdoms = createRequest.p_provinces.filter(province => province.kingdom);
+assert.equal(kingdoms.length, 4);
+for (const province of kingdoms) {
+  assert.ok(province.neighbors.filter(id => !kingdoms.some(kingdom => kingdom.id === id)).length >= 3);
+}
+shared.run(`openManagedLedger('${sharedId}'); render();`);
+await shared.run('ManagedLedger.current.loading');
+assert.match(shared.elements.get('#main').innerHTML, /<h1>Shared Marches<\/h1>/);
+assert.match(shared.elements.get('#nav').innerHTML, new RegExp(`href="#ledger/${sharedId}/battles"`));
+assert.doesNotMatch(shared.run('settings()'), /id="settings-form"/);
+const reportDialog = shared.elements.get('#dialog');
+const dialogQuery = reportDialog.querySelector;
+shared.context.Option = class {};
+shared.context.testBattleForm = {
+  elements: {
+    armyId: { value: 'forge' }, opponentArmyId: { value: '', replaceChildren() {} },
+    questPoints: {}, opponent: {}, oppDelta: {},
+  },
+  querySelector() { return {}; },
+  querySelectorAll() { return []; },
+  addEventListener() {},
+};
+reportDialog.querySelector = selector => selector === 'form' ? shared.context.testBattleForm : dialogQuery(selector);
+await shared.run(`location.hash = ledgerHash('battle-view'); actions['record-battle-view']();`);
+assert.match(reportDialog.innerHTML, /value="member:player-two">Briar Guard · Second Player/);
+shared.run(`
+  const reportResult = dialogEditor()({
+    title: 'The Cinderfall Crossing', date: '2026-11-14', armyId: 'forge', opponentArmyId: 'member:player-two',
+    result: 'Victory', battleplan: 'Hold the Crossing', notes: '', delta: '4',
+  }, testBattleForm);
+  commit(...reportResult);
+`);
+await shared.run(`ManagedLedger.flush('${sharedId}')`);
+assert.equal(saveRequest.p_ledger.battles[0].shared, true);
+assert.equal(saveRequest.p_ledger.battles[0].opponentCampaignArmyId, 'warband-two');
+assert.equal(saveRequest.p_armies.find(army => army.active).wins, 1);
+assert.equal(shared.run('ManagedLedger.current.dirty'), false);
+assert.equal(sharedStorage.get(key), originalCampaigns, 'Managed edits must not change legacy local storage');
+const imports = await shared.run('managedWarbandImportChoices()');
+const imported = imports.find(({ campaignName, armyName }) => campaignName === 'Verification Campaign' && armyName === 'Forge of the Sunset');
+assert.ok(imported);
+assert.equal(imported.ledger.armies[0].units.find(unit => unit.id === 'oath').renown, 4);
+assert.equal(imported.ledger.battles.length, 0);
+assert.equal(imported.ledger.armies[0].ledger.length, 0);
+sharedRevision += 1;
+shared.run(`CampaignStore.data.armies[0].name = 'Local draft'; CampaignStore.save();`);
+await shared.run(`ManagedLedger.flush('${sharedId}')`);
+assert.equal(shared.run('ManagedLedger.current.conflict'), 'cloud');
+assert.equal(shared.run('CampaignStore.data.armies[0].name'), 'Local draft');
+await shared.run(`ManagedLedger.resolve('${sharedId}', false)`);
+assert.equal(shared.run('CampaignStore.data.armies[0].name'), 'Forge of the Sunset');
 
 const selectedSave = new Map();
 const selection = boot({ page: 'warbands', saved: selectedSave });

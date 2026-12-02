@@ -1,0 +1,225 @@
+.cm-portal {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+#managed-ledger-status {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  #managed-ledger-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 580px) {
+  .shell:not(.setup-shell):not(.battle-view-expanded) .topbar:has(#managed-ledger-status) {
+    display: flex;
+  }
+}
+
+.cm-home-heading {
+  min-height: clamp(225px, 30vw, 350px);
+}
+
+.cm-toolbar,
+.cm-campaign-heading,
+.cm-player-heading,
+.cm-army-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cm-toolbar .account-controls {
+  flex-wrap: wrap;
+}
+
+.cm-legacy {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.cm-campaign-heading {
+  padding: clamp(17px, 4vw, 34px);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: linear-gradient(110deg, #332719, var(--panel) 79%);
+}
+
+.cm-campaign-heading .meta {
+  margin-top: 7px;
+}
+
+.cm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cm-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.cm-tab:hover {
+  color: var(--ink);
+  background: var(--raised);
+}
+
+.cm-tab[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.cm-stats,
+.cm-facts,
+.cm-facts dd,
+.cm-stats dd {
+  margin: 0;
+}
+
+.cm-stats dd {
+  margin-top: 8px;
+}
+
+.cm-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.cm-overview-grid > .panel:only-child {
+  grid-column: 1 / -1;
+}
+
+.cm-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 10px 16px;
+}
+
+.cm-facts dt {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.cm-facts dd {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.cm-notes {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.cm-notes h3,
+.cm-player-heading {
+  margin-bottom: 10px;
+}
+
+.cm-invite {
+  margin-top: 13px;
+}
+
+.cm-invite-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.cm-invite input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  color: var(--gold);
+  font-family: ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+
+.cm-you {
+  color: var(--muted);
+  font: .9rem 'Segoe UI', sans-serif;
+}
+
+.cm-holdings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cm-holdings strong {
+  color: var(--ink);
+}
+
+.cm-armies,
+.cm-dialog-fields {
+  display: grid;
+  gap: 11px;
+}
+
+.cm-army {
+  border-inline-start: 3px solid var(--cm-army-color);
+}
+
+.cm-player-actions {
+  margin-top: 13px;
+}
+
+.cm-settings {
+  max-width: 850px;
+}
+
+.cm-map-guidance {
+  margin-bottom: 12px;
+}
+
+.cm-dialog-fields .field .meta,
+.cm-settings .field .meta {
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .cm-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cm-tab {
+    padding-inline: 8px;
+  }
+
+  .cm-campaign-heading .actions {
+    width: 100%;
+  }
+}

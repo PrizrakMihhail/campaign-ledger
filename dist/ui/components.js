@@ -41,18 +41,21 @@ const makeDate = date => `<time datetime="${escape(date)}">${dateText(date)}</ti
 const actionIcons = { 'view-datacards': 'book', 'view-unit-datacard': 'book', 'unit-history': 'swords', 'complete-quest': 'check', 'forfeit-quest': 'flag', 'new-resource': 'coin', import: 'download', print: 'print' };
 const button = (label, action, { type = 'secondary', glyph = actionIcons[action] ?? (action.startsWith('edit-') ? 'edit' : undefined), id, title, disabled = false } = {}) =>
   `<button class="button ${type}" type="button" data-action="${action}"${id ? ` data-id="${escape(id)}"` : ''}${title ? ` aria-label="${escape(title)}"` : ''}${disabled ? ' disabled' : ''}>${glyph ? icon(glyph) : ''}${escape(label)}</button>`;
-function accountControls() {
+function accountControls({ ledgerSync = true } = {}) {
   if (!Account.configured) return '<span class="account-status quiet">Cloud setup pending</span>';
   if (!Account.ready) return '<span class="account-status quiet">Checking account…</span>';
   if (Account.error) return `<span class="account-status negative">${escape(Account.error)}</span>`;
   const user = Account.user;
   if (!user) return button('Sign in via Google', 'sign-in', { type: 'primary' });
   const label = user.user_metadata?.full_name || user.email || 'Google account';
+  const account = `<span class="account-status" title="${escape(user.email)}">${escape(label)}</span>`;
+  const signOut = button('Sign out', 'sign-out');
+  if (!ledgerSync) return account + signOut;
   const sync = CampaignCloud.error || CampaignCloud.label;
   const problem = ['error', 'conflict'].includes(CampaignCloud.state);
-  return `<span class="account-status" title="${escape(user.email)}">${escape(label)}</span><span class="sync-status${problem ? ' negative' : ''}" title="${escape(sync)}">${escape(CampaignCloud.label)}</span>${CampaignCloud.state === 'conflict' ? button('Resolve', 'resolve-conflict') : ''}${button('Sign out', 'sign-out')}`;
+  return `${account}<span class="sync-status${problem ? ' negative' : ''}" title="${escape(sync)}">${escape(CampaignCloud.label)}</span>${CampaignCloud.state === 'conflict' ? button('Resolve', 'resolve-conflict') : ''}${signOut}`;
 }
-const pageLink = (label, page, glyph) => `<a class="button link" href="#${page}">${icon(glyph)}${escape(label)}</a>`;
+const pageLink = (label, page, glyph) => `<a class="button link" href="${ledgerHash(page)}">${icon(glyph)}${escape(label)}</a>`;
 const badge = (label, style = label.toLowerCase()) => `<span class="pill ${style}">${escape(label)}</span>`;
 const add = (label, action) => button(label, action, { type: 'primary', glyph: 'plus' });
 const tile = (glyph, color) => `<span class="tile${color ? ' warband' : ''}"${color ? ` style="--warband:${Ledger.validColor(color)}"` : ''}>${icon(glyph)}</span>`;
@@ -62,8 +65,8 @@ const heading = (title, subtitle, actions = '') => `<div class="page-head"><div>
 const span = (label, value) => value ? `<p class="meta copy"><span class="detail-label">${escape(label)}</span> · ${escape(value)}</p>` : '';
 const signed = value => `<span class="${value >= 0 ? 'positive' : 'negative'}">${Ledger.signed(value)}</span>`;
 
-function field(label, key, value = '', { type = 'text', placeholder = '', required = false, min, full = false } = {}) {
-  return `<div class="field${full ? ' full' : ''}"><label for="field-${key}">${escape(label)}</label><input id="field-${key}" name="${key}" value="${escape(value)}" type="${type}"${required ? ' required' : ''}${min !== undefined ? ` min="${min}"` : ''}${type === 'number' ? ' step="1"' : ''}${type === 'text' ? ' maxlength="160"' : ''}${placeholder ? ` placeholder="${escape(placeholder)}"` : ''}></div>`;
+function field(label, key, value = '', { type = 'text', placeholder = '', required = false, min, max, maxLength = 160, full = false } = {}) {
+  return `<div class="field${full ? ' full' : ''}"><label for="field-${key}">${escape(label)}</label><input id="field-${key}" name="${key}" value="${escape(value)}" type="${type}"${required ? ' required' : ''}${min !== undefined ? ` min="${min}"` : ''}${max !== undefined ? ` max="${max}"` : ''}${type === 'number' ? ' step="1"' : ''}${type === 'text' ? ` maxlength="${maxLength}"` : ''}${placeholder ? ` placeholder="${escape(placeholder)}"` : ''}></div>`;
 }
 
 function optionTitle(value) {

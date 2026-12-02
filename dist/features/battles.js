@@ -34,7 +34,7 @@ function battleResults() {
   return empty('No battles yet', warband?.archived ? '' : 'Record your first result to start the battle history.');
 }
 
-function battleForm(existing, seed) {
+function battleForm(existing, seed, campaignMembers = []) {
   const b = existing || {};
   const c = CampaignStore.data.campaign;
   const eligible = CampaignStore.data.armies.filter(a => !a.archived || (existing && Ledger.participants(b).includes(a.id)));
@@ -45,6 +45,24 @@ function battleForm(existing, seed) {
   }
   const firstOptions = armyOptions(seed ? eligible.filter(a => a.id === primary) : eligible);
   if (b.armyId && !army(b.armyId)) firstOptions.push([b.armyId, 'Unknown warband']);
+  const shared = Boolean(managedLedgerRoute() && (seed || b.shared));
+  const campaignOpponents = new Map(campaignMembers.map(member => {
+    const active = member.armies.find(warband => warband.active);
+    return [`member:${member.id}`, { id: member.id, armyId: active?.id, name: active?.name || member.name,
+      label: active ? `${active.name} · ${member.name}` : member.name }];
+  }));
+  const savedOpponent = b.opponentMemberId ? `member:${b.opponentMemberId}` : b.opponentArmyId || '';
+  if (b.opponentMemberId && !campaignOpponents.has(savedOpponent)) {
+    campaignOpponents.set(savedOpponent, {
+      id: b.opponentMemberId, armyId: b.opponentCampaignArmyId, name: b.opponent, label: b.opponent || 'Campaign player',
+    });
+  }
+  const opponentOptions = yourArmy => [
+    ['', 'External opponent'],
+    ...[...campaignOpponents].map(([key, opponent]) => [key, opponent.label]),
+    ...armyOptions(eligible.filter(a => a.id !== yourArmy)),
+    ...(b.opponentArmyId && !army(b.opponentArmyId) && b.opponentArmyId !== yourArmy ? [[b.opponentArmyId, 'Unknown warband']] : []),
+  ];
   const drafts = new Map();
   const awardKey = (armyId, unitId) => JSON.stringify([armyId, unitId]);
   for (const award of b.awards ?? seed?.awards ?? []) drafts.set(awardKey(award.armyId, award.unitId), award);
@@ -79,15 +97,15 @@ function battleForm(existing, seed) {
     form.querySelector('#battle-quest-target').textContent = quest ? quest.title : 'No active quest for this warband.';
     questArmyId = yourArmy;
     const opponent = fields.opponentArmyId.value;
-    const options = [['', 'External opponent'], ...armyOptions(eligible.filter(a => a.id !== yourArmy))];
-    if (b.opponentArmyId && !army(b.opponentArmyId) && b.opponentArmyId !== yourArmy) options.push([b.opponentArmyId, 'Unknown warband']);
+    const options = opponentOptions(yourArmy);
     fields.opponentArmyId.replaceChildren(...options.map(([key, label]) => new Option(label, key)));
     fields.opponentArmyId.value = options.some(([key]) => key === opponent) ? opponent : '';
     fields.opponent.disabled = Boolean(fields.opponentArmyId.value);
-    fields.oppDelta.disabled = !fields.opponentArmyId.value;
+    const localOpponent = campaignOpponents.has(fields.opponentArmyId.value) ? '' : fields.opponentArmyId.value;
+    fields.oppDelta.disabled = !localOpponent;
     if (fields.oppResourceDelta) fields.oppResourceDelta.disabled = fields.oppDelta.disabled;
 
-    const ids = [yourArmy, fields.opponentArmyId.value].filter(Boolean);
+    const ids = [yourArmy, localOpponent].filter(Boolean);
     let index = 0;
     form.querySelector('#battle-awards').innerHTML = ids.map(id => {
       const a = army(id);
@@ -111,8 +129,8 @@ function battleForm(existing, seed) {
   }
 
   const fields = field('Battle title', 'title', b.title, { full: true, required: true }) + field('Date', 'date', b.date || Ledger.date(), { type: 'date', required: true }) +
-    field('Battleplan', 'battleplan', b.battleplan) + select('Warband', 'armyId', firstOptions, primary) + select('Opponent warband', 'opponentArmyId', [['', 'External opponent'], ...armyOptions(eligible), ...(b.opponentArmyId && !army(b.opponentArmyId) ? [[b.opponentArmyId, 'Unknown warband']] : [])], b.opponentArmyId || '') +
-    field('External opponent name', 'opponent', b.opponent) + select('Result for selected warband', 'result', Ledger.resultOptions, b.result || 'Victory') +
+    field('Battleplan', 'battleplan', b.battleplan) + select('Warband', 'armyId', firstOptions, primary) + select('Opponent warband', 'opponentArmyId', opponentOptions(primary), savedOpponent) +
+    field('External opponent name', 'opponent', b.opponentMemberId ? '' : b.opponent) + select('Result for selected warband', 'result', Ledger.resultOptions, b.result || 'Victory') +
     field('Warband Glory Points change', 'delta', b.delta ?? 0, { type: 'number' }) + field('Opponent Glory Points change', 'oppDelta', b.oppDelta ?? 0, { type: 'number' }) +
     (c.resource ? field(`Warband ${c.resource} change`, 'resourceDelta', b.resourceDelta ?? 0, { type: 'number' }) +
       field(`Opponent ${c.resource} change`, 'oppResourceDelta', b.oppResourceDelta ?? 0, { type: 'number' }) : '') +
@@ -131,7 +149,13 @@ function battleForm(existing, seed) {
       if (!delta && !scars && !stats.kills && !stats.questPoints && !stats.dead) return [];
       return [{ ...award, id: previous?.id || Ledger.id(), delta, scars, ...stats }];
     });
-    const values = { title: required(v.title, 'Battle title'), date: v.date, armyId: v.armyId, opponentArmyId: v.opponentArmyId, opponent: v.opponent?.trim() || '',
+    const campaignOpponent = campaignOpponents.get(v.opponentArmyId);
+    const sameOpponent = campaignOpponent && campaignOpponent.id === b.opponentMemberId;
+    const opponentName = sameOpponent ? b.opponent : campaignOpponent?.name;
+    const opponentArmyId = sameOpponent ? b.opponentCampaignArmyId : campaignOpponent?.armyId;
+    const values = { title: required(v.title, 'Battle title'), date: v.date, armyId: v.armyId,
+      opponentArmyId: campaignOpponent ? '' : v.opponentArmyId, opponent: opponentName || v.opponent?.trim() || '',
+      ...(shared ? { shared: true, opponentMemberId: campaignOpponent?.id || '', opponentCampaignArmyId: opponentArmyId || '' } : {}),
       result: v.result, battleplan: v.battleplan.trim(), notes: v.notes.trim(), delta: whole(v.delta, 'Warband Glory Points change'), oppDelta: whole(v.oppDelta ?? 0, 'Opponent Glory Points change'),
       resourceDelta: c.resource ? whole(v.resourceDelta, 'Warband campaign resource change') : b.resourceDelta ?? 0,
       oppResourceDelta: c.resource ? whole(v.oppResourceDelta ?? 0, 'Opponent campaign resource change') : b.oppResourceDelta ?? 0,
@@ -147,7 +171,11 @@ function battleForm(existing, seed) {
     }
     resetBattleFilters();
     return ['Battle saved.', 'battles'];
-  }, { label: 'Save battle', remove: existing ? button('Delete battle', 'remove-battle', { id: b.id, type: 'danger' }) : '' });
+  }, {
+    label: 'Save battle',
+    description: shared ? 'This result appears in the campaign’s Battles Ledger. Submit one report per battle.' : '',
+    remove: existing ? button('Delete battle', 'remove-battle', { id: b.id, type: 'danger' }) : '',
+  });
 
   const form = dialog.querySelector('form');
   refreshParticipants(form);

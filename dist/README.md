@@ -10,6 +10,10 @@ Google authentication requires serving `dist/` through the configured localhost 
 
 The **Campaigns** page lists the campaigns saved in this browser. Open a campaign to go to its Overview. You can create a campaign with the same fields available in **Settings** or import a JSON backup as a separate campaign. Use **Campaign selection** on the Overview to return to the list.
 
+### Enable Campaign Management
+
+Apply the [Campaign Management migration](../supabase/migrations/20261202000000_campaign_management.sql) to the Supabase project configured in `dist/config.js` before publishing the updated app. The migration adds campaign, membership, province, and battle tables and their authorized RPCs alongside `player_campaigns`. For a project linked to the Supabase CLI, run `supabase db push --dry-run --remote` to review the pending migration, then `supabase db push --remote` to apply it. [Supabase deployment guide](https://supabase.com/docs/guides/deployment/database-migrations)
+
 Campaigns are stored in the browser. Export a **JSON backup** and import it at the new address when moving from a local copy or the private hosted site to GitLab Pages. Backups contain campaign data, so keep them outside `dist/` and the public repository.
 
 ## Source map
