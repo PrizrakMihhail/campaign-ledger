@@ -149,6 +149,7 @@ const CampaignManagement = (() => {
           ${playerActions(campaign, member, holdings.length)}
         </article>`;
       }).join('')}
+      ${(campaign.placeholders || []).map(slot => section(slot.name, '<p class="meta">Awaiting a player</p>')).join('')}
     </section>`;
   }
 
@@ -175,7 +176,7 @@ const CampaignManagement = (() => {
   function settingsOf({ settings, startingPlayers, mapStyle }) {
     return `<section class="panel cm-settings"><div class="panel-head"><h2>${icon('settings')}Campaign Settings</h2></div>
       <form id="cm-settings-form" class="stack">
-        <div class="form-grid">${campaignFields(settings, { managed: true, worldType: mapStyle?.worldType })}
+        <div class="form-grid">${campaignFields(settings, { managed: true, worldType: mapStyle?.worldType, worldName: mapStyle?.worldName })}
           <div class="field"><label for="cm-starting-players">Starting player count</label>
             <input id="cm-starting-players" value="${escape(startingPlayers)}" readonly aria-describedby="cm-starting-players-help">
             <p class="meta" id="cm-starting-players-help">Set at creation to size the campaign map.</p>
@@ -241,7 +242,7 @@ const CampaignManagement = (() => {
     state.view.innerHTML = `<div class="cm-toolbar">${back}<div class="account-controls">${account()}</div></div>
       <header class="cm-campaign-heading">
         <div><h1>${escape(settings.name)}</h1>
-          <p class="meta">${escape([settings.pack, settings.location, roleName(role)].filter(Boolean).join(' · '))}</p></div>
+          <p class="meta">${escape([settings.pack, campaign.mapStyle?.worldName, settings.location, roleName(role)].filter(Boolean).join(' · '))}</p></div>
         <div class="actions">${manageButton('Refresh', 'refresh')}${manageButton('Open my ledger', 'ledger', { type: 'primary', glyph: 'book' })}</div>
       </header>
       <nav class="cm-tabs" aria-label="Campaign sections">${tabMarkup}</nav>
@@ -335,35 +336,14 @@ const CampaignManagement = (() => {
   }
 
   function joinDialog(state) {
-    let sources = [];
-    const modal = openForm(state, 'Join a campaign', `
+    openForm(state, 'Join a campaign', `
       <div class="field"><label for="cm-invite-code">Campaign code</label>
-        <input id="cm-invite-code" name="code" type="text" required maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus></div>
-      <div class="field"><label for="cm-import-warband">Import an existing warband</label>
-        <select id="cm-import-warband" name="warband" aria-describedby="cm-import-status"><option value="">Join without importing a warband</option></select>
-        <p id="cm-import-status" class="meta" role="status">Looking for your existing warbands…</p></div>`,
+        <input id="cm-invite-code" name="code" type="text" required maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus></div>`,
     'Join campaign', async values => {
-      const code = required(values.code, 'Campaign code');
-      const ledger = values.warband ? sources[Number(values.warband) - 1]?.ledger : undefined;
-      const id = await ManagedCampaigns.join(code, ledger);
+      const id = await ManagedCampaigns.join(required(values.code, 'Campaign code'));
       if (!isCurrent(state)) return;
       tell('Campaign joined.');
       state.options.onOpenCampaign(id);
-    });
-    const status = modal.querySelector('#cm-import-status');
-    managedWarbandImportChoices().then(choices => {
-      if (!modal.open) return;
-      sources = choices;
-      const select = modal.querySelector('#cm-import-warband');
-      for (const [index, item] of choices.entries()) {
-        const option = document.createElement('option');
-        option.value = String(index + 1);
-        option.textContent = `${item.armyName} · ${item.campaignName}`;
-        select.append(option);
-      }
-      status.textContent = choices.length ? '' : 'No existing warbands are available to import.';
-    }).catch(() => {
-      if (modal.open) status.textContent = 'Existing warbands could not be loaded. You can still join with the campaign code.';
     });
   }
 
@@ -521,7 +501,10 @@ const CampaignManagement = (() => {
     message.hidden = true;
     try {
       const values = Object.fromEntries(new FormData(form));
-      const settings = campaignValues(values);
+      const settings = {
+        ...campaignValues({ ...values, location: CampaignMap.worldLabel(values.location) || state.campaign.settings.location }),
+        worldType: values.location, worldName: values.worldName.trim(),
+      };
       await change(state, () => ManagedCampaigns.updateSettings(state.campaignId, settings), 'Campaign settings saved.');
     } catch (error) {
       message.textContent = error.message;

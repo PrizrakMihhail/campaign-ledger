@@ -168,6 +168,7 @@ const actions = {
     render();
   },
   'retry-managed-sync': () => ManagedLedger.flush(managedLedgerRoute()?.id),
+  'import-managed-army': importManagedArmy,
   'managed-ledger-conflict': () => viewDialog('Ledger sync conflict', '<p class="copy">Your browser and cloud versions both changed. Choose which version to keep. Export a backup first if you need both versions.</p>',
     button('Use cloud version', 'managed-resolve-cloud') + button('Use local version', 'managed-resolve-local', { type: 'danger' })),
   'managed-resolve-cloud': () => resolveManagedLedger(false),

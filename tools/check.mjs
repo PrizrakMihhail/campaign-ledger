@@ -341,6 +341,7 @@ const originalCampaigns = sharedStorage.get(key);
 const shared = boot({ page: 'campaigns', saved: sharedStorage });
 await Promise.resolve();
 let sharedRevision = 1;
+let armyImported = false;
 let sharedData = { ...fixture, campaign: { ...fixture.campaign, name: 'Shared Marches' }, battles: [] };
 let createRequest;
 let saveRequest;
@@ -364,11 +365,13 @@ shared.context.testClient = { async rpc(name, args) {
         stages: { active: null, next: { id: 'opening', name: 'Opening', pairings: [] }, previous: null },
       } };
     case 'managed_campaign_get_ledger':
-      return { data: { data: sharedData, revision: sharedRevision } };
+      return { data: { data: sharedData, revision: sharedRevision, armyImported } };
     case 'managed_campaign_opponents':
       return { data: [{ id: 'player-two', name: 'Second Player', armies: [{ id: 'warband-two', name: 'Briar Guard', active: true }] }] };
     case 'managed_campaign_save_ledger':
+    case 'managed_campaign_import_army':
       if (args.p_revision !== sharedRevision) return { error: { code: 'P0002', message: 'Conflict' } };
+      if (name === 'managed_campaign_import_army') armyImported = true;
       saveRequest = args;
       sharedData = args.p_ledger;
       return { data: { revision: ++sharedRevision } };
@@ -399,7 +402,27 @@ for (const province of kingdoms) {
   assert.equal(holding.length, 4);
   assert.ok(holding.every(other => other === province || province.neighbors.includes(other.id)));
 }
-assert.match(shared.run("campaignFields(Ledger.blank().campaign, { managed: true, worldType: 'aqshy' })"), /name="location" value="Aqshy · Realm of Fire" readonly/);
+const worldSettings = shared.run("campaignFields(Ledger.blank().campaign, { managed: true, worldType: 'aqshy', worldName: 'Ash March' })");
+assert.match(worldSettings, /name="location"[\s\S]*value="aqshy" selected/);
+assert.match(worldSettings, /name="worldName" value="Ash March"/);
+for (const size of [2, 4, 5, 12, 32]) {
+  const players = Array.from({ length: size }, (_, i) => ({ id: String(i), placeholder: i >= 2 }));
+  shared.context.plannerPlayers = players;
+  const schedule = shared.run("CampaignStages.generate(plannerPlayers, 'everyone')");
+  assert.equal(schedule.length, size * (size - 1) / 2);
+  assert.equal(new Set(schedule.map(({ one, two }) => [one, two].sort().join(','))).size, schedule.length);
+  const rounds = Map.groupBy(schedule, pair => pair.round);
+  assert.equal(rounds.size, size - 1 + size % 2);
+  for (const pairs of rounds.values()) {
+    assert.equal(pairs.length, Math.floor(size / 2));
+    assert.equal(new Set(pairs.flatMap(({ one, two }) => [one, two])).size, pairs.length * 2);
+  }
+  if (size % 2 === 0) {
+    const fixed = shared.run("CampaignStages.generate(plannerPlayers, 'fixed', 1)");
+    assert.equal(fixed.length, size / 2);
+    assert.ok(fixed.some(({ one, two }) => [one, two].sort().join(',') === '0,1'));
+  } else assert.throws(() => shared.run("CampaignStages.generate(plannerPlayers, 'fixed', 1)"), /even roster/);
+}
 const planner = shared.elements.get('#main').children[0];
 await planner.eventHandlers.get('click')({ target: { closest: () => ({ dataset: { action: 'cm-tab', id: 'stages' } }) } });
 assert.match(planner.children[0].innerHTML, /No stage in progress[\s\S]*Opening[\s\S]*Start now/);
@@ -453,6 +476,12 @@ assert.equal(shared.run('ManagedLedger.current.conflict'), 'cloud');
 assert.equal(shared.run('CampaignStore.data.armies[0].name'), 'Local draft');
 await shared.run(`ManagedLedger.resolve('${sharedId}', false)`);
 assert.equal(shared.run('CampaignStore.data.armies[0].name'), 'Forge of the Sunset');
+assert.match(shared.run('settings()'), /Import a warband from another campaign/);
+shared.context.importCandidate = imported.ledger.armies[0];
+await shared.run(`ManagedLedger.importArmy('${sharedId}', importCandidate)`);
+assert.equal(shared.run('CampaignStore.data.armies.length'), 3);
+assert.equal(shared.run('CampaignStore.data.activeWarbandId'), 'forge');
+assert.doesNotMatch(shared.run('settings()'), /Import a warband from another campaign/);
 
 const selectedSave = new Map();
 const selection = boot({ page: 'warbands', saved: selectedSave });

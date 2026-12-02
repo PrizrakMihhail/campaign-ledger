@@ -41,7 +41,7 @@ const ManagedLedger = (() => {
     if (entries.has(key)) return entries.get(key);
     const entry = { id, key, userId, notify, available: true };
     entries.set(key, entry);
-    entry.loading = ManagedCampaigns.getLedger(id).then(({ data, revision }) => {
+    entry.loading = ManagedCampaigns.getLedger(id).then(({ data, revision, armyImported }) => {
       if (Account.user?.id !== userId || entries.get(key) !== entry) return;
       let cached;
       try {
@@ -51,7 +51,7 @@ const ManagedLedger = (() => {
       } catch {
         cached = null;
       }
-      Object.assign(entry, { data, revision, dirty: false });
+      Object.assign(entry, { data, revision, armyImported, dirty: false });
       if (Number.isSafeInteger(cached?.revision) && (cached.dirty || cached.revision === revision)) {
         Object.assign(entry, cached, { data: { ...cached.data, campaign: data.campaign } });
         if (cached.revision !== revision) {
@@ -115,11 +115,11 @@ const ManagedLedger = (() => {
   async function resolve(id, useLocal) {
     const entry = entryFor(id);
     if (!entry?.conflict || (entry.conflict === 'browser' && useLocal)) return;
-    const { data, revision } = await ManagedCampaigns.getLedger(id);
+    const { data, revision, armyImported } = await ManagedCampaigns.getLedger(id);
     if (entry !== entryFor(id)) return;
     entry.stored = localStorage.getItem(entry.key);
     entry.data = useLocal ? { ...entry.data, campaign: data.campaign } : data;
-    Object.assign(entry, { revision, dirty: useLocal, conflict: '', error: '' });
+    Object.assign(entry, { revision, armyImported, dirty: useLocal, conflict: '', error: '' });
     write(entry);
     if (useLocal) await flush(id);
   }
@@ -127,8 +127,9 @@ const ManagedLedger = (() => {
   async function refreshDetails(id, canApply) {
     const entry = entryFor(id);
     if (!entry?.data) return;
-    const { data, revision } = await ManagedCampaigns.getLedger(id);
+    const { data, revision, armyImported } = await ManagedCampaigns.getLedger(id);
     if (entry !== entryFor(id) || entry.saving || revision < entry.revision || !canApply()) return;
+    entry.armyImported = armyImported;
     if (!entry.dirty && !entry.conflict && revision > entry.revision) {
       Object.assign(entry, { data, revision });
       write(entry);
@@ -148,6 +149,19 @@ const ManagedLedger = (() => {
       entries.clear();
     },
     save,
+    async importArmy(id, source) {
+      const entry = entryFor(id);
+      await flush(id);
+      if (!entry || entry !== entryFor(id) || entry !== this.current || entry.dirty || entry.conflict) {
+        throw new Error('Sync the current ledger before importing a warband.');
+      }
+      if (entry.armyImported !== false) throw new Error('A warband has already been imported into this ledger.');
+      const army = { ...source, id: Ledger.id() };
+      const data = { ...entry.data, activeWarbandId: entry.data.activeWarbandId || army.id, armies: [...entry.data.armies, army] };
+      const { revision } = await ManagedCampaigns.importArmy(id, data, entry.revision);
+      Object.assign(entry, { data, revision, armyImported: true });
+      write(entry);
+    },
     flush,
     resolve,
     refreshDetails,

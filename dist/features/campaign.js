@@ -59,16 +59,18 @@ function settings() {
     : `<form id="settings-form" class="form-grid">${campaignFields(c)}<div class="actions full"><button type="submit" class="button primary">Save campaign details</button></div></form>`;
   return heading('Settings', 'Campaign details and backups.') + `<div class="stack setting-panels">
     ${section('Campaign details', details)}
+    ${managed && ManagedLedger.current?.armyImported === false ? section('Warband import',
+      button('Import a warband from another campaign', 'import-managed-army', { glyph: 'plus' })) : ''}
     ${section('Your data', `<p class="copy muted">Campaign records are stored in this browser. Export a JSON backup to keep a copy or move the campaign to another browser.</p><div class="actions" style="margin-top:13px">${button('Export backup', 'export', { glyph: 'download' })}${button('Import backup', 'import')}${button('Print overview', 'print')}</div>`)}</div>`;
 }
 
-function campaignFields(c, { managed = false, creating = false, worldType } = {}) {
+function campaignFields(c, { managed = false, creating = false, worldType, worldName } = {}) {
   const packs = [...Ledger.packs.keys()];
   if (!packs.includes(c.pack)) packs.push(c.pack);
-  const region = managed && creating ? select('World type', 'location', CampaignMap.worldOptions, 'classic')
-    : managed ? `<div class="field"><label for="field-location">${worldType ? 'World type' : 'Region'}</label>
-      <input id="field-location" name="location" value="${escape(CampaignMap.worldLabel(worldType) || c.location)}" readonly>
-      <p class="meta">Set by the generated map.</p></div>` : field('Region', 'location', c.location);
+  const worldOptions = !creating && !worldType
+    ? [['', 'Keep current world style'], ...CampaignMap.worldOptions] : CampaignMap.worldOptions;
+  const region = managed ? select('World type', 'location', worldOptions, worldType || (creating ? 'classic' : '')) +
+    field('World name', 'worldName', worldName, { placeholder: 'Optional', maxLength: 80 }) : field('Region', 'location', c.location);
   return field('Campaign name', 'name', c.name, { required: true, maxLength: managed ? 120 : 160 }) + select('Battlepack', 'pack', packs, c.pack) + region +
     field('Campaign Resource', 'resource', c.resource, { placeholder: 'Optional' }) + field('Roster points reference', 'pointsLimit', c.pointsLimit, { type: 'number', min: 1, required: true }) + area('Campaign notes and house rules', 'notes', c.notes, 4);
 }
@@ -116,6 +118,7 @@ async function createManagedCampaign(values) {
   const settings = { ...campaignValues({ ...values, location: world }), stage: 'Opening' };
   const startingPlayers = whole(values.startingPlayers, 'Starting player count', 1);
   const map = CampaignMap.generate(startingPlayers, settings.pack, undefined, worldType);
+  map.mapStyle.worldName = values.worldName?.trim() || '';
   const userId = Account.user?.id;
   const id = await ManagedCampaigns.create({ settings, startingPlayers, ...map });
   if (Account.user?.id === userId) {
@@ -136,10 +139,10 @@ function startCampaign({ managed = false } = {}) {
     });
 }
 
-async function managedWarbandImportChoices() {
+async function managedWarbandImportChoices(excludeCampaignId) {
   const existing = CampaignStore.campaigns.map(({ data }) => data);
   const managed = await ManagedCampaigns.list();
-  const ledgers = await Promise.all(managed.map(async ({ id }) =>
+  const ledgers = await Promise.all(managed.filter(({ id }) => id !== excludeCampaignId).map(async ({ id }) =>
     ManagedLedger.get(id)?.data ?? (await ManagedCampaigns.getLedger(id)).data));
   return [...ledgers, ...existing].flatMap(data => data.armies.map(army => {
     const roster = {
@@ -154,6 +157,25 @@ async function managedWarbandImportChoices() {
     const ledger = Ledger.normalize({ ...Ledger.blank(), activeWarbandId: roster.id, armies: [roster] });
     return { campaignName: data.campaign.name, armyName: army.name, ledger };
   }));
+}
+
+async function importManagedArmy() {
+  const route = managedLedgerRoute();
+  const entry = ManagedLedger.current;
+  if (!route || entry?.armyImported !== false) return;
+  try {
+    const choices = await managedWarbandImportChoices(route.id);
+    if (ManagedLedger.current !== entry || currentPage() !== 'settings') return;
+    if (!choices.length) { tell('No warbands are available in your other campaigns.'); return; }
+    formDialog('Import a warband', select('Warband', 'source',
+      choices.map((choice, index) => [String(index), `${choice.armyName} · ${choice.campaignName}`]), '0'), async values => {
+      const source = choices[Number(values.source)]?.ledger.armies[0];
+      if (!source) throw new Error('Choose a warband to import.');
+      await ManagedLedger.importArmy(route.id, source);
+      if (ManagedLedger.current === entry) render();
+      tell('Warband imported.');
+    }, { label: 'Import warband', description: 'This copies the roster and unit progression. Each campaign ledger can import one warband.' });
+  } catch (error) { tell(error.message, true); }
 }
 
 function questForm(a, existing) {

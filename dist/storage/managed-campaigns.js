@@ -15,7 +15,8 @@ const ManagedCampaigns = (() => {
 
   function settings(value) {
     const { campaign } = Ledger.normalize({ ...Ledger.blank(), campaign: value });
-    return { ...campaign, stage: String(value.stage || '').trim() || 'Opening' };
+    return { ...campaign, stage: String(value.stage || '').trim() || 'Opening',
+      ...(value.worldType !== undefined ? { worldType: value.worldType || null, worldName: value.worldName || '' } : {}) };
   }
 
   function summaries(data) {
@@ -49,13 +50,20 @@ const ManagedCampaigns = (() => {
       return rpc('join', { p_code: cleanCode, p_ledger: ledger, p_armies: ledger ? summaries(ledger) : [] });
     },
     async getLedger(id) {
-      const { data, revision } = await rpc('get_ledger', { p_campaign: id });
-      return { data: Ledger.normalize(data), revision };
+      const { data, revision, armyImported } = await rpc('get_ledger', { p_campaign: id });
+      return { data: Ledger.normalize(data), revision, armyImported };
     },
     saveLedger(id, data, expectedRevision) {
       const ledger = Ledger.normalize(data);
       return rpc('save_ledger', { p_campaign: id, p_ledger: ledger, p_armies: summaries(ledger), p_revision: expectedRevision });
     },
+    importArmy(id, data, expectedRevision) {
+      const ledger = Ledger.normalize(data);
+      return rpc('import_army', { p_campaign: id, p_ledger: ledger, p_armies: summaries(ledger), p_revision: expectedRevision });
+    },
+    generatePairings: (id, stageId, rounds, expected) => rpc('generate_pairings', {
+      p_campaign: id, p_stage: stageId, p_rounds: rounds, p_expected: expected,
+    }),
     updateSettings: (id, value) => rpc('update_settings', { p_campaign: id, p_settings: settings(value) }),
     saveStage: (id, stageId, { name, start, end }) => rpc('save_stage', {
       p_campaign: id, p_stage: stageId || null, p_name: name, p_start: start, p_end: end,

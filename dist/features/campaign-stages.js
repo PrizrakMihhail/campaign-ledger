@@ -3,6 +3,48 @@
 const CampaignStages = (() => {
   const dateTime = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   const stageButton = (label, action, id, options = {}) => button(label, `stage-${action}`, { id, ...options });
+  const roster = campaign => [...campaign.members, ...(campaign.placeholders || [])];
+
+  function generate(players, mode, count, random = Math.random) {
+    const size = players.length;
+    if (size < 2) throw new Error('At least two players or slots are needed.');
+    const full = mode === 'everyone';
+    const odd = size % 2;
+    if (!full && odd) throw new Error('A fixed number of battles per player needs an even roster so everyone can play each round.');
+    if (!full && (!Number.isInteger(count) || count < 1 || count >= size)) {
+      throw new Error(`Enter between 1 and ${size - 1} battles without repeat opponents.`);
+    }
+    const take = full ? size - 1 + odd : count;
+    let best;
+    let bestScore = -1;
+    for (let attempt = 0; attempt < 48; attempt++) {
+      let circle = [...players];
+      for (let i = circle.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1));
+        [circle[i], circle[j]] = [circle[j], circle[i]];
+      }
+      if (odd) circle.push(null);
+      if (attempt % 2 === 0) {
+        // Seat joined players together for at least one candidate round, then let the rotation cover every opponent.
+        const ordered = [...circle.filter(player => player && !player.placeholder),
+          ...circle.filter(player => !player || player.placeholder)];
+        circle = [...ordered.filter((_, i) => i % 2 === 0), ...ordered.filter((_, i) => i % 2 === 1).reverse()];
+      }
+      const rounds = Array.from({ length: circle.length - 1 }, () => {
+        const pairs = [];
+        for (let i = 0; i < circle.length / 2; i++) {
+          const a = circle[i];
+          const b = circle[circle.length - 1 - i];
+          if (a && b) pairs.push({ one: a.id, two: b.id, real: !a.placeholder && !b.placeholder });
+        }
+        circle.splice(1, 0, circle.pop());
+        return { pairs, score: pairs.filter(pair => pair.real).length };
+      }).sort((a, b) => b.score - a.score).slice(0, take);
+      const score = rounds.reduce((sum, round, i) => sum + round.score * (take - i), 0);
+      if (score > bestScore) { bestScore = score; best = rounds; }
+    }
+    return best.flatMap(({ pairs }, i) => pairs.map(({ one, two }) => ({ one, two, round: i + 1 })));
+  }
 
   function localValue(time) {
     if (!time) return '';
@@ -26,12 +68,19 @@ const CampaignStages = (() => {
     }
     const active = Boolean(stage.startedAt) && !stage.endedAt;
     const editable = canEdit && !stage.endedAt;
-    const members = new Map(campaign.members.map(member => [member.id, member.name]));
-    const rows = stage.pairings.map(pairing => `<div class="list-item split cm-pairing">
+    const members = new Map(roster(campaign).map(member => [member.id, member.name]));
+    const grouped = Map.groupBy(stage.pairings, pairing => pairing.round || 0);
+    const scheduledPlayers = new Set(stage.pairings.filter(pairing => pairing.round).flatMap(pairing => [pairing.playerOne, pairing.playerTwo]));
+    const rows = [...grouped].map(([round, pairings]) => {
+      const playing = new Set(pairings.flatMap(pairing => [pairing.playerOne, pairing.playerTwo]));
+      const bye = round && scheduledPlayers.size % 2 ? [...scheduledPlayers].find(id => !playing.has(id)) : null;
+      return `<div>${round ? `<h5>Round ${round}</h5>` : grouped.size > 1 ? '<h5>Unscheduled</h5>' : ''}
+      ${pairings.map(pairing => `<div class="list-item split cm-pairing">
       <div><strong>${escape(members.get(pairing.playerOne) || 'Former player')} vs ${escape(members.get(pairing.playerTwo) || 'Former player')}</strong>
         ${pairing.battleplan ? `<p class="meta">${escape(pairing.battleplan)}</p>` : ''}</div>
-      ${editable ? `<div class="actions">${stageButton('Edit pairing', 'edit-pairing', pairing.id)}${stageButton('Remove pairing', 'remove-pairing', pairing.id)}</div>` : ''}
-    </div>`).join('');
+      ${editable ? `<div class="actions">${stageButton(pairing.round ? 'Edit battleplan' : 'Edit pairing', 'edit-pairing', pairing.id)}${pairing.round ? '' : stageButton('Remove pairing', 'remove-pairing', pairing.id)}</div>` : ''}
+    </div>`).join('')}${bye ? `<p class="meta">Bye · ${escape(members.get(bye) || 'Former player')}</p>` : ''}</div>`;
+    }).join('');
     const start = stage.startedAt || stage.scheduledStart;
     const end = stage.endedAt || stage.scheduledEnd;
     const actions = editable ? `<div class="actions">
@@ -45,7 +94,8 @@ const CampaignStages = (() => {
       <div class="split cm-stage-heading"><div><h3>${escape(stage.name)}</h3>${timing}</div>${actions}</div>
       ${stage.scheduledStart && !stage.startedAt && campaign.stages.active ? '<p class="meta">The current stage must end before this stage can start.</p>' : ''}
       <div class="split cm-stage-heading"><h4>Battle pairings</h4>
-        ${editable && members.size >= 2 ? stageButton('Add pairing', 'add-pairing', stage.id, { glyph: 'plus' }) : ''}</div>
+        ${editable && members.size >= 2 ? `<div class="actions">${stageButton('Add pairing', 'add-pairing', stage.id, { glyph: 'plus' })}
+          ${stageButton('Randomize pairings', 'randomize', stage.id)}</div>` : ''}</div>
       ${rows || empty('No pairings yet', editable && members.size < 2 ? 'Pairings need at least two players.' : '')}
     </div>`);
   }
@@ -92,15 +142,41 @@ const CampaignStages = (() => {
           starting ? 'Stage started.' : 'Stage ended.');
         break;
       }
+      case 'stage-randomize': {
+        if (!stage) return;
+        const players = roster(campaign);
+        const modes = [['everyone', 'Each player fights everyone once'], ['fixed', 'Each player fights X battles', players.length % 2 === 1]];
+        const modal = form('Randomize stage pairings', select('Pairing format', 'mode', modes, 'everyone') +
+          field('Battles per player (X)', 'count', 1, { type: 'number', min: 1, max: players.length - 1 }) +
+          (players.length % 2 ? '<p class="meta">An odd roster gets one bye each round. Add another player to use the fixed battle count.</p>' : '') +
+          (stage.pairings.length ? '<label><input type="checkbox" name="replace" required> Replace all existing pairings and battleplans for this stage</label>' : ''),
+          'Generate rounds', values => {
+            if (stage.pairings.length && !values.replace) throw new Error('Confirm replacement of the existing pairings.');
+            const rounds = generate(players, values.mode, Number(values.count));
+            return change(() => ManagedCampaigns.generatePairings(campaignId, stage.id, rounds,
+              stage.pairings.map(item => item.id).sort()), 'Battle rounds generated.');
+          });
+        const controls = modal.querySelector('form');
+        const updateCount = () => {
+          const fixed = controls.elements.mode.value === 'fixed';
+          controls.elements.count.closest('.field').hidden = !fixed;
+          controls.elements.count.disabled = !fixed;
+          controls.elements.count.required = fixed;
+        };
+        controls.elements.mode.addEventListener('change', updateCount);
+        updateCount();
+        break;
+      }
       case 'stage-add-pairing':
       case 'stage-edit-pairing': {
         const target = stage || pairedStage;
-        if (!target || campaign.members.length < 2) return;
-        const players = [['', 'Choose a player'], ...campaign.members.map(member => [member.id, member.name])];
-        const inputs = select('First player', 'one', players, pairing?.playerOne || '') +
-          select('Second player', 'two', players, pairing?.playerTwo || '') +
+        if (!target || roster(campaign).length < 2) return;
+        const players = [['', 'Choose a player'], ...roster(campaign).map(member => [member.id, member.name])];
+        const inputs = (pairing?.round ? '' : select('First player', 'one', players, pairing?.playerOne || '') +
+          select('Second player', 'two', players, pairing?.playerTwo || '')) +
           field('Battleplan', 'battleplan', pairing?.battleplan, { maxLength: 120, placeholder: 'Optional' });
         form(pairing ? 'Edit battle pairing' : 'Add battle pairing', inputs, 'Save pairing', values => {
+          if (pairing?.round) Object.assign(values, { one: pairing.playerOne, two: pairing.playerTwo });
           if (!values.one || !values.two || values.one === values.two) throw new Error('Choose two different players.');
           return change(() => ManagedCampaigns.savePairing(campaignId, target.id, pairing?.id, values), 'Battle pairing saved.');
         });
@@ -119,5 +195,5 @@ const CampaignStages = (() => {
     return Date.parse(time);
   }
 
-  return { render, act, nextChange };
+  return { render, act, nextChange, generate };
 })();

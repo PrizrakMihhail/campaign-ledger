@@ -189,7 +189,7 @@ const renderCampaignMap = (() => {
     const width = Number(mapStyle.width) + 32;
     const height = Number(mapStyle.height) + 61;
     const themeLabel = CampaignMap.themeLabel(theme);
-    const regionName = settings?.location?.trim() || themeLabel;
+    const regionName = mapStyle.worldName?.trim() || settings?.location?.trim() || themeLabel;
     const kingdoms = provinces.filter(province => province.kingdom);
     const available = CampaignMap.freeKingdoms(provinces);
     const minWidth = Math.round(width * .86);

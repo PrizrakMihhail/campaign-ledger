@@ -16,6 +16,8 @@ Apply the [Campaign Management migration](../supabase/migrations/20261202000000_
 
 Apply the [Stage Planner migration](../supabase/migrations/20261202010000_campaign_stage_planner.sql) after the Campaign Management migration. It adds stage schedules and pairings and assigns complete Kingdoms to new members. Existing province ownership is preserved. Stage reads reconcile due starts and ends against the database clock, including after a period when no players were online.
 
+Apply the [player slots and battle rounds migration](../supabase/migrations/20261202020000_campaign_slots_and_rounds.sql) next. It fills open seats in existing shared campaigns, stores generated rounds, and records warband imports.
+
 Campaigns are stored in the browser. Export a **JSON backup** and import it at the new address when moving from a local copy or the private hosted site to GitLab Pages. Backups contain campaign data, so keep them outside `dist/` and the public repository.
 
 ## Source map
