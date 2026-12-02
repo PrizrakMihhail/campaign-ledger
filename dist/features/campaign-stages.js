@@ -61,7 +61,7 @@ const CampaignStages = (() => {
     return date.toISOString();
   }
 
-  function stageCard(label, stage, campaign, canEdit) {
+  function stageCard(label, stage, campaign, canEdit, expanded) {
     if (!stage) {
       const action = label === 'Next stage' && canEdit ? stageButton('Plan next stage', 'edit', '', { type: 'primary', glyph: 'plus' }) : '';
       return section(label, empty(label === 'Current stage' ? 'No stage in progress' : 'No stage planned', '', action));
@@ -90,23 +90,25 @@ const CampaignStages = (() => {
     </div>` : '';
     const timing = `${span(stage.startedAt ? 'Started' : 'Starts', start ? dateTime.format(new Date(start)) : 'Manually')}
       ${span(stage.endedAt ? 'Ended' : 'Ends', end ? dateTime.format(new Date(end)) : 'Manually')}`;
-    return section(label, `<div class="stack">
-      <div class="split cm-stage-heading"><div><h3>${escape(stage.name)}</h3>${timing}</div>${actions}</div>
+    return `<details class="panel cm-stage" data-stage-id="${escape(stage.id)}"${expanded ? ' open' : ''}>
+      <summary><span class="meta">${escape(label)}</span><strong>${escape(stage.name)}</strong></summary>
+      <div class="stack">
+      <div class="split cm-stage-heading"><div>${timing}</div>${actions}</div>
       ${stage.scheduledStart && !stage.startedAt && campaign.stages.active ? '<p class="meta">The current stage must end before this stage can start.</p>' : ''}
       <div class="split cm-stage-heading"><h4>Battle pairings</h4>
         ${editable && members.size >= 2 ? `<div class="actions">${stageButton('Add pairing', 'add-pairing', stage.id, { glyph: 'plus' })}
           ${stageButton('Randomize pairings', 'randomize', stage.id)}</div>` : ''}</div>
       ${rows || empty('No pairings yet', editable && members.size < 2 ? 'Pairings need at least two players.' : '')}
-    </div>`);
+    </div></details>`;
   }
 
-  function render(campaign, canEdit) {
+  function render(campaign, canEdit, expansion = new Map()) {
     if (!campaign.stages) return empty('Stage Planner is unavailable', 'Install the Stage Planner migration to manage stages.');
     const { active, next, previous } = campaign.stages;
     return `<div class="stack" aria-label="Stage Planner">
-      ${stageCard('Current stage', active, campaign, canEdit)}
-      ${stageCard('Next stage', next, campaign, canEdit)}
-      ${previous ? stageCard('Last completed stage', previous, campaign, false) : ''}
+      ${stageCard('Current stage', active, campaign, canEdit, expansion.get(active?.id) ?? true)}
+      ${stageCard('Next stage', next, campaign, canEdit, expansion.get(next?.id) ?? !active)}
+      ${previous ? stageCard('Last completed stage', previous, campaign, false, expansion.get(previous.id) ?? false) : ''}
     </div>`;
   }
 

@@ -205,6 +205,9 @@
 
 .cm-stage-heading,
 .cm-pairing { flex-wrap: wrap; align-items: flex-start; }
+.cm-stage > summary { cursor: pointer; color: var(--gold); }
+.cm-stage > summary .meta { margin-inline: 5px 9px; }
+.cm-stage[open] > summary { margin-bottom: 14px; }
 .cm-stage-heading .meta,
 .cm-pairing .meta { margin-top: 5px; }
 

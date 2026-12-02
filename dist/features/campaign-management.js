@@ -177,9 +177,9 @@ const CampaignManagement = (() => {
     return `<section class="panel cm-settings"><div class="panel-head"><h2>${icon('settings')}Campaign Settings</h2></div>
       <form id="cm-settings-form" class="stack">
         <div class="form-grid">${campaignFields(settings, { managed: true, worldType: mapStyle?.worldType, worldName: mapStyle?.worldName })}
-          <div class="field"><label for="cm-starting-players">Starting player count</label>
-            <input id="cm-starting-players" value="${escape(startingPlayers)}" readonly aria-describedby="cm-starting-players-help">
-            <p class="meta" id="cm-starting-players-help">Set at creation to size the campaign map.</p>
+          <div class="field"><strong>Starting player count</strong>
+            <p>${fmt(startingPlayers)}</p>
+            <p class="meta">Fixed at campaign creation.</p>
           </div>
         </div><p class="cm-form-error negative" role="alert" hidden></p>
         <button type="submit" class="button primary">${icon('check')}Save settings</button>
@@ -231,7 +231,7 @@ const CampaignManagement = (() => {
         content = battlesOf(campaign);
         break;
       case 'stages':
-        content = CampaignStages.render(campaign, staff(role));
+        content = CampaignStages.render(campaign, staff(role), state.stageExpansion);
         break;
       case 'settings':
         content = settingsOf(campaign);
@@ -526,12 +526,16 @@ const CampaignManagement = (() => {
     const host = document.createElement('div');
     const view = document.createElement('div');
     view.className = 'cm-portal stack';
-    const state = { host, view, userId, auth, campaignId, options, tab: 'overview' };
+    const state = { host, view, userId, auth, campaignId, options, tab: 'overview', stageExpansion: new Map() };
     clearTimeout(current?.stageRefresh);
     current = state;
     host.append(view);
     main.replaceChildren(host);
     host.addEventListener('click', event => click(state, event));
+    host.addEventListener('toggle', event => {
+      const { stageId } = event.target.dataset;
+      if (stageId) state.stageExpansion.set(stageId, event.target.open);
+    }, true);
     host.addEventListener('submit', event => submitSettings(state, event));
     draw(state);
     load(state);
