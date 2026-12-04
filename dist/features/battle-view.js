@@ -494,7 +494,8 @@ function battleViewUnitCards(warband, units, battles, stats = warband) {
           aria-label="Mark ${escape(name)} dead"${row?.dead ? ' checked' : ''}> Dead</label>
       </div>`;
     return `<section class="battle-view-unit${row?.dead ? ' is-dead' : ''}">
-      ${unitDatacard(warband, unit, battles, { controls })}
+      ${controls}
+      ${unitDatacard(warband, unit, battles)}
     </section>`;
   });
 }

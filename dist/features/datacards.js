@@ -77,7 +77,7 @@ function profileContent(profile, printControls, cardId = '') {
     ${profile.customized || reference ? `<p class="dc-source">${profile.customized ? 'Customized profile' : ''}${profile.customized && reference ? ' · Base profile from ' : ''}${reference}</p>` : ''}`;
 }
 
-function datacard(profile, unit, renown, entry, { printControls = false, warlord = false, controls = '', faction = entry?.faction } = {}) {
+function datacard(profile, unit, renown, entry, { printControls = false, warlord = false, faction = entry?.faction } = {}) {
   const name = unit?.name || entry?.name || profile.name;
   const category = unit ? Ledger.unitType(unit.type) : profile?.category || entry?.category;
   const points = unit ? Ledger.unitPoints(unit) : entry?.points;
@@ -91,10 +91,9 @@ function datacard(profile, unit, renown, entry, { printControls = false, warlord
   const cardId = unit?.id ? `weapon-rule-${String(unit.id).replace(/[^\w-]/g, '-')}` : '';
   return `<article class="datacard">
     <header class="dc-title dc-unit-title"><div class="dc-identity">${unitIcon(category)}<div><p class="dc-label">${[category, entry?.kind, unit?.reinforced ? 'Reinforced' : ''].filter(Boolean).map(escape).join(' · ')}</p>
-    ${faction ? `<p class="dc-warscroll-faction">${escape(faction)}</p>` : ''}<h2>${escape(name)}</h2>${scrollName && scrollName !== name ? `<p class="dc-warscroll-subtitle">${escape(scrollName)}</p>` : ''}</div></div>
+    ${faction ? `<p class="dc-warscroll-faction">${escape(faction)}</p>` : ''}<h2 title="${escape(name)}">${escape(name)}</h2>${scrollName && scrollName !== name ? `<p class="dc-warscroll-subtitle" title="${escape(scrollName)}">${escape(scrollName)}</p>` : ''}</div></div>
     ${warlord || scarred ? `<div class="dc-badges">${warlord ? '<span class="dc-status dc-warlord">Warlord</span>' : ''}${scarred ? '<span class="dc-status">Scarred</span>' : ''}</div>` : ''}</header>
     ${printControls ? printChoice('Print card', name) : ''}
-    ${controls}
     ${metrics ? `<dl class="dc-metrics">${metrics}</dl>` : ''}
     ${profileContent(profile, printControls, cardId)}
     ${anvilCard(unit?.anvil)}

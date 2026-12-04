@@ -22,6 +22,7 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
   const undoButton = root.querySelector('[data-profile-action="undo"]');
   const abilityNames = root.querySelector('#profile-ability-names');
   let undoRowChange;
+  let drag;
   let sequence = 0;
   let currentProfile = initialProfile;
   let defaults = Ledger.profileDefaults(initialProfile);
@@ -36,7 +37,7 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
       .map(name => `<option value="${escape(name)}"></option>`).join('');
   }
 
-  function addRow(kind, data) {
+  function addRow(kind, data, open = false) {
     const id = `profile-${++sequence}`;
     const ability = kind === 'abilities';
     const title = ability ? 'Ability' : kind === 'melee' ? 'Melee weapon' : 'Ranged weapon';
@@ -61,11 +62,67 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
             `<label><input type="checkbox" data-conditional-stat="${index}" name="${id}-conditional-${index}"${metadata?.conditional?.includes(index) ? ' checked' : ''}> ${label}</label>`).join('')}</fieldset></details>`;
     }
     const target = list(kind);
-    target.insertAdjacentHTML('beforeend', `<fieldset class="profile-row" data-profile-row="${id}"${ability ? ` data-ability-name="${escape(data?.name)}"` : ''}><legend>${title}</legend><div class="profile-fields">${markup}</div>
+    const name = (ability ? data?.name : data?.[0]) || '';
+    target.insertAdjacentHTML('beforeend', `<div class="profile-row" data-profile-row="${id}" data-profile-row-type="${title}" data-profile-row-name="${escape(name)}">
+      <button type="button" class="button secondary profile-drag-handle" data-profile-drag aria-label="Reorder ${escape(name || title)}" title="Drag or use the arrow keys">⠿</button>
+      <details class="profile-row-details"${open ? ' open' : ''}><summary>${escape(name || title)}</summary><div class="profile-fields">${markup}</div>
       <div class="actions"><button type="button" class="button link" data-profile-action="up">Move up</button><button type="button" class="button link" data-profile-action="down">Move down</button>
-      <button type="button" class="button link" data-profile-action="remove">Remove ${title.toLowerCase()}</button></div></fieldset>`);
+      <button type="button" class="button link" data-profile-action="remove">Remove ${title.toLowerCase()}</button></div></details></div>`);
     return target.lastElementChild;
   }
+
+  function moveRow(row, before, focus) {
+    const after = row.nextElementSibling;
+    if (before === row || before === after) return;
+    const parent = row.parentNode;
+    rememberUndo(() => { parent.insertBefore(row, after); focus.focus(); });
+    parent.insertBefore(row, before);
+    focus.focus({ preventScroll: true });
+  }
+
+  function updateDropTarget(y) {
+    const rows = [...drag.row.parentNode.children].filter(row => row !== drag.row);
+    const target = rows.find(row => {
+      const bounds = row.getBoundingClientRect();
+      return y < bounds.top + bounds.height / 2;
+    });
+    drag.marker?.removeAttribute('data-profile-drop');
+    drag.marker = target || rows.at(-1);
+    drag.marker?.setAttribute('data-profile-drop', target ? 'before' : 'after');
+    drag.before = target ?? null;
+  }
+
+  root.addEventListener('pointerdown', event => {
+    const handle = event.target.closest('[data-profile-drag]');
+    if (!handle || !event.isPrimary || event.button !== 0) return;
+    const row = handle.closest('.profile-row');
+    drag = { row, handle, pointer: event.pointerId, startY: event.clientY };
+    handle.setPointerCapture(event.pointerId);
+  });
+  root.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.pointer || (!drag.marker && Math.abs(event.clientY - drag.startY) < 5)) return;
+    const scroller = root.closest('dialog');
+    const bounds = scroller?.getBoundingClientRect();
+    if (bounds && event.clientY < bounds.top + 55) scroller.scrollBy(0, -16);
+    if (bounds && event.clientY > bounds.bottom - 55) scroller.scrollBy(0, 16);
+    updateDropTarget(event.clientY);
+  });
+  function finishDrag(event) {
+    if (event.pointerId !== drag?.pointer) return;
+    const { row, handle, marker, before } = drag;
+    drag = null;
+    marker?.removeAttribute('data-profile-drop');
+    if (marker && event.type === 'pointerup') moveRow(row, before, handle);
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) root.addEventListener(type, finishDrag);
+  root.addEventListener('keydown', event => {
+    const handle = event.target.closest('[data-profile-drag]');
+    if (!handle || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const row = handle.closest('.profile-row');
+    const sibling = event.key === 'ArrowUp' ? row.previousElementSibling : row.nextElementSibling;
+    if (sibling) moveRow(row, event.key === 'ArrowUp' ? sibling : sibling.nextElementSibling, handle);
+  });
 
   function render(edits) {
     const stats = { ...defaults.stats, ...edits?.stats };
@@ -111,40 +168,42 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
       const next = row.nextElementSibling || row.previousElementSibling;
       const sibling = action === 'up' ? row.previousElementSibling : after;
       if (action !== 'remove' && !sibling) return;
-      rememberUndo(() => {
-        parent.insertBefore(row, after);
-        refreshAbilityNames();
-        trigger.focus();
-      });
       if (action === 'remove') {
-        const fallback = row.closest('details').querySelector('summary');
+        rememberUndo(() => {
+          parent.insertBefore(row, after);
+          refreshAbilityNames();
+          trigger.focus();
+        });
+        const fallback = parent.closest('details').querySelector('summary');
         row.remove();
-        (next?.querySelector('input') || fallback).focus();
+        (next?.querySelector('summary') || fallback).focus();
         refreshAbilityNames();
       } else {
-        if (action === 'up') sibling.before(row);
-        else sibling.after(row);
-        trigger.focus();
+        moveRow(row, action === 'up' ? sibling : sibling.nextElementSibling, trigger);
       }
     } else {
-      const row = action === 'path' ? addRow('abilities', { kind: 'Path upgrade' }) : addRow(action);
+      const row = action === 'path' ? addRow('abilities', { kind: 'Path upgrade' }, true) : addRow(action, undefined, true);
       row.querySelector('input').focus();
     }
   });
   root.addEventListener('change', event => {
-    const row = event.target.closest('[data-ability-name]');
-    if (!row || event.target.name !== `${row.dataset.profileRow}-name`) return;
-    const previous = row.dataset.abilityName;
+    const row = event.target.closest('[data-profile-row]');
+    if (!row || !['name', '0'].some(key => event.target.name === `${row.dataset.profileRow}-${key}`)) return;
+    const previous = row.dataset.profileRowName;
     const name = event.target.value.trim();
-    if (previous && name) {
+    if (row.dataset.profileRowType === 'Ability' && previous && name) {
       for (const field of root.querySelectorAll('[data-weapon-ability]')) {
         if (field.value.trim() === previous) field.value = name;
       }
     }
-    row.dataset.abilityName = name;
+    row.dataset.profileRowName = name;
+    row.querySelector('summary').textContent = name || row.dataset.profileRowType;
+    row.querySelector('[data-profile-drag]').setAttribute('aria-label', `Reorder ${name || row.dataset.profileRowType}`);
     refreshAbilityNames();
   });
-  root.addEventListener('invalid', event => { event.target.closest('details').open = true; }, true);
+  root.addEventListener('invalid', event => {
+    for (let section = event.target.closest('details'); section && root.contains(section); section = section.parentElement.closest('details')) section.open = true;
+  }, true);
   render({ ...savedEdits, abilities: Ledger.profileAbilityEdits(initialProfile, savedEdits) });
   return {
     changes: () => Ledger.normalizeProfileEdits(changes()),
