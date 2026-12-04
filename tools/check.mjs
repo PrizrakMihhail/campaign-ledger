@@ -955,7 +955,7 @@ assert.equal(app.run(`textPickerChoices([{name:'Khazalite Holds'}], ' My custom 
 app.run('viewWarbandDatacards(activeArmy(), checkedUnit)');
 assert.match(app.elements.get('#dialog').innerHTML, /Test Path upgrade/);
 app.run(`checkedUnit.type = 'Terrain'; viewWarbandDatacards(activeArmy(), checkedUnit);`);
-assert.match(app.elements.get('#dialog').innerHTML, /class="dc-label">Terrain<\/p>/);
+assert.match(app.elements.get('#dialog').innerHTML, /class="dc-unit-type">Terrain<\/span>/);
 
 app.run(`
   checkedUnit.points = 120;

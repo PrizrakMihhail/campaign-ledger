@@ -77,7 +77,7 @@ function profileContent(profile, printControls, cardId = '') {
     ${profile.customized || reference ? `<p class="dc-source">${profile.customized ? 'Customized profile' : ''}${profile.customized && reference ? ' · Base profile from ' : ''}${reference}</p>` : ''}`;
 }
 
-function datacard(profile, unit, renown, entry, { printControls = false, warlord = false, faction = entry?.faction } = {}) {
+function datacard(profile, unit, renown, entry, { printControls = false, warlord = false, faction = entry?.faction, warbandColor } = {}) {
   const name = unit?.name || entry?.name || profile.name;
   const category = unit ? Ledger.unitType(unit.type) : profile?.category || entry?.category;
   const points = unit ? Ledger.unitPoints(unit) : entry?.points;
@@ -90,7 +90,7 @@ function datacard(profile, unit, renown, entry, { printControls = false, warlord
   const scrollName = unit?.warscroll || entry?.name;
   const cardId = unit?.id ? `weapon-rule-${String(unit.id).replace(/[^\w-]/g, '-')}` : '';
   return `<article class="datacard">
-    <header class="dc-title dc-unit-title"><div class="dc-identity">${unitIcon(category)}<div><p class="dc-label">${[category, entry?.kind, unit?.reinforced ? 'Reinforced' : ''].filter(Boolean).map(escape).join(' · ')}</p>
+    <header class="dc-title dc-unit-title"${warbandColor ? ` style="--warscroll-warband-color:${Ledger.validColor(warbandColor)}"` : ''}><div class="dc-identity">${unitIcon(category)}<div><p class="dc-label">${warlord ? '<span class="dc-status dc-warlord dc-warscroll-warlord">Warlord</span>' : ''}<span class="dc-unit-type">${[category, entry?.kind, unit?.reinforced ? 'Reinforced' : ''].filter(Boolean).map(escape).join(' · ')}</span></p>
     ${faction ? `<p class="dc-warscroll-faction">${escape(faction)}</p>` : ''}<h2 title="${escape(name)}">${escape(name)}</h2>${scrollName && scrollName !== name ? `<p class="dc-warscroll-subtitle" title="${escape(scrollName)}">${escape(scrollName)}</p>` : ''}</div></div>
     ${warlord || scarred ? `<div class="dc-badges">${warlord ? '<span class="dc-status dc-warlord">Warlord</span>' : ''}${scarred ? '<span class="dc-status">Scarred</span>' : ''}</div>` : ''}</header>
     ${printControls ? printChoice('Print card', name) : ''}
@@ -147,7 +147,7 @@ function warbandCardList(warband, battles, { unit, printControls = false, theme 
 function unitDatacard(warband, unit, battles, options) {
   const entry = unitCatalogueEntry(warband, unit);
   const battleScars = Ledger.unitBattleScars(unit, warband.id, battles);
-  return datacard(unitProfile(warband, unit, entry), { ...unit, battleScars, type: unitRosterType(warband, unit, entry) }, unitRenown(warband, unit, battles), entry, { ...options, faction: warband.faction, warlord: unit.id === Ledger.warlord(warband)?.id });
+  return datacard(unitProfile(warband, unit, entry), { ...unit, battleScars, type: unitRosterType(warband, unit, entry) }, unitRenown(warband, unit, battles), entry, { ...options, faction: warband.faction, warbandColor: warband.color, warlord: unit.id === Ledger.warlord(warband)?.id });
 }
 
 function viewWarbandDatacards(warband, unit) {

@@ -40,7 +40,7 @@ const datacardStyles = `
   .dc-identity .icon { width: 1.8rem; height: 1.8rem; flex: none; color: #f0ce90; }
   .masthead button .icon { width: 1rem; height: 1rem; vertical-align: -.15em; margin-inline-end: .45rem; }
   .dc-title h2 { margin-top: 4px; font: 700 clamp(1.45rem, 2.9cqi, 1.9rem)/1.16 Georgia, serif; }
-  .dc-warscroll-faction, .dc-warscroll-subtitle { display: none; }
+  .dc-warscroll-faction, .dc-warscroll-subtitle, .dc-warscroll-warlord { display: none; }
   .dc-status { border: 1px solid currentColor; border-radius: 4px; padding: 4px 8px; font-size: .78rem; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; }
   .dc-badges { display: flex; flex-wrap: wrap; gap: 5px; }
   .dc-warlord { background: #f0ce90; color: #322411; border-color: #f0ce90; }

@@ -70,6 +70,7 @@
   min-height: 0;
   overflow: hidden;
   padding: clamp(8px, 2.1cqi, 14px);
+  background: linear-gradient(105deg, var(--warscroll-ink) 8%, color-mix(in srgb, var(--warscroll-warband-color, var(--card-accent)) 45%, #17141b));
 }
 [data-card-theme="warscrolls"] .datacard:has(> .dc-stats) > .dc-unit-title { grid-column: 2; }
 [data-card-theme="warscrolls"] .dc-unit-title .dc-identity { width: 100%; }
@@ -78,7 +79,11 @@
 [data-card-theme="warscrolls"] .dc-unit-title :is(.dc-label, .dc-warscroll-faction) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-card-theme="warscrolls"] .dc-warscroll-faction { display: block; color: #fff3da; font-size: .68rem; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; }
 [data-card-theme="warscrolls"] .dc-warscroll-subtitle { display: block; margin-top: 4px; color: #f0dfc0; font-size: .83rem; }
-[data-card-theme="warscrolls"] .dc-unit-title .dc-label { font-size: .64rem; }
+[data-card-theme="warscrolls"] .dc-unit-title .dc-label { display: flex; align-items: center; gap: 5px; font-size: .64rem; }
+[data-card-theme="warscrolls"] .dc-unit-type { overflow: hidden; text-overflow: ellipsis; }
+[data-card-theme="warscrolls"] .dc-unit-title .dc-warscroll-warlord { display: inline-block; flex: none; text-transform: none; letter-spacing: normal; }
+[data-card-theme="warscrolls"] .dc-unit-title .dc-badges .dc-warlord,
+[data-card-theme="warscrolls"] .dc-unit-title .dc-badges:has(> .dc-warlord:only-child) { display: none; }
 [data-card-theme="warscrolls"] .dc-unit-title .dc-status { padding: 2px 6px; font-size: .68rem; }
 .dc-cards[data-card-theme="warscrolls"] .datacard > .dc-stats {
   grid-row: 1;
