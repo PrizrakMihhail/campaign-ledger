@@ -83,7 +83,7 @@ function warbands() {
   const unitCards = (units, emptyTitle) => units.length ? `<div class="cards">${units.map(unit => unitCard(a, unit)).join('')}</div>` : empty(emptyTitle, '');
   const resource = CampaignStore.data.campaign.resource;
   const datacardActions = hasWarbandDatacards(a) ? button('View battle cards', 'view-datacards') + button('Export datacards', 'export-datacards', { glyph: 'download' }) : '';
-  const rosterActions = `<div class="actions">${!a.archived ? battleViewLink() : ''}${datacardActions}${button('Add Anvil hero', 'new-anvil-hero', { glyph: 'plus' })}${add('Add unit', 'new-unit')}</div>`;
+  const rosterActions = `<div class="actions">${!a.archived ? battleViewLink() : ''}${datacardActions}${button('Import warscroll JSON', 'import-warscroll')}${button('Add Anvil hero', 'new-anvil-hero', { glyph: 'plus' })}${add('Add unit', 'new-unit')}</div>`;
   return title + `<div class="stack">${summary}
     ${section('Order of battle', unitCards(sorted.filter(unit => Ledger.battleReady(unit, a.id, battles)), 'No units ready for battle'), rosterActions, 'battle')}
     ${section('Reserved', unitCards(sorted.filter(unit => Ledger.rosterStatus(unit, a.id, battles) === 'In Reserves'), 'No units in reserves'))}
@@ -286,20 +286,21 @@ function importedWarbandRules(faction, formation) {
   return { battleTraits, lores };
 }
 
-function unitForm(a, existing, { anvilHero = false } = {}) {
-  const u = existing || {};
+function unitForm(a, existing, { anvilHero = false, imported } = {}) {
+  const u = existing || imported || {};
   const usesAnvil = anvilHero || Boolean(u.anvil);
   const history = existing ? Ledger.battleRenown(CampaignStore.data, a.id, u.id) : 0;
   const awardedScars = existing ? Ledger.battleScarAwards(CampaignStore.data.battles, a.id, u.id) : 0;
   let statusBeforeRetirement;
-  const remove = existing ? button('Remove unit', 'remove-unit', { id: u.id, type: 'danger' }) : '';
-  const entry = existing && unitCatalogueEntry(a, existing);
-  const initialProfile = existing ? referenceUnitProfile(a, u, entry) : undefined;
+  const remove = existing ? button('Remove unit', 'remove-unit', { id: u.id, type: 'danger' }) +
+    button('Export saved warscroll JSON', 'export-warscroll', { id: u.id, glyph: 'download' }) : '';
+  const entry = (existing || imported) && unitCatalogueEntry(a, u);
+  const initialProfile = existing || imported ? referenceUnitProfile(a, u, entry) : undefined;
   let profileEditor;
   let anvilEditor;
   let upgradeEditor;
-  const title = existing ? `Edit ${u.name}` : usesAnvil ? 'Add Anvil of Apotheosis hero' : `Add unit to ${a.name}`;
-  const typeField = usesAnvil ? '<input type="hidden" name="type" value="Hero">' : select('Unit type', 'type', Ledger.unitTypes, existing ? unitRosterType(a, u, entry) : 'Infantry');
+  const title = imported ? 'Import warscroll' : existing ? `Edit ${u.name}` : usesAnvil ? 'Add Anvil of Apotheosis hero' : `Add unit to ${a.name}`;
+  const typeField = usesAnvil ? '<input type="hidden" name="type" value="Hero">' : select('Unit type', 'type', Ledger.unitTypes, existing || imported ? unitRosterType(a, u, entry) : 'Infantry');
   const warscrollField = usesAnvil ? anvilWarscrollField(u.warscroll) : textPicker('Warscroll', 'warscroll', u.warscroll, { full: true });
   const pointsLabel = usesAnvil ? 'Battle point cost' : 'Base points';
   formDialog(title,
@@ -328,7 +329,7 @@ function unitForm(a, existing, { anvilHero = false } = {}) {
     else a.units.push({ id: Ledger.id(), ...values });
     if (!Ledger.warlord(a)) a.warlordId = '';
     return ['Unit saved.', 'warbands'];
-  }, { label: usesAnvil ? 'Save hero' : 'Save unit', remove, description: usesAnvil ? 'Choose a warscroll to fill in the starting battle point cost and Destiny Point limit.' : history ? `Battle history contributes ${Ledger.signed(history)} Renown to this unit’s total.` : 'Use base Renown for progress earned before you began logging battles here.' });
+  }, { label: imported ? 'Add to warband' : usesAnvil ? 'Save hero' : 'Save unit', remove, description: imported ? `Review the profile, base points and model count before adding it to ${a.name}.` : usesAnvil ? 'Choose a warscroll to fill in the starting battle point cost and Destiny Point limit.' : history ? `Battle history contributes ${Ledger.signed(history)} Renown to this unit’s total.` : 'Use base Renown for progress earned before you began logging battles here.' });
   const form = dialog.querySelector('#editor-form');
   const fields = form.elements;
   const severity = form.querySelector('#battle-scar-severity');

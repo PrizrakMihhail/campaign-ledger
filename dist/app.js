@@ -2,6 +2,7 @@
 
 const main = document.querySelector('#main');
 const importFile = document.querySelector('#import-file');
+const warscrollImportFile = document.querySelector('#import-warscroll-file');
 const menuToggle = document.querySelector('#menu-toggle');
 const signInReturnKey = 'ptg_sign_in_return';
 const pages = {
@@ -240,6 +241,8 @@ const actions = {
   },
   export: exportBackup,
   'export-datacards': exportDatacards,
+  'import-warscroll': () => warscrollImportFile.click(),
+  'export-warscroll': exportWarscroll,
   'view-datacards': () => viewWarbandDatacards(viewedArmy()),
   'view-unit-datacard': id => {
     const warband = viewedArmy();
@@ -388,6 +391,14 @@ async function resolveManagedLedger(useLocal) {
 }
 
 document.addEventListener('click', event => {
+  const ruleLink = event.target.closest('[data-weapon-rule]');
+  if (ruleLink) {
+    event.preventDefault();
+    const ability = ruleLink.closest('.datacard')?.querySelector(`[data-card-ability="${ruleLink.dataset.weaponRule}"]`);
+    ability?.scrollIntoView({ block: 'center' });
+    ability?.focus({ preventScroll: true });
+    return;
+  }
   const pageLink = event.target.closest('a[href^="#"]');
   if (pageLink && pageLink.target !== '_blank' && !event.ctrlKey && !event.metaKey && !event.shiftKey && requestBattleViewExit(pageLink.getAttribute('href'))) {
     event.preventDefault();
@@ -487,6 +498,20 @@ document.addEventListener('change', event => {
   if (input.name === 'pack' && input.form?.elements.resource) {
     const resource = input.form.elements.resource;
     if (!resource.value.trim() || [...Ledger.packs.values()].includes(resource.value)) resource.value = Ledger.packs.get(input.value) ?? '';
+  }
+});
+
+warscrollImportFile.addEventListener('change', async () => {
+  const file = warscrollImportFile.files[0];
+  const warband = viewedArmy();
+  warscrollImportFile.value = '';
+  if (!file || !warband) return;
+  try {
+    const imported = readWarscrollFile(JSON.parse(await file.text()));
+    if (viewedArmy() !== warband || currentPage() !== 'warbands') throw new Error('Return to the destination warband and try again.');
+    unitForm(warband, undefined, { imported });
+  } catch (error) {
+    tell(`Warscroll could not be imported. ${error.message}`, true);
   }
 });
 

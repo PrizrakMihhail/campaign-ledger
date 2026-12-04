@@ -233,6 +233,7 @@ dialog.wide { width: min(1060px, calc(100% - 24px)); }
 .profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .profile-row { padding: 10px; margin: 0 0 10px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; }
 .profile-row legend { padding-inline: 5px; color: var(--gold); font-size: .875rem; }
+.profile-conditional { display: flex; flex-wrap: wrap; gap: 7px 12px; min-width: 0; margin-top: 8px; }
 body:has(dialog[open]) { overflow: hidden; }
 .dialog-head, .dialog-foot { position: sticky; background: var(--panel); z-index: 1; padding: 12px 19px; }
 .dialog-head { top: 0; border-bottom: 1px solid var(--line); }

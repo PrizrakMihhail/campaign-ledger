@@ -26,7 +26,8 @@ const Ledger = (() => {
   const activeQuest = warband => warband?.quests.find(quest => quest.status === 'Active');
   const unitTypes = Object.freeze(['Hero', 'Infantry', 'Cavalry', 'War Machine', 'Monster', 'Terrain', 'Other', 'Manifestation']);
   const unitTypeNames = new Map([...unitTypes.map(type => [type.toLowerCase(), type]), ['artillery', 'War Machine'], ['faction terrain', 'Terrain']]);
-  const profileStats = Object.freeze({ move: 'Move', health: 'Health', save: 'Save', control: 'Control', ward: 'Ward', banishment: 'Banishment' });
+  const profileStats = Object.freeze({ move: 'Move', health: 'Health', save: 'Save', control: 'Control', ward: 'Ward', banishment: 'Banishment', summon: 'Summon' });
+  const abilityCategories = Object.freeze(['Spell', 'Prayer', 'Command', 'Fate', 'Battle Damaged']);
   const weaponFields = ranged => [...(ranged ? ['Range'] : []), 'Attacks', 'Hit', 'Wound', 'Rend', 'Damage', 'Weapon traits'];
   const validColor = value => /^#[a-f\d]{6}$/i.test(value) ? value : '#bd8e58';
   const str = value => typeof value === 'string' ? value : '';
@@ -233,16 +234,46 @@ const Ledger = (() => {
     for (const kind of ['melee', 'ranged']) {
       if (Array.isArray(value?.[kind])) {
         edits[kind] = value[kind].filter(row => Array.isArray(row) && str(row[0]).trim())
-          .map(row => Array.from({ length: weaponFields(kind === 'ranged').length + 1 }, (_, index) => str(row[index]).trim()));
+          .map(row => profileWeapon(row, kind === 'ranged'));
       }
     }
     if (Array.isArray(value?.abilities)) {
-      edits.abilities = value.abilities.filter(row => str(row?.name).trim()).map(row => ({
-        name: row.name.trim(), timing: str(row.timing).trim(), effect: str(row.effect).trim(), kind: row.kind === 'Path upgrade' ? 'Path upgrade' : 'Ability',
-      }));
-      if (value.abilityDetailsVersion === 1) edits.abilityDetailsVersion = 1;
+      edits.abilities = value.abilities.filter(row => str(row?.name).trim()).map(profileAbility);
+      if ([1, 2].includes(value.abilityDetailsVersion)) edits.abilityDetailsVersion = value.abilityDetailsVersion;
     }
     return Object.keys(edits).length ? edits : null;
+  }
+
+  function profileWeapon(row, ranged) {
+    const length = weaponFields(ranged).length + 1;
+    const values = Array.from({ length }, (_, index) => str(row[index]).trim());
+    const metadata = row[length];
+    const stats = [...new Set(Array.isArray(metadata?.conditional) ? metadata.conditional.filter(index => Number.isInteger(index) && index >= 0 && index < length - 2) : [])].sort((a, b) => a - b);
+    const ability = str(metadata?.ability).trim();
+    if (stats.length || ability) values.push({ conditional: stats, ability });
+    return values;
+  }
+
+  function profileAbility(row) {
+    const ability = { name: str(row.name).trim(), timing: str(row.timing).trim(), effect: str(row.effect).trim(), kind: row.kind === 'Path upgrade' ? 'Path upgrade' : 'Ability' };
+    const split = !row.declare && /^Declare:\s*([\s\S]+?)\r?\n\s*Effect:\s*([\s\S]*)$/i.exec(ability.effect);
+    const declare = str(row.declare).trim() || (split ? split[1].trim() : '');
+    if (split) ability.effect = split[2].trim();
+    if (declare) ability.declare = declare;
+    for (const key of ['restriction', 'phase']) {
+      if (str(row[key]).trim()) ability[key] = row[key].trim();
+    }
+    const category = str(row.category ?? row.pointsType ?? row.type).trim().toLowerCase();
+    const badge = abilityCategories.find(type => type.toLowerCase() === category);
+    if (badge) {
+      ability.category = badge;
+      const value = row.value ?? row.points;
+      if (badge !== 'Battle Damaged' && (typeof value === 'string' || Number.isFinite(value)) && String(value).trim()) ability.value = String(value).trim();
+    }
+    const keywords = Array.isArray(row.keywords) ? row.keywords : str(row.keywords).split(/[,\n]/);
+    const clean = [...new Set(keywords.map(keyword => str(keyword).trim()).filter(Boolean))];
+    if (clean.length) ability.keywords = clean;
+    return ability;
   }
 
   function profileDefaults(profile) {
@@ -253,12 +284,15 @@ const Ledger = (() => {
   }
 
   function profileAbilityEdits(profile, edits) {
-    if (!edits?.abilities || edits.abilityDetailsVersion === 1 || !profile?.abilityDetails) return edits?.abilities;
+    if (!edits?.abilities || edits.abilityDetailsVersion === 2 || !profile?.abilityDetails) return edits?.abilities;
     const key = name => name.toLowerCase().trim();
     const reference = new Map(profile.abilityDetails.map(ability => [key(ability.name), ability]));
     return edits.abilities.map(ability => {
       const original = ability.kind === 'Path upgrade' ? undefined : reference.get(key(ability.name));
-      return original ? { ...ability, timing: ability.timing || original.timing, effect: ability.effect || original.effect } : ability;
+      if (!original) return ability;
+      const { name, kind, timing, effect, declare, ...metadata } = profileAbility(original);
+      return edits.abilityDetailsVersion === 1 ? { ...metadata, ...ability } :
+        { ...metadata, ...ability, timing: ability.timing || timing, effect: ability.effect || effect, declare: ability.declare || (!ability.effect ? declare : undefined) };
     });
   }
 
@@ -267,7 +301,7 @@ const Ledger = (() => {
     for (const kind of ['melee', 'ranged', 'abilities', 'keywords']) {
       if (JSON.stringify(draft[kind]) !== JSON.stringify(base[kind])) edits[kind] = draft[kind];
     }
-    if (edits.abilities) edits.abilityDetailsVersion = 1;
+    if (edits.abilities) edits.abilityDetailsVersion = 2;
     return edits;
   }
 
@@ -335,6 +369,6 @@ const Ledger = (() => {
     return battle.result;
   }
 
-  return { packs, gloryPoints, resourceName, latestWarband, resultOptions, unitStatuses, unitStatus, battleReady, battleScarSeverity, isScarred, questStatuses, activeQuest, questBattlePoints, unitBattleStats, normalizeBattleRounds, canExtendBattle, roundSides, roundExtensions, unitTypes, unitType, unitName, warlord, sortedUnits, profileStats, weaponFields, normalizeProfileEdits, profileDefaults, profileAbilityEdits, profileChanges, validColor, integer, id, date, dateOrder,
+  return { packs, gloryPoints, resourceName, latestWarband, resultOptions, unitStatuses, unitStatus, battleReady, battleScarSeverity, isScarred, questStatuses, activeQuest, questBattlePoints, unitBattleStats, normalizeBattleRounds, canExtendBattle, roundSides, roundExtensions, unitTypes, unitType, unitName, warlord, sortedUnits, profileStats, weaponFields, abilityCategories, normalizeProfileEdits, profileDefaults, profileWeapon, profileAbility, profileAbilityEdits, profileChanges, validColor, integer, id, date, dateOrder,
     blank, normalize, normalizeAnvil, destinySpent, unitPoints, unitUpgradePoints, unitSize, loreKinds, lorePoints, points, participants, signed, balance, transactions, unitHistory, battleRenown, battleScarAwards, unitBattleScars, rosterStatus, record, resultFor };
 })();

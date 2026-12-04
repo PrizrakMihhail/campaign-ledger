@@ -40,6 +40,7 @@ const datacardStyles = `
   .dc-identity .icon { width: 1.8rem; height: 1.8rem; flex: none; color: #f0ce90; }
   .masthead button .icon { width: 1rem; height: 1rem; vertical-align: -.15em; margin-inline-end: .45rem; }
   .dc-title h2 { margin-top: 4px; font: 700 clamp(1.45rem, 2.9cqi, 1.9rem)/1.16 Georgia, serif; }
+  .dc-warscroll-faction, .dc-warscroll-subtitle { display: none; }
   .dc-status { border: 1px solid currentColor; border-radius: 4px; padding: 4px 8px; font-size: .78rem; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; }
   .dc-badges { display: flex; flex-wrap: wrap; gap: 5px; }
   .dc-warlord { background: #f0ce90; color: #322411; border-color: #f0ce90; }
@@ -56,6 +57,9 @@ const datacardStyles = `
   .dc-weapons th:not(:first-child) { text-align: center; }
   .dc-weapons td { text-align: center; }
   .dc-weapons small { font-size: .72rem; font-weight: 500; }
+  .dc-weapons .dc-weapon-rule { display: block; margin-top: 3px; white-space: normal; }
+  .dc-weapon-rule a { color: #244e40; text-decoration: underline; }
+  .dc-weapons abbr { text-decoration: none; font-weight: 750; }
   @media screen {
     @container (max-width: 500px) {
       .dc-title { gap: 8px; }
@@ -79,6 +83,8 @@ const datacardStyles = `
   .dc-ability h3 { font: 700 1rem/1.2 Georgia, serif; }
   .dc-ability .dc-upgrade { display: inline-block; border: 1px solid #a39777; color: #574824; border-radius: 3px; padding: 1px 4px; font-size: .74rem; margin-top: 5px; }
   .dc-ability .dc-effect { white-space: pre-wrap; margin-top: 5px; line-height: 1.46; font-size: .92rem; }
+  .dc-ability .dc-ability-keywords { margin-top: 6px; font-size: .76rem; }
+  .dc-ability:target, .dc-ability:focus { outline: 2px solid #875e25; outline-offset: -2px; }
   .dc-cards .dc-source { font-size: .75rem; color: #3d5a50; margin-top: 8px; }
   .dc-source a { color: #244e40; text-decoration: underline; }
 `;

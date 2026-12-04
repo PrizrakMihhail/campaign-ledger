@@ -882,6 +882,34 @@ const reloadedTheme = boot({ saved: themeStorage });
 reloadedTheme.run('viewWarbandDatacards(activeArmy())');
 assert.match(reloadedTheme.elements.get('#dialog').innerHTML, /value="warscrolls"[^>]* checked[\s\S]*data-card-theme="warscrolls"/);
 assert.doesNotMatch(reloadedTheme.run('warbandDatacards(CampaignStore.data.campaign, activeArmy(), CampaignStore.data.battles)'), /data-card-theme|data-card-theme-choice/);
+const ruleApp = boot();
+ruleApp.run(`
+  const armyForFile = activeArmy();
+  const unitForFile = armyForFile.units[0];
+  unitForFile.renown = 3;
+  unitForFile.battleScars = 8;
+  unitForFile.profileEdits = Ledger.normalizeProfileEdits({ abilityDetailsVersion: 2,
+    melee: [['Custom sword', '4', '3+', '4+', '1', '2', '', { conditional: [0, 0, 7], ability: 'Cracked blade' }]],
+    abilities: [{ name: 'Cracked blade', timing: 'Passive', category: 'Battle Damaged', effect: 'The sword has D3 attacks.' },
+      { name: 'Ward spell', timing: 'Your Hero Phase', restriction: 'Once Per Battle', category: 'Spell', value: '7', declare: 'Pick this unit.', effect: 'Add a ward.', keywords: ['SPELL'] }],
+  });
+  const exchangeFile = JSON.parse(JSON.stringify(warscrollFile(armyForFile, unitForFile)));
+  const importedUnit = readWarscrollFile(exchangeFile);
+`);
+assert.equal(ruleApp.run('importedUnit.profileEdits.melee[0].at(-1).conditional.join()'), '0');
+assert.equal(ruleApp.run('importedUnit.profileEdits.abilities[1].declare'), 'Pick this unit.');
+assert.equal(ruleApp.run("['id', 'renown', 'battleScars'].some(key => key in importedUnit)"), false);
+const linkedCard = ruleApp.run('unitDatacard(armyForFile, unitForFile, CampaignStore.data.battles)');
+assert.match(linkedCard, /\* See below[\s\S]*data-weapon-rule="0">Cracked blade/);
+assert.match(linkedCard, /Once Per Battle · Your Hero Phase[\s\S]*Spell 7[\s\S]*<strong>Declare<\/strong> Pick this unit\./);
+assert.throws(() => ruleApp.run('readWarscrollFile({ ...exchangeFile, version: 7 })'), /unsupported version/);
+ruleApp.run(`const creatorImport = readWarscrollFile({ characteristics: { warscrollName: 'Custom', warscrollSubtype: 'on mount' },
+  weapons: { meleeWeaponStats: [{ name: 'Blade', atk: 'D3', isBattleDamaged: true, isOverride: true, override: [{ toHit: true }] }], rangedWeaponStats: [] },
+  abilities: { abilities: [{ name: 'Broken blade', isBattleDamaged: true, effect_desc: 'Use the second profile.' }] }, keywords: { keywordAbilities: ['Hero'] } });`);
+assert.equal(ruleApp.run('creatorImport.name'), 'Custom on mount');
+assert.equal(ruleApp.run('creatorImport.type'), 'Hero');
+assert.equal(ruleApp.run('creatorImport.profileEdits.melee[0].at(-1).ability'), 'Broken blade');
+assert.equal(ruleApp.run('creatorImport.profileEdits.melee[0].at(-1).conditional.join()'), '1');
 assert.match(app.run('warbands()'), /Dagna Emberhand[\s\S]*Flintguard[\s\S]*The Oathkeepers/);
 assert.match(normalCards, /Dagna Emberhand[\s\S]*Flintguard[\s\S]*The Oathkeepers/);
 assert.deepEqual(JSON.parse(app.run(`JSON.stringify(Ledger.sortedUnits([
