@@ -166,6 +166,7 @@ const actions = {
   'battle-view-fullscreen': toggleBattleViewFullscreen,
   'start-stage-battle': startStageBattle,
   'select-battle-round': selectBattleRound,
+  'review-battle-round': reviewBattleRound,
   'adjust-battle-unit': (_id, trigger) => adjustBattleCounter(trigger, updateBattleView),
   'adjust-battle-round': (_id, trigger) => adjustBattleCounter(trigger, updateBattleRound),
   'adjust-battle-quest': (_id, trigger) => adjustBattleCounter(trigger, updateBattleQuestPoints),

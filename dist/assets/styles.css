@@ -294,6 +294,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .battle-point-controls input { min-width: 0; width: 100%; padding-inline: 2px; text-align: center; font-size: clamp(1.05rem, 4vw, 1.6rem); font-weight: 700; font-variant-numeric: tabular-nums; appearance: textfield; }
 .battle-point-controls input::-webkit-inner-spin-button { appearance: none; }
 .battle-point-quick { display: flex; justify-content: center; }
+.battle-score-prompt { margin-bottom: 14px; padding: 12px 14px; border: 1px solid var(--red); border-radius: 9px; background: #39251f; }
+.battle-score-prompt p { color: var(--red); font-weight: 650; }
+.battle-score-prompt .actions { margin-top: 8px; }
+.battle-points:has(input[aria-invalid="true"]) { border-color: var(--red); background: #39251f; }
+.battle-point-controls input[aria-invalid="true"] { border-color: var(--red); }
+.battle-field-difference { color: var(--red); font-size: .85rem; text-align: center; overflow-wrap: anywhere; }
 .battle-round-comparison { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font-size: .875rem; }
 .battle-quest-counter { width: min(100%, 16rem); }
 .battle-quest-counter .battle-points { padding: 0; border: 0; background: transparent; }

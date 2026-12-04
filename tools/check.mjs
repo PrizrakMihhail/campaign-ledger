@@ -93,6 +93,8 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
     },
     setAttribute(name, value) { this.attributes.set(name, value); },
     getAttribute(name) { return this.attributes.get(name) ?? null; },
+    hasAttribute(name) { return this.attributes.has(name); },
+    removeAttribute(name) { this.attributes.delete(name); },
     addEventListener(name, callback) { this.eventHandlers.set(name, callback); },
     showModal() { this.open = true; }, close() { this.open = false; }, querySelector() { return { focus() {}, querySelector() { return null; } }; },
   });
@@ -126,6 +128,7 @@ for (const path of factionAssets) {
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `Logo must be a PNG: ${path}`);
 }
 assert.match(app.run('overview()'), /warband-banner[^>]*><img src="assets\/faction-logos\/khazalite-holds\.png"/);
+assert.match(app.run('overview()'), /Battle View<\/a>[\s\S]*data-action="new-battle"[^>]*>[\s\S]*?Record battle/);
 assert.match(app.run('warbands()'), /warband-banner[^>]*><img src="assets\/faction-logos\/khazalite-holds\.png"/);
 assert.match(app.run("warbandBanner({ faction: 'Custom faction' })"), /data-icon="shield"/);
 const atlas = app.run(`renderCampaignMap({
@@ -567,6 +570,7 @@ shared.run(`
     closest: () => ({ dataset: { battleRound: '0' } }) });
   updateBattleRound(scoreInput('warbandPoints-0', '8'));
   updateBattleRound(scoreInput('opponentPoints-0', '0'));
+  updateBattleQuestPoints(scoreInput('battleViewQuestPoints', '3'));
 `);
 scoreSyncFailure = true;
 await shared.run('syncBattleScores()');
@@ -579,9 +583,22 @@ assert.equal(scoreRequest.p_pairing, 'fixture');
 assert.equal(scoreRequest.p_opponent, 'player-two');
 assert.deepEqual(JSON.parse(JSON.stringify(scoreRequest.p_changes)), { 0: [8, 0] });
 assert.match(shared.run('battleView()'), /Scores differ[\s\S]*Opponent’s scorecard · 7 – 0/);
+assert.match(shared.run('battleView()'), /role="alert">Your scores differ in round 1[\s\S]*Review round 1/);
+assert.match(shared.run('battleView()'), /name="warbandPoints-0"[^>]+aria-invalid="true"[\s\S]*?Opponent entered 7/);
+assert.doesNotMatch(shared.run('battleView()'), /name="(?:opponentPoints-0|battleViewQuestPoints)"[^>]+aria-invalid/);
+assert.equal(shared.elements.get('#field-warbandPoints-0').getAttribute('aria-invalid'), 'true');
+assert.equal(shared.elements.get('#battle-difference-warbandPoints-0').textContent, 'Opponent entered 7');
+assert.equal(shared.elements.get('#battle-score-prompt').hidden, false);
+assert.match(shared.run("selectBattleViewTab('units'); battleView()"), /Review round 1/);
+shared.elements.get('#main').querySelectorAll = () => [];
+shared.run("actions['review-battle-round']('0')");
+assert.equal(shared.run('battleViewTab'), 'tracker');
 opponentScores = { 0: [0, 8] };
 await shared.run('syncBattleScores()');
 assert.match(shared.run('battleView()'), /Scores match/);
+assert.equal(shared.elements.get('#field-warbandPoints-0').hasAttribute('aria-invalid'), false);
+assert.equal(shared.elements.get('#battle-score-prompt').hidden, true);
+assert.equal(shared.run('stageSession.draft.battleViewQuestPoints'), 3);
 shared.run("location.hash = ledgerHash('battle-view'); startStageBattle('other'); render();");
 assert.equal(shared.run('getBattleSession().draft.battleRounds[0].warbandPoints'), null);
 shared.run("location.hash = battleSessionHash(viewedArmy(), 'fixture', 'player-two'); render();");

@@ -106,13 +106,20 @@ function battleRoundComparison(row, theirScore) {
   if (!theirScore || theirScore.every(score => score === null)) return { state: 'waiting', label: 'Waiting for opponent' };
   const [yourScore, opponentScore] = theirScore;
   const yours = [row.warbandPoints, row.opponentPoints];
-  const differs = yours.some((score, side) => score !== null && theirScore[side] !== null && score !== theirScore[side]);
+  const differs = battleScoreDifferences(row, theirScore).some(score => score !== undefined);
   const complete = [...yours, ...theirScore].every(score => score !== null);
   return {
     state: differs ? 'different' : complete ? 'matched' : 'waiting',
     label: differs ? 'Scores differ' : complete ? 'Scores match' : 'Scores entered so far',
     score: `${yourScore === null ? '—' : fmt(yourScore)} – ${opponentScore === null ? '—' : fmt(opponentScore)}`,
   };
+}
+
+function battleScoreDifferences(row, theirScore) {
+  return [row.warbandPoints, row.opponentPoints].map((score, side) => {
+    const other = theirScore?.[side];
+    return score != null && other != null && score !== other ? other : undefined;
+  });
 }
 
 function queueBattleScoreSync(session) {
