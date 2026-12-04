@@ -123,6 +123,9 @@ const CampaignManagement = (() => {
     if (!staff(campaign.role)) return '';
     const actions = [];
     if (member.id !== Account.user.id) {
+      if (campaign.role === 'master' && !member.isOwner) {
+        actions.push(manageButton('Remove player', 'remove-player', { id: member.id, type: 'danger' }));
+      }
       if (member.role !== 'master') actions.push(manageButton(member.role === 'moderator' ? 'Remove Moderator' : 'Make Moderator', 'moderator', { id: member.id }));
       if (campaign.isOwner && !member.isOwner) {
         const secondMaster = campaign.members.some(player => player.role === 'master' && !player.isOwner);
@@ -250,7 +253,8 @@ const CampaignManagement = (() => {
       <header class="cm-campaign-heading">
         <div><h1>${escape(settings.name)}</h1>
           <p class="meta">${escape([settings.pack, campaign.mapStyle?.worldName, settings.location, roleName(role)].filter(Boolean).join(' · '))}</p></div>
-        <div class="actions">${manageButton('Refresh', 'refresh')}${manageButton('Open my ledger', 'ledger', { type: 'primary', glyph: 'book' })}</div>
+        <div class="actions">${manageButton('Refresh', 'refresh')}${manageButton('Open my ledger', 'ledger', { type: 'primary', glyph: 'book' })}
+          ${campaign.isOwner === false ? manageButton('Leave campaign', 'leave-campaign', { type: 'danger' }) : ''}</div>
       </header>
       <nav class="cm-tabs" aria-label="Campaign sections">${tabMarkup}</nav>
       <div class="cm-tab-content">${content}</div>`;
@@ -349,6 +353,7 @@ const CampaignManagement = (() => {
     'Join campaign', async values => {
       const id = await ManagedCampaigns.join(required(values.code, 'Campaign code'));
       if (!isCurrent(state)) return;
+      ManagedLedger.retry(id);
       tell('Campaign joined.');
       state.options.onOpenCampaign(id);
     });
@@ -363,6 +368,28 @@ const CampaignManagement = (() => {
 
   function confirmChange(state, title, description, label, save, message) {
     openForm(state, title, `<p class="copy">${escape(description)}</p>`, label, () => change(state, save, message));
+  }
+
+  function departCampaign(state, memberId) {
+    const campaign = state.campaign;
+    const leaving = !memberId;
+    const member = leaving ? null : campaign?.members.find(player => player.id === memberId);
+    if (!campaign || (leaving ? campaign.isOwner : campaign.role !== 'master' || !member || member.isOwner || member.id === Account.user.id)) return;
+    const description = leaving
+      ? 'Your provinces will become neutral. If you rejoin with the campaign code, your ledger and scores will be restored and you will reclaim any former provinces that are still unoccupied.'
+      : `${member.name}’s provinces will become neutral. Their ledger and the campaign’s battle history will be kept so they can return with the campaign code.`;
+    openForm(state, leaving ? 'Leave this campaign?' : 'Remove this player?', `<p class="copy">${escape(description)}</p>`,
+      leaving ? 'Leave campaign' : 'Remove player', async () => {
+        if (!leaving) return change(state, () => ManagedCampaigns.depart(campaign.id, memberId), 'Player removed from campaign.');
+        await ManagedLedger.flush(campaign.id);
+        const entry = ManagedLedger.get(campaign.id);
+        if (entry?.dirty || entry?.conflict) throw new Error('Sync your ledger before leaving so your latest changes are preserved.');
+        await ManagedCampaigns.depart(campaign.id);
+        ManagedLedger.retry(campaign.id);
+        if (!isCurrent(state)) return;
+        state.options.onOpenCampaign('');
+        tell('You left the campaign.');
+      });
   }
 
   async function ownershipAction(state, id, trigger, showForm) {
@@ -538,6 +565,12 @@ const CampaignManagement = (() => {
         break;
       case 'cm-delete-campaign':
         await ownershipAction(state, id, trigger, deleteSharedCampaign);
+        break;
+      case 'cm-remove-player':
+        departCampaign(state, id);
+        break;
+      case 'cm-leave-campaign':
+        departCampaign(state);
         break;
       case 'cm-moderator':
       case 'cm-co-master':

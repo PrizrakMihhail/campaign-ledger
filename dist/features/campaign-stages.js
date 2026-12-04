@@ -95,7 +95,7 @@ const CampaignStages = (() => {
     }
     const active = Boolean(stage.startedAt) && !stage.endedAt;
     const editable = canEdit && !stage.endedAt;
-    const members = new Map(roster(campaign).map(member => [member.id, member.name]));
+    const members = new Map([...roster(campaign), ...(campaign.formerMembers || [])].map(member => [member.id, member.name]));
     const grouped = Map.groupBy(stage.pairings, pairing => pairing.round || 0);
     const scheduledPlayers = new Set(stage.pairings.filter(pairing => pairing.round).flatMap(pairing => [pairing.playerOne, pairing.playerTwo]));
     const rows = [...grouped].map(([round, pairings]) => {
@@ -123,9 +123,9 @@ const CampaignStages = (() => {
       <div class="split cm-stage-heading"><div>${timing}</div>${actions}</div>
       ${stage.scheduledStart && !stage.startedAt && campaign.stages.active ? '<p class="meta">The current stage must end before this stage can start.</p>' : ''}
       <div class="split cm-stage-heading"><h4>Battle pairings</h4>
-        ${editable && members.size >= 2 ? `<div class="actions">${stageButton('Add pairing', 'add-pairing', stage.id, { glyph: 'plus' })}
+      ${editable && roster(campaign).length >= 2 ? `<div class="actions">${stageButton('Add pairing', 'add-pairing', stage.id, { glyph: 'plus' })}
           ${stageButton('Randomize pairings', 'randomize', stage.id)}</div>` : ''}</div>
-      ${rows || empty('No pairings yet', editable && members.size < 2 ? 'Pairings need at least two players.' : '')}
+      ${rows || empty('No pairings yet', editable && roster(campaign).length < 2 ? 'Pairings need at least two players.' : '')}
     </div></details>`;
   }
 

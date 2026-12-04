@@ -20,8 +20,13 @@ async function loadConnectedCampaign(refresh = false) {
       render();
     }
     return campaign;
-  }).catch(() => {
+  }).catch(error => {
     entry.campaignError = true;
+    if (error.code === '42501' && ManagedLedger.current === entry && !dialog.open) {
+      ManagedLedger.retry(entry.id);
+      render();
+      return null;
+    }
     if (!entry.campaign && ManagedLedger.current === entry && currentPage() === 'battle-view' && !battleSessionRoute() && !dialog.open) render();
     return entry.campaign ?? null;
   }).finally(() => { entry.campaignRequest = null; });
