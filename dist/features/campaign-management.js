@@ -30,12 +30,14 @@ const CampaignManagement = (() => {
     return CampaignStore.campaigns.map(({ id, data }) => ({ id, settings: data.campaign }));
   }
 
-  function campaignOption({ id, settings, role }, legacy) {
+  function campaignOption({ id, settings, role, isOwner }, legacy) {
     const subtitle = [settings.pack, settings.location].filter(Boolean).join(' · ');
     return `<article class="card campaign-option">
       <div><h3>${escape(settings.name)}</h3><p class="meta">${escape(subtitle)}</p></div>
       <div class="actions">${manageButton('Open campaign', legacy ? 'open-legacy' : 'open', { id, glyph: 'overview' })}
-        ${legacy ? '' : badge(roleName(role), 'other')}</div>
+        ${legacy ? '' : badge(roleName(role), 'other')}
+        ${!legacy && isOwner ? manageButton('Transfer ownership', 'choose-owner', { id }) +
+          manageButton('Delete campaign', 'delete-campaign', { id, type: 'danger' }) : ''}</div>
     </article>`;
   }
 
@@ -363,11 +365,31 @@ const CampaignManagement = (() => {
     openForm(state, title, `<p class="copy">${escape(description)}</p>`, label, () => change(state, save, message));
   }
 
-  function chooseOwner(state) {
-    const campaign = state.campaign;
+  async function ownershipAction(state, id, trigger, showForm) {
+    if (!id) { showForm(state, state.campaign); return; }
+    if (state.ownershipPending || !state.campaigns?.some(campaign => campaign.id === id && campaign.isOwner)) return;
+    state.ownershipPending = true;
+    trigger.disabled = true;
+    try {
+      const campaign = await ManagedCampaigns.get(id);
+      if (!isCurrent(state)) return;
+      if (campaign.isOwner) showForm(state, campaign);
+      else {
+        tell('Only the current owner can manage campaign ownership.', true);
+        await load(state);
+      }
+    } catch (error) {
+      if (isCurrent(state)) tell(error.message, true);
+    } finally {
+      state.ownershipPending = false;
+      trigger.disabled = false;
+    }
+  }
+
+  function chooseOwner(state, campaign) {
     if (!campaign?.isOwner) return;
     const candidates = campaign.members.filter(member => member.id !== Account.user.id);
-    if (!candidates.length) return;
+    if (!candidates.length) { tell('Another player must join before you can transfer ownership.'); return; }
     openForm(state, 'Transfer campaign ownership', `<p class="copy">The new owner will control campaign settings and deletion. You will remain in the campaign as a Moderator.</p>
       ${select('New owner', 'memberId', [['', 'Choose a player'], ...candidates.map(member => [member.id, member.name])], '')}`,
     'Transfer ownership', values => {
@@ -376,8 +398,7 @@ const CampaignManagement = (() => {
     });
   }
 
-  function deleteSharedCampaign(state) {
-    const campaign = state.campaign;
+  function deleteSharedCampaign(state, campaign) {
     if (!campaign?.isOwner) return;
     openForm(state, 'Delete shared campaign', `<p class="copy">This permanently deletes the shared map, stage plans, battle reports, and member ledgers for everyone in the campaign.</p>
       <p class="copy">Type <strong>${escape(campaign.settings.name)}</strong> to confirm.</p>
@@ -387,7 +408,12 @@ const CampaignManagement = (() => {
       await ManagedCampaigns.deleteCampaign(campaign.id);
       ManagedLedger.retry(campaign.id);
       if (!isCurrent(state)) return;
-      state.options.onOpenCampaign('');
+      if (state.campaignId) state.options.onOpenCampaign('');
+      else {
+        state.campaigns = state.campaigns.filter(item => item.id !== campaign.id);
+        drawHome(state);
+        await load(state);
+      }
       tell('Campaign deleted.');
     });
   }
@@ -508,10 +534,10 @@ const CampaignManagement = (() => {
         conquerProvince(state, id);
         break;
       case 'cm-choose-owner':
-        chooseOwner(state);
+        await ownershipAction(state, id, trigger, chooseOwner);
         break;
       case 'cm-delete-campaign':
-        deleteSharedCampaign(state);
+        await ownershipAction(state, id, trigger, deleteSharedCampaign);
         break;
       case 'cm-moderator':
       case 'cm-co-master':

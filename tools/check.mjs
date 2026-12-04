@@ -396,7 +396,7 @@ shared.context.testClient = { async rpc(name, args) {
       createRequest = args;
       return { data: sharedId };
     case 'managed_campaign_list':
-      return { data: [{ id: sharedId, settings: sharedData.campaign }] };
+      return { data: [{ id: sharedId, settings: sharedData.campaign, role: 'master', isOwner: true }] };
     case 'managed_campaign_save_stage':
       stageRequest = args;
       return { data: null };
@@ -433,6 +433,13 @@ shared.run(`Object.defineProperties(Account, {
 await new Promise(setImmediate);
 assert.match(shared.elements.get('#main').innerHTML, /Shared Marches[\s\S]*Verification Campaign <span class="meta">\(Private\)<\/span>/);
 assert.ok(shared.elements.get('#main').innerHTML.includes(`href="#ledger/${sharedId}/overview"`));
+shared.run("location.hash = '#campaign-management'; render();");
+await new Promise(setImmediate);
+const campaignCards = shared.elements.get('#main').children[0].children[0].innerHTML;
+assert.ok(campaignCards.includes(`data-action="cm-choose-owner" data-id="${sharedId}"`));
+assert.ok(campaignCards.includes(`data-action="cm-delete-campaign" data-id="${sharedId}"`));
+assert.doesNotMatch(campaignCards.split('Existing ledgers')[1], /cm-choose-owner|cm-delete-campaign/);
+shared.run("location.hash = '#campaigns'; render();");
 shared.run('actions.start()');
 assert.match(shared.elements.get('#dialog').innerHTML, /name="startingPlayers"[^>]+max="32"/);
 assert.match(shared.elements.get('#dialog').innerHTML, /<select[^>]+name="location"[\s\S]*value="classic" selected[\s\S]*value="aqshy"/);
