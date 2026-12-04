@@ -11,8 +11,8 @@ const pages = {
   quests: ['Quests', 'flag', quests], chronicle: ['Chronicle', 'book', chronicle], settings: ['Settings', 'settings', settings],
 };
 
-function commit(message, page) {
-  const saved = CampaignStore.save();
+function commit(message, page, alreadySaved = false) {
+  const saved = alreadySaved ? CampaignStore.available : CampaignStore.save();
   if (page && currentPage() !== page) location.hash = managedLedgerRoute() ? ledgerHash(page) : page;
   else render();
   if (saved) tell(message);
@@ -24,6 +24,12 @@ function currentPage() {
   if (/^campaign-management(?:\/|$)/.test(hash)) return 'campaign-management';
   const managed = managedLedgerRoute();
   if (managed) return Object.hasOwn(pages, managed.page) ? managed.page : 'overview';
+  const battle = battleSessionRoute();
+  if (battle) {
+    const available = CampaignStore.campaigns.some(entry => entry.id === battle.campaignId);
+    if (available && CampaignStore.selectedId !== battle.campaignId) CampaignStore.select(battle.campaignId);
+    return available ? 'battle-view' : 'campaigns';
+  }
   if (!hash || hash === 'campaigns' || !CampaignStore.data) return 'campaigns';
   return Object.hasOwn(pages, hash) ? hash : 'overview';
 }
@@ -55,12 +61,14 @@ function managedLedgerChanged(id, loaded) {
 
 function render() {
   const page = currentPage();
+  if (page === 'battle-view') renderedBattleHash = location.hash;
   if ((battleViewExpanded || document.fullscreenElement) && (!CampaignStore.data || !canUseBattleViewFullscreen(page))) closeBattleViewFullscreen();
   const managed = managedLedgerRoute();
   const entry = managed && ManagedLedger.load(managed.id, managedLedgerChanged);
   const shell = document.querySelector('.shell');
   shell.classList.toggle('setup-shell', page === 'campaigns' || page === 'campaign-management' || Boolean(managed && !entry?.data));
   shell.classList.toggle('battle-view-shell', page === 'battle-view');
+  shell.classList.toggle('battle-standalone-shell', page === 'battle-view' && battleSessionRoute()?.matchId === 'standalone');
   if (page === 'campaign-management') {
     const campaignId = location.hash.split('/')[1] || '';
     CampaignManagement.render(main, {
@@ -99,7 +107,7 @@ function render() {
   const selected = viewedArmy();
   const options = armyOptions().map(([id, label]) => [id, id === CampaignStore.data.activeWarbandId ? `${label} (Active)` : label]);
   if (!activeArmy()) options.unshift(['', 'Choose a warband']);
-  const picker = CampaignStore.data.armies.length ? select('Warband', 'view-warband', options, selected?.id ?? '') : '';
+  const picker = CampaignStore.data.armies.length && !battleSessionRoute() ? select('Warband', 'view-warband', options, selected?.id ?? '') : '';
   document.querySelector('#topbar').innerHTML = `<div class="crumb"><span>Campaign</span><span aria-hidden="true">/</span><strong>${pages[page][0]}</strong></div>
     <div class="topbar-controls">${picker}${button('Export backup', 'export', { glyph: 'download' })}<div class="account-controls">${accountControls({ ledgerSync: !managed })}</div></div>
     ${managed ? '<div id="managed-ledger-status"></div>' : ''}`;
@@ -129,9 +137,10 @@ function selectWarband(id) {
 }
 
 function resetCampaignView() {
-  connectedOpponent = '';
+  openBattleSession = undefined;
   viewedArmyId = '';
-  battleViewTab = 'units';
+  battleViewTab = 'tracker';
+  clearBattleViewChanges();
   resetBattleFilters();
 }
 
@@ -155,6 +164,8 @@ const actions = {
   ...arcaneTomeActions,
   'leave-battle-view': leaveBattleView,
   'battle-view-fullscreen': toggleBattleViewFullscreen,
+  'start-stage-battle': startStageBattle,
+  'select-battle-round': selectBattleRound,
   'adjust-battle-unit': (_id, trigger) => adjustBattleCounter(trigger, updateBattleView),
   'adjust-battle-round': (_id, trigger) => adjustBattleCounter(trigger, updateBattleRound),
   'adjust-battle-quest': (_id, trigger) => adjustBattleCounter(trigger, updateBattleQuestPoints),
@@ -280,8 +291,11 @@ const actions = {
     removeRecord(traits, traits.find(trait => trait.id === id), 'Delete battle trait?', 'This removes the trait from the warband and its datacard export.');
   },
   'record-battle-view': (_id, trigger) => {
-    const a = viewedArmy();
-    if (a && !a.archived) return openBattleForm(undefined, battleViewSeed(a, CampaignStore.data.battles), trigger);
+    const a = battleViewArmy();
+    const session = getBattleSession();
+    if (a && !a.archived && session && !session.closed && !battleSessionReport(session)) {
+      return openBattleForm(undefined, battleViewSeed(a, CampaignStore.data.battles, session), trigger);
+    }
   },
   'battle-view-tab': selectBattleViewTab,
   'new-anvil-hero': () => unitForm(viewedArmy(), undefined, { anvilHero: true }),
@@ -337,6 +351,10 @@ const actions = {
 };
 
 async function openBattleForm(existing, seed, trigger) {
+  if (seed?.session) {
+    battleForm(existing, seed);
+    return;
+  }
   const managed = managedLedgerRoute();
   if (!managed || existing?.reviewKey) {
     battleForm(existing, seed);
@@ -367,7 +385,7 @@ async function resolveManagedLedger(useLocal) {
 
 document.addEventListener('click', event => {
   const pageLink = event.target.closest('a[href^="#"]');
-  if (pageLink && requestBattleViewExit(pageLink.getAttribute('href'))) {
+  if (pageLink && pageLink.target !== '_blank' && !event.ctrlKey && !event.metaKey && !event.shiftKey && requestBattleViewExit(pageLink.getAttribute('href'))) {
     event.preventDefault();
     return;
   }
@@ -391,6 +409,19 @@ document.addEventListener('click', event => {
 
 document.addEventListener('submit', async event => {
   const form = event.target;
+  if (form.id === 'standalone-battle-form') {
+    event.preventDefault();
+    const values = new FormData(form);
+    try {
+      const warband = battleViewArmy();
+      const previous = values.has('previous') ? warband : undefined;
+      createBattleSession(location.hash, { name: required(values.get('opponent'), 'Opponent name') },
+        { battleplan: values.get('battleplan').trim(), carriedDraft: Boolean(previous) }, previous);
+      render();
+      main.focus({ preventScroll: true });
+    } catch (error) { tell(error.message, true); }
+    return;
+  }
   if (!['editor-form', 'settings-form'].includes(form.id)) return;
   event.preventDefault();
   const values = Object.fromEntries(new FormData(form));
@@ -402,18 +433,19 @@ document.addEventListener('submit', async event => {
       const submit = dialogEditor();
       if (!submit) return;
       if (form.dataset?.saving) return;
-      const result = submit(values, form);
-      if (result?.then) {
+      let result = submit(values, form);
+      const asynchronous = Boolean(result?.then);
+      if (asynchronous) {
         form.dataset.saving = 'true';
         const submitButton = form.querySelector('button[type="submit"]');
         if (submitButton) submitButton.disabled = true;
-        try { await result; }
+        try { result = await result; }
         finally {
           delete form.dataset.saving;
           if (submitButton) submitButton.disabled = false;
         }
       }
-      if (form === dialog.querySelector('#editor-form') || !result?.then) dialog.close();
+      if (form === dialog.querySelector('#editor-form') || !asynchronous) dialog.close();
       if (Array.isArray(result)) commit(...result);
     }
   } catch (error) {
@@ -439,11 +471,6 @@ main.addEventListener('input', event => {
 
 document.addEventListener('change', event => {
   const input = event.target;
-  if (input.name === 'connected-opponent') {
-    connectedOpponent = input.value;
-    const preview = document.querySelector('[data-action="preview-connected-opponent"]');
-    if (preview) preview.disabled = !connectedOpponent;
-  }
   if (input.hasAttribute('data-battle-quest-points')) updateBattleQuestPoints(input);
   if (input.hasAttribute('data-battle-counter')) updateBattleView(input, true);
   if (input.closest('[data-battle-round]')) updateBattleRound(input);
@@ -488,6 +515,7 @@ importFile.addEventListener('change', async () => {
   }
 });
 
+let renderedBattleHash = '';
 let openLedgerId = managedLedgerRoute()?.id;
 window.setInterval?.(() => {
   if (!document.hidden && !dialog.open && managedLedgerRoute()) void loadConnectedCampaign(true);
@@ -495,10 +523,11 @@ window.setInterval?.(() => {
 window.addEventListener('hashchange', () => {
   if (battleViewShouldWarn(location.hash)) {
     const target = location.hash || '#campaigns';
-    history.replaceState(null, '', ledgerHash('battle-view', openLedgerId || ''));
+    history.replaceState(null, '', renderedBattleHash || ledgerHash('battle-view', openLedgerId || ''));
     requestBattleViewExit(target);
     return;
   }
+  if (location.hash !== renderedBattleHash) openBattleSession = undefined;
   const nextLedgerId = managedLedgerRoute()?.id;
   if (nextLedgerId !== openLedgerId) {
     if (openLedgerId) void ManagedLedger.flush(openLedgerId);
@@ -518,6 +547,16 @@ window.addEventListener('hashchange', () => {
 });
 
 window.addEventListener('storage', event => {
+  if (event.key && event.key === openBattleSession?.key) {
+    if (dialog.open) {
+      tell('This game changed in another tab. Reopen this dialog to see the latest score.', true);
+      return;
+    }
+    openBattleSession = undefined;
+    clearBattleViewChanges();
+    render();
+    return;
+  }
   if (!CampaignStore.matchesStorageKey(event.key)) return;
   if (!managedLedgerRoute() && (dialog.open || !CampaignStore.available || document.activeElement?.closest('#settings-form'))) {
     CampaignStore.flagConflict();
@@ -546,7 +585,13 @@ CampaignCloud.initialize(() => {
 let ledgerAccountId = '';
 Account.initialize(() => {
   const userId = Account.user?.id ?? '';
-  if (userId !== ledgerAccountId) ManagedLedger.clear();
+  if (userId !== ledgerAccountId) {
+    ManagedLedger.clear();
+    if (openBattleSession?.route.managed) {
+      openBattleSession = undefined;
+      clearBattleViewChanges();
+    }
+  }
   ledgerAccountId = userId;
   if (userId) {
     try {

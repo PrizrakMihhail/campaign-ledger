@@ -30,7 +30,8 @@ Personal ledgers work in your browser without an account or installation. Sign i
 - Empty player slots can be included in pairings. Each new player takes the lowest numbered open slot and inherits its pairings.
 - **Campaign Settings** can change the atlas’s world style and add a name to its header while preserving the map’s provinces and ownership.
 - Claimed provinces show the faction emblem of the owner’s active warband. The warband’s banner color identifies its territory.
-- Record a result through **Battle View** to add it to the shared **Battles Ledger**. Have one player submit each battle.
+- Open the same current-stage pairing in **Battle View** on each player's device. Both players enter the two scores as they play. The scorecards show which rounds agree and where the numbers differ.
+- Have one player record the result in the shared **Battles Ledger**. The other player can apply their own campaign rewards through **Review aftermath**.
 
 ### Build and develop warbands
 
@@ -50,7 +51,7 @@ Personal ledgers work in your browser without an account or installation. Sign i
 - Award Renown and Battle Scars to individual units.
 - Add Quest Points earned during the battle.
 - Review a unit's complete battle and progression history.
-- Use **Battle View** during a game to track wounds, ward saves, kills, Quest Points, and temporary notes for each unit.
+- Use **Battle View** for round-by-round victory points and initiative, plus unit kills, casualties, and Quest Points. Open a standalone game in a separate tab for an unscheduled match.
 
 ### Track quests and campaign rules
 
@@ -73,6 +74,8 @@ Personal ledgers work in your browser without an account or installation. Sign i
 ## Saving and moving your campaign
 
 Personal ledgers are saved in your browser. With Google sign-in, they also synchronize to protected Supabase records. Shared campaigns keep membership, map ownership, and submitted battle reports in Supabase. Older campaigns stay accessible from the Campaigns page and the portal's existing ledgers list.
+
+Battle View keeps in-progress drafts in the browser. Shared stage battles also sync victory points for each player's scorecard. Apply the Supabase live battle scores migration to enable comparison on a deployment.
 
 If a campaign changes independently in the browser and in the cloud, synchronization pauses and asks which complete version should replace the other. Export a backup before resolving a conflict when both versions need to be retained.
 

@@ -56,6 +56,7 @@ function accountControls({ ledgerSync = true } = {}) {
   return `${account}<span class="sync-status${problem ? ' negative' : ''}" title="${escape(sync)}">${escape(CampaignCloud.label)}</span>${CampaignCloud.state === 'conflict' ? button('Resolve', 'resolve-conflict') : ''}${signOut}`;
 }
 const pageLink = (label, page, glyph) => `<a class="button link" href="${ledgerHash(page)}">${icon(glyph)}${escape(label)}</a>`;
+const battleViewLink = () => `<a class="button primary battle-view-launch" href="${ledgerHash('battle-view')}">${icon('battle')}Battle View</a>`;
 const badge = (label, style = label.toLowerCase()) => `<span class="pill ${style}">${escape(label)}</span>`;
 const add = (label, action) => button(label, action, { type: 'primary', glyph: 'plus' });
 const tile = (glyph, color) => `<span class="tile${color ? ' warband' : ''}"${color ? ` style="--warband:${Ledger.validColor(color)}"` : ''}>${icon(glyph)}</span>`;

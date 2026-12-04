@@ -1,7 +1,5 @@
 'use strict';
 
-let connectedOpponent = '';
-
 function connectedCampaign() {
   return ManagedLedger.current?.campaign ?? null;
 }
@@ -24,6 +22,7 @@ async function loadConnectedCampaign(refresh = false) {
     return campaign;
   }).catch(() => {
     entry.campaignError = true;
+    if (!entry.campaign && ManagedLedger.current === entry && currentPage() === 'battle-view' && !battleSessionRoute() && !dialog.open) render();
     return entry.campaign ?? null;
   }).finally(() => { entry.campaignRequest = null; });
   return entry.campaignRequest;
@@ -86,12 +85,13 @@ function reviewConnectedBattle(key) {
 
 async function previewConnectedOpponent() {
   const entry = ManagedLedger.current;
-  if (!entry || !connectedOpponent) return;
-  const opponentId = connectedOpponent;
+  const session = getBattleSession();
+  const opponent = session?.draft.opponent;
+  if (!entry || !opponent?.memberId) return;
   try {
-    const roster = await ManagedCampaigns.opponentRoster(entry.id, opponentId);
-    if (ManagedLedger.current !== entry || currentPage() !== 'battle-view' || connectedOpponent !== opponentId) return;
-    if (!roster) { tell('This opponent has no active warband.', true); return; }
+    const roster = await ManagedCampaigns.opponentRoster(entry.id, opponent.memberId);
+    if (ManagedLedger.current !== entry || getBattleSession() !== session || dialog.open) return;
+    if (!roster || (opponent.armyId && roster.id !== opponent.armyId)) { tell('The roster for this matchup is unavailable.', true); return; }
     const warband = Ledger.normalize({ ...Ledger.blank(), activeWarbandId: roster.id, armies: [roster] }).armies[0];
     viewDialog(warband.name, `<style>${datacardStyles}</style>${warbandCardList(warband, [])}`, '', true);
   } catch (error) { tell(error.message, true); }

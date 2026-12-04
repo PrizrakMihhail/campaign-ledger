@@ -1,8 +1,8 @@
 'use strict';
 
 function managedLedgerRoute(hash = location.hash) {
-  const match = /^#?ledger\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(?:\/([^/]+))?$/i.exec(hash);
-  return match ? { id: match[1].toLowerCase(), page: match[2] || 'overview' } : null;
+  const match = /^#?ledger\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(?:\/(battle-view)(\/[^/]+\/[\w-]+)|\/([^/]+))?$/i.exec(hash);
+  return match ? { id: match[1].toLowerCase(), page: match[2] || match[4] || 'overview', battle: match[3] } : null;
 }
 
 function ledgerHash(page, id = managedLedgerRoute()?.id) {
@@ -149,6 +149,33 @@ const ManagedLedger = (() => {
       entries.clear();
     },
     save,
+    async recordStageBattle(id, battle) {
+      const entry = entryFor(id);
+      await flush(id);
+      if (!entry || entry !== this.current || entry.dirty || entry.conflict) {
+        throw new Error('Sync this ledger before recording the stage battle. Your draft is saved.');
+      }
+      if (entry.data.battles.some(item => item.pairingId === battle.pairingId)) throw new Error('This stage battle has already been recorded.');
+      const data = { ...entry.data, battles: [...entry.data.battles, battle] };
+      entry.saving = (async () => {
+        const { revision } = await ManagedCampaigns.saveLedger(id, data, entry.revision);
+        entry.data.battles.push(battle);
+        entry.revision = revision;
+        write(entry);
+      })();
+      try { await entry.saving; }
+      catch (error) {
+        if (error.code === 'P0002') {
+          entry.conflict = 'cloud';
+          entry.error = error.message;
+        }
+        throw error;
+      }
+      finally {
+        entry.saving = null;
+        entry.notify?.(id);
+      }
+    },
     async importArmy(id, source) {
       const entry = entryFor(id);
       await flush(id);

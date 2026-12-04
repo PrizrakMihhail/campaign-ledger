@@ -75,7 +75,7 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
   const elements = new Map();
   const events = new Map();
   const element = () => ({
-    classList: { toggle() {} }, eventHandlers: new Map(), attributes: new Map(), focus() {}, children: [],
+    classList: { toggle() {} }, dataset: {}, eventHandlers: new Map(), attributes: new Map(), focus() {}, children: [],
     replaceChildren(...children) {
       for (const child of this.children) {
         child.parentNode = null;
@@ -94,7 +94,7 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
     setAttribute(name, value) { this.attributes.set(name, value); },
     getAttribute(name) { return this.attributes.get(name) ?? null; },
     addEventListener(name, callback) { this.eventHandlers.set(name, callback); },
-    showModal() { this.open = true; }, close() { this.open = false; }, querySelector() { return { focus() {} }; },
+    showModal() { this.open = true; }, close() { this.open = false; }, querySelector() { return { focus() {}, querySelector() { return null; } }; },
   });
   const context = createContext({
     fixture,
@@ -106,12 +106,12 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
       },
       addEventListener: (name, callback) => events.set(name, callback),
     },
-    localStorage: { getItem: key => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value) },
+    localStorage: { getItem: key => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: key => saved.delete(key) },
     sessionStorage: { getItem: key => session.get(key) ?? null, setItem: (key, value) => session.set(key, value) },
     window: { addEventListener: (name, callback) => events.set(name, callback), scrollTo() {} },
     FormData: class { constructor(form) { return Object.entries(form.values); } },
     location: { hash: `#${page}` },
-    setTimeout() {}, clearTimeout() {}, queueMicrotask,
+    setTimeout() {}, clearTimeout() {}, queueMicrotask, structuredClone,
   });
   for (const script of scripts) script.runInContext(context);
   return { elements, events, context, run: code => runInContext(code, context) };
@@ -193,12 +193,19 @@ app.events.get('keydown')({ key: 'Escape', preventDefault() {} });
 assert.equal(menu.getAttribute('aria-expanded'), 'false');
 assert.equal(app.run('new Set(Ledger.unitTypes.map(unitIcon).filter(Boolean)).size'), app.run('Ledger.unitTypes.length'));
 const battleWorkflow = boot({ page: 'battle-view' });
+assert.match(battleWorkflow.run('battleView()'), /Campaign battles[\s\S]*href="#battle-view\/[^/]+\/forge\/standalone" target="_blank" rel="noopener"/);
 battleWorkflow.run(`
   const warband = viewedArmy();
   const battleLog = CampaignStore.data.battles;
   warband.battleTraits.push({ id: 'trait', name: 'Faction test trait', timing: 'Combat', declare: 'Choose <target>', effect: 'Gain a bonus.' });
   warband.battleView = [{ id: 'dagna', dead: true, kills: 2, questPoints: 0 }];
   warband.units.find(unit => unit.id === 'flint').status = 'In Reserves';
+  const standaloneHash = battleSessionHash(warband, 'standalone');
+  location.hash = standaloneHash;
+  if (!battleView().includes('Carry over your previous Battle View draft')) throw new Error('Legacy draft recovery missing');
+  createBattleSession(standaloneHash, { name: 'Stone Company' }, { battleplan: 'Broken Gate' }, warband);
+  getBattleSession();
+  selectBattleViewTab('units');
 `);
 battleWorkflow.elements.get('#main').eventHandlers.get('input')({ target: {
   type: 'number', name: 'battleViewQuestPoints', value: '3', validity: { valid: true },
@@ -214,7 +221,7 @@ assert.doesNotMatch(liveView, /Flintguard/);
 assert.match(battleWorkflow.run('quests()'), /data-action="new-quest" disabled/);
 assert.match(battleWorkflow.run('quests()'), /data-action="forfeit-quest"/);
 assert.equal(battleWorkflow.run('warband.quests[1].status'), 'Forfeited');
-const battleSeed = JSON.parse(battleWorkflow.run('JSON.stringify(battleViewSeed(warband, battleLog))'));
+const battleSeed = JSON.parse(battleWorkflow.run('JSON.stringify(battleViewSeed(warband, battleLog, getBattleSession()))'));
 assert.equal(battleSeed.armyId, 'forge');
 assert.equal(battleSeed.questPoints, 3);
 assert.deepEqual(battleSeed.awards.map(({ unitId, delta, questPoints }) => [unitId, delta, questPoints]), [['dagna', undefined, 0], ['oath', undefined, 0]]);
@@ -227,7 +234,9 @@ battleWorkflow.run(`
 `);
 assert.match(battleWorkflow.run('quests()'), /Forfeited quests[\s\S]*Relight the Watchfires[\s\S]*5 \/ 3/);
 assert.doesNotMatch(battleWorkflow.run('quests()'), /data-action="new-quest" disabled/);
-assert.equal(battleWorkflow.run('Ledger.normalize(CampaignStore.data).armies[0].battleViewQuestPoints'), 3);
+assert.equal(battleWorkflow.run('Ledger.normalize(CampaignStore.data).armies[0].battleViewQuestPoints'), 0);
+assert.equal(battleWorkflow.run('openBattleSession = undefined; getBattleSession().draft.battleViewQuestPoints'), 3);
+battleWorkflow.run("selectBattleViewTab('units')");
 battleWorkflow.run(`
   warband.units.push({ ...warband.units[0], id: 'manifestation', type: 'Other', name: 'Molten Infernoth', warscroll: 'Molten Infernoth' });
   warband.lores.push(
@@ -256,7 +265,7 @@ for (const tab of ['units', 'traits', 'arcana', 'tracker']) {
   assert.equal(battleWorkflow.run('battleViewExpanded'), true);
   assert.match(battleWorkflow.elements.get('#main').innerHTML, /data-action="battle-view-fullscreen"/);
 }
-battleWorkflow.run("location.hash = '#warbands'; render(); location.hash = '#battle-view'; render();");
+battleWorkflow.run("location.hash = '#warbands'; render(); location.hash = standaloneHash; render();");
 assert.equal(battleWorkflow.run('battleViewExpanded'), false);
 await battleWorkflow.run(`
   selectBattleViewTab('arcana');
@@ -272,23 +281,26 @@ await battleWorkflow.run('actions["battle-view-fullscreen"]()');
 assert.equal(battleWorkflow.run('document.fullscreenElement'), null);
 battleWorkflow.run("selectBattleViewTab('tracker')");
 assert.match(tracker, /name="battleViewQuestPoints"[\s\S]*data-action="adjust-battle-quest"/);
-assert.match(tracker, /data-action="adjust-battle-round" data-delta="5"[\s\S]*data-delta="1"[\s\S]*data-delta="-1"[\s\S]*data-delta="-5"/);
-assert.equal((tracker.match(/type="radio" name="initiative-/g) || []).length, 14);
-assert.doesNotMatch(tracker, /Unassigned|name="initiative-0"[^>]* checked/);
+assert.match(tracker, /data-action="adjust-battle-round" data-delta="-1"[\s\S]*data-delta="1"[\s\S]*data-delta="5"/);
+assert.equal((tracker.match(/<select id="field-initiative-/g) || []).length, 7);
+assert.match(tracker, /name="initiative-0"><option value="" selected>Undecided/);
 assert.match(tracker, /data-battle-round="4" hidden/);
-assert.equal((tracker.match(/>Extend to next round\?</g) || []).length, 3);
+assert.equal((tracker.match(/>After this round</g) || []).length, 3);
 assert.deepEqual([...tracker.matchAll(/name="extension-(\d+)"/g)].map(match => Number(match[1]) + 1), [4, 5, 6]);
-assert.match(tracker, /The battle ends after this round\./);
-assert.match(tracker, /<legend>Round 7<\/legend>/);
-battleWorkflow.elements.get('#main').eventHandlers.get('input')({ target: {
-  type: 'number', name: 'warbandPoints-4', value: '4', validity: { valid: true },
-  hasAttribute: () => false, closest: () => ({ dataset: { battleRound: '4' } }),
+assert.match(tracker, /id="battle-round-title-6" tabindex="-1">Round 7/);
+const enterRound = (index, key, value) => battleWorkflow.elements.get('#main').eventHandlers.get('input')({ target: {
+  type: 'number', name: `${key}-${index}`, value, validity: { valid: true },
+  hasAttribute: () => false, closest: () => ({ dataset: { battleRound: String(index) } }),
 } });
-battleWorkflow.run(`warband.battleRounds[3].extension = 'yes'; warband.battleRounds[4].initiative = 'opponent'; warband.battleRounds[4].extension = 'yes';`);
-assert.doesNotMatch(battleWorkflow.run('battleRoundTracker(warband)'), /data-battle-round="[45]" hidden/);
-assert.match(battleWorkflow.run('battleRoundTracker(warband)'), /data-battle-round="6" hidden/);
-assert.equal(battleWorkflow.run('battleScore(warband.battleRounds)'), '4 – 0');
-assert.match(battleWorkflow.run("recordedBattleRounds(battleViewSeed(warband, battleLog).rounds, 'Forge', 'Opponent')"), /<th scope="row">5<\/th><td>Opponent<\/td><td>4<\/td>[\s\S]*Continue/);
+enterRound(0, 'warbandPoints', '0');
+enterRound(4, 'warbandPoints', '4');
+battleWorkflow.run(`const draftRounds = getBattleSession().draft.battleRounds;
+  draftRounds[3].extension = 'yes'; draftRounds[4].initiative = 'opponent'; draftRounds[4].extension = 'yes';`);
+assert.equal(battleWorkflow.run('visibleBattleRounds(draftRounds).length'), 6);
+assert.equal(battleWorkflow.run('draftRounds[0].warbandPoints'), 0);
+assert.equal(battleWorkflow.run('battleScore(draftRounds)'), '4 – 0');
+assert.equal(battleWorkflow.run('battleScore(warband.battleRounds)'), '0 – 0');
+assert.match(battleWorkflow.run("recordedBattleRounds(battleViewSeed(warband, battleLog, getBattleSession()).rounds, 'Forge', 'Opponent')"), /<th scope="row">5<\/th><td>Opponent<\/td><td>4<\/td>[\s\S]*Continue/);
 battleWorkflow.run("dialog.close(); requestBattleViewExit('#warbands')");
 assert.match(battleWorkflow.elements.get('#dialog').innerHTML, /Leave Battle View\?[\s\S]*draft is saved[\s\S]*Leave Battle View/);
 const freshStorage = new Map();
@@ -371,6 +383,9 @@ let sharedData = { ...fixture, campaign: { ...fixture.campaign, name: 'Shared Ma
 let createRequest;
 let saveRequest;
 let stageRequest;
+let scoreRequest;
+let opponentScores = {};
+let scoreSyncFailure = false;
 shared.context.testAccount = { id: '60efa421-6b59-4711-88c4-4798ecac0733' };
 shared.context.testClient = { async rpc(name, args) {
   switch (name) {
@@ -393,6 +408,10 @@ shared.context.testClient = { async rpc(name, args) {
       return { data: { data: sharedData, revision: sharedRevision, armyImported } };
     case 'managed_campaign_opponents':
       return { data: [{ id: 'player-two', name: 'Second Player', armies: [{ id: 'warband-two', name: 'Briar Guard', active: true }] }] };
+    case 'managed_campaign_pairing_scores':
+      scoreRequest = args;
+      return scoreSyncFailure ? { error: { code: 'offline' } } :
+        { data: { yours: args.p_changes, theirs: opponentScores, closed: false } };
     case 'managed_campaign_save_ledger':
     case 'managed_campaign_import_army':
       if (args.p_revision !== sharedRevision) return { error: { code: 'P0002', message: 'Conflict' } };
@@ -478,7 +497,7 @@ shared.context.testBattleForm = {
   addEventListener() {},
 };
 reportDialog.querySelector = selector => selector === 'form' ? shared.context.testBattleForm : dialogQuery(selector);
-await shared.run(`location.hash = ledgerHash('battle-view'); actions['record-battle-view']();`);
+await shared.run(`location.hash = ledgerHash('battles'); actions['new-battle']();`);
 assert.match(reportDialog.innerHTML, /value="member:player-two">Briar Guard · Second Player/);
 shared.run(`
   const reportResult = dialogEditor()({
@@ -516,15 +535,18 @@ assert.equal(shared.run('CampaignStore.data.activeWarbandId'), 'forge');
 assert.doesNotMatch(shared.run('settings()'), /Import a warband from another campaign/);
 shared.run(`
   const connected = ManagedLedger.current.campaign;
-  connected.members.push({ id: 'player-two', name: 'Second Player', armies: [] });
-  connected.stages.active = { pairings: [{ id: 'fixture', playerOne: testAccount.id, playerTwo: 'player-two' }] };
+  connected.members.push({ id: 'player-two', name: 'Second Player', armies: [{ id: 'warband-two', name: 'Briar Guard', active: true }] });
+  connected.stages.active = { name: 'First Muster', pairings: [
+    { id: 'fixture', round: 1, playerOne: testAccount.id, playerTwo: 'player-two', battleplan: 'Broken Gate' },
+    { id: 'other', round: 2, playerOne: testAccount.id, playerTwo: 'player-two', battleplan: 'The Crossing' },
+  ] };
   connected.provinces[0].ownerId = testAccount.id;
   connected.battles.push({ id: 'reported', submittedBy: 'player-two', submittedByName: 'Second Player',
     title: 'Reported Crossing', date: '2026-11-15', result: 'Victory', opponentMemberId: testAccount.id,
     opponentCampaignArmyId: 'forge', victoryPoints: 28, opponentVictoryPoints: 23, opponentGlory: 2 });
 `);
 assert.match(shared.run('overview()'), /Review aftermath[\s\S]*1 province held/);
-assert.equal(shared.run('openStagePairings(connectedCampaign()).map(pair => pair.id).join()'), 'fixture');
+assert.equal(shared.run('openStagePairings(connectedCampaign()).map(pair => pair.id).join()'), 'fixture,other');
 shared.run("reviewConnectedBattle('player-two/reported')");
 assert.match(reportDialog.innerHTML, /name="victoryPoints" value="23"[\s\S]*name="opponentVictoryPoints" value="28"/);
 shared.run(`
@@ -534,6 +556,44 @@ shared.run(`
 `);
 assert.equal(shared.run('pendingBattleReviews().length'), 0);
 assert.equal(shared.run('CampaignStore.data.battles.at(-1).shared'), undefined);
+shared.run(`dialog.close(); location.hash = ledgerHash('battle-view'); render();`);
+assert.match(shared.run('battleView()'), /First Muster[\s\S]*Broken Gate[\s\S]*The Crossing/);
+shared.run("startStageBattle('fixture'); render();");
+assert.match(shared.run('battleView()'), /Broken Gate[\s\S]*Briar Guard[\s\S]*Second Player/);
+assert.doesNotMatch(shared.run('battleView()'), /Choose an opponent|name="connected-opponent"/);
+shared.run(`
+  const stageSession = getBattleSession();
+  const scoreInput = (name, value) => ({ name, value, type: 'number', validity: { valid: true },
+    closest: () => ({ dataset: { battleRound: '0' } }) });
+  updateBattleRound(scoreInput('warbandPoints-0', '8'));
+  updateBattleRound(scoreInput('opponentPoints-0', '0'));
+`);
+scoreSyncFailure = true;
+await shared.run('syncBattleScores()');
+assert.equal(shared.run('stageSession.status'), 'Score sync paused · retrying');
+assert.equal(shared.run('stageSession.draft.pending[0][0]'), 8);
+scoreSyncFailure = false;
+opponentScores = { 0: [0, 7] };
+await shared.run('syncBattleScores()');
+assert.equal(scoreRequest.p_pairing, 'fixture');
+assert.equal(scoreRequest.p_opponent, 'player-two');
+assert.deepEqual(JSON.parse(JSON.stringify(scoreRequest.p_changes)), { 0: [8, 0] });
+assert.match(shared.run('battleView()'), /Scores differ[\s\S]*Opponent’s scorecard · 7 – 0/);
+opponentScores = { 0: [0, 8] };
+await shared.run('syncBattleScores()');
+assert.match(shared.run('battleView()'), /Scores match/);
+shared.run("location.hash = ledgerHash('battle-view'); startStageBattle('other'); render();");
+assert.equal(shared.run('getBattleSession().draft.battleRounds[0].warbandPoints'), null);
+shared.run("location.hash = battleSessionHash(viewedArmy(), 'fixture', 'player-two'); render();");
+assert.equal(shared.run('getBattleSession().draft.battleRounds[0].warbandPoints'), 8);
+shared.run("testBattleForm.elements.opponentArmyId.value = 'member:player-two'; actions['record-battle-view']();");
+assert.match(reportDialog.innerHTML, /type="hidden" name="opponentArmyId" value="member:player-two"/);
+assert.doesNotMatch(reportDialog.innerHTML, /name="pairingId"/);
+await shared.run(`dialogEditor()({ title: 'Broken Gate', date: '2026-11-16', armyId: 'forge', opponentArmyId: 'member:player-two',
+  result: 'Victory', battleplan: 'Broken Gate', notes: '', delta: '4', victoryPoints: '8', opponentVictoryPoints: '0' }, testBattleForm)`);
+assert.equal(saveRequest.p_ledger.battles.at(-1).pairingId, 'fixture');
+assert.equal(saveRequest.p_ledger.battles.at(-1).opponentCampaignArmyId, 'warband-two');
+assert.equal(shared.run('getBattleSession()'), null);
 
 const selectedSave = new Map();
 const selection = boot({ page: 'warbands', saved: selectedSave });

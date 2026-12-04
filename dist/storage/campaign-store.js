@@ -87,6 +87,7 @@ const CampaignStore = (() => {
   }
 
   return {
+    get selectedId() { return selectedId; },
     get data() {
       if (managedLedgerRoute()) return ManagedLedger.current?.data ?? null;
       const ownerId = typeof Account !== 'undefined' ? Account.user?.id ?? '' : '';

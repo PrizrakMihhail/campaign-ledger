@@ -2,15 +2,15 @@
 
 const battleViewTabs = { tracker: 'Battle Tracker', traits: 'Faction Traits', units: 'Units', arcana: 'Arcana' };
 const battleViewIcons = { tracker: 'flag', traits: 'shield', units: 'battle', arcana: 'spell' };
-let battleViewTab = 'units';
+let battleViewTab = 'tracker';
 let battleViewChanged = false;
 let battleViewExitHash = '';
 let battleViewExpanded = false;
 
 function canUseBattleViewFullscreen(page = currentPage()) {
   if (page !== 'battle-view') return false;
-  const warband = viewedArmy();
-  return Boolean(warband && !warband.archived);
+  const warband = battleViewArmy();
+  return Boolean(warband && !warband.archived && getBattleSession());
 }
 
 function setBattleViewExpanded(expanded) {
@@ -52,6 +52,10 @@ function clearBattleViewChanges() {
 }
 
 function battleViewShouldWarn(targetHash) {
+  if (openBattleSession && battleViewChanged) {
+    const target = battleSessionRoute(targetHash);
+    return targetHash !== '#main' && (!target || battleSessionKey(target) !== openBattleSession.key);
+  }
   const target = String(targetHash || '#campaigns').replace(/^#/, '');
   const managed = managedLedgerRoute(target);
   return battleViewChanged && target !== 'main' && (managed
@@ -79,7 +83,7 @@ function selectBattleViewTab(tab, { focus = true } = {}) {
   if (!Object.hasOwn(battleViewTabs, tab) || currentPage() !== 'battle-view') return;
   battleViewTab = tab;
   render();
-  if (focus) document.querySelector(`#battle-tab-${tab}`).focus({ preventScroll: true });
+  if (focus) document.querySelector(`#battle-tab-${tab}`)?.focus({ preventScroll: true });
 }
 
 function bindBattleViewSwipe(container) {
@@ -125,14 +129,76 @@ function navigateBattleViewTabs(event) {
   selectBattleViewTab(tabs[next[event.key]]);
 }
 
+function battleMatchSelection(warband) {
+  const campaign = connectedCampaign();
+  const stage = campaign?.stages?.active;
+  const pairings = openStagePairings(campaign);
+  const standalone = battleSessionHash(warband, 'standalone');
+  let hasStandalone = false;
+  try { hasStandalone = Boolean(localStorage.getItem(battleSessionKey(battleSessionRoute(standalone)))); } catch {}
+  const matches = pairings.map(pairing => {
+    const member = campaign.members.find(item => item.id === pairing.opponent);
+    const details = [pairing.round && `Round ${pairing.round}`, pairing.battleplan].filter(Boolean).join(' · ');
+    const hash = battleSessionHash(warband, pairing.id, pairing.opponent);
+    let hasDraft = false;
+    try { hasDraft = Boolean(localStorage.getItem(battleSessionKey(battleSessionRoute(hash)))); } catch {}
+    return `<div class="battle-match-row"><div><strong>${escape(member.name)}</strong>${details ? `<p class="meta">${escape(details)}</p>` : ''}</div>
+      ${button(hasDraft ? 'Resume battle' : 'Open battle', 'start-stage-battle', { id: pairing.id, type: 'primary' })}</div>`;
+  }).join('');
+  const status = stage ? 'You have no open pairings in this stage.' : campaign ? 'There is no current stage.' :
+    managedLedgerRoute() ? (ManagedLedger.current?.campaignError ? 'Stage pairings could not be loaded.' : 'Loading stage pairings…') :
+      'Stage battles are available in shared campaigns.';
+  return `<div class="battle-setup-grid">
+    <section class="panel battle-setup-card">
+      <div class="battle-setup-heading">${tile('flag')}<div><h2>Campaign battles</h2>${stage ? `<p class="meta">${escape(stage.name)}</p>` : ''}</div></div>
+      ${matches || `<p class="meta">${status}</p>`}
+    </section>
+    <section class="panel battle-setup-card">
+      <div class="battle-setup-heading">${tile('swords')}<h2>Standalone game</h2></div>
+      <p class="meta">Play an unscheduled match in a separate tab.</p>
+      <a class="button secondary" href="${escape(standalone)}" target="_blank" rel="noopener">${hasStandalone ? 'Resume standalone game' : 'Open standalone game'}</a>
+    </section>
+  </div>`;
+}
+
+function standaloneBattleSetup(warband) {
+  const legacy = warband.battleView.length || warband.battleViewQuestPoints || warband.battleRounds.some(row =>
+    row.warbandPoints !== null || row.opponentPoints !== null || row.initiative || row.extension);
+  return `<section class="panel battle-standalone-setup"><form id="standalone-battle-form" class="stack">
+    <div class="form-grid">${field('Opponent name', 'opponent', '', { required: true, maxLength: 100 })}
+    ${field('Battleplan', 'battleplan', '', { maxLength: 120 })}
+    ${legacy ? '<label class="full"><input type="checkbox" name="previous" checked> Carry over your previous Battle View draft</label>' : ''}</div>
+    <div class="actions"><button type="submit" class="button primary">${icon('battle')}Start game</button></div>
+  </form></section>`;
+}
+
 function battleView() {
-  const warband = viewedArmy();
+  const route = battleSessionRoute();
+  const warband = battleViewArmy();
   const back = pageLink('Warbands', 'warbands');
+  const playable = warband && !warband.archived;
+  const session = playable && route ? getBattleSession(route) : null;
+  if (!playable) return heading('Battle View', '', back) + empty('No playable warband selected', 'Select an unarchived warband.');
+  if (!route) return heading('Battle View', warband.name, back) + battleMatchSelection(warband);
+  const choose = pageLink('Back to battle selection', 'battle-view');
+  if (!session) return route.matchId === 'standalone'
+    ? heading('Standalone game', warband.name, choose) + standaloneBattleSetup(warband)
+    : heading('Battle View', warband.name, choose) + empty('Open this battle from the current stage', '');
+
+  const draft = session.draft;
+  const report = battleSessionReport(session);
+  const pendingReview = report && pendingBattleReviews().some(item => incomingBattleKey(item) === incomingBattleKey(report));
+  const record = pendingReview ? button('Review aftermath', 'review-shared-battle', { id: incomingBattleKey(report), type: 'primary' }) :
+    report || session.closed ? badge('Result submitted', 'good') :
+      button('Record battle', 'record-battle-view', { type: 'primary', glyph: 'battle' });
+  if (draft.opponent.memberId && !session.started) {
+    session.started = true;
+    queueMicrotask(() => syncBattleScores(session));
+  }
   const fullscreen = canUseBattleViewFullscreen('battle-view') ? `<button type="button" class="button secondary battle-view-fullscreen" data-action="battle-view-fullscreen">
     <span class="fullscreen-enter">Full screen</span><span class="fullscreen-exit">Exit full screen</span><span class="expanded-exit">Exit expanded view</span></button>` : '';
-  const title = heading('Battle View', warband?.name, back +
-    fullscreen + (warband && !warband.archived ? button('Record the battle', 'record-battle-view', { type: 'primary', glyph: 'battle' }) : ''));
-  if (!warband || warband.archived) return title + empty('No playable warband selected', 'Select an unarchived warband.');
+  const details = [draft.stage || 'Standalone game', draft.pairingRound && `Round ${draft.pairingRound} pairing`].filter(Boolean).join(' · ');
+  const title = heading(draft.battleplan || 'Battle View', details, choose + fullscreen + record);
 
   const battles = CampaignStore.data.battles;
   const tabs = Object.entries(battleViewTabs).map(([id, label]) => {
@@ -141,24 +207,20 @@ function battleView() {
   }).join('');
   let cards;
   let emptyTitle;
-  if (battleViewTab === 'tracker') {
-    cards = [];
-  } else if (battleViewTab === 'traits') {
+  if (battleViewTab === 'traits') {
     cards = factionTraitCards(warband);
     emptyTitle = 'No faction traits added';
-  } else {
+  } else if (battleViewTab !== 'tracker') {
     const arcana = battleViewTab === 'arcana';
     const units = battleReadyUnits(warband, battles).filter(unit => (unitRosterType(warband, unit) === 'Manifestation') === arcana);
-    cards = arcana ? [...arcanaActionCards(warband), ...battleViewUnitCards(warband, units, battles)] : battleViewUnitCards(warband, units, battles);
+    const unitCards = battleViewUnitCards(warband, units, battles, draft);
+    cards = arcana ? [...arcanaActionCards(warband), ...unitCards] : unitCards;
     emptyTitle = arcana ? 'No arcana added' : 'No battle-ready units';
   }
-  const opponents = connectedCampaign()?.members.filter(member => member.id !== Account.user?.id) ?? [];
-  const picker = opponents.length ? `<div class="actions battle-opponent-picker">
-    ${select('Campaign opponent', 'connected-opponent', [['', 'Choose an opponent'], ...opponents.map(member => [member.id, member.name])], connectedOpponent)}
-    ${button('Preview opponent warband', 'preview-connected-opponent', { disabled: !connectedOpponent })}</div>` : '';
-  return title + picker + `<div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>
+  const opponentName = draft.opponent.armyName || draft.opponent.name;
+  return title + battleScoreboard(warband, session) + `<div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>
     <section id="battle-tab-panel" role="tabpanel" aria-labelledby="battle-tab-${battleViewTab}" tabindex="0">
-      ${battleViewTab === 'tracker' ? battleRoundTracker(warband) : cards.length ? `<style>${datacardStyles}</style><div class="dc-cards">${cards.join('')}</div>` : empty(emptyTitle, '')}
+      ${battleViewTab === 'tracker' ? battleRoundTracker(draft, warband.name, opponentName, session) : cards.length ? `<style>${datacardStyles}</style><div class="dc-cards">${cards.join('')}</div>` : empty(emptyTitle, '')}
     </section>`;
 }
 
@@ -172,65 +234,162 @@ function visibleBattleRounds(rounds) {
   return stop < 0 ? rounds : rounds.slice(0, stop + 1);
 }
 
-function battleRoundTracker(warband) {
-  const rounds = Ledger.normalizeBattleRounds(warband.battleRounds);
-  const visible = visibleBattleRounds(rounds);
-  const pointsField = (label, key, index, value) => `<div class="field counter-field"><label for="field-${key}-${index}">${escape(label)}</label>
-    <input id="field-${key}-${index}" name="${key}-${index}" value="${value ?? ''}" type="number" min="0" step="1">
-    <div class="counter-adjustments" aria-label="Adjust ${escape(label)}">${[5, 1, -1, -5].map(delta =>
-      `<button class="button secondary counter-step" type="button" data-action="adjust-battle-round" data-delta="${delta}" aria-label="${delta > 0 ? 'Add' : 'Subtract'} ${Math.abs(delta)} ${escape(label)}">${delta > 0 ? '+' : ''}${delta}</button>`).join('')}</div></div>`;
-  return `<div class="stack battle-round-tracker">
-    <section class="panel battle-tracker-summary"><div><h2>Score</h2><p class="meta">You vs Opponent</p>
-      <output class="stat-value" id="battle-tracker-score" aria-live="polite">${battleScore(visible)}</output></div>
-      <div class="counter-field battle-quest-counter"><label for="battle-view-quest-points">Quest Points</label>
-        <input id="battle-view-quest-points" name="battleViewQuestPoints" type="number" min="0" step="1" value="${warband.battleViewQuestPoints ?? 0}" data-battle-quest-points>
-        <div class="counter-adjustments" aria-label="Adjust Quest Points">${[1, -1].map(delta =>
-          `<button class="button secondary counter-step" type="button" data-action="adjust-battle-quest" data-delta="${delta}" aria-label="${delta > 0 ? 'Add' : 'Subtract'} 1 Quest Point">${delta > 0 ? '+' : ''}${delta}</button>`).join('')}</div></div></section>
-    <div class="battle-round-grid">${rounds.map((row, index) => `<fieldset class="panel battle-round" data-battle-round="${index}"${index >= visible.length ? ' hidden' : ''}>
-      <legend>Round ${index + 1}</legend><div class="form-grid">
-        <fieldset class="full initiative-options"><legend>Initiative</legend>
-          <div class="actions">${Ledger.roundSides.map(([value, label]) =>
-            `<label><input type="radio" name="initiative-${index}" value="${value}"${row.initiative === value ? ' checked' : ''}> ${label}</label>`).join('')}</div>
-        </fieldset>
-        ${pointsField('Your points', 'warbandPoints', index, row.warbandPoints)}
-        ${pointsField('Opponent points', 'opponentPoints', index, row.opponentPoints)}
-        ${Ledger.canExtendBattle(index + 1) ? `<div class="full">${select('Extend to next round?', `extension-${index}`, Ledger.roundExtensions, row.extension)}</div>` : ''}
-        ${index === rounds.length - 1 ? '<p class="meta full">The battle ends after this round.</p>' : ''}
-      </div></fieldset>`).join('')}</div>
+function battleScoreboard(warband, session) {
+  const { opponent, battleRounds } = session.draft;
+  const [ours, theirs] = battleScore(visibleBattleRounds(battleRounds)).split(' – ');
+  const side = (name, score, key, player = '') => `<div class="battle-score-side ${key}">
+    <span class="battle-score-name">${escape(name)}</span>${player ? `<span class="meta battle-score-player">${escape(player)}</span>` : ''}
+    <output id="battle-total-${key}" aria-label="Victory points for ${escape(name)}" aria-live="polite">${score}</output></div>`;
+  return `<section class="battle-scoreboard" aria-label="Total victory points">
+    ${side(warband.name, ours, 'ours')}
+    <span class="battle-score-divider" aria-hidden="true">VS</span>
+    ${side(opponent.armyName || opponent.name, theirs, 'theirs', opponent.armyName ? opponent.name : '')}
+    ${opponent.memberId ? `<div class="battle-score-sync"><span id="battle-sync-status" role="status">${escape(session.status)}</span>
+      ${button('Opponent roster', 'preview-connected-opponent')}</div>` : ''}
+  </section>`;
+}
+
+function battleScoreControls(label, key, value, index) {
+  const quest = index === undefined;
+  const name = quest ? key : `${key}-${index}`;
+  const action = quest ? 'adjust-battle-quest' : 'adjust-battle-round';
+  const step = delta => `<button class="button secondary counter-step" type="button" data-action="${action}" data-delta="${delta}"
+    aria-label="${delta > 0 ? 'Add' : 'Subtract'} ${Math.abs(delta)} ${escape(label)}">${delta > 0 ? '+' : '−'}${Math.abs(delta)}</button>`;
+  return `<div class="counter-field battle-points ${key}">
+    <label for="field-${name}">${escape(label)}</label>
+    <div class="battle-point-controls">${step(-1)}
+      <input id="field-${name}" name="${name}" value="${value ?? ''}" type="number" min="0" max="2147483647" step="1" inputmode="numeric" placeholder="—"${quest ? ' data-battle-quest-points' : ''}>
+      ${step(1)}</div>${quest ? '' : `<div class="battle-point-quick">${step(5)}</div>`}
   </div>`;
+}
+
+function battleRoundNav(rounds, session) {
+  const score = value => value === null ? '—' : fmt(value);
+  return visibleBattleRounds(rounds).map((row, index) => {
+    const state = session?.draft.opponent.memberId ? battleRoundComparison(row, session.theirs[index]).state : '';
+    return `<button type="button" class="button secondary battle-round-link" data-action="select-battle-round" data-id="${index}"
+      data-round-state="${state}"${index === battleRoundIndex ? ' aria-current="step"' : ''}>
+      <strong>Round ${index + 1}</strong><span data-round-score>${score(row.warbandPoints)} – ${score(row.opponentPoints)}</span></button>`;
+  }).join('');
+}
+
+function battleRoundTracker(draft, yourName = 'You', opponentName = 'Opponent', session = null) {
+  const rounds = Ledger.normalizeBattleRounds(draft.battleRounds);
+  const visible = visibleBattleRounds(rounds);
+  battleRoundIndex = Math.min(battleRoundIndex, visible.length - 1);
+  return `<div class="stack battle-round-tracker">
+    <nav id="battle-round-nav" class="battle-round-nav" aria-label="Battle rounds">${battleRoundNav(rounds, session)}</nav>
+    ${rounds.map((row, index) => `<section class="panel battle-round" data-battle-round="${index}"${index !== battleRoundIndex ? ' hidden' : ''}
+      aria-labelledby="battle-round-title-${index}">
+      <div class="battle-round-header"><h2 id="battle-round-title-${index}" tabindex="-1">Round ${index + 1}</h2>
+        <div class="battle-round-arrows">${button('Previous', 'select-battle-round', { id: String(index - 1), disabled: index === 0 })}
+          ${button('Next round', 'select-battle-round', { id: String(index + 1), disabled: index >= visible.length - 1 })}</div></div>
+      <div class="battle-round-points">
+        ${battleScoreControls(yourName, 'warbandPoints', row.warbandPoints, index)}
+        ${battleScoreControls(opponentName, 'opponentPoints', row.opponentPoints, index)}
+      </div>
+      ${session?.draft.opponent.memberId ? `<div class="battle-round-comparison" data-battle-comparison="${index}" role="status">${battleComparisonMarkup(row, session, index)}</div>` : ''}
+      <div class="battle-round-options">
+        ${select('Initiative', `initiative-${index}`, [['', 'Undecided'], ['warband', yourName], ['opponent', opponentName]], row.initiative)}
+        ${Ledger.canExtendBattle(index + 1) ? select('After this round', `extension-${index}`, Ledger.roundExtensions, row.extension) : ''}
+      </div></section>`).join('')}
+    <section class="panel battle-quest-counter">${battleScoreControls('Quest Points', 'battleViewQuestPoints', draft.battleViewQuestPoints ?? 0)}</section>
+  </div>`;
+}
+
+function battleComparisonMarkup(row, session, index) {
+  const comparison = battleRoundComparison(row, session.theirs[index]);
+  return `<strong class="battle-comparison-${comparison.state}">${comparison.label}</strong>${comparison.score ? `<span>Opponent’s scorecard · ${comparison.score}</span>` : ''}`;
+}
+
+function refreshBattleComparison(session) {
+  const status = document.querySelector('#battle-sync-status');
+  if (status && status.textContent !== session.status) status.textContent = session.status;
+  for (const [index, row] of session.draft.battleRounds.entries()) {
+    const navButton = document.querySelector(`.battle-round-link[data-id="${index}"]`);
+    if (navButton) navButton.dataset.roundState = battleRoundComparison(row, session.theirs[index]).state;
+    const target = document.querySelector(`[data-battle-comparison="${index}"]`);
+    const markup = battleComparisonMarkup(row, session, index);
+    if (target && target.innerHTML !== markup) target.innerHTML = markup;
+  }
+}
+
+function refreshBattleScorecard(session, replaceNav = false) {
+  const rounds = session.draft.battleRounds;
+  const visible = visibleBattleRounds(rounds);
+  const [ours, theirs] = battleScore(visible).split(' – ');
+  const ownTotal = document.querySelector('#battle-total-ours');
+  const otherTotal = document.querySelector('#battle-total-theirs');
+  if (ownTotal && ownTotal.textContent !== ours) ownTotal.textContent = ours;
+  if (otherTotal && otherTotal.textContent !== theirs) otherTotal.textContent = theirs;
+  const nav = document.querySelector('#battle-round-nav');
+  if (nav && replaceNav) nav.innerHTML = battleRoundNav(rounds, session);
+  visible.forEach((row, index) => {
+    const navButton = nav?.querySelector(`[data-id="${index}"]`);
+    const roundScore = navButton?.querySelector('[data-round-score]');
+    if (roundScore) roundScore.textContent = `${row.warbandPoints === null ? '—' : fmt(row.warbandPoints)} – ${row.opponentPoints === null ? '—' : fmt(row.opponentPoints)}`;
+    for (const key of ['warbandPoints', 'opponentPoints']) {
+      const input = document.querySelector(`#field-${key}-${index}`);
+      const value = String(row[key] ?? '');
+      if (input && input !== document.activeElement && input.value !== value) input.value = value;
+    }
+    const next = document.querySelector(`[data-battle-round="${index}"] [data-id="${index + 1}"]`);
+    if (next) next.disabled = index >= visible.length - 1;
+  });
+  if (session.draft.opponent.memberId) refreshBattleComparison(session);
+}
+
+function selectBattleRound(id, trigger) {
+  const session = getBattleSession();
+  const index = Number(id);
+  if (!session || !visibleBattleRounds(session.draft.battleRounds)[index]) return;
+  battleRoundIndex = index;
+  for (const panel of main.querySelectorAll('[data-battle-round]')) panel.hidden = Number(panel.dataset.battleRound) !== index;
+  for (const step of main.querySelectorAll('.battle-round-link')) {
+    if (Number(step.dataset.id) === index) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  }
+  if (!trigger?.classList.contains('battle-round-link')) document.querySelector(`#battle-round-title-${index}`)?.focus({ preventScroll: true });
 }
 
 function updateBattleRound(input) {
   const group = input.closest('[data-battle-round]');
   if (!group || !input.validity.valid) return;
-  const warband = viewedArmy();
-  const rounds = Ledger.normalizeBattleRounds(warband.battleRounds);
+  const session = getBattleSession();
+  const draft = session?.draft ?? battleViewArmy();
+  const rounds = Ledger.normalizeBattleRounds(draft.battleRounds);
   const index = Number(group.dataset.battleRound);
   const key = input.name.split('-')[0];
   const value = input.type === 'number' ? input.value === '' ? null : Number(input.value) : input.value;
   if (!rounds[index] || !Object.hasOwn(rounds[index], key) || rounds[index][key] === value) return;
   rounds[index][key] = value;
-  warband.battleRounds = Ledger.normalizeBattleRounds(rounds);
-  const visible = visibleBattleRounds(warband.battleRounds);
-  document.querySelector('#battle-tracker-score').textContent = battleScore(visible);
-  if (key === 'extension') {
-    for (let position = index + 1; position < rounds.length; position++) {
-      document.querySelector(`[data-battle-round="${position}"]`).hidden = position >= visible.length;
+  draft.battleRounds = rounds;
+  if (session) {
+    if (session.draft.opponent.memberId && ['warbandPoints', 'opponentPoints'].includes(key)) {
+      session.draft.pending[index] = [rounds[index].warbandPoints, rounds[index].opponentPoints];
+      queueBattleScoreSync(session);
     }
+    refreshBattleScorecard(session, key === 'extension');
   }
-  if (!CampaignStore.save()) tell('Battle Tracker changes could not be saved in this browser.', true);
+  saveBattleDraft(session);
   markBattleViewChanged();
+}
+
+function saveBattleDraft(session) {
+  if (session) persistBattleSession(session);
+  else if (!CampaignStore.save()) tell('Battle Tracker changes could not be saved in this browser.', true);
 }
 
 function updateBattleQuestPoints(input) {
   if (!input.validity.valid) return;
-  const warband = viewedArmy();
-  if (!warband) return;
+  const session = getBattleSession();
+  const draft = session?.draft ?? battleViewArmy();
+  if (!draft) return;
   const value = Math.max(0, Ledger.integer(input.value));
   input.value = value;
-  if ((warband.battleViewQuestPoints ?? 0) === value) return;
-  warband.battleViewQuestPoints = value;
-  if (!CampaignStore.save()) tell('Battle Tracker changes could not be saved in this browser.', true);
+  if ((draft.battleViewQuestPoints ?? 0) === value) return;
+  draft.battleViewQuestPoints = value;
+  saveBattleDraft(session);
   markBattleViewChanged();
 }
 
@@ -238,9 +397,9 @@ function adjustBattleCounter(trigger, update) {
   const field = trigger.closest('.counter-field');
   const input = field?.querySelector('input[type="number"]');
   if (!input) return;
-  input.value = Math.max(0, Ledger.integer(input.value) + Ledger.integer(trigger.dataset.delta));
+  const points = Math.max(0, Ledger.integer(input.value) + Ledger.integer(trigger.dataset.delta));
+  input.value = input.max ? Math.min(Number(input.max), points) : points;
   update(input, true);
-  input.focus({ preventScroll: true });
 }
 
 function recordedBattleRounds(rounds, first, second) {
@@ -257,8 +416,8 @@ function recordedBattleRounds(rounds, first, second) {
     <tbody>${rows}</tbody></table></div></section>` : '';
 }
 
-function battleViewUnitCards(warband, units, battles) {
-  const draft = new Map(warband.battleView.map(row => [row.id, row]));
+function battleViewUnitCards(warband, units, battles, stats = warband) {
+  const draft = new Map(stats.battleView.map(row => [row.id, row]));
   units.sort((a, b) => Number(Boolean(draft.get(a.id)?.dead)) - Number(Boolean(draft.get(b.id)?.dead)));
   return units.map(unit => {
     const row = draft.get(unit.id);
@@ -279,10 +438,11 @@ function battleViewUnitCards(warband, units, battles) {
 }
 
 function updateBattleView(input, finalize = false) {
-  const warband = viewedArmy();
+  const warband = battleViewArmy();
+  const session = getBattleSession();
   const unit = warband?.units.find(item => item.id === input.dataset.id);
   if (!unit || warband.archived || !Ledger.battleReady(unit, warband.id, CampaignStore.data.battles)) return;
-  const rows = warband.battleView;
+  const rows = (session?.draft ?? warband).battleView;
   const index = rows.findIndex(row => row.id === unit.id);
   const previous = rows[index] ?? Ledger.unitBattleStats({});
   const key = input.name;
@@ -297,7 +457,7 @@ function updateBattleView(input, finalize = false) {
   } else if (index >= 0) {
     rows.splice(index, 1);
   }
-  if (!CampaignStore.save()) tell('Battle View changes could not be saved in this browser.', true);
+  saveBattleDraft(session);
   markBattleViewChanged();
   if (key === 'dead') {
     render();
@@ -305,12 +465,14 @@ function updateBattleView(input, finalize = false) {
   }
 }
 
-function battleViewSeed(warband, battles) {
-  const draft = new Map(warband.battleView.map(row => [row.id, row]));
+function battleViewSeed(warband, battles, session = null) {
+  const stats = session?.draft ?? warband;
+  const draft = new Map(stats.battleView.map(row => [row.id, row]));
   return {
     armyId: warband.id,
-    questPoints: warband.battleViewQuestPoints ?? 0,
-    rounds: visibleBattleRounds(Ledger.normalizeBattleRounds(warband.battleRounds)),
+    questPoints: stats.battleViewQuestPoints ?? 0,
+    rounds: visibleBattleRounds(Ledger.normalizeBattleRounds(stats.battleRounds)),
+    ...(session ? { session } : {}),
     awards: battleReadyUnits(warband, battles).map(unit => ({
       ...Ledger.unitBattleStats(draft.get(unit.id) ?? {}), questPoints: 0, armyId: warband.id, unitId: unit.id, unitName: Ledger.unitName(unit), scars: 0,
     })),
