@@ -229,6 +229,7 @@ const Ledger = (() => {
     const edits = {};
     const stats = Object.fromEntries(Object.keys(profileStats).filter(key => typeof value?.stats?.[key] === 'string').map(key => [key, value.stats[key].trim()]));
     if (Object.keys(stats).length) edits.stats = stats;
+    if (Array.isArray(value?.keywords)) edits.keywords = [...new Set(value.keywords.map(keyword => str(keyword).trim()).filter(Boolean))];
     for (const kind of ['melee', 'ranged']) {
       if (Array.isArray(value?.[kind])) {
         edits[kind] = value[kind].filter(row => Array.isArray(row) && str(row[0]).trim())
@@ -247,7 +248,7 @@ const Ledger = (() => {
   function profileDefaults(profile) {
     const stats = Object.fromEntries(Object.keys(profileStats).map(key => [key, profile?.[key] || '']));
     const lists = normalizeProfileEdits({ melee: profile?.melee || [], ranged: profile?.ranged || [],
-      abilities: profile?.abilityDetails ?? (profile?.abilities || []).map(name => ({ name })) });
+      abilities: profile?.abilityDetails ?? (profile?.abilities || []).map(name => ({ name })), keywords: profile?.keywords ?? [] });
     return { stats, ...lists };
   }
 
@@ -263,7 +264,7 @@ const Ledger = (() => {
 
   function profileChanges(base, draft) {
     const edits = { stats: Object.fromEntries(Object.entries(draft.stats).filter(([key, value]) => value !== base.stats[key])) };
-    for (const kind of ['melee', 'ranged', 'abilities']) {
+    for (const kind of ['melee', 'ranged', 'abilities', 'keywords']) {
       if (JSON.stringify(draft[kind]) !== JSON.stringify(base[kind])) edits[kind] = draft[kind];
     }
     if (edits.abilities) edits.abilityDetailsVersion = 1;

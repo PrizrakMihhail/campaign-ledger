@@ -1,5 +1,27 @@
 'use strict';
 
+const cardThemeKey = 'ptg_card_theme';
+const cardThemes = { 'battle-cards': 'Battle cards', warscrolls: 'Warscrolls' };
+let cardTheme = 'battle-cards';
+try {
+  const savedTheme = localStorage.getItem(cardThemeKey);
+  if (Object.hasOwn(cardThemes, savedTheme)) cardTheme = savedTheme;
+} catch { /* The theme is still available for the current page. */ }
+
+function cardThemeSwitch(view) {
+  return `<div class="card-theme-switch" role="radiogroup" aria-label="Card theme">
+    ${Object.entries(cardThemes).map(([theme, label]) => `<label><input type="radio" name="card-theme-${view}" value="${theme}" data-card-theme-choice${theme === cardTheme ? ' checked' : ''}><span>${label}</span></label>`).join('')}
+  </div>`;
+}
+
+function setCardTheme(theme) {
+  if (!Object.hasOwn(cardThemes, theme)) return;
+  cardTheme = theme;
+  try { localStorage.setItem(cardThemeKey, theme); } catch { /* Keep the choice in memory. */ }
+  for (const grid of document.querySelectorAll('[data-card-theme]')) grid.dataset.cardTheme = theme;
+  for (const input of document.querySelectorAll('[data-card-theme-choice]')) input.checked = input.value === theme;
+}
+
 const cardFacts = pairs => pairs.filter(([, value]) => value !== '' && value != null)
   .map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('');
 
@@ -38,7 +60,7 @@ function profileContent(profile, printControls) {
   const reference = profile.url ? `<a href="${escape(profile.url)}" target="_blank" rel="noopener noreferrer">Wahapedia warscroll</a> · ${profile.retrieved ? 'Retrieved ' + escape(profile.retrieved) : escape(BattleCatalogue.warscrollDate)}` : profile.page ? `${escape(WarbandProfiles.source)} · p. ${profile.page}` : '';
   return `${stats ? `<dl class="dc-stats">${stats}</dl>` : ''}${weaponProfiles('Ranged weapons', profile.ranged, true)}${weaponProfiles('Melee weapons', profile.melee)}
     ${abilities ?? (profile.abilities?.length ? `<section class="dc-detail"><h3>Ability reference</h3><p>${profile.abilities.map(escape).join(' · ')}</p></section>` : '')}
-    ${profile.keywords?.length ? `<section class="dc-detail"><h3>Keywords</h3><p>${profile.keywords.map(escape).join(' · ')}</p></section>` : ''}
+    ${profile.keywords?.length ? `<section class="dc-detail dc-keyword-section"><h3>Keywords</h3><ul class="dc-keywords">${profile.keywords.map(keyword => `<li>${escape(keyword)}</li>`).join('')}</ul></section>` : ''}
     ${profile.customized || reference ? `<p class="dc-source">${profile.customized ? 'Customized profile' : ''}${profile.customized && reference ? ' · Base profile from ' : ''}${reference}</p>` : ''}`;
 }
 
@@ -96,14 +118,15 @@ function arcanaActionCards(warband, printControls = false) {
     .flatMap(lore => enabledLoreEntries(lore).map(entry => loreDatacard(lore, entry, printControls))));
 }
 
-function warbandCardList(warband, battles, { unit, printControls = false } = {}) {
+function warbandCardList(warband, battles, { unit, printControls = false, theme } = {}) {
   const renderUnit = item => unitDatacard(warband, item, battles, { printControls });
-  if (unit) return `<div class="dc-cards">${renderUnit(unit)}</div>`;
+  const grid = `<div class="dc-cards"${theme ? ` data-card-theme="${escape(theme)}"` : ''}>`;
+  if (unit) return `${grid}${renderUnit(unit)}</div>`;
   const units = battleReadyUnits(warband, battles);
   const cards = units.filter(item => unitRosterType(warband, item) !== 'Manifestation').map(renderUnit);
   cards.push(...factionTraitCards(warband, printControls), ...arcanaActionCards(warband, printControls));
   cards.push(...units.filter(item => unitRosterType(warband, item) === 'Manifestation').map(renderUnit));
-  return `<div class="dc-cards">${cards.join('\n')}</div>`;
+  return `${grid}${cards.join('\n')}</div>`;
 }
 
 function unitDatacard(warband, unit, battles, options) {
@@ -115,7 +138,7 @@ function unitDatacard(warband, unit, battles, options) {
 function viewWarbandDatacards(warband, unit) {
   if (unit && Ledger.rosterStatus(unit, warband.id, CampaignStore.data.battles) === 'Retired') return;
   viewDialog(unit ? `${unit.name} datacard` : `${warband.name} datacards`,
-    `<style>${datacardStyles}</style>${warbandCardList(warband, CampaignStore.data.battles, { unit })}`,
+    `<style>${datacardStyles}</style>${cardThemeSwitch('preview')}${warbandCardList(warband, CampaignStore.data.battles, { unit, theme: cardTheme })}`,
     hasWarbandDatacards(warband) ? button('Export warband HTML', 'export-datacards', { glyph: 'download' }) : '', !unit);
 }
 

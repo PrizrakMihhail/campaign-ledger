@@ -218,6 +218,8 @@ assert.match(battleWorkflow.run('warbands()'), /Battle Traits[\s\S]*Faction test
 assert.match(battleWorkflow.run('warbandDatacards(CampaignStore.data.campaign, warband, battleLog)'),
   /Battle Trait · Khazalite Holds[\s\S]*Faction test trait[\s\S]*Choose &lt;target&gt;/);
 const liveView = battleWorkflow.run('battleView()');
+assert.match(liveView, /name="card-theme-battle-view" value="battle-cards"[^>]* checked/);
+assert.match(liveView, /class="dc-cards" data-card-theme="battle-cards"/);
 assert.match(liveView, /The Oathkeepers[\s\S]*battle-view-unit is-dead[\s\S]*Dagna Emberhand/);
 assert.match(liveView, /data-action="adjust-battle-unit" data-delta="1"[\s\S]*data-delta="-1"/);
 assert.doesNotMatch(liveView, /Flintguard/);
@@ -865,6 +867,21 @@ const normalCards = app.run('warbandDatacards(CampaignStore.data.campaign, activ
 assert.equal((normalCards.match(/<article class="datacard"/g) || []).length, app.run('activeArmy().units.length'));
 assert.match(normalCards, /Print or save PDF/);
 assert.match(normalCards, /@media print/);
+const themeStorage = new Map();
+const themeApp = boot({ saved: themeStorage });
+themeApp.run(`
+  viewWarbandDatacards(activeArmy());
+  const mountedGrid = { dataset: { cardTheme: 'battle-cards' } };
+  const mountedChoices = [{ value: 'battle-cards' }, { value: 'warscrolls' }];
+  document.querySelectorAll = selector => selector === '[data-card-theme]' ? [mountedGrid] : mountedChoices;
+  setCardTheme('warscrolls');
+`);
+assert.equal(themeApp.run('mountedGrid.dataset.cardTheme'), 'warscrolls');
+assert.equal(themeApp.run('mountedChoices[1].checked'), true);
+const reloadedTheme = boot({ saved: themeStorage });
+reloadedTheme.run('viewWarbandDatacards(activeArmy())');
+assert.match(reloadedTheme.elements.get('#dialog').innerHTML, /value="warscrolls"[^>]* checked[\s\S]*data-card-theme="warscrolls"/);
+assert.doesNotMatch(reloadedTheme.run('warbandDatacards(CampaignStore.data.campaign, activeArmy(), CampaignStore.data.battles)'), /data-card-theme|data-card-theme-choice/);
 assert.match(app.run('warbands()'), /Dagna Emberhand[\s\S]*Flintguard[\s\S]*The Oathkeepers/);
 assert.match(normalCards, /Dagna Emberhand[\s\S]*Flintguard[\s\S]*The Oathkeepers/);
 assert.deepEqual(JSON.parse(app.run(`JSON.stringify(Ledger.sortedUnits([
@@ -890,6 +907,18 @@ assert.equal(app.run('BattleCatalogueData.entries.every(entry => Ledger.unitType
 assert.equal(app.run('WahapediaCatalogueData.entries.every(entry => Ledger.unitTypes.includes(entry.category))'), true);
 assert.equal(app.run(`BattleCatalogue.find('Khazalite Holds', 'Oathkeeper Cannon').category`), 'War Machine');
 assert.match(app.run('profileEditorFields(true)'), /Add Path upgrade/);
+assert.match(app.run('profileEditorFields(true)'), /data-profile-list="keywords"/);
+assert.match(customCards, /<h3>Keywords<\/h3>[\s\S]*?<li>HERO<\/li>/);
+assert.match(app.run(`profileContent(BattleCatalogue.find('Slaves to Darkness', 'Legion of the First Prince Bloodletters').profile)`), /<li>LEGION OF THE FIRST PRINCE<\/li>/);
+assert.equal(app.run(`(() => {
+  const base = Ledger.profileDefaults({ keywords: ['HERO'] });
+  return Ledger.normalizeProfileEdits(Ledger.profileChanges(base, { ...base })) === null;
+})()`), true);
+assert.equal(app.run(`(() => {
+  const hero = { ...checkedUnit, warscroll: 'Anvil of Apotheosis - Veteran', profileEdits: Ledger.normalizeProfileEdits({ keywords: ['  HERO  ', 'WARD (5+)', 'HERO'] }) };
+  return unitProfile(activeArmy(), hero).keywords.join(', ');
+})()`), 'HERO, WARD (5+)');
+assert.doesNotMatch(app.run(`profileContent(unitProfile(activeArmy(), { ...checkedUnit, profileEdits: Ledger.normalizeProfileEdits({ keywords: [] }) }, unitCatalogueEntry(activeArmy(), checkedUnit)))`), /<h3>Keywords<\/h3>/);
 assert.match(app.run(`textPicker('Warscroll','warscroll','Custom <hero>')`), /value="Custom &lt;hero&gt;"[\s\S]*role="combobox"/);
 assert.match(app.run(`textPicker('Faction','faction','',{required:true})`), /name="faction"[\s\S]*required[\s\S]*id="faction-options"/);
 assert.equal(app.run(`textPickerChoices(BattleCatalogue.list('Khazalite Holds'), 'rune master')[0].name`), 'Auric Runemaster');

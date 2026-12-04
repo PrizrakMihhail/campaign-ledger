@@ -1,0 +1,99 @@
+.card-theme-switch {
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--inset);
+}
+
+.card-theme-switch label { position: relative; margin: 0; cursor: pointer; }
+.card-theme-switch input { position: absolute; inset: 50% auto auto 50%; opacity: 0; }
+.card-theme-switch span {
+  display: grid;
+  min-height: 36px;
+  padding: 6px 12px;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--muted);
+  text-align: center;
+}
+.card-theme-switch label:hover span { color: var(--ink); }
+.card-theme-switch input:checked + span { background: var(--gold); color: var(--bg); }
+.card-theme-switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+.battle-view-card-toolbar { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.battle-view-card-toolbar .battle-view-tabs { margin: 0; }
+
+.dc-cards[data-card-theme="warscrolls"] .datacard {
+  --card-accent: #57363d;
+  --card-rule: #b6aa99;
+  --card-tint: #eae2d7;
+  --warscroll-ink: #29262b;
+  --warscroll-gold: #c3a46f;
+  color: #242025;
+  background: #fcfaf4;
+  border-radius: 3px;
+  border-top: 3px solid var(--warscroll-gold);
+  box-shadow: 0 4px 12px #100d101f;
+  overflow: hidden;
+}
+.dc-cards[data-card-theme="warscrolls"] [data-lore="spell"] { --card-accent: #4a4065; }
+.dc-cards[data-card-theme="warscrolls"] [data-lore="prayer"] { --card-accent: #674b25; }
+.dc-cards[data-card-theme="warscrolls"] [data-lore="manifestation"] { --card-accent: #2e505a; }
+
+[data-card-theme="warscrolls"] .dc-title {
+  align-items: center;
+  border-radius: 0;
+  border-bottom: 3px solid var(--warscroll-gold);
+  background: linear-gradient(105deg, var(--warscroll-ink) 8%, var(--card-accent));
+  color: #fffaf0;
+}
+[data-card-theme="warscrolls"] .dc-title h2 { font-variant-caps: small-caps; letter-spacing: .025em; }
+[data-card-theme="warscrolls"] .dc-title .dc-label { color: #ebd8b3; }
+[data-card-theme="warscrolls"] .dc-title .icon { width: 1.35rem; height: 1.35rem; }
+
+.dc-cards[data-card-theme="warscrolls"] .dc-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.4rem), 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: var(--warscroll-gold);
+}
+[data-card-theme="warscrolls"] .dc-stats > div { background: var(--warscroll-ink); padding: 6px 3px; border: 0; border-radius: 0; text-align: center; }
+[data-card-theme="warscrolls"] .dc-stats dt { color: #f0dfc0; font-size: .64rem; letter-spacing: .03em; }
+[data-card-theme="warscrolls"] .dc-stats dd { color: #fffaf0; font-size: 1.45rem; }
+[data-card-theme="warscrolls"] .dc-metrics > div { border-radius: 2px; background: #f3efe7; }
+[data-card-theme="warscrolls"] .dc-metrics dd { font: 750 1rem/1.2 system-ui, sans-serif; }
+
+[data-card-theme="warscrolls"] .dc-weapons caption { padding: 6px 7px; color: #fffaf0; background: var(--card-accent); }
+[data-card-theme="warscrolls"] .dc-weapons :is(th, td) { border-color: var(--card-rule); }
+[data-card-theme="warscrolls"] .dc-weapons tbody tr:nth-child(even) { background: #f0ebe3; }
+[data-card-theme="warscrolls"] .dc-weapons small { display: block; color: #574854; line-height: 1.35; }
+
+[data-card-theme="warscrolls"] .dc-ability { border-inline-start-width: 1px; border-radius: 2px; background: #fffdf8; }
+[data-card-theme="warscrolls"] .dc-ability .dc-timing {
+  margin: -9px -11px 8px;
+  padding: 5px 11px;
+  background: var(--phase-ink);
+  color: #fffaf0;
+}
+[data-card-theme="warscrolls"] .dc-ability h3 { font-family: system-ui, sans-serif; font-size: .92rem; }
+[data-card-theme="warscrolls"] .dc-ability .dc-effect { margin-top: 6px; }
+
+[data-card-theme="warscrolls"] .dc-keyword-section {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  border: 1px solid var(--card-rule);
+  background: #f3efe7;
+}
+[data-card-theme="warscrolls"] .dc-keyword-section h3 { padding: 7px; color: #fffaf0; background: var(--card-accent); }
+[data-card-theme="warscrolls"] .dc-keywords { flex: 1 1 10rem; min-width: 0; gap: 3px 6px; margin: 0; padding: 4px 7px; }
+[data-card-theme="warscrolls"] .dc-keywords li { border: 0; background: transparent; padding: 2px 0; font-weight: 650; }
+[data-card-theme="warscrolls"] .dc-keywords li:not(:last-child)::after { content: '\00b7'; padding-inline-start: 6px; }
+
+@media (max-width: 580px) {
+  .battle-view-card-toolbar .battle-view-tabs { width: 100%; }
+  .card-theme-switch span { min-height: 44px; }
+}

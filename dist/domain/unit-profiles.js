@@ -33,5 +33,6 @@ function unitProfile(warband, unit, entry) {
   const edits = unit.profileEdits;
   if (!edits) return reference;
   return { ...reference, ...edits.stats, melee: edits.melee ?? reference?.melee, ranged: edits.ranged ?? reference?.ranged,
+    keywords: edits.keywords ?? reference?.keywords,
     abilityDetails: Ledger.profileAbilityEdits(reference, edits) ?? reference?.abilityDetails, customized: true };
 }

@@ -475,6 +475,7 @@ main.addEventListener('input', event => {
 
 document.addEventListener('change', event => {
   const input = event.target;
+  if (input.hasAttribute('data-card-theme-choice')) setCardTheme(input.value);
   if (input.hasAttribute('data-battle-quest-points')) updateBattleQuestPoints(input);
   if (input.hasAttribute('data-battle-counter')) updateBattleView(input, true);
   if (input.closest('[data-battle-round]')) updateBattleRound(input);

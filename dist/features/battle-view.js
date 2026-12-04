@@ -218,9 +218,9 @@ function battleView() {
     emptyTitle = arcana ? 'No arcana added' : 'No battle-ready units';
   }
   const opponentName = draft.opponent.armyName || draft.opponent.name;
-  return title + battleScoreboard(warband, session) + battleScorePrompt(session) + `<div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>
+  return title + battleScoreboard(warband, session) + battleScorePrompt(session) + `<div class="battle-view-card-toolbar"><div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>${cardThemeSwitch('battle-view')}</div>
     <section id="battle-tab-panel" role="tabpanel" aria-labelledby="battle-tab-${battleViewTab}" tabindex="0">
-      ${battleViewTab === 'tracker' ? battleRoundTracker(draft, warband.name, opponentName, session) : cards.length ? `<style>${datacardStyles}</style><div class="dc-cards">${cards.join('')}</div>` : empty(emptyTitle, '')}
+      ${battleViewTab === 'tracker' ? battleRoundTracker(draft, warband.name, opponentName, session) : cards.length ? `<style>${datacardStyles}</style><div class="dc-cards" data-card-theme="${cardTheme}">${cards.join('')}</div>` : empty(emptyTitle, '')}
     </section>`;
 }
 

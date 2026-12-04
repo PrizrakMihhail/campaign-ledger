@@ -82,7 +82,7 @@ function warbands() {
   const sorted = sortedWarbandUnits(a);
   const unitCards = (units, emptyTitle) => units.length ? `<div class="cards">${units.map(unit => unitCard(a, unit)).join('')}</div>` : empty(emptyTitle, '');
   const resource = CampaignStore.data.campaign.resource;
-  const datacardActions = hasWarbandDatacards(a) ? button('View datacards', 'view-datacards') + button('Export datacards', 'export-datacards', { glyph: 'download' }) : '';
+  const datacardActions = hasWarbandDatacards(a) ? button('View battle cards', 'view-datacards') + button('Export datacards', 'export-datacards', { glyph: 'download' }) : '';
   const rosterActions = `<div class="actions">${!a.archived ? battleViewLink() : ''}${datacardActions}${button('Add Anvil hero', 'new-anvil-hero', { glyph: 'plus' })}${add('Add unit', 'new-unit')}</div>`;
   return title + `<div class="stack">${summary}
     ${section('Order of battle', unitCards(sorted.filter(unit => Ledger.battleReady(unit, a.id, battles)), 'No units ready for battle'), rosterActions, 'battle')}

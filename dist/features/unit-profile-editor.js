@@ -4,6 +4,7 @@ function profileEditorFields(open) {
   return `<section class="full unit-profile-editor" aria-label="Unit profile">
     <div class="split"><h3>Unit profile</h3><button type="button" class="button link" data-profile-action="reset">Reset profile fields</button></div>
     <details${open ? ' open' : ''}><summary>Characteristics</summary><div class="profile-fields" data-profile-list="stats"></div></details>
+    <div data-profile-list="keywords"></div>
     <details><summary>Weapons</summary><div data-profile-list="melee"></div><div data-profile-list="ranged"></div>
       <div class="actions"><button type="button" class="button secondary" data-profile-action="melee">Add melee weapon</button><button type="button" class="button secondary" data-profile-action="ranged">Add ranged weapon</button></div></details>
     <details><summary>Abilities and Path upgrades</summary><div data-profile-list="abilities"></div>
@@ -41,6 +42,7 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
   function render(edits) {
     const stats = { ...defaults.stats, ...edits?.stats };
     list('stats').innerHTML = Object.entries(Ledger.profileStats).map(([key, label]) => field(label, `profile-${key}`, stats[key])).join('');
+    list('keywords').innerHTML = area('Keywords (one per line)', 'profile-keywords', (edits?.keywords ?? defaults.keywords).join('\n'));
     for (const kind of names) {
       list(kind).replaceChildren();
       for (const item of edits?.[kind] ?? defaults[kind]) addRow(kind, item);
@@ -56,7 +58,8 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
       const [name, kind, timing, effect] = inputs(row, 'input, select, textarea');
       return { name, timing, effect, kind };
     });
-    return Ledger.profileChanges(defaults, { stats, melee: rows('melee').map(row => inputs(row)), ranged: rows('ranged').map(row => inputs(row)), abilities });
+    const keywords = [...new Set(form.elements['profile-keywords'].value.split(/\r?\n/).map(keyword => keyword.trim()).filter(Boolean))];
+    return Ledger.profileChanges(defaults, { stats, melee: rows('melee').map(row => inputs(row)), ranged: rows('ranged').map(row => inputs(row)), abilities, keywords });
   }
 
   root.addEventListener('click', event => {
