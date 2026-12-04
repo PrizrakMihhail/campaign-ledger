@@ -173,7 +173,7 @@ const CampaignManagement = (() => {
     return section('Battles Ledger', rows || empty('No battles submitted yet', 'Battles submitted through a player’s Battle View appear here.'), '', 'swords');
   }
 
-  function settingsOf({ settings, startingPlayers, mapStyle }) {
+  function settingsOf({ settings, startingPlayers, mapStyle, isOwner, members }) {
     return `<section class="panel cm-settings"><div class="panel-head"><h2>${icon('settings')}Campaign Settings</h2></div>
       <form id="cm-settings-form" class="stack">
         <div class="form-grid">${campaignFields(settings, { managed: true, worldType: mapStyle?.worldType, worldName: mapStyle?.worldName })}
@@ -184,7 +184,12 @@ const CampaignManagement = (() => {
         </div><p class="cm-form-error negative" role="alert" hidden></p>
         <button type="submit" class="button primary">${icon('check')}Save settings</button>
       </form>
-    </section>`;
+    </section>${isOwner ? section('Campaign ownership', `<div class="stack">
+      <p class="meta">Transfer ownership to a current member or permanently delete this shared campaign for everyone.</p>
+      <div class="actions">
+        ${manageButton('Transfer ownership', 'choose-owner', { disabled: members.length < 2 })}
+        ${manageButton('Delete campaign', 'delete-campaign', { type: 'danger' })}
+      </div></div>`) : ''}`;
   }
 
   function provinceAccess(campaign) {
@@ -358,6 +363,35 @@ const CampaignManagement = (() => {
     openForm(state, title, `<p class="copy">${escape(description)}</p>`, label, () => change(state, save, message));
   }
 
+  function chooseOwner(state) {
+    const campaign = state.campaign;
+    if (!campaign?.isOwner) return;
+    const candidates = campaign.members.filter(member => member.id !== Account.user.id);
+    if (!candidates.length) return;
+    openForm(state, 'Transfer campaign ownership', `<p class="copy">The new owner will control campaign settings and deletion. You will remain in the campaign as a Moderator.</p>
+      ${select('New owner', 'memberId', [['', 'Choose a player'], ...candidates.map(member => [member.id, member.name])], '')}`,
+    'Transfer ownership', values => {
+      if (!candidates.some(member => member.id === values.memberId)) throw new Error('Choose a current player.');
+      return change(state, () => ManagedCampaigns.transferMaster(campaign.id, values.memberId), 'Campaign ownership transferred.');
+    });
+  }
+
+  function deleteSharedCampaign(state) {
+    const campaign = state.campaign;
+    if (!campaign?.isOwner) return;
+    openForm(state, 'Delete shared campaign', `<p class="copy">This permanently deletes the shared map, stage plans, battle reports, and member ledgers for everyone in the campaign.</p>
+      <p class="copy">Type <strong>${escape(campaign.settings.name)}</strong> to confirm.</p>
+      ${field('Campaign name', 'confirmation', '', { required: true })}`,
+    'Delete campaign', async values => {
+      if (values.confirmation !== campaign.settings.name) throw new Error('Enter the campaign name exactly as shown.');
+      await ManagedCampaigns.deleteCampaign(campaign.id);
+      ManagedLedger.retry(campaign.id);
+      if (!isCurrent(state)) return;
+      state.options.onOpenCampaign('');
+      tell('Campaign deleted.');
+    });
+  }
+
   function editProvince(state, id) {
     const { campaign } = state;
     const province = campaign?.provinces.find(p => String(p.id) === id);
@@ -472,6 +506,12 @@ const CampaignManagement = (() => {
         break;
       case 'campaign-conquer-province':
         conquerProvince(state, id);
+        break;
+      case 'cm-choose-owner':
+        chooseOwner(state);
+        break;
+      case 'cm-delete-campaign':
+        deleteSharedCampaign(state);
         break;
       case 'cm-moderator':
       case 'cm-co-master':

@@ -396,13 +396,13 @@ shared.context.testClient = { async rpc(name, args) {
       createRequest = args;
       return { data: sharedId };
     case 'managed_campaign_list':
-      return { data: [{ id: sharedId }] };
+      return { data: [{ id: sharedId, settings: sharedData.campaign }] };
     case 'managed_campaign_save_stage':
       stageRequest = args;
       return { data: null };
     case 'managed_campaign_get':
       return { data: {
-        id: sharedId, settings: createRequest.p_settings, startingPlayers: 4, role: 'master',
+        id: sharedId, settings: createRequest.p_settings, startingPlayers: 4, role: 'master', isOwner: true,
         joinCode: 'ABCD-EF01-2345-6789', members: [{ id: shared.context.testAccount.id, name: 'Owner', armies: [] }],
         provinces: createRequest.p_provinces, mapStyle: createRequest.p_map_style, battles: [],
         stages: { active: null, next: { id: 'opening', name: 'Opening', pairings: [] }, previous: null },
@@ -429,7 +429,11 @@ shared.context.testClient = { async rpc(name, args) {
 shared.run(`Object.defineProperties(Account, {
   user: { get: () => testAccount },
   client: { get: () => testClient },
-}); actions.start();`);
+}); render();`);
+await new Promise(setImmediate);
+assert.match(shared.elements.get('#main').innerHTML, /Shared Marches[\s\S]*Verification Campaign <span class="meta">\(Private\)<\/span>/);
+assert.ok(shared.elements.get('#main').innerHTML.includes(`href="#ledger/${sharedId}/overview"`));
+shared.run('actions.start()');
 assert.match(shared.elements.get('#dialog').innerHTML, /name="startingPlayers"[^>]+max="32"/);
 assert.match(shared.elements.get('#dialog').innerHTML, /<select[^>]+name="location"[\s\S]*value="classic" selected[\s\S]*value="aqshy"/);
 await shared.run(`dialogEditor()({ name: 'Shared Marches', pack: 'Ascension', location: 'aqshy', resource: '', notes: '', pointsLimit: '1000', startingPlayers: '4' })`);

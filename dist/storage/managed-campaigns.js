@@ -85,6 +85,7 @@ const ManagedCampaigns = (() => {
     setModerator: (id, memberId, enabled) => rpc('set_moderator', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
     setCoMaster: (id, memberId, enabled) => rpc('set_co_master', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
     transferMaster: (id, memberId) => rpc('transfer_master', { p_campaign: id, p_member: memberId }),
+    deleteCampaign: id => rpc('delete', { p_campaign: id }),
     allowFirstConquest: (id, memberId, enabled) => rpc('allow_first_conquest', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
     claimProvince: (id, provinceId) => rpc('claim_province', { p_campaign: id, p_province: provinceId }),
   };

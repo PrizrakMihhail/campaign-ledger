@@ -12,6 +12,8 @@ The **Campaigns** page lists the campaigns saved in this browser. Open a campaig
 
 ### Enable Campaign Management
 
+For an existing Campaign Management database, run the [managed campaign deletion SQL](../supabase/manual/delete_managed_campaign.sql) in the Supabase SQL Editor to enable owner-only deletion from Campaign Settings.
+
 Apply the [Campaign Management migration](../supabase/migrations/20261202000000_campaign_management.sql) to the Supabase project configured in `dist/config.js` before publishing the updated app. The migration adds campaign, membership, province, and battle tables and their authorized RPCs alongside `player_campaigns`. For a project linked to the Supabase CLI, run `supabase db push --dry-run --remote` to review the pending migration, then `supabase db push --remote` to apply it. [Supabase deployment guide](https://supabase.com/docs/guides/deployment/database-migrations)
 
 Apply the [Stage Planner migration](../supabase/migrations/20261202010000_campaign_stage_planner.sql) after the Campaign Management migration. It adds stage schedules and pairings and assigns complete Kingdoms to new members. Existing province ownership is preserved. Stage reads reconcile due starts and ends against the database clock, including after a period when no players were online.

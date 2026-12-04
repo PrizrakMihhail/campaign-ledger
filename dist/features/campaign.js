@@ -82,16 +82,46 @@ function campaignValues(v) {
 
 const newCampaignDefaults = () => ({ ...Ledger.blank().campaign, name: '' });
 
+let campaignSelectionMemberships;
+
+function resetCampaignSelectionMemberships() {
+  campaignSelectionMemberships = undefined;
+}
+
+function loadCampaignSelectionMemberships() {
+  const userId = Account.user?.id;
+  if (!userId || campaignSelectionMemberships?.userId === userId) return;
+  const state = { userId };
+  campaignSelectionMemberships = state;
+  ManagedCampaigns.list().then(campaigns => { state.campaigns = campaigns; })
+    .catch(error => { state.error = error.message; })
+    .finally(() => {
+      if (campaignSelectionMemberships === state && Account.user?.id === userId && currentPage() === 'campaigns') render();
+    });
+}
+
 function campaignSelection() {
+  const memberships = Account.user && campaignSelectionMemberships?.userId === Account.user.id
+    ? campaignSelectionMemberships : null;
+  const managedCards = (memberships?.campaigns ?? []).map(({ id, settings }) => `<article class="card campaign-option">
+    <div><p class="label">${escape(settings.pack)}</p><h2>${escape(settings.name)}</h2>
+      ${settings.location ? `<p class="meta">${escape(settings.location)}</p>` : ''}</div>
+    <div class="actions">${pageLink('Open campaign', ledgerHash('overview', id).slice(1), 'overview')}
+      ${pageLink('Campaign Management', `campaign-management/${id}`, 'settings')}</div></article>`).join('');
+  const membershipStatus = Account.user && (memberships?.error
+    ? empty('Shared campaigns could not be loaded', memberships.error, button('Retry', 'retry-campaign-memberships'))
+    : !memberships?.campaigns ? '<p class="meta" role="status">Loading shared campaigns…</p>' : '');
   const cards = CampaignStore.campaigns.map(({ id, data: { campaign, armies, battles } }) => `<article class="card campaign-option">
-    <div><p class="label">${escape(campaign.pack)}</p><h2>${escape(campaign.name)}</h2>
+    <div><p class="label">${escape(campaign.pack)}</p><h2>${escape(campaign.name)} <span class="meta">(Private)</span></h2>
       <p class="meta">${campaign.location ? `${escape(campaign.location)} · ` : ''}${fmt(armies.length)} ${armies.length === 1 ? 'warband' : 'warbands'} · ${fmt(battles.length)} ${battles.length === 1 ? 'battle' : 'battles'}</p></div>
     <div class="actions">${button('Open campaign', 'open-campaign', { id, glyph: 'overview' })}${button('Delete campaign', 'remove-campaign', { id, type: 'danger' })}</div></article>`).join('');
   return `<div class="campaign-selection stack">
     <header class="campaign-banner"><img src="assets/fortress.jpg" alt=""><div class="campaign-banner-title">
       <p class="hero-kicker">Path to Glory</p><h1>Campaigns</h1></div></header>
     <div class="campaign-toolbar"><div class="actions">${button('Create campaign', 'start', { type: 'primary', glyph: 'plus' })}${button('Import backup', 'import')}${pageLink('Campaign Management', 'campaign-management', 'settings')}</div><div class="account-controls">${accountControls()}</div></div>
-    ${cards ? `<div class="campaign-options">${cards}</div>` : empty('No campaigns yet', 'Create a campaign or import a backup.')}
+    ${membershipStatus || ''}
+    ${managedCards || cards ? `<div class="campaign-options">${managedCards}${cards}</div>` :
+      membershipStatus ? '' : empty('No campaigns yet', 'Create a campaign or import a backup.')}
   </div>`;
 }
 

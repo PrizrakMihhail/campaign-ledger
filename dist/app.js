@@ -61,6 +61,7 @@ function managedLedgerChanged(id, loaded) {
 
 function render() {
   const page = currentPage();
+  if (page !== 'campaigns' || !Account.user) resetCampaignSelectionMemberships();
   if (page === 'battle-view') renderedBattleHash = location.hash;
   if ((battleViewExpanded || document.fullscreenElement) && (!CampaignStore.data || !canUseBattleViewFullscreen(page))) closeBattleViewFullscreen();
   const managed = managedLedgerRoute();
@@ -90,6 +91,7 @@ function render() {
     return;
   }
   if (page === 'campaigns') {
+    loadCampaignSelectionMemberships();
     main.innerHTML = campaignSelection();
     document.title = 'Campaigns · Path to Glory';
     return;
@@ -160,6 +162,7 @@ document.addEventListener('keydown', event => {
 });
 
 const actions = {
+  'retry-campaign-memberships': () => { resetCampaignSelectionMemberships(); render(); },
   'review-base-points': () => reviewBasePointChanges(viewedArmy()),
   ...arcaneTomeActions,
   'leave-battle-view': leaveBattleView,
