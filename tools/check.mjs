@@ -118,6 +118,31 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
 }
 
 const app = boot();
+const factionAssets = [...app.run('BattleCatalogue.factions.map(factionLogo)')];
+assert.ok(factionAssets.every(Boolean), 'Every catalogue faction has a logo');
+assert.equal(new Set(factionAssets).size, factionAssets.length, 'Catalogue factions have distinct logo files');
+for (const path of factionAssets) {
+  const png = await readFile(asset(path));
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `Logo must be a PNG: ${path}`);
+}
+assert.match(app.run('overview()'), /warband-banner[^>]*><img src="assets\/faction-logos\/khazalite-holds\.png"/);
+assert.match(app.run('warbands()'), /warband-banner[^>]*><img src="assets\/faction-logos\/khazalite-holds\.png"/);
+assert.match(app.run("warbandBanner({ faction: 'Custom faction' })"), /data-icon="shield"/);
+const atlas = app.run(`renderCampaignMap({
+  mapStyle: { theme: 'old-world', width: 290, height: 110 },
+  provinces: [
+    { id: 'owned', name: 'Owned', ownerId: 'player', center: [50, 50], points: [[10, 10], [90, 10], [50, 90]], neighbors: [] },
+    { id: 'free', name: 'Free', center: [150, 50], points: [[110, 10], [190, 10], [150, 90]], neighbors: [] },
+  ],
+  members: [{ id: 'player', name: 'Player', armies: [
+    { faction: 'Nighthaunt', active: false }, { faction: ' LUMINETH REALM–LORDS ', color: '#123456', active: true },
+  ] }],
+  canEdit: true,
+})`);
+assert.match(atlas, /data-id="owned"[\s\S]*?class="campaign-map-faction"[^>]*--province-owner:#123456[^>]*>[\s\S]*?<image href="assets\/faction-logos\/lumineth-realm-lords\.png"/);
+assert.match(atlas, /data-id="free"[\s\S]*?class="campaign-map-landmark"/);
+assert.doesNotMatch(atlas, /nighthaunt\.png/);
+
 const pointsStorage = new Map();
 const pointsReview = boot({ saved: pointsStorage });
 pointsReview.run(`

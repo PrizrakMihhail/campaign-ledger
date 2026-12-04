@@ -29,11 +29,13 @@ Personal ledgers work in your browser without an account or installation. Sign i
 - Generate a round robin or set a number of battles per player. Each round has at most one battle per player, with no repeat opponents. An odd roster gets one bye per round in a round robin. Fixed battle counts require an even roster.
 - Empty player slots can be included in pairings. Each new player takes the lowest numbered open slot and inherits its pairings.
 - **Campaign Settings** can change the atlas’s world style and add a name to its header while preserving the map’s provinces and ownership.
+- Claimed provinces show the faction emblem of the owner’s active warband. The warband’s banner color identifies its territory.
 - Record a result through **Battle View** to add it to the shared **Battles Ledger**. Have one player submit each battle.
 
 ### Build and develop warbands
 
 - Choose a faction and import its available Battle Formation when creating a warband.
+- The warband banner shows its faction emblem automatically. Custom factions use the shield banner.
 - Add units from the built-in Age of Sigmar profile catalogue or enter a custom profile.
 - Track points, model count, Reinforced status, Renown, rank, progression path, enhancements, Battle Scars, and injuries.
 - Create custom Anvil of Apotheosis heroes, including their archetype, origin, flaw, mount, and upgrades.
@@ -96,5 +98,7 @@ The **Refresh Wahapedia catalogue** workflow checks for updates every Friday at 
 Imported content is copied into your warband. You can edit or remove it without changing the catalogue, and a later catalogue refresh will not overwrite your saved customizations. Existing warbands are not changed automatically; use **Import faction rules** to choose which new catalogue entries to add.
 
 Wahapedia is an unofficial rules reference. For tournament play or rules disputes, check the current official publications and errata.
+
+Faction emblems are Games Workshop artwork. Sources include [Explore the Mortal Realms](https://ageofsigmar.com/explore-the-mortal-realms/), the Warcry compendiums for [Chaos](https://assets.warhammer-community.com/warcry_compendium_chaos_1_eng_24.09-n5kdv9yapk.pdf) and [Destruction](https://assets.warhammer-community.com/warcry_compendium_destruction_eng_24.09-nnjlhwob88.pdf), the [Helsmiths of Hashut Warcry rules](https://assets.warhammer-community.com/eng_05-11_warcry_warband_rules_helsmiths_of_hashut-5y8crhrdjc-nxmlxqr0jf.pdf), and the [Khazalite Holds Spearhead rules](https://assets.warhammer-community.com/ger_14-10_aos_spearhead_khazalite_holds-6rcvb8pcpn-e5jp8e3nrv.pdf).
 
 The app is designed for modern desktop and mobile browsers.

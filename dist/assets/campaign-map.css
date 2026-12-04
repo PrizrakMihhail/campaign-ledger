@@ -267,6 +267,8 @@
 .campaign-map-landmark { stroke: var(--atlas-ink); stroke-width: 1.22; }
 .campaign-map-landmark-detail { stroke-width: .9; opacity: .74; }
 .campaign-map-region.kingdom .campaign-map-landmark { stroke: var(--atlas-accent); stroke-width: 1.5; }
+.campaign-map-faction { pointer-events: none; }
+.campaign-map-faction circle { fill: #23201b; stroke: var(--province-owner); stroke-width: 1.8; }
 
 .campaign-map-label {
   font: italic 700 11.5px var(--atlas-serif);

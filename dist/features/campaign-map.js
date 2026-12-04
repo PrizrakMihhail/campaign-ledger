@@ -90,19 +90,23 @@ const renderCampaignMap = (() => {
   }
 
   function provinceRegion(province, canEdit) {
-    const { id, name, kingdom, owner, color, terrain, center, points } = province;
+    const { id, name, kingdom, owner, color, faction, terrain, center, points } = province;
     const [x, y] = center;
     const boundary = provinceOutline(points);
     const [outline, detail] = kingdom ? keep : Object.hasOwn(landMarks, terrain) ? landMarks[terrain] : landMarks.fields;
-    const description = `${name}${kingdom ? ' · Starting kingdom' : ''} · ${owner || 'Unclaimed'}`;
+    const description = [name, kingdom && 'Starting kingdom', owner || 'Unclaimed', faction].filter(Boolean).join(' · ');
     const action = canEdit ? ` data-action="campaign-edit-province" data-id="${escape(id)}"` : '';
     const border = owner ? `<path class="campaign-map-ownership-keyline" d="${boundary}"/>
       <path class="campaign-map-ownership" d="${boundary}" style="--province-owner:${color}"/>` : '';
+    const logo = factionLogo(faction);
+    const marker = logo ? `<g class="campaign-map-faction" transform="translate(${x} ${y - 8})" style="--province-owner:${color}" aria-hidden="true">
+        <circle r="15"/><image href="${logo}" x="-11" y="-11" width="22" height="22"/>
+      </g>` : `<g class="campaign-map-landmark" transform="translate(${x} ${y - 8})" aria-hidden="true">
+        <path d="${outline}"/><path class="campaign-map-landmark-detail" d="${detail}"/>
+      </g>`;
     return `<g class="campaign-map-region${kingdom ? ' kingdom' : ''}${canEdit ? ' editable' : ''}"${action}><title>${escape(description)}</title>
       <path class="campaign-map-ground" data-terrain="${escape(terrain)}" d="${boundary}"/>
-      ${border}<g class="campaign-map-landmark" transform="translate(${x} ${y - 8})" aria-hidden="true">
-        <path d="${outline}"/><path class="campaign-map-landmark-detail" d="${detail}"/>
-      </g>
+      ${border}${marker}
       <text class="campaign-map-label" x="${x}" y="${y + 18}">${label(name, x, y + 18)}</text></g>`;
   }
 
@@ -182,8 +186,9 @@ const renderCampaignMap = (() => {
       const points = pointList(province.points);
       const center = pointList([province.center])[0] ?? [0, 1].map(axis => Math.round(points.reduce((sum, point) => sum + point[axis], 0) / points.length));
       const member = owners.get(province.ownerId);
-      const color = Ledger.validColor(member?.armies.find(warband => warband.active)?.color);
-      return { ...province, points, center, color, owner: province.ownerId ? member?.name || 'Campaign member' : '' };
+      const activeWarband = member?.armies.find(warband => warband.active);
+      const color = Ledger.validColor(activeWarband?.color);
+      return { ...province, points, center, color, faction: activeWarband?.faction, owner: province.ownerId ? member?.name || 'Campaign member' : '' };
     });
     const { theme } = mapStyle;
     const width = Number(mapStyle.width) + 32;

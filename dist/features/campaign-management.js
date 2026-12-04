@@ -112,7 +112,7 @@ const CampaignManagement = (() => {
       ['Warlord', army.warlord || '—'],
     ];
     return `<article class="cm-army card" style="--cm-army-color:${Ledger.validColor(army.color)}">
-      <div class="cm-army-heading"><strong>${escape(army.name)}</strong>${army.active ? badge('Active warband', 'completed') : ''}</div>
+      <div class="cm-army-heading">${warbandBanner(army)}<strong class="row-main">${escape(army.name)}</strong>${army.active ? badge('Active warband', 'completed') : ''}</div>
       <dl class="cm-facts">${stats.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
     </article>`;
   }

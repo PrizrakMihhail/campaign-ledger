@@ -56,7 +56,7 @@ function reviewBasePointChanges(warband, { automatic = false } = {}) {
 }
 
 function warbandRow(a) {
-  return `<div class="list-item"><a class="list-button row" href="${ledgerHash('warbands')}">${tile('shield', a.color)}<span class="row-main"><strong class="row-title">${escape(a.name)}</strong><span class="meta row-sub">${escape([a.faction, `${fmt(Ledger.points(a, CampaignStore.data.battles))} pts`].filter(Boolean).join(' · '))}</span></span>${a.archived ? badge('Archived', 'retired') : ''}</a></div>`;
+  return `<div class="list-item"><a class="list-button row" href="${ledgerHash('warbands')}">${warbandBanner(a)}<span class="row-main"><strong class="row-title">${escape(a.name)}</strong><span class="meta row-sub">${escape([a.faction, `${fmt(Ledger.points(a, CampaignStore.data.battles))} pts`].filter(Boolean).join(' · '))}</span></span>${a.archived ? badge('Archived', 'retired') : ''}</a></div>`;
 }
 
 function warbands() {
@@ -73,7 +73,7 @@ function warbands() {
   const cap = CampaignStore.data.campaign.pointsLimit;
   const isActive = a.id === CampaignStore.data.activeWarbandId;
   const review = basePointChanges(a).length ? button('Review points changes', 'review-base-points') : '';
-  const summary = `<section class="panel stack"><div class="split">${tile('shield', a.color)}<div class="row-main"><h2>${escape(a.name)}</h2><p class="meta">${escape(a.faction)}</p></div>${a.archived ? badge('Archived', 'retired') : isActive ? badge('Active') : ''}</div>
+  const summary = `<section class="panel stack"><div class="split">${warbandBanner(a)}<div class="row-main"><h2>${escape(a.name)}</h2><p class="meta">${escape(a.faction)}</p></div>${a.archived ? badge('Archived', 'retired') : isActive ? badge('Active') : ''}</div>
     <div class="facts meta"><span><strong class="${points > cap ? 'negative' : ''}">${fmt(points)} / ${fmt(cap)}</strong> roster pts</span><span><strong>${rec.Victory}–${rec.Defeat}–${rec.Draw}</strong> W–L–D</span>${warlord ? `<span>Warlord · <strong>${escape(Ledger.unitName(warlord))}</strong></span>` : ''}</div>
     <progress class="progress" max="${cap}" value="${Math.min(points, cap)}" aria-label="Roster points reference"></progress>
     ${span('Battle Formation', a.formation)}

@@ -59,6 +59,29 @@ const pageLink = (label, page, glyph) => `<a class="button link" href="${ledgerH
 const badge = (label, style = label.toLowerCase()) => `<span class="pill ${style}">${escape(label)}</span>`;
 const add = (label, action) => button(label, action, { type: 'primary', glyph: 'plus' });
 const tile = (glyph, color) => `<span class="tile${color ? ' warband' : ''}"${color ? ` style="--warband:${Ledger.validColor(color)}"` : ''}>${icon(glyph)}</span>`;
+
+const factionLogo = (() => {
+  const factions = new Set([
+    'beasts-of-chaos', 'blades-of-khorne', 'bonesplitterz', 'cities-of-sigmar',
+    'daughters-of-khaine', 'disciples-of-tzeentch', 'flesh-eater-courts', 'fyreslayers',
+    'gloomspite-gitz', 'hedonites-of-slaanesh', 'helsmiths-of-hashut', 'idoneth-deepkin',
+    'ironjawz', 'kharadron-overlords', 'khazalite-holds', 'kruleboyz', 'lumineth-realm-lords',
+    'maggotkin-of-nurgle', 'nighthaunt', 'ogor-mawtribes', 'orruk-warclans',
+    'ossiarch-bonereapers', 'seraphon', 'skaven', 'slaves-to-darkness', 'sons-of-behemat',
+    'soulblight-gravelords', 'stormcast-eternals', 'sylvaneth', 'order', 'chaos', 'death', 'destruction',
+  ]);
+  return faction => {
+    const key = String(faction ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^grand-alliance-/, '');
+    return factions.has(key) ? `assets/faction-logos/${key}.png` : '';
+  };
+})();
+
+function warbandBanner({ faction, color }) {
+  const logo = factionLogo(faction);
+  return logo
+    ? `<span class="tile warband warband-banner" style="--warband:${Ledger.validColor(color)}"><img src="${logo}" alt="" width="26" height="26"></span>`
+    : tile('shield', color);
+}
 const empty = (title, copy, action = '') => `<div class="empty"><p><strong>${escape(title)}</strong></p>${copy ? `<p class="meta">${escape(copy)}</p>` : ''}${action ? `<div class="actions">${action}</div>` : ''}</div>`;
 const section = (title, body, actions = '', glyph) => `<section class="panel"><div class="panel-head"><h2>${icon(glyph)}${escape(title)}</h2>${actions}</div>${body}</section>`;
 const heading = (title, subtitle, actions = '') => `<div class="page-head"><div><h1>${escape(title)}</h1>${subtitle ? `<p class="meta">${escape(subtitle)}</p>` : ''}</div>${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
