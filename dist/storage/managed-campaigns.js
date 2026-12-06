@@ -35,7 +35,16 @@ const ManagedCampaigns = (() => {
   return {
     maxStartingPlayers,
     list: () => rpc('list'),
-    get: id => rpc('get', { p_campaign: id }),
+    async get(id) {
+      const campaign = await rpc('get', { p_campaign: id });
+      if (!campaign) return campaign;
+      try {
+        campaign.games = await rpc('game_features', { p_campaign: id });
+      } catch (error) {
+        if (error.code !== 'PGRST202' && error.code !== '42883') throw error;
+      }
+      return campaign;
+    },
     listOpponents: id => rpc('opponents', { p_campaign: id }),
     opponentRoster: (id, memberId) => rpc('opponent_roster', { p_campaign: id, p_member: memberId }),
     pairingScores: (id, pairingId, opponentId, changes) => rpc('pairing_scores', {
@@ -82,6 +91,14 @@ const ManagedCampaigns = (() => {
     updateProvince: (id, provinceId, { name, ownerId }) => rpc('update_province', {
       p_campaign: id, p_province: provinceId, p_name: name, p_owner: ownerId || null,
     }),
+    setPairingProvince: (id, pairingId, provinceId) => rpc('pairing_province', {
+      p_campaign: id, p_pairing: pairingId, p_province: provinceId || null,
+    }),
+    resolveProvinceBattle: (id, pairingId, decision, expectedOwnerId, expectedWinnerId) => rpc('resolve_province_battle', {
+      p_campaign: id, p_pairing: pairingId, p_decision: decision,
+      p_expected_owner: expectedOwnerId || null, p_expected_winner: expectedWinnerId || null,
+    }),
+    exportArchive: id => rpc('export_archive', { p_campaign: id }),
     setModerator: (id, memberId, enabled) => rpc('set_moderator', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
     setCoMaster: (id, memberId, enabled) => rpc('set_co_master', { p_campaign: id, p_member: memberId, p_enabled: enabled }),
     transferMaster: (id, memberId) => rpc('transfer_master', { p_campaign: id, p_member: memberId }),

@@ -7,6 +7,8 @@ const CampaignManagement = (() => {
     ['players', 'Players', 'shield'],
     ['stages', 'Stage Planner', 'flag'],
     ['battles', 'Battles Ledger', 'swords'],
+    ['standings', 'Standings', 'star'],
+    ['archive', 'Archive', 'book'],
     ['settings', 'Campaign Settings', 'settings'],
   ];
   let current;
@@ -79,7 +81,9 @@ const CampaignManagement = (() => {
     return `<div class="stat"><dt class="stat-head">${icon(glyph)}${escape(label)}</dt><dd class="stat-value">${escape(value)}</dd></div>`;
   }
 
-  function overviewOf({ settings, startingPlayers, role, joinCode, members, provinces, battles }) {
+  function overviewOf(campaign) {
+    const { settings, startingPlayers, role, joinCode, members, provinces, battles } = campaign;
+    const atlas = CampaignGames.atlasEnabled(campaign);
     const openKingdoms = CampaignMap.freeKingdoms(provinces);
     const claimed = provinces.filter(p => p.ownerId).length;
     const details = [
@@ -88,14 +92,15 @@ const CampaignManagement = (() => {
       ['Campaign Resource', settings.resource],
       ['Roster points reference', fmt(settings.pointsLimit)],
       ['Starting player count', fmt(startingPlayers)],
-      ['Open Kingdoms', fmt(openKingdoms)],
+      ...(atlas ? [['Open Kingdoms', fmt(openKingdoms)]] : []),
     ];
     return `<dl class="stats cm-stats" aria-label="Campaign totals">
       ${metric('Total players', fmt(members.length), 'shield')}
       ${metric('Battles fought', fmt(battles.length), 'swords')}
       ${metric('Current stage', settings.stage || 'Opening', 'flag')}
-      ${metric('Provinces held', `${fmt(claimed)} / ${fmt(provinces.length)}`, 'terrain')}
+      ${atlas ? metric('Provinces held', `${fmt(claimed)} / ${fmt(provinces.length)}`, 'terrain') : ''}
     </dl>
+    ${staff(role) ? CampaignGames.organizerQueue(campaign) : ''}
     <div class="cm-overview-grid">
       ${section('Campaign details', `<dl class="cm-facts">${details.filter(([, value]) => value).map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
         ${settings.notes ? `<div class="cm-notes"><h3>Notes and house rules</h3><p class="copy">${escape(settings.notes)}</p></div>` : ''}`, '', 'book')}
@@ -134,12 +139,13 @@ const CampaignManagement = (() => {
         actions.push(manageButton('Transfer ownership', 'transfer', { id: member.id }));
       }
     }
-    if (!provinceCount) actions.push(manageButton(member.firstConquestAllowed ? 'Revoke first conquest' : 'Allow first conquest', 'conquest-access', { id: member.id }));
+    if (CampaignGames.atlasEnabled(campaign) && !provinceCount) actions.push(manageButton(member.firstConquestAllowed ? 'Revoke first conquest' : 'Allow first conquest', 'conquest-access', { id: member.id }));
     return actions.length ? `<div class="actions cm-player-actions">${actions.join('')}</div>` : '';
   }
 
   function playersOf(campaign) {
     const { members, provinces } = campaign;
+    const atlas = CampaignGames.atlasEnabled(campaign);
     return `<section class="stack" aria-label="Player management">
       ${members.map(member => {
         const holdings = provinces.filter(p => p.ownerId === member.id);
@@ -147,9 +153,9 @@ const CampaignManagement = (() => {
         return `<article class="panel cm-player">
           <div class="cm-player-heading"><h2>${escape(member.name)}${member.id === Account.user.id ? '<span class="cm-you"> (you)</span>' : ''}</h2>
             <div class="actions">${badge(roleName(member.role), 'other')}${member.isOwner ? badge('Owner', 'other') : ''}</div></div>
-          <p class="cm-holdings"><strong>Provinces (${fmt(holdings.length)})</strong> ${holdings.length
+          ${atlas ? `<p class="cm-holdings"><strong>Provinces (${fmt(holdings.length)})</strong> ${holdings.length
             ? holdings.map(p => escape(p.name)).join(' · ')
-            : 'No provinces held'}</p>
+            : 'No provinces held'}</p>` : ''}
           ${armies.length ? `<div class="cm-armies">${armies.map(armyStats).join('')}</div>` : '<p class="meta">No warbands in this campaign.</p>'}
           ${playerActions(campaign, member, holdings.length)}
         </article>`;
@@ -209,7 +215,7 @@ const CampaignManagement = (() => {
       ? 'Choose an unclaimed province to conquer as your starting territory.'
       : 'You have no provinces yet. A Campaign Master or Moderator can assign one or enable your first conquest.';
     return `${holdsProvince ? '' : `<p class="cm-map-guidance copy muted">${guidance}</p>`}
-      ${renderCampaignMap({ ...campaign, canEdit: staff(campaign.role), canConquer })}`;
+      ${renderCampaignMap({ ...campaign, canEdit: staff(campaign.role), canConquer, canInspectGames: true })}`;
   }
 
   function drawDetail(state) {
@@ -224,10 +230,10 @@ const CampaignManagement = (() => {
     }
 
     const { settings, role } = campaign;
-    let activeTab = state.tab;
-    if ((activeTab === 'settings' && role !== 'master') || (activeTab === 'players' && !staff(role))) activeTab = 'overview';
+    const visibleTabs = tabs.filter(([id]) => (id !== 'settings' || role === 'master') &&
+      (id !== 'players' || staff(role)) && (id !== 'map' || CampaignGames.atlasEnabled(campaign)));
+    const activeTab = visibleTabs.some(([id]) => id === state.tab) ? state.tab : 'overview';
     state.tab = activeTab;
-    const visibleTabs = tabs.filter(([id]) => (id !== 'settings' || role === 'master') && (id !== 'players' || staff(role)));
     const tabMarkup = visibleTabs.map(([id, label, glyph]) => `<button class="cm-tab" type="button" data-action="cm-tab" data-id="${id}" aria-pressed="${id === activeTab}">${icon(glyph)}${label}</button>`).join('');
     let content;
     switch (activeTab) {
@@ -239,6 +245,12 @@ const CampaignManagement = (() => {
         break;
       case 'battles':
         content = battlesOf(campaign);
+        break;
+      case 'standings':
+        content = CampaignGames.standings(campaign);
+        break;
+      case 'archive':
+        content = CampaignGames.archive(campaign, staff(role));
         break;
       case 'stages':
         content = CampaignStages.render(campaign, staff(role), state.stageExpansion);
@@ -448,7 +460,7 @@ const CampaignManagement = (() => {
   function editProvince(state, id) {
     const { campaign } = state;
     const province = campaign?.provinces.find(p => String(p.id) === id);
-    if (!province || !staff(campaign.role)) return;
+    if (!province || !CampaignGames.atlasEnabled(campaign) || !staff(campaign.role)) return;
     const owners = [['', 'Unclaimed'], ...campaign.members.map(member => [member.id, member.name])];
     const ownerOptions = owners.map(([value, name]) => `<option value="${escape(value)}"${value === (province.ownerId || '') ? ' selected' : ''}>${escape(name)}</option>`).join('');
     openForm(state, `Edit ${province.name}`, `<div class="field"><label for="cm-province-name">Province name</label>
@@ -463,9 +475,51 @@ const CampaignManagement = (() => {
   function conquerProvince(state, id) {
     const { campaign } = state;
     const province = campaign?.provinces.find(p => String(p.id) === id);
-    if (!province || province.ownerId || !provinceAccess(campaign)) return;
+    if (!province || !CampaignGames.atlasEnabled(campaign) || province.ownerId || !provinceAccess(campaign)) return;
     confirmChange(state, `Conquer ${province.name}?`, 'This province will become your starting territory.', 'Conquer province',
       () => ManagedCampaigns.claimProvince(campaign.id, province.id), 'Province conquered.');
+  }
+
+  function provinceHistory(state, id) {
+    const { campaign } = state;
+    const province = campaign?.provinces.find(p => String(p.id) === id);
+    if (!province || !CampaignGames.atlasEnabled(campaign)) return;
+    viewDialog(`Battles at ${province.name}`, CampaignGames.provinceHistory(campaign, province));
+  }
+
+  function reviewProvince(state, id) {
+    const { campaign } = state;
+    if (!staff(campaign?.role)) return;
+    const game = CampaignGames.gameFor(campaign, id);
+    if (game?.state !== 'pending') return;
+    const province = CampaignGames.provinceName(campaign, game.provinceId) || game.provinceName;
+    const names = CampaignGames.membersById(campaign);
+    const owner = names.get(game.currentOwnerId) || 'Unclaimed';
+    const winner = names.get(game.winnerId);
+    const options = [['keep', 'Keep current ownership']];
+    if (game.canAward && winner && game.winnerId !== game.currentOwnerId) options.push(['winner', `Award province to ${winner}`]);
+    const participants = CampaignGames.matchName(names, game.playerOne, game.playerTwo);
+    openForm(state, `Review ${province} outcome`, `<p class="copy">${escape(game.reportTitle || participants)}</p>
+      ${game.reportTitle ? `<p class="meta">${escape(participants)}</p>` : ''}
+      ${span('Stage', game.stageName)}${span('Reported by', names.get(game.submittedBy))}${span('Reported result', game.result)}
+      ${span('Current owner', owner)}${span('Winner', winner)}
+      ${select('Province ownership', 'decision', options, 'keep')}`, 'Record outcome', values =>
+      change(state, () => ManagedCampaigns.resolveProvinceBattle(campaign.id, game.pairingId, values.decision,
+        game.currentOwnerId, game.winnerId), 'Province outcome recorded.'));
+  }
+
+  async function exportArchive(state, trigger) {
+    const { campaign } = state;
+    if (!staff(campaign?.role)) return;
+    trigger.disabled = true;
+    try {
+      const archive = await ManagedCampaigns.exportArchive(campaign.id);
+      if (!isCurrent(state)) return;
+      const slug = campaign.settings.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'campaign';
+      downloadFile(`${slug}-archive-${Ledger.date()}.json`, JSON.stringify(archive, null, 2), 'application/json');
+      tell('Campaign archive downloaded.');
+    } catch (error) { tell(error.message, true); }
+    finally { trigger.disabled = false; }
   }
 
   function memberChange(state, action, id) {
@@ -488,7 +542,7 @@ const CampaignManagement = (() => {
       confirmChange(state, 'Transfer campaign ownership?', `${member.name} will become the Campaign Master with ownership of the campaign. You will become a Moderator.`, 'Transfer ownership',
         () => ManagedCampaigns.transferMaster(campaign.id, id), 'Campaign ownership transferred.');
     }
-    if (action === 'conquest-access') {
+    if (action === 'conquest-access' && CampaignGames.atlasEnabled(campaign)) {
       const enable = !member.firstConquestAllowed;
       confirmChange(state, enable ? 'Allow first conquest?' : 'Revoke first conquest access?',
         enable ? `${member.name} can claim an unowned province from the campaign map.` : `${member.name} will need a Campaign Master or Moderator to assign a province or restore conquest access.`,
@@ -496,10 +550,12 @@ const CampaignManagement = (() => {
     }
   }
 
-  function battleDialog(battle) {
+  function battleDialog(battle, campaign) {
     if (!battle) return;
+    const game = CampaignGames.gameFor(campaign, battle.pairingId);
     viewDialog(battle.title || 'Battle', `<div class="split"><p class="meta">${battleDate(battle.date)}${battle.battleplan ? ` · ${escape(battle.battleplan)}` : ''}</p>
       ${battleResult(battle.result)}</div><p class="copy">${escape(battleParticipants(battle))}</p>
+      ${game ? span('Province', CampaignGames.provinceName(campaign, game.provinceId) || game.provinceName) : ''}
       ${battle.victoryPoints != null && battle.opponentVictoryPoints != null ? span('Victory points', `${battle.victoryPoints} – ${battle.opponentVictoryPoints}`) : ''}
       ${battle.submittedByName ? span('Submitted by', battle.submittedByName) : ''}${battle.notes ? `<p class="copy">${escape(battle.notes)}</p>` : ''}`);
   }
@@ -540,7 +596,16 @@ const CampaignManagement = (() => {
         }
         break;
       case 'cm-battle':
-        battleDialog(state.campaign?.battles[Number(id)]);
+        battleDialog(state.campaign?.battles[Number(id)], state.campaign);
+        break;
+      case 'cm-export-archive':
+        await exportArchive(state, trigger);
+        break;
+      case 'cm-review-province':
+        reviewProvince(state, id);
+        break;
+      case 'campaign-province-battles':
+        provinceHistory(state, id);
         break;
       case 'cm-copy-code': {
         const input = state.host.querySelector('#cm-join-code');
@@ -604,6 +669,7 @@ const CampaignManagement = (() => {
       const settings = {
         ...campaignValues({ ...values, location: CampaignMap.worldLabel(values.location) || state.campaign.settings.location }),
         worldType: values.location, worldName: values.worldName.trim(),
+        addons: campaignAddonValues(values),
       };
       await change(state, () => ManagedCampaigns.updateSettings(state.campaignId, settings), 'Campaign settings saved.');
     } catch (error) {

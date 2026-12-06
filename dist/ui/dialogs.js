@@ -26,10 +26,10 @@ const { formDialog, confirmDialog, viewDialog, dialogEditor, requestDialogClose 
     if (!dialog.querySelector('input:not([disabled]), textarea, select')) dialog.querySelector('h2').focus();
   }
 
-  function formDialog(title, fields, submit, { label = 'Save changes', description = '', remove } = {}) {
+  function formDialog(title, fields, submit, { label = 'Save changes', description = '', remove, cancelLabel = 'Cancel' } = {}) {
     editor = submit;
     showDialog(title, `<form id="editor-form"><div class="form-body">${description ? `<p class="copy muted" style="margin-bottom:15px">${escape(description)}</p>` : ''}<div class="form-grid">${fields}</div></div>
-      <p class="form-error" role="alert" hidden></p><footer class="dialog-foot actions">${remove || ''}${button('Cancel', 'close')}<button type="submit" class="button primary">${escape(label)}</button></footer></form>`);
+      <p class="form-error" role="alert" hidden></p><footer class="dialog-foot actions">${remove || ''}${button(cancelLabel, 'close')}<button type="submit" class="button primary">${escape(label)}</button></footer></form>`);
     if (!fields) return;
     const form = dialog.querySelector('#editor-form');
     // Feature editors mount their dynamic rows synchronously after opening.
@@ -51,6 +51,10 @@ const { formDialog, confirmDialog, viewDialog, dialogEditor, requestDialogClose 
     if (!dialog.open || unsavedDialog.open) return;
     const form = dialog.querySelector('#editor-form');
     if (form?.dataset?.saving) return;
+    if (form?.dataset?.aftermathSaved === 'true') {
+      dialog.close();
+      return;
+    }
     if (form && initialFormState !== undefined && formState(form) !== initialFormState) {
       promptedForm = form;
       unsavedDialog.returnValue = '';

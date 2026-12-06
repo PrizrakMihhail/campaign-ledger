@@ -2,7 +2,7 @@
 
 const cardThemeKey = 'ptg_card_theme';
 const cardThemes = { 'battle-cards': 'Battle cards', warscrolls: 'Warscrolls' };
-let cardTheme = 'battle-cards';
+let cardTheme = 'warscrolls';
 try {
   const savedTheme = localStorage.getItem(cardThemeKey);
   if (Object.hasOwn(cardThemes, savedTheme)) cardTheme = savedTheme;
@@ -64,8 +64,8 @@ function abilityCard(ability, printControls, target) {
   </section>`;
 }
 
-function profileContent(profile, printControls, cardId = '') {
-  if (!profile) return '';
+function profileContent(profile, printControls, cardId = '', campaignStats = '') {
+  if (!profile) return campaignStats;
   const stats = cardFacts(Object.entries(Ledger.profileStats).map(([key, label]) => [label, profile[key]]));
   const rules = profile.abilityDetails?.map(Ledger.profileAbility);
   const abilities = rules?.map((ability, index) => abilityCard(ability, printControls, cardId && { id: `${cardId}-${index}`, index })).join('');
@@ -74,16 +74,40 @@ function profileContent(profile, printControls, cardId = '') {
   return `${stats ? `<dl class="dc-stats">${stats}</dl>` : ''}${weapons ? `<div class="dc-armament">${weapons}</div>` : ''}
     ${abilities ? `<div class="dc-ability-grid">${abilities}</div>` : rules === undefined && profile.abilities?.length ? `<section class="dc-detail"><h3>Ability reference</h3><p>${profile.abilities.map(escape).join(' · ')}</p></section>` : ''}
     ${profile.keywords?.length ? `<section class="dc-detail dc-keyword-section"><h3>Keywords</h3><ul class="dc-keywords">${profile.keywords.map(keyword => `<li>${escape(keyword)}</li>`).join('')}</ul></section>` : ''}
+    ${campaignStats}
     ${profile.customized || reference ? `<p class="dc-source">${profile.customized ? 'Customized profile' : ''}${profile.customized && reference ? ' · Base profile from ' : ''}${reference}</p>` : ''}`;
 }
 
-function datacard(profile, unit, renown, entry, { printControls = false, warlord = false, faction = entry?.faction, warbandColor } = {}) {
+function progressionContent(warband, unit, battles, renown, profile) {
+  const eligible = !['Terrain', 'Manifestation'].includes(Ledger.unitType(unit.type)) &&
+    !profile?.keywords?.some(keyword => /^unique$/i.test(keyword));
+  const ranks = eligible ? CampaignAddons.renownRanks(CampaignStore.data.campaign) : [];
+  const earnedRank = ranks.findLast(([threshold]) => renown >= threshold)?.[1];
+  const nextRank = ranks.find(([threshold]) => renown < threshold);
+  const target = unit.renownTarget || nextRank?.[0];
+  const goal = unit.renownTarget ? 'Renown goal' : nextRank?.[1];
+  const recent = Ledger.unitHistory({ battles }, warband.id, unit.id).find(award => award.delta || award.scars);
+  const upgrades = [...new Set([...(unit.upgrades ?? []).map(item => item.name),
+    ...(profile?.abilityDetails ?? []).filter(ability => ability.kind === 'Path upgrade').map(ability => ability.name)])];
+  const rank = unit.rank || earnedRank || (ranks.length ? 'Unranked' : '');
+  const summary = [rank, unit.path, `${fmt(renown)} Renown`].filter(Boolean).map(escape).join(' · ');
+  return `<section class="unit-progression"><h4>Campaign progression</h4>
+    <p class="meta">${summary}</p>
+    ${target ? `<div class="progress-caption meta"><span>${escape(goal)}${renown >= target ? ' · Reached' : ''}</span><strong>${fmt(renown)} / ${fmt(target)}</strong></div>
+      <progress class="progress" value="${Math.max(0, Math.min(renown, target))}" max="${target}" aria-label="${escape(goal)} progress"></progress>` : ''}
+    ${upgrades.length ? `<p class="meta">Upgrades · ${upgrades.map(escape).join(' · ')}</p>` : ''}
+    ${recent ? `<p class="meta">Latest advancement · ${escape(recent.title)} · ${[recent.delta ? `${Ledger.signed(recent.delta)} Renown` : '', recent.scars ? `+${fmt(recent.scars)} ${recent.scars === 1 ? 'Battle Scar' : 'Battle Scars'}` : ''].filter(Boolean).join(' · ')}</p>` : ''}</section>`;
+}
+
+function datacard(profile, unit, renown, entry, { printControls = false, warlord = false, faction = entry?.faction, warbandColor, progression = '', showProgression = true } = {}) {
   const name = unit?.name || entry?.name || profile.name;
   const category = unit ? Ledger.unitType(unit.type) : profile?.category || entry?.category;
   const points = unit ? Ledger.unitPoints(unit) : entry?.points;
   const size = unit ? Ledger.unitSize(unit, entry?.size) : entry?.size;
-  const metrics = cardFacts([['Points', points === undefined ? '' : fmt(points)], ['Models', size ? fmt(size) : ''], ['Renown', unit ? fmt(renown) : '']]);
-  const metainfo = unit ? cardFacts([['Warscroll', unit.warscroll || (profile?.name !== name ? profile?.name : '')], ['Rank', unit.rank], ['Path', unit.path]]) : '';
+  const facts = [['Points', points === undefined ? '' : fmt(points)], ['Models', size ? fmt(size) : ''], ['Renown', unit && showProgression ? fmt(renown) : '']].filter(([, value]) => value !== '');
+  const metrics = cardFacts(facts);
+  const campaignStats = facts.length ? `<section class="dc-detail dc-keyword-section dc-campaign-stats"><h3>Campaign stats</h3><ul class="dc-keywords">${facts.map(([label, value]) => `<li>${escape(label)} <strong>${escape(value)}</strong></li>`).join('')}</ul></section>` : '';
+  const metainfo = unit ? cardFacts([['Warscroll', unit.warscroll || (profile?.name !== name ? profile?.name : '')], ['Rank', progression ? '' : unit.rank], ['Path', progression ? '' : unit.path]]) : '';
   const scarred = unit && Ledger.isScarred(unit);
   const details = unit ? [['Enhancements and abilities', unit.enhancements], ['Scars and injuries', unit.scars], ['Unit notes', unit.notes]]
     .filter(([, value]) => value?.trim()).map(([label, value]) => `<section class="dc-detail"><h3>${label}</h3><p>${escape(value)}</p></section>`).join('') : '';
@@ -95,9 +119,9 @@ function datacard(profile, unit, renown, entry, { printControls = false, warlord
     ${warlord || scarred ? `<div class="dc-badges">${warlord ? '<span class="dc-status dc-warlord">Warlord</span>' : ''}${scarred ? '<span class="dc-status">Scarred</span>' : ''}</div>` : ''}</header>
     ${printControls ? printChoice('Print card', name) : ''}
     ${metrics ? `<dl class="dc-metrics">${metrics}</dl>` : ''}
-    ${profileContent(profile, printControls, cardId)}
+    ${profileContent(profile, printControls, cardId, campaignStats)}
     ${anvilCard(unit?.anvil)}
-    ${metainfo ? `<dl class="dc-details">${metainfo}</dl>` : ''}${details}
+    ${metainfo ? `<dl class="dc-details">${metainfo}</dl>` : ''}${progression}${details}
     ${entry ? `<p class="dc-source">Battle Profiles · ${escape(BattleCatalogue.edition)} · p. ${entry.page}</p>` : ''}</article>`;
 }
 
@@ -133,8 +157,8 @@ function arcanaActionCards(warband, printControls = false) {
     .flatMap(lore => enabledLoreEntries(lore).map(entry => loreDatacard(lore, entry, printControls))));
 }
 
-function warbandCardList(warband, battles, { unit, printControls = false, theme } = {}) {
-  const renderUnit = item => unitDatacard(warband, item, battles, { printControls });
+function warbandCardList(warband, battles, { unit, printControls = false, theme, showProgression } = {}) {
+  const renderUnit = item => unitDatacard(warband, item, battles, { printControls, showProgression });
   const grid = `<div class="dc-cards"${theme ? ` data-card-theme="${escape(theme)}"` : ''}>`;
   if (unit) return `${grid}${renderUnit(unit)}</div>`;
   const units = battleReadyUnits(warband, battles);
@@ -144,10 +168,14 @@ function warbandCardList(warband, battles, { unit, printControls = false, theme 
   return `${grid}${cards.join('\n')}</div>`;
 }
 
-function unitDatacard(warband, unit, battles, options) {
+function unitDatacard(warband, unit, battles, options = {}) {
   const entry = unitCatalogueEntry(warband, unit);
   const battleScars = Ledger.unitBattleScars(unit, warband.id, battles);
-  return datacard(unitProfile(warband, unit, entry), { ...unit, battleScars, type: unitRosterType(warband, unit, entry) }, unitRenown(warband, unit, battles), entry, { ...options, faction: warband.faction, warbandColor: warband.color, warlord: unit.id === Ledger.warlord(warband)?.id });
+  const profile = unitProfile(warband, unit, entry);
+  const renown = unitRenown(warband, unit, battles);
+  const progression = options.showProgression === false ? '' : progressionContent(warband, unit, battles, renown, profile);
+  return datacard(profile, { ...unit, battleScars, type: unitRosterType(warband, unit, entry) }, renown, entry,
+    { ...options, progression, faction: warband.faction, warbandColor: warband.color, warlord: unit.id === Ledger.warlord(warband)?.id });
 }
 
 function viewWarbandDatacards(warband, unit) {

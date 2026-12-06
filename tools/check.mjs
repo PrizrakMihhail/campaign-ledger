@@ -120,6 +120,32 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
 }
 
 const app = boot();
+const aftermathStorage = new Map();
+const draftApp = boot({ saved: aftermathStorage });
+assert.equal(draftApp.run("Aftermath.glory('Ascension', 1250, 'major', true)"), 55);
+assert.equal(draftApp.run("Aftermath.glory('Ascension', 1251, 'minor', false)"), 80);
+assert.equal(draftApp.run("Aftermath.glory('Ascension', 999, 'major', true)"), null);
+assert.equal(draftApp.run("Aftermath.glory('Blighted Wilds', 2000, 'minor', true)"), 250);
+assert.equal(draftApp.run("Aftermath.glory('Blighted Wilds', 2001, 'none', false)"), 200);
+assert.equal(draftApp.run("Aftermath.emberstone('Victory', NaN, true, 2, 4)"), 9);
+assert.equal(draftApp.run("Aftermath.emberstone('Draw', 1, false, NaN, 0)"), 1);
+assert.equal(draftApp.run("Aftermath.emberstone('Defeat', 0, false, NaN, 0)"), null);
+assert.equal(draftApp.run("Aftermath.emberstone('Draw', 2, true, NaN, 0)"), null);
+assert.equal(draftApp.run(`
+  const newAftermath = { primary: 'forge' };
+  const draftData = { fields: { title: 'Unfinished battle', 'aftermath-check-result': true }, awards: [{ armyId: 'forge', unitId: 'dagna', delta: '3' }], quests: [['forge', '1']] };
+  const firstDraft = Aftermath.draft(newAftermath);
+  firstDraft.save(draftData);
+`), 'saved');
+assert.equal(draftApp.run('CampaignStore.data.battles.length'), fixture.battles.length, 'Progress must not apply rewards before submission');
+assert.match(draftApp.run('battles()'), /Resume aftermath/);
+const resumedAftermath = boot({ saved: aftermathStorage });
+assert.equal(resumedAftermath.run("Aftermath.draft({ primary: 'forge' }).value.fields['aftermath-check-result']"), true);
+assert.equal(resumedAftermath.run("Aftermath.draft({ primary: 'forge' }).value.awards[0].delta"), '3');
+assert.equal(resumedAftermath.run("Aftermath.hasDraft({ primary: 'veil' })"), false, 'Another warband must not load this draft');
+assert.equal(resumedAftermath.run("Aftermath.hasDraft({ review: { reviewKey: 'member/report' } })"), false, 'Incoming reports have their own drafts');
+assert.equal(resumedAftermath.run("Aftermath.draft({ primary: 'forge' }).clear()"), 'saved');
+assert.equal(draftApp.run('firstDraft.save(draftData)'), 'conflict', 'A stale tab must not recreate a completed or discarded draft');
 const factionAssets = [...app.run('BattleCatalogue.factions.map(factionLogo)')];
 assert.ok(factionAssets.every(Boolean), 'Every catalogue faction has a logo');
 assert.equal(new Set(factionAssets).size, factionAssets.length, 'Catalogue factions have distinct logo files');
@@ -218,8 +244,8 @@ assert.match(battleWorkflow.run('warbands()'), /Battle Traits[\s\S]*Faction test
 assert.match(battleWorkflow.run('warbandDatacards(CampaignStore.data.campaign, warband, battleLog)'),
   /Battle Trait · Khazalite Holds[\s\S]*Faction test trait[\s\S]*Choose &lt;target&gt;/);
 const liveView = battleWorkflow.run('battleView()');
-assert.match(liveView, /name="card-theme-battle-view" value="battle-cards"[^>]* checked/);
-assert.match(liveView, /class="dc-cards" data-card-theme="battle-cards"/);
+assert.match(liveView, /name="card-theme-battle-view" value="warscrolls"[^>]* checked/);
+assert.match(liveView, /class="dc-cards" data-card-theme="warscrolls"/);
 assert.match(liveView, /The Oathkeepers[\s\S]*battle-view-unit is-dead[\s\S]*Dagna Emberhand/);
 assert.match(liveView, /data-action="adjust-battle-unit" data-delta="1"[\s\S]*data-delta="-1"/);
 assert.doesNotMatch(liveView, /Flintguard/);
@@ -409,6 +435,8 @@ shared.context.testClient = { async rpc(name, args) {
         provinces: createRequest.p_provinces, mapStyle: createRequest.p_map_style, battles: [],
         stages: { active: null, next: { id: 'opening', name: 'Opening', pairings: [] }, previous: null },
       } };
+    case 'managed_campaign_game_features':
+      return { data: { provinceBattles: [], pendingAftermath: [] } };
     case 'managed_campaign_get_ledger':
       return { data: { data: sharedData, revision: sharedRevision, armyImported } };
     case 'managed_campaign_opponents':
@@ -445,12 +473,19 @@ shared.run("location.hash = '#campaigns'; render();");
 shared.run('actions.start()');
 assert.match(shared.elements.get('#dialog').innerHTML, /name="startingPlayers"[^>]+max="32"/);
 assert.match(shared.elements.get('#dialog').innerHTML, /<select[^>]+name="location"[\s\S]*value="classic" selected[\s\S]*value="aqshy"/);
-await shared.run(`dialogEditor()({ name: 'Shared Marches', pack: 'Ascension', location: 'aqshy', resource: '', notes: '', pointsLimit: '1000', startingPlayers: '4' })`);
+assert.match(shared.elements.get('#dialog').innerHTML, /name="addonMap">/);
+assert.match(shared.elements.get('#dialog').innerHTML, /name="addonBattlepacks">/);
+await shared.run(`dialogEditor()({ name: 'Shared Marches', pack: 'Ascension', location: 'aqshy', resource: '', notes: '', pointsLimit: '1000', startingPlayers: '4', addonMap: 'on', addonBattlepacks: 'on' })`);
 assert.equal(shared.run('currentPage()'), 'campaign-management');
 shared.events.get('hashchange')();
 await new Promise(setImmediate);
 assert.match(shared.elements.get('#main').children[0].children[0].innerHTML, /Shared Marches[\s\S]*ABCD-EF01-2345-6789/);
 assert.equal(createRequest.p_settings.stage, 'Opening');
+assert.equal(createRequest.p_settings.addons.map, true);
+assert.equal(createRequest.p_settings.addons.battlepacks, true);
+assert.equal(shared.run('CampaignAddons.mapEnabled(Ledger.blank().campaign)'), true);
+assert.equal(shared.run(`CampaignAddons.mapEnabled({ addons: { map: false } })`), false);
+assert.equal(shared.run('CampaignAddons.presetsEnabled(Ledger.blank().campaign)'), false);
 assert.equal(createRequest.p_map_style.worldType, 'aqshy');
 assert.match(createRequest.p_settings.location, /Realm of Fire/);
 assert.equal(createRequest.p_provinces.length, 16);
@@ -881,7 +916,20 @@ assert.equal(themeApp.run('mountedChoices[1].checked'), true);
 const reloadedTheme = boot({ saved: themeStorage });
 reloadedTheme.run('viewWarbandDatacards(activeArmy())');
 assert.match(reloadedTheme.elements.get('#dialog').innerHTML, /value="warscrolls"[^>]* checked[\s\S]*data-card-theme="warscrolls"/);
-assert.doesNotMatch(reloadedTheme.run('warbandDatacards(CampaignStore.data.campaign, activeArmy(), CampaignStore.data.battles)'), /data-card-theme|data-card-theme-choice/);
+assert.match(reloadedTheme.run(`datacard({ name: 'Test unit', keywords: ['HERO'] }, { name: 'Test unit', points: 90, size: 2 }, 4)`),
+  /<h3>Keywords<\/h3>[\s\S]*dc-campaign-stats[\s\S]*Points <strong>90<\/strong>[\s\S]*Models <strong>2<\/strong>[\s\S]*Renown <strong>4<\/strong>/);
+assert.doesNotMatch(reloadedTheme.run('warbandDatacards(CampaignStore.data.campaign, activeArmy(), CampaignStore.data.battles)'), /<(?:div|input)\b[^>]*data-card-theme/);
+const savedBattleCards = boot({ saved: new Map([['ptg_card_theme', 'battle-cards']]) });
+assert.equal(savedBattleCards.run('cardTheme'), 'battle-cards');
+assert.match(reloadedTheme.run(`
+  const progressionUnit = activeArmy().units[0];
+  progressionUnit.renownTarget = 21;
+  unitCard(activeArmy(), progressionUnit);
+`), /Campaign progression[\s\S]*Renown goal[\s\S]*<progress[^>]*max="21"/);
+assert.equal(reloadedTheme.run('Ledger.normalize(CampaignStore.data).armies[0].units[0].renownTarget'), 21);
+reloadedTheme.run('CampaignStore.data.campaign.addons = { battlepacks: true }; delete progressionUnit.renownTarget;');
+assert.match(reloadedTheme.run(`progressionContent(activeArmy(), progressionUnit, [], 12, { keywords: [] })`), /Elite[\s\S]*max="15"/);
+assert.doesNotMatch(reloadedTheme.run(`progressionContent(activeArmy(), progressionUnit, [], 12, { keywords: ['UNIQUE'] })`), /max="15"/);
 const ruleApp = boot();
 ruleApp.run(`
   const armyForFile = activeArmy();
@@ -1265,4 +1313,5 @@ assert.equal(migrated.run('CampaignStore.save()'), false);
 assert.equal(migrated.run('CampaignStore.conflict'), true);
 assert.equal(JSON.parse(saved.get(key)).campaigns[0].data.activeWarbandId, 'veil');
 
+await import('./check-army-import.mjs');
 console.log('Campaign Ledger checks passed: assets, first-run setup, routes, editors, battle aftermath, datacards, and backup compatibility.');

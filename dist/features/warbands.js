@@ -60,7 +60,7 @@ function warbandRow(a) {
 }
 
 function warbands() {
-  const title = heading('Warbands', 'Order of battle, unit progression, and resource ledgers.', button('Profile library', 'profile-library', { glyph: 'book' }) + add('New warband', 'new-warband'));
+  const title = heading('Warbands', 'Order of battle, unit progression, and resource ledgers.', button('Profile library', 'profile-library', { glyph: 'book' }) + button('Import army', 'import-army', { glyph: 'plus' }) + add('New warband', 'new-warband'));
   const a = viewedArmy();
   if (!a) return title + (CampaignStore.data.armies.length
     ? empty('No Active warband', 'Select an archived warband to restore it, or create a new one.')
@@ -112,7 +112,8 @@ function unitCard(a, unit) {
   const scarSeverity = Ledger.battleScarSeverity(battleScars);
   const status = Ledger.unitStatus(unit.status, battleScars);
   return `<article class="card unit-card"><div class="unit-card-header"><h3>${escape(Ledger.unitName(unit))}</h3><div class="unit-card-badges">${Ledger.warlord(a)?.id === unit.id ? badge('Warlord') : ''}${unit.anvil ? badge('Anvil hero', 'anvil-hero') : ''}${unit.reinforced ? badge('Reinforced') : ''}${badge(status)}</div></div><p class="meta unit-card-type">${unitIcon(type)}<span>${escape(summary)}</span></p>
-    <p class="facts meta">${size ? `<span><strong>${fmt(size)}</strong> ${size === 1 ? 'model' : 'models'}</span>` : ''}<span><strong>${fmt(renown)}</strong> Renown</span>${unit.rank ? `<span>${escape(unit.rank)}</span>` : ''}${unit.path ? `<span>${escape(unit.path)}</span>` : ''}</p>
+    ${size ? `<p class="meta"><strong>${fmt(size)}</strong> ${size === 1 ? 'model' : 'models'}</p>` : ''}
+    ${progressionContent(a, unit, CampaignStore.data.battles, renown, profile)}
     ${span('Enhancements', unit.enhancements)}${battleScars ? span('Battle Scars', scarSeverity === '-' ? fmt(battleScars) : `${fmt(battleScars)} · ${scarSeverity}`) : ''}${span('Scars', unit.scars)}${unit.notes ? `<p class="meta copy">${escape(unit.notes)}</p>` : ''}
     ${profile ? `<p class="meta">${Object.entries(Ledger.profileStats).filter(([key]) => profile[key]).map(([key, label]) => `${escape(profile[key])} ${label}`).join(' · ')}</p>` : ''}
     <div class="actions">${status === 'Retired' ? '' : button('Datacard', 'view-unit-datacard', { id: unit.id, title: `View ${unit.name} datacard` })}${button('Edit', 'edit-unit', { id: unit.id })}${button('Battle history', 'unit-history', { id: unit.id, type: 'link' })}</div></article>`;
@@ -311,6 +312,7 @@ function unitForm(a, existing, { anvilHero = false, imported } = {}) {
     field('Base model count', 'size', u.size ?? entry?.size ?? '', { type: 'number', min: 1 }) + field('Base Renown', 'renown', u.renown ?? 0, { type: 'number', min: 0 }) +
     `<div class="full reinforcement"><label><input type="checkbox" name="reinforced" value="on"${u.reinforced ? ' checked' : ''}> Reinforced</label><p class="meta" id="unit-totals" aria-live="polite"></p></div>` +
     select('Status', 'status', Ledger.unitStatuses, u.status || 'Active') + field('Rank', 'rank', u.rank) + field('Path', 'path', u.path) +
+    field('Renown goal', 'renownTarget', u.renownTarget ?? '', { type: 'number', min: 1, placeholder: 'Optional' }) +
     `<div class="full battle-scar-field">${field(awardedScars ? 'Base Battle Scars' : 'Battle Scars', 'battleScars', u.battleScars ?? 0, { type: 'number', min: 0 })}
       <output class="meta" id="battle-scar-severity" for="field-battleScars" aria-live="polite"></output></div>` +
     (usesAnvil ? anvilFields(u.anvil) : '') + unitUpgradeFields() + profileEditorFields(!initialProfile) + area('Enhancement notes', 'enhancements', u.enhancements) + area('Scars and injuries', 'scars', u.scars) + area('Unit notes', 'notes', u.notes), (v, form) => {
@@ -321,7 +323,7 @@ function unitForm(a, existing, { anvilHero = false, imported } = {}) {
     if (reinforced && size === null) throw new Error('Enter the base model count for a reinforced unit.');
     const warscroll = form.elements.warscroll.value.trim();
     const values = { type: usesAnvil ? 'Hero' : Ledger.unitType(type), status: Ledger.unitStatus(statusBeforeRetirement ?? status, battleScars), rank, path, enhancements, scars, notes, name: required(v.name.trim() || warscroll, 'Unit name or warscroll'), warscroll, points: whole(v.points, pointsLabel, 0),
-      size, reinforced, battleScars,
+      size, reinforced, battleScars, renownTarget: v.renownTarget ? whole(v.renownTarget, 'Renown goal', 1) : undefined,
       renown: whole(v.renown, 'Base Renown', 0), profileEdits: profileEditor.changes(), anvil: anvilEditor?.read() ?? null, upgrades: upgradeEditor.read(true) };
     values.lockBasePoints = v.lockBasePoints === 'on';
     if (!existing || values.points !== u.points || warscroll !== u.warscroll) values.reviewedBasePoints = basePointsReference(a, values) ?? null;

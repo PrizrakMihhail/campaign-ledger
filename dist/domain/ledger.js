@@ -135,6 +135,7 @@ const Ledger = (() => {
     return {
       name: unitName(unit), warscroll: str(unit.warscroll), type: anvil ? 'Hero' : unitType(unit.type),
       points: Math.max(0, integer(unit.points)), size: Math.max(0, integer(unit.size)) || null, renown: integer(unit.renown),
+      ...(integer(unit.renownTarget) > 0 ? { renownTarget: integer(unit.renownTarget) } : {}),
       ...(unit.lockBasePoints === true ? { lockBasePoints: true } : {}),
       ...(typeof unit.reviewedBasePoints?.key === 'string' && Number.isSafeInteger(unit.reviewedBasePoints.points) && unit.reviewedBasePoints.points >= 0
         ? { reviewedBasePoints: { key: unit.reviewedBasePoints.key, points: unit.reviewedBasePoints.points } } : {}),
@@ -201,6 +202,7 @@ const Ledger = (() => {
         name: str(c.name) || 'My Path to Glory', pack, location: str(c.location),
         resource,
         pointsLimit: Math.max(1, integer(c.pointsLimit) || 1000), notes: str(c.notes),
+        ...CampaignAddons.normalize(c.addons),
       },
       activeWarbandId: armies.find(a => a.id === value.activeWarbandId && !a.archived)?.id ?? latestWarband(armies)?.id ?? '',
       armies,

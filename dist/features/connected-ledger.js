@@ -58,13 +58,13 @@ function pendingBattleSection() {
   const reports = pendingBattleReviews();
   return reports.length ? section('Battle aftermath to review', reports.map(report => `<div class="list-item split">
     <div><strong>${escape(report.title)}</strong><p class="meta">${escape(report.armyName || report.submittedByName || '')} · ${makeDate(report.date)}</p></div>
-    ${button('Review aftermath', 'review-shared-battle', { id: incomingBattleKey(report), type: 'primary' })}
+    ${button(Aftermath.hasDraft({ review: { reviewKey: incomingBattleKey(report) } }) ? 'Resume aftermath' : 'Review aftermath', 'review-shared-battle', { id: incomingBattleKey(report), type: 'primary' })}
   </div>`).join('')) : '';
 }
 
 function connectedOverview() {
   const campaign = connectedCampaign();
-  if (!campaign) return '';
+  if (!campaign || !CampaignAddons.mapEnabled(campaign.settings)) return '';
   const held = campaign.provinces.filter(province => province.ownerId === Account.user.id).length;
   return section('Campaign map', renderCampaignMap({ ...campaign, canEdit: false, canConquer: false }),
     `<span class="meta">${escape(campaign.settings.stage || '')} · ${fmt(held)} ${held === 1 ? 'province' : 'provinces'} held</span>`);
@@ -98,6 +98,6 @@ async function previewConnectedOpponent() {
     if (ManagedLedger.current !== entry || getBattleSession() !== session || dialog.open) return;
     if (!roster || (opponent.armyId && roster.id !== opponent.armyId)) { tell('The roster for this matchup is unavailable.', true); return; }
     const warband = Ledger.normalize({ ...Ledger.blank(), activeWarbandId: roster.id, armies: [roster] }).armies[0];
-    viewDialog(warband.name, `<style>${datacardStyles}</style>${warbandCardList(warband, [])}`, '', true);
+    viewDialog(warband.name, `<style>${datacardStyles}</style>${cardThemeSwitch('opponent-preview')}${warbandCardList(warband, [], { theme: cardTheme, showProgression: false })}`, '', true);
   } catch (error) { tell(error.message, true); }
 }

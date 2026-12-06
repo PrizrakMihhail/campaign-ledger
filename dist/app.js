@@ -241,6 +241,7 @@ const actions = {
   },
   export: exportBackup,
   'export-datacards': exportDatacards,
+  'import-army': importArmyForm,
   'import-warscroll': () => warscrollImportFile.click(),
   'export-warscroll': exportWarscroll,
   'view-datacards': () => viewWarbandDatacards(viewedArmy()),

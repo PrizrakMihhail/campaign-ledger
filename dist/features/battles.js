@@ -15,7 +15,8 @@ function battleRow(b, perspective) {
 
 function battles() {
   const warband = viewedArmy();
-  const title = heading('Battles', warband?.name, warband && !warband.archived ? add('Record battle', 'new-battle') : '');
+  const hasDraft = warband && Aftermath.hasDraft({ primary: warband.id });
+  const title = heading('Battles', warband?.name, warband && !warband.archived ? add(hasDraft ? 'Resume aftermath' : 'Record battle', 'new-battle') : '');
   if (!warband) return title + pendingBattleSection() + empty('No warband selected', 'Select or create a warband to view its battles.', pageLink('View warbands', 'warbands'));
   return title + pendingBattleSection() + section('Battle record',
     `<div class="filter-row" id="battle-filters">${field('Search', 'query', filters.query, { placeholder: 'Search battles', type: 'search' })}${select('Result', 'result', [['', 'All results'], ...Ledger.resultOptions], filters.result)}</div><div id="battle-results">${battleResults()}</div>`);
@@ -43,6 +44,8 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
     opponentCampaignArmyId: locked.armyId, title: session.draft.battleplan || `Battle against ${locked.name}`,
     battleplan: session.draft.battleplan } : {});
   const c = CampaignStore.data.campaign;
+  const settings = campaign?.settings ?? c;
+  const pack = CampaignAddons.presetsEnabled(settings) ? settings.pack : '';
   const eligible = CampaignStore.data.armies.filter(a => !a.archived || (existing && Ledger.participants(b).includes(a.id)));
   const primary = b.armyId || eligible.find(a => a.id === (seed?.armyId ?? viewedArmy()?.id))?.id || eligible[0]?.id;
   if (!primary) {
@@ -77,6 +80,7 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
   const awardKey = (armyId, unitId) => JSON.stringify([armyId, unitId]);
   for (const award of b.awards ?? seed?.awards ?? []) drafts.set(awardKey(award.armyId, award.unitId), award);
   const questDrafts = new Map([[primary, b.questPoints ?? seed?.questPoints ?? seed?.awards.reduce((sum, award) => sum + award.questPoints, 0) ?? 0]]);
+  const aftermath = Aftermath.draft({ primary, existing, review, session });
   let questArmyId;
 
   function questTarget(armyId) {
@@ -127,10 +131,13 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
       const rows = [...units].map(([unitId, name]) => {
         const previous = drafts.get(awardKey(id, unitId));
         const stats = battleStatsText(previous);
+        const unit = a?.units.find(item => item.id === unitId);
+        const keywords = previous?.dead && unit ? unitProfile(a, unit)?.keywords : undefined;
+        const destroyed = keywords && !keywords.some(keyword => /^(unique|manifestation)$/i.test(keyword));
         const fieldId = `award-${++index}`;
-        return `<tr data-award data-army="${escape(id)}" data-unit="${escape(unitId)}" data-name="${escape(name)}">
+        return `<tr data-award data-army="${escape(id)}" data-unit="${escape(unitId)}" data-name="${escape(name)}"${destroyed ? ' data-destroyed' : ''}>
           <th scope="row">${escape(name)}${stats ? `<span class="meta row-sub">${stats}</span>` : ''}</th>
-          <td><input name="${fieldId}-renown" type="number" min="0" step="1" value="${escape(previous?.delta || '')}" placeholder="0" aria-label="Renown for ${escape(name)}" data-renown></td>
+          <td><input name="${fieldId}-renown" type="number" min="0" step="1" value="${escape(previous?.delta ?? '')}" placeholder="0" aria-label="Renown for ${escape(name)}" data-renown></td>
           <td><input name="${fieldId}-scars" type="number" min="0" step="1" value="${escape(previous?.scars || '')}" placeholder="0" aria-label="Battle Scars for ${escape(name)}" data-scars></td>
         </tr>`;
       }).join('');
@@ -153,17 +160,26 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
     field('External opponent name', 'opponent', b.opponentMemberId ? '' : b.opponent);
   const discrepancies = session ? seed.rounds.flatMap((row, index) =>
     battleRoundComparison(row, session.theirs[index]).state === 'different' ? [index + 1] : []) : [];
-  const fields = participants + pairingField + field('Battle title', 'title', b.title, { full: true, required: true }) + field('Date', 'date', b.date || Ledger.date(), { type: 'date', required: true }) +
+  const trackedResult = session ? JSON.stringify([seed.rounds, discrepancies]) : '';
+  const resultFields = participants + pairingField + field('Battle title', 'title', b.title, { full: true, required: true }) + field('Date', 'date', b.date || Ledger.date(), { type: 'date', required: true }) +
     field('Battleplan', 'battleplan', b.battleplan) +
     field('Your victory points', 'victoryPoints', yourScore, { type: 'number', min: 0 }) +
     field('Opponent victory points', 'opponentVictoryPoints', theirScore, { type: 'number', min: 0 }) +
     select('Result for selected warband', 'result', Ledger.resultOptions, b.result || inferred) +
+    (discrepancies.length ? `<label class="full battle-record-discrepancy"><input type="checkbox" name="scoreAcknowledged" required> Save this result with score differences in ${discrepancies.length === 1 ? 'round' : 'rounds'} ${discrepancies.join(', ')}</label>` : '');
+  const rewardFields = Aftermath.preset(pack, c.resource) +
     field('Warband Glory Points change', 'delta', b.delta ?? 0, { type: 'number' }) + field('Opponent Glory Points change', 'oppDelta', b.oppDelta ?? 0, { type: 'number' }) +
     (c.resource ? field(`Warband ${c.resource} change`, 'resourceDelta', b.resourceDelta ?? 0, { type: 'number' }) +
       field(`Opponent ${c.resource} change`, 'oppResourceDelta', b.oppResourceDelta ?? 0, { type: 'number' }) : '') +
-    field('Quest points acquired', 'questPoints', 0, { type: 'number', min: 0 }) + '<p class="meta battle-quest-target" id="battle-quest-target"></p>' +
-    (discrepancies.length ? `<label class="full battle-record-discrepancy"><input type="checkbox" required> Save this result with score differences in ${discrepancies.length === 1 ? 'round' : 'rounds'} ${discrepancies.join(', ')}</label>` : '') +
-    `<fieldset class="awards full"><legend>Unit aftermath</legend><p class="meta">Enter Renown earned and Battle Scars gained in this battle.</p><div id="battle-awards"></div></fieldset>` + area('Aftermath notes', 'notes', b.notes, 4);
+    field('Quest points acquired', 'questPoints', 0, { type: 'number', min: 0 }) + '<p class="meta battle-quest-target" id="battle-quest-target"></p>';
+  const awardsFields = `<fieldset class="awards full"><legend>Unit awards</legend><p class="meta">Enter Renown earned and Battle Scars gained in this battle.</p>
+    ${Aftermath.renownGuide(pack)}<div id="battle-awards"></div></fieldset>`;
+  const fields = Aftermath.header() +
+    Aftermath.step('result', 'Battle result', 'Result and scores reviewed', resultFields, true) +
+    Aftermath.step('rewards', 'Campaign rewards and quest', 'Glory, resources and quest progress reviewed', rewardFields) +
+    Aftermath.step('units', 'Renown and Battle Scars', 'Unit awards reviewed', awardsFields) +
+    Aftermath.step('notes', 'Aftermath notes', 'Notes reviewed', area('Aftermath notes', 'notes', b.notes, 4)) +
+    Aftermath.savedActions();
   formDialog(review ? 'Review battle aftermath' : existing ? 'Edit battle' : 'Record battle', fields, (v, form) => {
     if (session && (!getBattleSession() || getBattleSession() !== session || localStorage.getItem(session.key) !== session.stored)) {
       throw new Error('This game changed in another tab. Reload the draft before recording.');
@@ -195,23 +211,42 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
       resourceDelta: c.resource ? whole(v.resourceDelta, 'Warband campaign resource change') : b.resourceDelta ?? 0,
       oppResourceDelta: c.resource ? whole(v.oppResourceDelta ?? 0, 'Opponent campaign resource change') : b.oppResourceDelta ?? 0,
       questId: quest?.id ?? '', questPoints, rounds: Ledger.normalizeBattleRounds(b.rounds ?? seed?.rounds), awards };
-    if (session) return recordBattleSession(session, values, shared);
+    const finish = result => {
+      aftermath.clear();
+      return result;
+    };
+    if (session) {
+      const saved = recordBattleSession(session, values, shared);
+      return shared ? saved.then(finish) : finish(saved);
+    }
+
+    const battles = CampaignStore.data.battles;
+    const previous = existing && { ...existing };
     if (existing) Object.assign(existing, values);
     else {
-      if (b.reviewKey && CampaignStore.data.battles.some(battle => battle.reviewKey === b.reviewKey)) throw new Error('You already accepted this aftermath.');
-      CampaignStore.data.battles.push({ id: Ledger.id(), ...values });
+      if (b.reviewKey && battles.some(battle => battle.reviewKey === b.reviewKey)) throw new Error('You already accepted this aftermath.');
+      battles.push({ id: Ledger.id(), ...values });
     }
-    if (seed && seed.armyId === v.armyId) {
-      const warband = army(v.armyId);
-      warband.battleView = [];
-      warband.battleViewQuestPoints = 0;
-      warband.battleRounds = Ledger.normalizeBattleRounds();
-      clearBattleViewChanges();
+    const warband = seed?.armyId === v.armyId ? army(v.armyId) : undefined;
+    const previousTracker = warband ? {
+      battleView: warband.battleView, battleViewQuestPoints: warband.battleViewQuestPoints, battleRounds: warband.battleRounds,
+    } : undefined;
+    if (warband) Object.assign(warband, { battleView: [], battleViewQuestPoints: 0, battleRounds: Ledger.normalizeBattleRounds() });
+    if (!CampaignStore.save()) {
+      if (previous) {
+        for (const key of Object.keys(values)) if (!Object.hasOwn(previous, key)) delete existing[key];
+        Object.assign(existing, previous);
+      } else battles.pop();
+      if (warband) Object.assign(warband, previousTracker);
+      throw new Error(CampaignStore.conflict ? 'The ledger changed in another tab. The saved aftermath draft is still available.' :
+        'The result could not be saved to this ledger.');
     }
+    if (warband) clearBattleViewChanges();
     resetBattleFilters();
-    return ['Battle saved.', 'battles'];
+    return finish(['Battle saved.', 'battles', true]);
   }, {
     label: review ? 'Accept aftermath' : 'Save battle',
+    cancelLabel: 'Close',
     description: review ? 'Check the reported outcome and enter your Glory Points, Renown, and Battle Scars.' :
       shared ? 'Results against campaign players appear in the shared Battles Ledger.' : '',
     remove: existing ? button('Delete battle', 'remove-battle', { id: b.id, type: 'danger' }) : '',
@@ -219,7 +254,7 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
 
   const form = dialog.querySelector('form');
   refreshParticipants(form);
-  let overrideResult = false;
+  let overrideResult = Boolean(b.result && b.result !== inferred);
   form.addEventListener('input', ({ target }) => {
     if (target.name === 'result') overrideResult = true;
     if (overrideResult || !['victoryPoints', 'opponentVictoryPoints'].includes(target.name)) return;
@@ -241,6 +276,40 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
     }
     if (event.target.name === 'opponentArmyId' && form.elements.pairingId) form.elements.pairingId.value = '';
     if (['armyId', 'opponentArmyId'].includes(event.target.name)) refreshParticipants(form);
+  });
+  Aftermath.mount(form, aftermath, {
+    resource: c.resource,
+    onDraftChange: session || existing || review || seed ? undefined : exists => {
+      const label = document.querySelector('[data-action="new-battle"]')?.lastChild;
+      if (label?.nodeType === Node.TEXT_NODE) label.textContent = exists ? 'Resume aftermath' : 'Record battle';
+    },
+    restore(saved) {
+      for (const award of saved.awards) {
+        const key = awardKey(award.armyId, award.unitId);
+        const unit = army(award.armyId)?.units.some(item => item.id === award.unitId);
+        if (unit || drafts.has(key)) drafts.set(key, { ...drafts.get(key), ...award });
+      }
+      for (const [id, value] of saved.quests) if (army(id)) questDrafts.set(id, value);
+      if (saved.fields.questPoints !== undefined) questDrafts.set(form.elements.armyId.value, saved.fields.questPoints);
+      if (session && saved.trackedResult !== trackedResult) {
+        form.elements.victoryPoints.value = yourScore;
+        form.elements.opponentVictoryPoints.value = theirScore;
+        form.elements.result.value = b.result || inferred;
+        form.elements['aftermath-check-result'].checked = false;
+        form.elements['aftermath-check-rewards'].checked = false;
+        if (form.elements.scoreAcknowledged) form.elements.scoreAcknowledged.checked = false;
+      } else overrideResult = saved.overrideResult === true;
+      questArmyId = undefined;
+      form.querySelector('#battle-awards').replaceChildren();
+      refreshParticipants(form);
+    },
+    snapshot() {
+      const awards = new Map(drafts);
+      for (const award of readRows(form)) awards.set(awardKey(award.armyId, award.unitId), award);
+      return { overrideResult, trackedResult, quests: [...questDrafts],
+        awards: [...awards.values()].map(({ armyId, unitId, unitName, delta, scars }) => ({ armyId, unitId, unitName, delta, scars })) };
+    },
+    reset() { battleForm(existing, seed, campaignMembers, review, campaign); },
   });
 }
 

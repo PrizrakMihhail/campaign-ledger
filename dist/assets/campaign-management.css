@@ -211,6 +211,23 @@
 .cm-stage-heading .meta,
 .cm-pairing .meta { margin-top: 5px; }
 
+.cm-game-row { flex-wrap: wrap; align-items: flex-start; }
+.cm-game-row .meta { margin-top: 5px; overflow-wrap: anywhere; }
+.cm-queue-group { border-top: 1px solid var(--line); padding-block: 9px; }
+.cm-queue-group > summary { cursor: pointer; color: var(--gold); }
+.cm-queue-group > summary .meta { margin-inline-start: 7px; }
+.cm-queue-group[open] > summary { margin-bottom: 8px; }
+.cm-table-wrap { max-width: 100%; overflow-x: auto; margin-top: 12px; }
+.cm-standings { width: 100%; border-collapse: collapse; }
+.cm-standings th,
+.cm-standings td { padding: .65rem; border-bottom: 1px solid var(--line); text-align: center; }
+.cm-standings th:first-child { text-align: start; }
+.cm-standings thead th { color: var(--gold); min-width: 4.5rem; }
+.cm-standings tbody td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.campaign-map-battle-marker { pointer-events: none; }
+.campaign-map-battle-marker circle { fill: #f2d89e; stroke: #713e28; stroke-width: 1.4; }
+.campaign-map-battle-marker path { fill: none; stroke: #713e28; stroke-width: 1.25; stroke-linecap: round; }
+
 .cm-dialog-fields .field .meta,
 .cm-settings .field .meta {
   margin-top: 6px;

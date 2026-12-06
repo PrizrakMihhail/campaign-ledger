@@ -388,6 +388,26 @@ body:has(dialog[open]) { overflow: hidden; }
   .battle-quest-counter { width: 100%; }
 }
 
+.campaign-addons, .aftermath-step, .aftermath-summary, .aftermath-preset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--inset);
+}
+.campaign-addons legend, .aftermath-step summary { font-weight: 700; }
+.campaign-addons label { display: flex; align-items: center; gap: 7px; }
+.campaign-addons p { margin: 3px 0 11px 22px; }
+.campaign-addons p:last-child { margin-bottom: 0; }
+.aftermath-step summary { cursor: pointer; }
+.aftermath-step summary .meta { float: inline-end; }
+.aftermath-step[open] > .form-grid { margin-top: 12px; }
+.aftermath-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.aftermath-progress progress { flex: 1 1 10rem; accent-color: var(--gold); }
+[data-aftermath-status] { margin-top: 6px; }
+.unit-progression { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 7px; }
+.unit-progression > * + * { margin-top: 4px; }
+
 @media print {
   :root { color-scheme: light; --bg: white; --ink: black; --muted: #333; --quiet: #444; --line: #999; --panel: white; --inset: white; --gold: #614019; }
   .sidebar, .topbar, button, .actions, #toast, .skip-link { display: none !important; }

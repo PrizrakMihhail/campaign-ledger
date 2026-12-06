@@ -100,8 +100,6 @@
 [data-card-theme="warscrolls"] .dc-stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 [data-card-theme="warscrolls"] .dc-stats dt { color: #f0dfc0; font-size: .64rem; letter-spacing: .03em; }
 [data-card-theme="warscrolls"] .dc-stats dd { color: #fffaf0; font-size: clamp(.92rem, 3.25cqi, 1.3rem); }
-[data-card-theme="warscrolls"] .dc-metrics > div { border-radius: 2px; background: #f3efe7; }
-[data-card-theme="warscrolls"] .dc-metrics dd { font: 750 1rem/1.2 system-ui, sans-serif; }
 
 [data-card-theme="warscrolls"] .dc-weapons caption { padding: 6px 7px; color: #fffaf0; background: var(--card-accent); }
 [data-card-theme="warscrolls"] .dc-weapons :is(th, td) { border-color: var(--card-rule); }
@@ -134,6 +132,7 @@
   background: #f3efe7;
 }
 [data-card-theme="warscrolls"] .dc-keyword-section h3 { padding: 7px; color: #fffaf0; background: var(--card-accent); }
+[data-card-theme="warscrolls"] .dc-keyword-section + .dc-campaign-stats { margin-top: 5px; }
 [data-card-theme="warscrolls"] .dc-keywords { flex: 1 1 10rem; min-width: 0; gap: 3px 6px; margin: 0; padding: 4px 7px; }
 [data-card-theme="warscrolls"] .dc-keywords li { border: 0; background: transparent; padding: 2px 0; font-weight: 650; }
 [data-card-theme="warscrolls"] .dc-keywords li:not(:last-child)::after { content: '\00b7'; padding-inline-start: 6px; }

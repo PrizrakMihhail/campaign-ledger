@@ -89,13 +89,14 @@ const renderCampaignMap = (() => {
     return line(characters.slice(0, split), y - 4) + line(remaining.length <= 16 ? remaining : [...remaining.slice(0, 15), '…'], y + 7);
   }
 
-  function provinceRegion(province, canEdit) {
-    const { id, name, kingdom, owner, color, faction, terrain, center, points } = province;
+  function provinceRegion(province, canEdit, canInspectGames) {
+    const { id, name, kingdom, owner, color, faction, terrain, center, points, battles } = province;
     const [x, y] = center;
     const boundary = provinceOutline(points);
     const [outline, detail] = kingdom ? keep : Object.hasOwn(landMarks, terrain) ? landMarks[terrain] : landMarks.fields;
-    const description = [name, kingdom && 'Starting kingdom', owner || 'Unclaimed', faction].filter(Boolean).join(' · ');
-    const action = canEdit ? ` data-action="campaign-edit-province" data-id="${escape(id)}"` : '';
+    const description = [name, kingdom && 'Starting kingdom', owner || 'Unclaimed', faction,
+      battles && `${battles} ${battles === 1 ? 'battle' : 'battles'}`].filter(Boolean).join(' · ');
+    const action = canEdit ? 'campaign-edit-province' : canInspectGames && battles ? 'campaign-province-battles' : '';
     const border = owner ? `<path class="campaign-map-ownership-keyline" d="${boundary}"/>
       <path class="campaign-map-ownership" d="${boundary}" style="--province-owner:${color}"/>` : '';
     const logo = factionLogo(faction);
@@ -104,9 +105,11 @@ const renderCampaignMap = (() => {
       </g>` : `<g class="campaign-map-landmark" transform="translate(${x} ${y - 8})" aria-hidden="true">
         <path d="${outline}"/><path class="campaign-map-landmark-detail" d="${detail}"/>
       </g>`;
-    return `<g class="campaign-map-region${kingdom ? ' kingdom' : ''}${canEdit ? ' editable' : ''}"${action}><title>${escape(description)}</title>
+    const battleMarker = battles ? `<g class="campaign-map-battle-marker" transform="translate(${x + 25} ${y - 19})" aria-hidden="true">
+      <circle r="8"/><path d="m-4-4 8 8m-8 0 8-8M-5 1l4 4m2-4 4 4"/></g>` : '';
+    return `<g class="campaign-map-region${kingdom ? ' kingdom' : ''}${action ? ' editable' : ''}"${action ? ` data-action="${action}" data-id="${escape(id)}"` : ''}><title>${escape(description)}</title>
       <path class="campaign-map-ground" data-terrain="${escape(terrain)}" d="${boundary}"/>
-      ${border}${marker}
+      ${border}${marker}${battleMarker}
       <text class="campaign-map-label" x="${x}" y="${y + 18}">${label(name, x, y + 18)}</text></g>`;
   }
 
@@ -165,30 +168,35 @@ const renderCampaignMap = (() => {
     </g>`;
   }
 
-  function provinceDirectory(provinces, canEdit, canConquer) {
+  function provinceDirectory(provinces, canEdit, canConquer, canInspectGames) {
     const names = new Map(provinces.map(province => [province.id, province.name]));
     const rows = [...provinces].sort((a, b) => a.name.localeCompare(b.name)).map(province => {
-      const { id, name, kingdom, owner, ownerId, color, terrain, neighbors } = province;
+      const { id, name, kingdom, owner, ownerId, color, terrain, neighbors, battles } = province;
       const mark = owner ? `<span class="campaign-map-color" style="--province-owner:${color}" aria-hidden="true"></span>` : '';
       const ground = Object.hasOwn(CampaignMap.terrain, terrain) ? CampaignMap.terrain[terrain] : '';
-      const summary = [kingdom ? 'Starting kingdom' : '', ground].filter(Boolean).join(' · ');
+      const summary = [kingdom ? 'Starting kingdom' : '', ground,
+        battles && `${fmt(battles)} ${battles === 1 ? 'battle' : 'battles'}`].filter(Boolean).join(' · ');
       const borders = neighbors.map(neighbor => names.get(neighbor)).filter(Boolean).join(', ');
-      const actions = `${canEdit ? button('Edit province', 'campaign-edit-province', { id, title: `Edit ${name}` }) : ''}${canConquer && !ownerId ? button('Conquer province', 'campaign-conquer-province', { id, title: `Conquer ${name}` }) : ''}`;
+      const actions = (canEdit ? button('Edit province', 'campaign-edit-province', { id, title: `Edit ${name}` }) : '') +
+        (canConquer && !ownerId ? button('Conquer province', 'campaign-conquer-province', { id, title: `Conquer ${name}` }) : '') +
+        (canInspectGames && battles ? button('View battles', 'campaign-province-battles', { id, title: `View battles at ${name}` }) : '');
       return `<li class="campaign-map-directory-row"><div><h3>${escape(name)}</h3><p class="meta campaign-map-directory-owner">${mark}${escape(owner || 'Unclaimed')}${summary ? ` · ${escape(summary)}` : ''}</p>${borders ? `<p class="meta">Borders ${escape(borders)}</p>` : ''}</div>${actions ? `<div class="actions">${actions}</div>` : ''}</li>`;
     }).join('');
     return `<details class="campaign-map-directory"${canConquer ? ' open' : ''}><summary>Provinces (${fmt(provinces.length)})</summary><ul>${rows}</ul></details>`;
   }
 
-  return ({ settings, mapStyle, provinces, members, canEdit, canConquer }) => {
+  return ({ settings, mapStyle, provinces, members, games, canEdit, canConquer, canInspectGames = false }) => {
     if (!provinces.length) return empty('No campaign map', '');
     const owners = new Map(members.map(member => [member.id, member]));
+    const gamesByProvince = Map.groupBy(games?.provinceBattles ?? [], game => game.provinceId);
     const regions = provinces.map(province => {
       const points = pointList(province.points);
       const center = pointList([province.center])[0] ?? [0, 1].map(axis => Math.round(points.reduce((sum, point) => sum + point[axis], 0) / points.length));
       const member = owners.get(province.ownerId);
       const activeWarband = member?.armies.find(warband => warband.active);
       const color = Ledger.validColor(activeWarband?.color);
-      return { ...province, points, center, color, faction: activeWarband?.faction, owner: province.ownerId ? member?.name || 'Campaign member' : '' };
+      return { ...province, points, center, color, faction: activeWarband?.faction,
+        owner: province.ownerId ? member?.name || 'Campaign member' : '', battles: gamesByProvince.get(province.id)?.length ?? 0 };
     });
     const { theme } = mapStyle;
     const width = Number(mapStyle.width) + 32;
@@ -201,7 +209,9 @@ const renderCampaignMap = (() => {
     const maxWidth = Math.max(580, Math.round(width * 1.55));
     const { coast, borders } = mapLines(regions);
     return `<div class="campaign-map" data-map-theme="${escape(theme)}">
-      <div class="campaign-map-caption"><p class="meta">${escape(themeLabel)} · ${fmt(provinces.length)} provinces · ${fmt(available)} of ${fmt(kingdoms.length)} starting kingdoms free</p>${canEdit ? '<p class="meta">Select a province to edit.</p>' : ''}</div>
+      <div class="campaign-map-caption"><p class="meta">${escape(themeLabel)} · ${fmt(provinces.length)} provinces · ${fmt(available)} of ${fmt(kingdoms.length)} starting kingdoms free</p>
+        ${canEdit ? '<p class="meta">Select a province to edit.</p>' : ''}
+        ${gamesByProvince.size ? '<p class="meta">Crossed swords mark provinces with battles.</p>' : ''}</div>
       <div class="campaign-map-viewport" tabindex="0" role="region" aria-label="Campaign atlas">
         <svg class="campaign-map-atlas" role="img" aria-label="${escape(regionName)} campaign map" viewBox="0 0 ${width} ${height}" style="--map-min-width:${minWidth}px;--map-max-width:${maxWidth}px;--map-aspect:${width / height}">
           ${mapDefinitions()}
@@ -209,7 +219,7 @@ const renderCampaignMap = (() => {
           <rect width="100%" height="100%" fill="url(#campaign-map-waves)" aria-hidden="true"/>
           <g transform="translate(16 47)">
             <path class="campaign-map-tide-outer" d="${coast}"/><path class="campaign-map-tide-inner" d="${coast}"/>
-            ${regions.map(province => provinceRegion(province, canEdit)).join('')}
+            ${regions.map(province => provinceRegion(province, canEdit, canInspectGames)).join('')}
             <path class="campaign-map-coast" d="${coast}"/><path class="campaign-map-borders" d="${borders}"/>
           </g>
           <g class="campaign-map-wash" aria-hidden="true">
@@ -219,7 +229,7 @@ const renderCampaignMap = (() => {
           ${atlasFrame(width, height)}${cartouche(regionName, width)}${compassRose(width - 54, height - 52)}
         </svg>
       </div>
-      ${provinceDirectory(regions, canEdit, canConquer)}
+      ${provinceDirectory(regions, canEdit, canConquer, canInspectGames)}
     </div>`;
   };
 })();

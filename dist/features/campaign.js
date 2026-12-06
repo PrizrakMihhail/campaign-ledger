@@ -18,10 +18,13 @@ function overview() {
   const recent = recentBattles.length ? recentBattles.slice(0, 4).map(b => battleRow(b, a.id)).join('')
     : empty('No battles recorded', canBattle ? 'Log the first result and its aftermath.' : '');
   const quests = activeQuests.length ? activeQuests.map(q => `<div class="list-item"><a href="${ledgerHash('quests')}" class="list-button row">${tile('flag')}<strong class="row-title">${escape(q.title)}</strong></a>${questProgress(a, q)}</div>`).join('') : empty('No active quests', '');
-  const start = !a ? add('Create warband', 'new-warband') : canBattle ? add('Record battle', 'new-battle') : '';
-  return `<section class="hero"><div class="hero-content"><div class="hero-kicker">${escape(c.pack)}</div><h1>${escape(c.name)}</h1>${c.location ? `<p class="meta">${escape(c.location)}</p>` : ''}<div class="actions">${canBattle ? battleViewLink() : ''}${start}${pageLink('Campaign selection', 'campaigns')}</div></div></section>
+  const shared = connectedCampaign();
+  const resume = canBattle && Aftermath.hasDraft({ primary: a.id });
+  const start = !a ? add('Create warband', 'new-warband') : canBattle && !(shared && resume)
+    ? add(resume ? 'Resume aftermath' : 'Record battle', 'new-battle') : '';
+  return `<section class="hero"><div class="hero-content"><div class="hero-kicker">${escape(c.pack)}</div><h1>${escape(c.name)}</h1>${c.location ? `<p class="meta">${escape(c.location)}</p>` : ''}<div class="actions">${canBattle ? battleViewLink() : ''}${start}${!a ? button('Import army', 'import-army') : ''}${pageLink('Campaign selection', 'campaigns')}</div></div></section>
     <div class="stats">${stats}</div>
-    ${pendingBattleSection()}${connectedOverview()}
+    ${shared ? CampaignGames.nextActions(shared) : pendingBattleSection()}${connectedOverview()}
     <div class="layout overview-layout"><div class="stack">${section('Recent battles', recent, pageLink('View battles', 'battles'))}${section('Warband', a ? warbandRow(a) : empty('No warband selected', 'Select or create a warband.'), pageLink('View warband', 'warbands'))}</div>
     <div class="stack">${section('Active quests', quests, pageLink('All quests', 'quests'))}${c.notes ? section('Campaign notes', `<p class="copy muted">${escape(c.notes)}</p>`) : ''}</div></div>`;
 }
@@ -72,12 +75,23 @@ function campaignFields(c, { managed = false, creating = false, worldType, world
     ? [['', 'Keep current world style'], ...CampaignMap.worldOptions] : CampaignMap.worldOptions;
   const region = managed ? select('World type', 'location', worldOptions, worldType || (creating ? 'classic' : '')) +
     field('World name', 'worldName', worldName, { placeholder: 'Optional', maxLength: 80 }) : field('Region', 'location', c.location);
+  const addons = `<fieldset class="full campaign-addons"><legend>Campaign add-ons</legend>
+    ${managed ? `<label><input type="checkbox" name="addonMap"${!creating && CampaignAddons.mapEnabled(c) ? ' checked' : ''}> Campaign atlas</label>
+    <p class="meta">Assign starting kingdoms, link games to provinces and track territory changes.</p>` : ''}
+    <label><input type="checkbox" name="addonBattlepacks"${CampaignAddons.presetsEnabled(c) ? ' checked' : ''}> Battlepack presets</label>
+    <p class="meta">Use the selected battlepack to guide aftermath, rewards and applicable progression.</p></fieldset>`;
   return field('Campaign name', 'name', c.name, { required: true, maxLength: managed ? 120 : 160 }) + select('Battlepack', 'pack', packs, c.pack) + region +
-    field('Campaign Resource', 'resource', c.resource, { placeholder: 'Optional' }) + field('Roster points reference', 'pointsLimit', c.pointsLimit, { type: 'number', min: 1, required: true }) + area('Campaign notes and house rules', 'notes', c.notes, 4);
+    field('Campaign Resource', 'resource', c.resource, { placeholder: 'Optional' }) + field('Roster points reference', 'pointsLimit', c.pointsLimit, { type: 'number', min: 1, required: true }) + addons + area('Campaign notes and house rules', 'notes', c.notes, 4);
+}
+
+function campaignAddonValues(values) {
+  return { map: values.addonMap === 'on', battlepacks: values.addonBattlepacks === 'on' };
 }
 
 function campaignValues(v) {
-  return { name: required(v.name, 'Campaign name'), pack: v.pack, location: v.location.trim(), resource: Ledger.resourceName(v.resource), pointsLimit: whole(v.pointsLimit, 'Roster points reference', 1), notes: v.notes.trim() };
+  const addons = { battlepacks: v.addonBattlepacks === 'on' };
+  const resource = Ledger.resourceName(v.resource) || (addons.battlepacks ? Ledger.packs.get(v.pack) || '' : '');
+  return { name: required(v.name, 'Campaign name'), pack: v.pack, location: v.location.trim(), resource, pointsLimit: whole(v.pointsLimit, 'Roster points reference', 1), notes: v.notes.trim(), addons };
 }
 
 const newCampaignDefaults = () => ({ ...Ledger.blank().campaign, name: '' });
@@ -146,7 +160,7 @@ async function createManagedCampaign(values) {
   const worldType = values.location;
   const world = CampaignMap.worldLabel(worldType);
   if (!world) throw new Error('Choose a world type.');
-  const settings = { ...campaignValues({ ...values, location: world }), stage: 'Opening' };
+  const settings = { ...campaignValues({ ...values, location: world }), addons: campaignAddonValues(values), stage: 'Opening' };
   const startingPlayers = whole(values.startingPlayers, 'Starting player count', 1);
   const map = CampaignMap.generate(startingPlayers, settings.pack, undefined, worldType);
   map.mapStyle.worldName = values.worldName?.trim() || '';
@@ -166,7 +180,7 @@ function startCampaign({ managed = false } = {}) {
     managed ? createManagedCampaign : createCampaign,
     {
       label: 'Create campaign',
-      description: managed ? 'Include yourself in the starting player count. Each starting Kingdom contains four provinces.' : '',
+      description: managed ? 'Include yourself in the starting player count.' : '',
     });
 }
 

@@ -138,7 +138,9 @@ function battleMatchSelection(warband) {
   try { hasStandalone = Boolean(localStorage.getItem(battleSessionKey(battleSessionRoute(standalone)))); } catch {}
   const matches = pairings.map(pairing => {
     const member = campaign.members.find(item => item.id === pairing.opponent);
-    const details = [pairing.round && `Round ${pairing.round}`, pairing.battleplan].filter(Boolean).join(' · ');
+    const game = CampaignGames.gameFor(campaign, pairing.id);
+    const province = CampaignGames.provinceName(campaign, game?.provinceId);
+    const details = [pairing.round && `Round ${pairing.round}`, pairing.battleplan, province].filter(Boolean).join(' · ');
     const hash = battleSessionHash(warband, pairing.id, pairing.opponent);
     let hasDraft = false;
     try { hasDraft = Boolean(localStorage.getItem(battleSessionKey(battleSessionRoute(hash)))); } catch {}
@@ -188,16 +190,21 @@ function battleView() {
   const draft = session.draft;
   const report = battleSessionReport(session);
   const pendingReview = report && pendingBattleReviews().some(item => incomingBattleKey(item) === incomingBattleKey(report));
-  const record = pendingReview ? button('Review aftermath', 'review-shared-battle', { id: incomingBattleKey(report), type: 'primary' }) :
+  const review = pendingReview && incomingBattleKey(report);
+  const record = review ? button(Aftermath.hasDraft({ review: { reviewKey: review } }) ? 'Resume aftermath' : 'Review aftermath',
+    'review-shared-battle', { id: review, type: 'primary' }) :
     report || session.closed ? badge('Result submitted', 'good') :
-      button('Record battle', 'record-battle-view', { type: 'primary', glyph: 'battle' });
+      button(Aftermath.hasDraft({ session }) ? 'Resume aftermath' : 'Record battle', 'record-battle-view', { type: 'primary', glyph: 'battle' });
   if (draft.opponent.memberId && !session.started) {
     session.started = true;
     queueMicrotask(() => syncBattleScores(session));
   }
   const fullscreen = canUseBattleViewFullscreen('battle-view') ? `<button type="button" class="button secondary battle-view-fullscreen" data-action="battle-view-fullscreen">
     <span class="fullscreen-enter">Full screen</span><span class="fullscreen-exit">Exit full screen</span><span class="expanded-exit">Exit expanded view</span></button>` : '';
-  const details = [draft.stage || 'Standalone game', draft.pairingRound && `Round ${draft.pairingRound} pairing`].filter(Boolean).join(' · ');
+  const campaign = connectedCampaign();
+  const game = campaign && CampaignGames.gameFor(campaign, route.matchId);
+  const province = campaign && CampaignGames.provinceName(campaign, game?.provinceId);
+  const details = [draft.stage || 'Standalone game', draft.pairingRound && `Round ${draft.pairingRound} pairing`, province].filter(Boolean).join(' · ');
   const title = heading(draft.battleplan || 'Battle View', details, choose + fullscreen + record);
 
   const battles = CampaignStore.data.battles;

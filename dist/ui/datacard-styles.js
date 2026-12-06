@@ -75,6 +75,9 @@ const datacardStyles = `
   .dc-detail p { white-space: pre-wrap; margin-top: 4px; line-height: 1.52; font-size: .92rem; }
   .dc-keywords { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 6px 0 0; padding: 0; }
   .dc-keywords li { border: 1px solid var(--card-rule); background: var(--card-tint); border-radius: 4px; padding: 3px 6px; font-size: .8rem; overflow-wrap: anywhere; }
+  .dc-cards:not([data-card-theme="warscrolls"]) .dc-campaign-stats { display: none; }
+  .dc-cards[data-card-theme="warscrolls"] .dc-metrics { display: none; }
+  .dc-cards .unit-progression { border-color: var(--card-rule); }
   .dc-ability { --phase-ink: #39574a; border: 1px solid var(--card-rule); border-inline-start: 3px solid var(--phase-ink); border-radius: 5px; padding: 9px 11px; margin-top: 10px; background: #fffdf45c; }
   .dc-ability[data-phase="shooting"], .dc-ability[data-phase="movement"] { --phase-ink: #285a76; }
   .dc-ability[data-phase="charge"], .dc-ability[data-phase="combat"] { --phase-ink: #813d31; }

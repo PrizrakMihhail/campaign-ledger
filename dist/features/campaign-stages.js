@@ -95,6 +95,13 @@ const CampaignStages = (() => {
     }
     const active = Boolean(stage.startedAt) && !stage.endedAt;
     const editable = canEdit && !stage.endedAt;
+    const atlas = CampaignGames.atlasEnabled(campaign) && campaign.games && campaign.provinces.length;
+    const reported = new Set(campaign.battles.map(battle => battle.pairingId));
+    const assigned = new Map((campaign.games?.provinceBattles ?? []).map(game => [game.pairingId, game]));
+    const protectedGames = stage.pairings.some(pairing => {
+      const game = assigned.get(pairing.id);
+      return game && (reported.has(pairing.id) || game.state === 'resolved');
+    });
     const members = new Map([...roster(campaign), ...(campaign.formerMembers || [])].map(member => [member.id, member.name]));
     const grouped = Map.groupBy(stage.pairings, pairing => pairing.round || 0);
     const scheduledPlayers = new Set(stage.pairings.filter(pairing => pairing.round).flatMap(pairing => [pairing.playerOne, pairing.playerTwo]));
@@ -102,11 +109,21 @@ const CampaignStages = (() => {
       const playing = new Set(pairings.flatMap(pairing => [pairing.playerOne, pairing.playerTwo]));
       const bye = round && scheduledPlayers.size % 2 ? [...scheduledPlayers].find(id => !playing.has(id)) : null;
       return `<div>${round ? `<h5>Round ${round}</h5>` : grouped.size > 1 ? '<h5>Unscheduled</h5>' : ''}
-      ${pairings.map(pairing => `<div class="list-item split cm-pairing">
+      ${pairings.map(pairing => {
+        const game = atlas ? assigned.get(pairing.id) : null;
+        const province = CampaignGames.provinceName(campaign, game?.provinceId) || game?.provinceName;
+        const locked = assigned.has(pairing.id) && (reported.has(pairing.id) || assigned.get(pairing.id).state === 'resolved');
+        const actions = (editable && !locked ? stageButton(pairing.round ? 'Edit battleplan' : 'Edit pairing', 'edit-pairing', pairing.id) +
+          (pairing.round ? '' : stageButton('Remove pairing', 'remove-pairing', pairing.id)) +
+          (atlas && !reported.has(pairing.id) ? stageButton(province ? 'Change province' : 'Assign province', 'pairing-province', pairing.id) : '') : '') +
+          (canEdit && game?.state === 'pending' ? button('Review outcome', 'cm-review-province', { id: pairing.id }) : '');
+        return `<div class="list-item split cm-pairing">
       <div><strong>${escape(members.get(pairing.playerOne) || 'Former player')} vs ${escape(members.get(pairing.playerTwo) || 'Former player')}</strong>
-        ${pairing.battleplan ? `<p class="meta">${escape(pairing.battleplan)}</p>` : ''}</div>
-      ${editable ? `<div class="actions">${stageButton(pairing.round ? 'Edit battleplan' : 'Edit pairing', 'edit-pairing', pairing.id)}${pairing.round ? '' : stageButton('Remove pairing', 'remove-pairing', pairing.id)}</div>` : ''}
-    </div>`).join('')}${bye ? `<p class="meta">Bye · ${escape(members.get(bye) || 'Former player')}</p>` : ''}</div>`;
+        ${pairing.battleplan ? `<p class="meta">${escape(pairing.battleplan)}</p>` : ''}
+        ${province ? `<p class="meta">${escape(province)} · ${escape(CampaignGames.gameLabels[game.state])}</p>` : ''}</div>
+      ${actions ? `<div class="actions">${actions}</div>` : ''}
+    </div>`;
+      }).join('')}${bye ? `<p class="meta">Bye · ${escape(members.get(bye) || 'Former player')}</p>` : ''}</div>`;
     }).join('');
     const start = stage.startedAt || stage.scheduledStart;
     const end = stage.endedAt || stage.scheduledEnd;
@@ -124,7 +141,8 @@ const CampaignStages = (() => {
       ${stage.scheduledStart && !stage.startedAt && campaign.stages.active ? '<p class="meta">The current stage must end before this stage can start.</p>' : ''}
       <div class="split cm-stage-heading"><h4>Battle pairings</h4>
       ${editable && roster(campaign).length >= 2 ? `<div class="actions">${stageButton('Add pairing', 'add-pairing', stage.id, { glyph: 'plus' })}
-          ${stageButton('Randomize pairings', 'randomize', stage.id)}</div>` : ''}</div>
+          ${stageButton('Randomize pairings', 'randomize', stage.id, { disabled: protectedGames })}</div>` : ''}</div>
+      ${editable && protectedGames ? '<p class="meta">Pairings cannot be regenerated after a province battle is reported.</p>' : ''}
       ${rows || empty('No pairings yet', editable && roster(campaign).length < 2 ? 'Pairings need at least two players.' : '')}
     </div></details>`;
   }
@@ -184,7 +202,7 @@ const CampaignStages = (() => {
         const modal = form('Randomize stage pairings', select('Pairing format', 'mode', modes, 'everyone') +
           field('Battles per player (X)', 'count', 1, { type: 'number', min: 1, max: players.length - 1 }) +
           (odd ? '<p class="meta">An odd roster gets one bye each round in a round robin. The other formats need an even roster.</p>' : '') +
-          (stage.pairings.length ? '<label><input type="checkbox" name="replace" required> Replace all existing pairings and battleplans for this stage</label>' : ''),
+          (stage.pairings.length ? '<label><input type="checkbox" name="replace" required> Replace existing pairings, battleplans and province assignments for this stage</label>' : ''),
           'Generate rounds', values => {
             if (stage.pairings.length && !values.replace) throw new Error('Confirm replacement of the existing pairings.');
             const rounds = generate(players, values.mode, Number(values.count));
@@ -221,6 +239,19 @@ const CampaignStages = (() => {
         if (pairing) confirm('Remove this pairing?', 'The match will be removed from this stage’s plan.', 'Remove pairing',
           () => ManagedCampaigns.removePairing(campaignId, pairedStage.id, pairing.id), 'Battle pairing removed.');
         break;
+      case 'stage-pairing-province': {
+        if (!pairing || !campaign.games || !CampaignGames.atlasEnabled(campaign)) return;
+        const game = CampaignGames.gameFor(campaign, pairing.id);
+        const names = CampaignGames.membersById(campaign);
+        const provinces = [...campaign.provinces].sort((a, b) => a.name.localeCompare(b.name));
+        const options = [['', 'No province'], ...provinces.map(province => [String(province.id), province.name])];
+        form('Battle location', `<p class="copy">${escape(CampaignGames.matchName(names, pairing.playerOne, pairing.playerTwo))}</p>
+          ${select('Province', 'province', options, String(game?.provinceId ?? ''))}
+          <p class="meta">The organizer can review province ownership after a result is reported.</p>`, 'Save location',
+        values => change(() => ManagedCampaigns.setPairingProvince(campaignId, pairing.id,
+          values.province ? Number(values.province) : null), 'Battle location saved.'));
+        break;
+      }
     }
   }
 
