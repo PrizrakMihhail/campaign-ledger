@@ -416,6 +416,7 @@ let saveRequest;
 let stageRequest;
 let scoreRequest;
 let opponentScores = {};
+let initiativeSupported = false;
 let scoreSyncFailure = false;
 shared.context.testAccount = { id: '60efa421-6b59-4711-88c4-4798ecac0733' };
 shared.context.testClient = { async rpc(name, args) {
@@ -444,7 +445,7 @@ shared.context.testClient = { async rpc(name, args) {
     case 'managed_campaign_pairing_scores':
       scoreRequest = args;
       return scoreSyncFailure ? { error: { code: 'offline' } } :
-        { data: { yours: args.p_changes, theirs: opponentScores, closed: false } };
+        { data: { yours: args.p_changes, theirs: opponentScores, closed: false, initiativeSupported } };
     case 'managed_campaign_save_ledger':
     case 'managed_campaign_import_army':
       if (args.p_revision !== sharedRevision) return { error: { code: 'P0002', message: 'Conflict' } };
@@ -647,6 +648,24 @@ assert.match(shared.run('battleView()'), /Scores match/);
 assert.equal(shared.elements.get('#field-warbandPoints-0').hasAttribute('aria-invalid'), false);
 assert.equal(shared.elements.get('#battle-score-prompt').hidden, true);
 assert.equal(shared.run('stageSession.draft.battleViewQuestPoints'), 3);
+initiativeSupported = true;
+opponentScores = { 0: [0, 8, 'warband'] };
+shared.run(`updateBattleRound({ ...scoreInput('initiative-0', 'warband'), type: 'select-one' });`);
+await shared.run('syncBattleScores()');
+assert.equal(shared.run('stageSession.theirs[0][2]'), 'opponent');
+assert.deepEqual(JSON.parse(JSON.stringify(scoreRequest.p_changes)), { 0: [8, 0, 'warband'] });
+assert.match(shared.run('battleView()'), /Initiative differs[\s\S]*Briar Guard/);
+assert.equal(shared.elements.get('#field-initiative-0').getAttribute('aria-invalid'), 'true');
+opponentScores = { 0: [0, null, null] };
+await shared.run('syncBattleScores()');
+shared.run("actions['select-battle-round']('1')");
+assert.equal(shared.run('battleRoundIndex'), 1);
+assert.match(shared.run('battleAdvanceWarningContent(stageSession)'), /victory points and initiative to enter for round 1/);
+await new Promise(setImmediate);
+opponentScores = { 0: [0, 8, 'opponent'] };
+await shared.run('syncBattleScores()');
+assert.equal(shared.run('battleAdvanceWarningContent(stageSession)'), '');
+assert.match(shared.run('battleView()'), /Scores and initiative match/);
 shared.run("location.hash = ledgerHash('battle-view'); startStageBattle('other'); render();");
 assert.equal(shared.run('getBattleSession().draft.battleRounds[0].warbandPoints'), null);
 shared.run("location.hash = battleSessionHash(viewedArmy(), 'fixture', 'player-two'); render();");

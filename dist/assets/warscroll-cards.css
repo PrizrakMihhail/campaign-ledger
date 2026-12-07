@@ -23,7 +23,7 @@
 .card-theme-switch input:checked + span { background: var(--gold); color: var(--bg); }
 .card-theme-switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: -2px; }
 
-.battle-view-card-toolbar { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.battle-view-card-toolbar { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px; }
 .battle-view-card-toolbar .battle-view-tabs { margin: 0; }
 
 .dc-cards[data-card-theme="warscrolls"] .datacard {

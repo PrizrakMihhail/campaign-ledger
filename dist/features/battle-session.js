@@ -105,14 +105,22 @@ function battleSessionReport(session) {
 function battleRoundComparison(row, theirScore) {
   if (!theirScore || theirScore.every(score => score === null)) return { state: 'waiting', label: 'Waiting for opponent' };
   const [yourScore, opponentScore] = theirScore;
-  const yours = [row.warbandPoints, row.opponentPoints];
-  const differs = battleScoreDifferences(row, theirScore).some(score => score !== undefined);
-  const complete = [...yours, ...theirScore].every(score => score !== null);
+  const theirs = [yourScore, opponentScore];
+  const scoresDiffer = battleScoreDifferences(row, theirScore).some(score => score !== undefined);
+  const initiativeDiffers = battleInitiativeDiffers(row, theirScore);
+  const scoresComplete = [row.warbandPoints, row.opponentPoints, ...theirs].every(score => score != null);
+  const complete = scoresComplete && (theirScore.length === 2 || Boolean(row.initiative && theirScore[2]));
+  const differs = scoresDiffer || initiativeDiffers;
   return {
     state: differs ? 'different' : complete ? 'matched' : 'waiting',
-    label: differs ? 'Scores differ' : complete ? 'Scores match' : 'Scores entered so far',
+    label: scoresDiffer && initiativeDiffers ? 'Scores and initiative differ' : scoresDiffer ? 'Scores differ' :
+      initiativeDiffers ? 'Initiative differs' : complete ? (theirScore.length === 2 ? 'Scores match' : 'Scores and initiative match') : 'Round entries so far',
     score: `${yourScore === null ? '—' : fmt(yourScore)} – ${opponentScore === null ? '—' : fmt(opponentScore)}`,
   };
+}
+
+function battleInitiativeDiffers(row, theirs) {
+  return Boolean(row.initiative && theirs?.[2] && row.initiative !== theirs[2]);
 }
 
 function battleScoreDifferences(row, theirScore) {
@@ -137,7 +145,9 @@ async function syncBattleScores(session = getBattleSession()) {
   try {
     const response = await ManagedCampaigns.pairingScores(session.route.campaignId, session.route.matchId, session.draft.opponent.memberId, pending);
     if (session !== getBattleSession() || Account.user?.id !== session.userId) return;
-    session.theirs = Object.fromEntries(Object.entries(response.theirs).map(([round, [own, other]]) => [round, [other, own]]));
+    session.initiativeSupported = response.initiativeSupported === true;
+    session.theirs = Object.fromEntries(Object.entries(response.theirs).map(([round, [own, other, initiative]]) => [round,
+      session.initiativeSupported ? [other, own, initiative === 'warband' ? 'opponent' : initiative === 'opponent' ? 'warband' : null] : [other, own]]));
     if (response.closed) {
       session.closed = true;
       session.status = 'Result submitted';
@@ -157,6 +167,17 @@ async function syncBattleScores(session = getBattleSession()) {
         [row.warbandPoints, row.opponentPoints] = points;
         changed = true;
       }
+      if (points.length === 3 && row.initiative !== (points[2] ?? '')) {
+        row.initiative = points[2] ?? '';
+        changed = true;
+      }
+    }
+    if (session.initiativeSupported) {
+      session.draft.battleRounds.forEach((row, index) => {
+        if (!row.initiative || session.draft.pending[index] || response.yours[index]?.length === 3) return;
+        session.draft.pending[index] = [row.warbandPoints, row.opponentPoints, row.initiative];
+        changed = true;
+      });
     }
     if (changed) {
       persistBattleSession(session);

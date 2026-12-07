@@ -47,9 +47,16 @@ const ManagedCampaigns = (() => {
     },
     listOpponents: id => rpc('opponents', { p_campaign: id }),
     opponentRoster: (id, memberId) => rpc('opponent_roster', { p_campaign: id, p_member: memberId }),
-    pairingScores: (id, pairingId, opponentId, changes) => rpc('pairing_scores', {
-      p_campaign: id, p_pairing: pairingId, p_opponent: opponentId, p_changes: changes,
-    }),
+    async pairingScores(id, pairingId, opponentId, changes) {
+      const args = { p_campaign: id, p_pairing: pairingId, p_opponent: opponentId, p_changes: changes };
+      try { return await rpc('pairing_scores', args); }
+      catch (error) {
+        if (error.code !== 'P0001' || error.message !== 'Each score update must contain two scores for a valid round.' ||
+          !Object.values(changes).some(row => row.length === 3)) throw error;
+        const scores = Object.fromEntries(Object.entries(changes).map(([round, row]) => [round, row.slice(0, 2)]));
+        return rpc('pairing_scores', { ...args, p_changes: scores });
+      }
+    },
     create({ settings: value, startingPlayers, mapStyle, provinces }) {
       if (!Number.isInteger(startingPlayers) || startingPlayers < 1 || startingPlayers > maxStartingPlayers) {
         throw new Error(`Starting players must be between 1 and ${maxStartingPlayers}.`);

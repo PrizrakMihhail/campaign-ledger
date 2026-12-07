@@ -83,7 +83,7 @@ Personal ledgers work in your browser without an account or installation. Sign i
 
 Personal ledgers are saved in your browser. With Google sign-in, they also synchronize to protected Supabase records. Shared campaigns keep membership, map ownership, and submitted battle reports in Supabase. Older campaigns stay accessible from the Campaigns page and the portal's existing ledgers list.
 
-Battle View keeps in-progress drafts in the browser. Shared stage battles also sync victory points for each player's scorecard. Apply the Supabase live battle scores migration to enable comparison on a deployment.
+Battle View keeps in-progress drafts in the browser. Shared stage battles also sync each player's victory points and initiative choices. Battle View compares both entries and warns when you advance before your opponent finishes the current round. Apply [Battle round initiative](supabase/manual/battle_round_initiative.sql) after the Supabase live battle scores migration.
 
 For an existing shared-campaign database, apply the manual Supabase SQL in this order before deploying the new shared features. Skip the first script if player departure is already installed.
 

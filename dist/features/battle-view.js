@@ -81,8 +81,15 @@ function leaveBattleView() {
 
 function selectBattleViewTab(tab, { focus = true } = {}) {
   if (!Object.hasOwn(battleViewTabs, tab) || currentPage() !== 'battle-view') return;
+  const pinned = document.querySelector('.battle-view-header')?.getBoundingClientRect?.().top === 0;
+  const changed = battleViewTab !== tab;
   battleViewTab = tab;
   render();
+  if (pinned && changed) {
+    const header = document.querySelector('.battle-view-header').getBoundingClientRect();
+    const panel = document.querySelector('#battle-tab-panel').getBoundingClientRect();
+    if (panel.top < header.bottom) window.scrollBy(0, panel.top - header.bottom - 12);
+  }
   if (focus) document.querySelector(`#battle-tab-${tab}`)?.focus({ preventScroll: true });
 }
 
@@ -225,7 +232,9 @@ function battleView() {
     emptyTitle = arcana ? 'No arcana added' : 'No battle-ready units';
   }
   const opponentName = draft.opponent.armyName || draft.opponent.name;
-  return title + battleScoreboard(warband, session) + battleScorePrompt(session) + `<div class="battle-view-card-toolbar"><div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>${cardThemeSwitch('battle-view')}</div>
+  return title + `<div class="battle-view-header">${battleScoreboard(warband, session)}
+    <div class="battle-view-card-toolbar"><div class="battle-view-tabs" role="tablist" aria-label="Battle View">${tabs}</div>${cardThemeSwitch('battle-view')}</div>
+    </div>${battleScorePrompt(session)}
     <section id="battle-tab-panel" role="tabpanel" aria-labelledby="battle-tab-${battleViewTab}" tabindex="0">
       ${battleViewTab === 'tracker' ? battleRoundTracker(draft, warband.name, opponentName, session) : cards.length ? `<style>${datacardStyles}</style><div class="dc-cards" data-card-theme="${cardTheme}">${cards.join('')}</div>` : empty(emptyTitle, '')}
     </section>`;
@@ -290,6 +299,7 @@ function battleRoundTracker(draft, yourName = 'You', opponentName = 'Opponent', 
   battleRoundIndex = Math.min(battleRoundIndex, visible.length - 1);
   return `<div class="stack battle-round-tracker">
     <nav id="battle-round-nav" class="battle-round-nav" aria-label="Battle rounds">${battleRoundNav(rounds, session)}</nav>
+    ${session?.draft.opponent.memberId ? battleAdvanceWarning(session) : ''}
     ${rounds.map((row, index) => {
       const [yourDifference, opponentDifference] = battleScoreDifferences(row, session?.theirs[index]);
       return `<section class="panel battle-round" data-battle-round="${index}"${index !== battleRoundIndex ? ' hidden' : ''}
@@ -303,7 +313,7 @@ function battleRoundTracker(draft, yourName = 'You', opponentName = 'Opponent', 
       </div>
       ${session?.draft.opponent.memberId ? `<div class="battle-round-comparison" data-battle-comparison="${index}" role="status">${battleComparisonMarkup(row, session, index)}</div>` : ''}
       <div class="battle-round-options">
-        ${select('Initiative', `initiative-${index}`, [['', 'Undecided'], ['warband', yourName], ['opponent', opponentName]], row.initiative)}
+        <div data-initiative-disputed="${battleInitiativeDiffers(row, session?.theirs[index])}">${select('Initiative', `initiative-${index}`, [['', 'Undecided'], ['warband', yourName], ['opponent', opponentName]], row.initiative)}</div>
         ${Ledger.canExtendBattle(index + 1) ? select('After this round', `extension-${index}`, Ledger.roundExtensions, row.extension) : ''}
       </div></section>`;
     }).join('')}
@@ -315,24 +325,41 @@ function battleDifferenceHint(points) {
   return `Opponent entered ${fmt(points)}`;
 }
 
+function battleAdvanceWarning(session) {
+  return `<div id="battle-advance-warning" class="battle-score-prompt" role="status">${battleAdvanceWarningContent(session)}</div>`;
+}
+
+function battleAdvanceWarningContent(session) {
+  const index = session.warnedRound;
+  if (index == null || session.closed || battleSessionReport(session)) return '';
+  const [ours, theirs, initiative] = session.theirs[index] ?? [];
+  const pending = [ours == null || theirs == null ? 'victory points' : '',
+    session.initiativeSupported !== false && !initiative ? 'initiative' : ''].filter(Boolean);
+  return pending.length ? `<p>Your opponent still has ${pending.join(' and ')} to enter for round ${index + 1}.</p>
+    <div class="actions">${button(`Review round ${index + 1}`, 'review-battle-round', { id: String(index) })}</div>` : '';
+}
+
 function battleScorePrompt(session) {
   if (!session.draft.opponent.memberId) return '';
   const rounds = battleDisputedRounds(session);
   return `<div id="battle-score-prompt" class="battle-score-prompt" data-rounds="${rounds.join(',')}"${rounds.length ? '' : ' hidden'}>
-    <p id="battle-score-prompt-text" role="alert">${battleScorePromptText(rounds)}</p>
+    <p id="battle-score-prompt-text" role="alert">${battleScorePromptText(rounds, session)}</p>
     <div class="actions" id="battle-score-prompt-actions">${battleScoreReviewButtons(rounds)}</div>
   </div>`;
 }
 
-function battleScorePromptText(rounds) {
+function battleScorePromptText(rounds, session) {
   if (!rounds.length) return '';
   const label = rounds.length === 1 ? 'round' : 'rounds';
-  return `Your scores differ in ${label} ${rounds.map(index => index + 1).join(', ')}. Review the highlighted victory points.`;
+  const numbers = rounds.map(index => index + 1).join(', ');
+  return rounds.some(index => battleInitiativeDiffers(session.draft.battleRounds[index], session.theirs[index]))
+    ? `Your entries differ in ${label} ${numbers}. Review the highlighted scores or initiative.`
+    : `Your scores differ in ${label} ${numbers}. Review the highlighted victory points.`;
 }
 
 function battleDisputedRounds(session) {
   return visibleBattleRounds(session.draft.battleRounds).flatMap((row, index) =>
-    battleScoreDifferences(row, session.theirs[index]).some(score => score !== undefined) ? [index] : []);
+    battleRoundComparison(row, session.theirs[index]).state === 'different' ? [index] : []);
 }
 
 function battleScoreReviewButtons(rounds) {
@@ -340,11 +367,16 @@ function battleScoreReviewButtons(rounds) {
 }
 
 function battleComparisonMarkup(row, session, index) {
-  const comparison = battleRoundComparison(row, session.theirs[index]);
-  return `<strong class="battle-comparison-${comparison.state}">${comparison.label}</strong>${comparison.score ? `<span>Opponent’s scorecard · ${comparison.score}</span>` : ''}`;
+  const theirs = session.theirs[index];
+  const comparison = battleRoundComparison(row, theirs);
+  const opponent = session.draft.opponent;
+  const initiative = theirs?.[2] === 'warband' ? battleViewArmy()?.name : theirs?.[2] === 'opponent' ? opponent.armyName || opponent.name : '';
+  const details = [comparison.score, session.initiativeSupported ? `Initiative · ${initiative || 'pending'}` : ''].filter(Boolean);
+  return `<strong class="battle-comparison-${comparison.state}">${comparison.label}</strong>${details.length ? `<span>Opponent’s scorecard · ${details.map(escape).join(' · ')}</span>` : ''}`;
 }
 
 function refreshBattleComparison(session) {
+  refreshBattleAdvanceWarning(session);
   const status = document.querySelector('#battle-sync-status');
   if (status && status.textContent !== session.status) status.textContent = session.status;
   const prompt = document.querySelector('#battle-score-prompt');
@@ -353,8 +385,12 @@ function refreshBattleComparison(session) {
   if (prompt && prompt.dataset.rounds !== roundList) {
     prompt.dataset.rounds = roundList;
     prompt.hidden = !disputed.length;
-    document.querySelector('#battle-score-prompt-text').textContent = battleScorePromptText(disputed);
     document.querySelector('#battle-score-prompt-actions').innerHTML = battleScoreReviewButtons(disputed);
+  }
+  if (prompt) {
+    const text = document.querySelector('#battle-score-prompt-text');
+    const message = battleScorePromptText(disputed, session);
+    if (text.textContent !== message) text.textContent = message;
   }
   for (const [index, row] of session.draft.battleRounds.entries()) {
     const navButton = document.querySelector(`.battle-round-link[data-id="${index}"]`);
@@ -362,6 +398,12 @@ function refreshBattleComparison(session) {
     const target = document.querySelector(`[data-battle-comparison="${index}"]`);
     const markup = battleComparisonMarkup(row, session, index);
     if (target && target.innerHTML !== markup) target.innerHTML = markup;
+    const initiative = document.querySelector(`#field-initiative-${index}`);
+    const initiativeDiffers = battleInitiativeDiffers(row, session.theirs[index]);
+    const initiativeField = initiative?.closest?.('[data-initiative-disputed]');
+    if (initiativeField) initiativeField.dataset.initiativeDisputed = String(initiativeDiffers);
+    if (initiativeDiffers) initiative?.setAttribute('aria-invalid', 'true');
+    else initiative?.removeAttribute('aria-invalid');
     battleScoreDifferences(row, session.theirs[index]).forEach((differentScore, side) => {
       const name = `${side === 0 ? 'warbandPoints' : 'opponentPoints'}-${index}`;
       const input = document.querySelector(`#field-${name}`);
@@ -377,9 +419,16 @@ function refreshBattleComparison(session) {
   }
 }
 
+function refreshBattleAdvanceWarning(session) {
+  const warning = document.querySelector('#battle-advance-warning');
+  if (!warning) return;
+  const markup = battleAdvanceWarningContent(session);
+  if (warning.innerHTML !== markup) warning.innerHTML = markup;
+}
+
 function reviewBattleRound(id) {
   if (battleViewTab !== 'tracker') selectBattleViewTab('tracker', { focus: false });
-  selectBattleRound(id);
+  selectBattleRound(id, undefined, { warn: false });
   document.querySelector(`#battle-round-title-${id}`)?.scrollIntoView?.({ block: 'center' });
 }
 
@@ -397,7 +446,7 @@ function refreshBattleScorecard(session, replaceNav = false) {
     const navButton = nav?.querySelector(`[data-id="${index}"]`);
     const roundScore = navButton?.querySelector('[data-round-score]');
     if (roundScore) roundScore.textContent = `${row.warbandPoints === null ? '—' : fmt(row.warbandPoints)} – ${row.opponentPoints === null ? '—' : fmt(row.opponentPoints)}`;
-    for (const key of ['warbandPoints', 'opponentPoints']) {
+    for (const key of ['warbandPoints', 'opponentPoints', 'initiative']) {
       const input = document.querySelector(`#field-${key}-${index}`);
       const value = String(row[key] ?? '');
       if (input && input !== document.activeElement && input.value !== value) input.value = value;
@@ -408,10 +457,15 @@ function refreshBattleScorecard(session, replaceNav = false) {
   if (session.draft.opponent.memberId) refreshBattleComparison(session);
 }
 
-function selectBattleRound(id, trigger) {
+function selectBattleRound(id, trigger, { warn = true } = {}) {
   const session = getBattleSession();
   const index = Number(id);
   if (!session || !visibleBattleRounds(session.draft.battleRounds)[index]) return;
+  if (index !== battleRoundIndex && session.draft.opponent.memberId) {
+    session.warnedRound = warn && index > battleRoundIndex ? battleRoundIndex : undefined;
+    refreshBattleAdvanceWarning(session);
+    if (session.warnedRound != null) void syncBattleScores(session);
+  }
   battleRoundIndex = index;
   for (const panel of main.querySelectorAll('[data-battle-round]')) panel.hidden = Number(panel.dataset.battleRound) !== index;
   for (const step of main.querySelectorAll('.battle-round-link')) {
@@ -434,8 +488,11 @@ function updateBattleRound(input) {
   rounds[index][key] = value;
   draft.battleRounds = rounds;
   if (session) {
-    if (session.draft.opponent.memberId && ['warbandPoints', 'opponentPoints'].includes(key)) {
-      session.draft.pending[index] = [rounds[index].warbandPoints, rounds[index].opponentPoints];
+    if (session.draft.opponent.memberId && ['warbandPoints', 'opponentPoints', 'initiative'].includes(key)) {
+      const { warbandPoints, opponentPoints, initiative } = rounds[index];
+      const scorecard = [warbandPoints, opponentPoints];
+      if (key === 'initiative' || initiative || session.draft.pending[index]?.length === 3) scorecard.push(initiative || null);
+      session.draft.pending[index] = scorecard;
       queueBattleScoreSync(session);
     }
     refreshBattleScorecard(session, key === 'extension');
