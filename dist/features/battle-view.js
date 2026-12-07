@@ -81,12 +81,13 @@ function leaveBattleView() {
 
 function selectBattleViewTab(tab, { focus = true } = {}) {
   if (!Object.hasOwn(battleViewTabs, tab) || currentPage() !== 'battle-view') return;
-  const pinned = document.querySelector('.battle-view-header')?.getBoundingClientRect?.().top === 0;
+  const stickySelector = window.matchMedia?.('(max-width: 1000px)').matches ? '.battle-view-tabs' : '.battle-view-header';
+  const pinned = document.querySelector(stickySelector)?.getBoundingClientRect?.().top === 0;
   const changed = battleViewTab !== tab;
   battleViewTab = tab;
   render();
   if (pinned && changed) {
-    const header = document.querySelector('.battle-view-header').getBoundingClientRect();
+    const header = document.querySelector(stickySelector).getBoundingClientRect();
     const panel = document.querySelector('#battle-tab-panel').getBoundingClientRect();
     if (panel.top < header.bottom) window.scrollBy(0, panel.top - header.bottom - 12);
   }
@@ -548,7 +549,7 @@ function battleViewUnitCards(warband, units, battles, stats = warband) {
   return units.map(unit => {
     const row = draft.get(unit.id);
     const name = Ledger.unitName(unit);
-    const counter = (key, label) => `<div class="counter-field"><label>${label}<input type="number" name="${key}" min="0" step="1" value="${row?.[key] ?? 0}"
+    const counter = (key, label) => `<div class="counter-field"><label>${label}<input type="number" name="${key}" min="0" step="1" inputmode="numeric" value="${row?.[key] ?? 0}"
       data-battle-counter data-id="${escape(unit.id)}" aria-label="${label} for ${escape(name)}"></label>
       <div class="counter-adjustments" aria-label="Adjust ${label} for ${escape(name)}">${[1, -1].map(delta =>
         `<button class="button secondary counter-step" type="button" data-action="adjust-battle-unit" data-delta="${delta}" aria-label="${delta > 0 ? 'Add' : 'Subtract'} 1 ${label} for ${escape(name)}">${delta > 0 ? '+' : ''}${delta}</button>`).join('')}</div></div>`;

@@ -348,6 +348,15 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 1000px) {
   .battle-view-fullscreen.button { display: inline-flex; }
+  .battle-view-header, .battle-view-header .battle-view-card-toolbar { display: contents; }
+  .battle-view-header > .battle-scoreboard { margin-bottom: 10px; }
+  .battle-view-header .battle-view-card-toolbar .battle-view-tabs {
+    position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px; padding: 5px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 3px 8px #0f0d0a60; margin-bottom: 8px;
+  }
+  .battle-view-header .battle-view-tabs .button { min-height: 48px; gap: 3px; padding: 4px 2px; font-size: .75rem; }
+  .battle-view-header .card-theme-switch { margin-bottom: 10px; }
   .battle-view-shell #battle-tab-panel .dc-cards { grid-template-columns: minmax(0, 1fr); }
   .battle-view-shell #battle-tab-panel { touch-action: pan-y pinch-zoom; }
   .battle-view-shell .content { overflow-x: clip; }
@@ -387,9 +396,16 @@ body:has(dialog[open]) { overflow: hidden; }
   .content, .footer, .topbar { padding-inline: clamp(10px, 4vw, 18px); }
   .dialog-head, .dialog-foot, .form-body { padding-inline: 12px; }
   input, select, textarea { font-size: 1rem; }
-  .battle-view-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
-  .battle-view-tabs .button { flex-direction: column; gap: 4px; min-height: 58px; padding: 6px 3px; }
+  .battle-view-tabs .button { flex-direction: column; }
   .battle-quest-counter { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .battle-round-points { grid-template-columns: minmax(0, 1fr); }
+  .battle-round-points .battle-points { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .battle-round-points .battle-points > :is(label, .battle-field-difference) { grid-column: 1 / -1; text-align: left; }
+  .battle-round-points .battle-point-controls { width: 100%; }
+  .battle-round-points .counter-step { min-width: 44px; }
 }
 
 .campaign-addons, .aftermath-step, .aftermath-summary, .aftermath-preset {
