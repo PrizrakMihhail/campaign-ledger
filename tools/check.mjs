@@ -120,6 +120,38 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
 }
 
 const app = boot();
+const buildingsSettingsApp = boot();
+let buildingsInstall = 'missing';
+let savedBuildings;
+let settingsWrites = 0;
+buildingsSettingsApp.context.testAccount = { user: { id: 'master' }, client: { async rpc(name, args) {
+  if (name === 'managed_campaign_buildings') {
+    if (buildingsInstall === 'missing') return { error: { code: 'PGRST202' } };
+    if (args.p_campaign === null) return { error: { code: '42501' } };
+    return { data: [] };
+  }
+  if (name === 'managed_campaign_update_settings') {
+    settingsWrites++;
+    savedBuildings = buildingsInstall === 'old-settings' ? undefined : args.p_settings.addons.buildings;
+    return { data: null };
+  }
+  if (name === 'managed_campaign_get') return { data: { settings: { addons: { buildings: savedBuildings } } } };
+  if (name === 'managed_campaign_create') return { data: 'created-campaign' };
+  assert.fail(`Unexpected Province buildings RPC ${name}`);
+} } };
+buildingsSettingsApp.run(`
+  Object.defineProperties(Account, { user: { get: () => testAccount.user }, client: { get: () => testAccount.client } });
+  const buildingSettings = { ...Ledger.blank().campaign, addons: { map: true, buildings: true } };
+`);
+await assert.rejects(buildingsSettingsApp.run(`ManagedCampaigns.updateSettings('campaign', buildingSettings)`), /campaign_buildings\.sql/);
+await assert.rejects(buildingsSettingsApp.run(`ManagedCampaigns.create({ settings: buildingSettings, startingPlayers: 1 })`), /campaign_buildings\.sql/);
+assert.equal(settingsWrites, 0);
+buildingsInstall = 'old-settings';
+await assert.rejects(buildingsSettingsApp.run(`ManagedCampaigns.updateSettings('campaign', buildingSettings)`), /campaign_buildings\.sql/);
+buildingsInstall = 'complete';
+await buildingsSettingsApp.run(`ManagedCampaigns.updateSettings('campaign', buildingSettings)`);
+assert.equal(savedBuildings, true);
+assert.equal(await buildingsSettingsApp.run(`ManagedCampaigns.create({ settings: buildingSettings, startingPlayers: 1 })`), 'created-campaign');
 assert.equal(app.run(`CampaignEconomy.rosterCost('Ravaged Coast', 0)`), 2);
 assert.equal(app.run(`CampaignEconomy.rosterCost('Ravaged Coast', 601)`), 15);
 assert.equal(app.run(`CampaignEconomy.rosterCost('Ascension', 140)`), 140);

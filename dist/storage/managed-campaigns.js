@@ -2,15 +2,26 @@
 
 const ManagedCampaigns = (() => {
   const maxStartingPlayers = 32;
+  const missingRpc = code => code === 'PGRST202' || code === '42883';
+  const buildingsUpdateRequired = () => new Error('Apply campaign_buildings.sql in Supabase before enabling Province buildings.');
 
   async function rpc(name, args) {
     if (!Account.user || !Account.client) throw new Error('Sign in to manage shared campaigns.');
     const { data, error } = await Account.client.rpc(`managed_campaign_${name}`, args);
     if (!error) return data;
-    const missing = error.code === 'PGRST202' || error.code === '42883';
+    const missing = missingRpc(error.code);
     throw Object.assign(new Error(missing
       ? 'Shared campaigns are unavailable until the Campaign Management migration is installed.'
       : error.message || 'The campaign request failed.'), { code: error.code });
+  }
+
+  async function requireBuildingsUpdate(id = null) {
+    try { await rpc('buildings', { p_campaign: id }); }
+    catch (error) {
+      if (missingRpc(error.code)) throw buildingsUpdateRequired();
+      // The creation form has no campaign ID yet. A membership error confirms the endpoint exists.
+      if (id !== null || error.code !== '42501') throw error;
+    }
   }
 
   function settings(value) {
@@ -41,11 +52,11 @@ const ManagedCampaigns = (() => {
       try {
         campaign.games = await rpc('game_features', { p_campaign: id });
       } catch (error) {
-        if (error.code !== 'PGRST202' && error.code !== '42883') throw error;
+        if (!missingRpc(error.code)) throw error;
       }
       if (CampaignAddons.buildingsEnabled(campaign.settings)) {
         try { campaign.buildings = await rpc('buildings', { p_campaign: id }); }
-        catch (error) { if (error.code !== 'PGRST202' && error.code !== '42883') throw error; }
+        catch (error) { if (!missingRpc(error.code)) throw error; }
       }
       return campaign;
     },
@@ -65,7 +76,8 @@ const ManagedCampaigns = (() => {
       if (!Number.isInteger(startingPlayers) || startingPlayers < 1 || startingPlayers > maxStartingPlayers) {
         throw new Error(`Starting players must be between 1 and ${maxStartingPlayers}.`);
       }
-      return rpc('create', { p_settings: settings(value), p_starting_players: startingPlayers, p_map_style: mapStyle, p_provinces: provinces });
+      const create = () => rpc('create', { p_settings: settings(value), p_starting_players: startingPlayers, p_map_style: mapStyle, p_provinces: provinces });
+      return value.addons?.buildings === true ? requireBuildingsUpdate().then(create) : create();
     },
     join(code, importedLedger) {
       const cleanCode = String(code || '').trim().toUpperCase().replace(/[-\s]/g, '');
@@ -91,7 +103,16 @@ const ManagedCampaigns = (() => {
     generatePairings: (id, stageId, rounds, expected) => rpc('generate_pairings', {
       p_campaign: id, p_stage: stageId, p_rounds: rounds, p_expected: expected,
     }),
-    updateSettings: (id, value) => rpc('update_settings', { p_campaign: id, p_settings: settings(value) }),
+    async updateSettings(id, value) {
+      const enablingBuildings = value.addons?.buildings === true;
+      if (enablingBuildings) await requireBuildingsUpdate(id);
+      const result = await rpc('update_settings', { p_campaign: id, p_settings: settings(value) });
+      if (enablingBuildings) {
+        const campaign = await rpc('get', { p_campaign: id });
+        if (campaign?.settings?.addons?.buildings !== true) throw buildingsUpdateRequired();
+      }
+      return result;
+    },
     saveStage: (id, stageId, { name, start, end }) => rpc('save_stage', {
       p_campaign: id, p_stage: stageId || null, p_name: name, p_start: start, p_end: end,
     }),

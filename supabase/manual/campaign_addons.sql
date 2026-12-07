@@ -14,11 +14,12 @@ begin
   end if;
   if v_addons is not null and (jsonb_typeof(v_addons) <> 'object'
     or (v_addons ? 'map' and jsonb_typeof(v_addons -> 'map') <> 'boolean')
-    or (v_addons ? 'battlepacks' and jsonb_typeof(v_addons -> 'battlepacks') <> 'boolean')) then
+    or (v_addons ? 'battlepacks' and jsonb_typeof(v_addons -> 'battlepacks') <> 'boolean')
+    or (v_addons ? 'buildings' and jsonb_typeof(v_addons -> 'buildings') <> 'boolean')) then
     raise exception 'Choose valid campaign add-ons.';
   end if;
   v_addons := coalesce(v_addons, '{}'::jsonb);
-  v_addons := jsonb_strip_nulls(jsonb_build_object('map', v_addons -> 'map', 'battlepacks', v_addons -> 'battlepacks'));
+  v_addons := jsonb_strip_nulls(jsonb_build_object('map', v_addons -> 'map', 'battlepacks', v_addons -> 'battlepacks', 'buildings', v_addons -> 'buildings'));
   return jsonb_build_object(
     'name', btrim(p_settings ->> 'name'), 'stage', coalesce(nullif(btrim(p_settings ->> 'stage'), ''), 'Opening'),
     'pack', coalesce(p_settings ->> 'pack', 'Ascension'), 'location', coalesce(p_settings ->> 'location', ''),
