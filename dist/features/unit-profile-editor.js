@@ -7,7 +7,6 @@ function profileEditorFields(open) {
       <button type="button" class="button link" data-profile-action="reset">Reset profile fields</button></div></div>
     <datalist id="profile-ability-names"></datalist>
     <details${open ? ' open' : ''}><summary>Characteristics</summary><div class="profile-fields" data-profile-list="stats"></div></details>
-    <div data-profile-list="keywords"></div>
     <details><summary>Weapons</summary><div data-profile-list="melee"></div><div data-profile-list="ranged"></div>
       <div class="actions"><button type="button" class="button secondary" data-profile-action="melee">Add melee weapon</button><button type="button" class="button secondary" data-profile-action="ranged">Add ranged weapon</button></div></details>
     <details><summary>Abilities and Path upgrades</summary><div data-profile-list="abilities"></div>
@@ -17,6 +16,7 @@ function profileEditorFields(open) {
 
 function attachProfileEditor(form, initialProfile, savedEdits) {
   const root = form.querySelector('.unit-profile-editor');
+  const keywordsField = form.elements['profile-keywords'];
   const list = kind => root.querySelector(`[data-profile-list="${kind}"]`);
   const names = ['melee', 'ranged', 'abilities'];
   const undoButton = root.querySelector('[data-profile-action="undo"]');
@@ -127,7 +127,7 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
   function render(edits) {
     const stats = { ...defaults.stats, ...edits?.stats };
     list('stats').innerHTML = Object.entries(Ledger.profileStats).map(([key, label]) => field(label, `profile-${key}`, stats[key])).join('');
-    list('keywords').innerHTML = area('Keywords (one per line)', 'profile-keywords', (edits?.keywords ?? defaults.keywords).join('\n'));
+    keywordsField.value = (edits?.keywords ?? defaults.keywords).join('\n');
     for (const kind of names) {
       list(kind).replaceChildren();
       for (const item of edits?.[kind] ?? defaults[kind]) addRow(kind, item);
@@ -149,7 +149,7 @@ function attachProfileEditor(form, initialProfile, savedEdits) {
       const conditional = Array.from(row.querySelectorAll('[data-conditional-stat]:checked'), input => Number(input.dataset.conditionalStat));
       return Ledger.profileWeapon([...values, { conditional, ability: read(row, 'rule') }], ranged);
     });
-    const keywords = [...new Set(form.elements['profile-keywords'].value.split(/\r?\n/).map(keyword => keyword.trim()).filter(Boolean))];
+    const keywords = [...new Set(keywordsField.value.split(/\r?\n/).map(keyword => keyword.trim()).filter(Boolean))];
     return Ledger.profileChanges(defaults, { stats, melee: weapons(false), ranged: weapons(true), abilities, keywords });
   }
 

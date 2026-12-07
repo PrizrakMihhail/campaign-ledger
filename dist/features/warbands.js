@@ -307,6 +307,7 @@ function unitForm(a, existing, { anvilHero = false, imported } = {}) {
   formDialog(title,
     warscrollField + field('Unit name', 'name', u.name, { placeholder: 'Defaults to the warscroll name' }) +
     `<div class="full" id="unit-catalogue-values" hidden><div class="actions"><p class="meta" id="unit-catalogue-summary"></p><button type="button" class="button secondary" id="apply-unit-catalogue">Apply listed values</button></div></div>` +
+    area('Unit keywords (one per line)', 'profile-keywords', '') +
     typeField + field(pointsLabel, 'points', u.points ?? 0, { type: 'number', min: 0 }) +
     (!usesAnvil ? `<label class="full"><input type="checkbox" name="lockBasePoints"${u.lockBasePoints ? ' checked' : ''}> Lock campaign base cost</label>` : '') +
     field('Base model count', 'size', u.size ?? entry?.size ?? '', { type: 'number', min: 1 }) + field('Base Renown', 'renown', u.renown ?? 0, { type: 'number', min: 0 }) +

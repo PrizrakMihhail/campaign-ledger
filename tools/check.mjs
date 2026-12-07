@@ -983,7 +983,6 @@ assert.equal(app.run('BattleCatalogueData.entries.every(entry => Ledger.unitType
 assert.equal(app.run('WahapediaCatalogueData.entries.every(entry => Ledger.unitTypes.includes(entry.category))'), true);
 assert.equal(app.run(`BattleCatalogue.find('Khazalite Holds', 'Oathkeeper Cannon').category`), 'War Machine');
 assert.match(app.run('profileEditorFields(true)'), /Add Path upgrade/);
-assert.match(app.run('profileEditorFields(true)'), /data-profile-list="keywords"/);
 assert.match(customCards, /<h3>Keywords<\/h3>[\s\S]*?<li>HERO<\/li>/);
 assert.match(app.run(`profileContent(BattleCatalogue.find('Slaves to Darkness', 'Legion of the First Prince Bloodletters').profile)`), /<li>LEGION OF THE FIRST PRINCE<\/li>/);
 assert.equal(app.run(`(() => {
