@@ -46,6 +46,19 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
   const c = CampaignStore.data.campaign;
   const settings = campaign?.settings ?? c;
   const pack = CampaignAddons.presetsEnabled(settings) ? settings.pack : '';
+  const buildingBenefits = date => existing
+    ? { glory: b.buildingGlory ?? 0, resource: b.buildingResource ?? 0, infirmary: Boolean(b.infirmaryUnit) }
+    : CampaignEconomy.aftermathBenefits(connectedCampaign() ?? campaign, Account.user?.id, date, Boolean(c.resource));
+  const availableBuildings = buildingBenefits();
+  const treatment = availableBuildings.infirmary;
+  const treatableUnits = id => (army(id)?.units ?? []).filter(unit => unit.status !== 'Retired' &&
+    (unit.id === b.infirmaryUnit || Ledger.rosterStatus(unit, id, CampaignStore.data.battles) !== 'Retired'));
+  const treatmentChoices = id => [['', 'Skip treatment'], ...treatableUnits(id).map(unit => [unit.id, Ledger.unitName(unit)])];
+  const buildingNotes = date => {
+    const benefits = buildingBenefits(date);
+    return [benefits.glory && `Fortress · +${benefits.glory} Glory Points`,
+      benefits.resource && `Trade Route · +${benefits.resource} ${c.resource}`].filter(Boolean).join(' · ');
+  };
   const eligible = CampaignStore.data.armies.filter(a => !a.archived || (existing && Ledger.participants(b).includes(a.id)));
   const primary = b.armyId || eligible.find(a => a.id === (seed?.armyId ?? viewedArmy()?.id))?.id || eligible[0]?.id;
   if (!primary) {
@@ -104,6 +117,12 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
     }
 
     const yourArmy = fields.armyId.value;
+    if (treatment && fields.infirmaryUnit) {
+      const selected = fields.infirmaryUnit.value;
+      const options = treatmentChoices(yourArmy);
+      fields.infirmaryUnit.replaceChildren(...options.map(([id, label]) => new Option(label, id)));
+      fields.infirmaryUnit.value = options.some(([id]) => id === selected) ? selected : '';
+    }
     if (questArmyId) questDrafts.set(questArmyId, fields.questPoints.value);
     const quest = questTarget(yourArmy);
     fields.questPoints.disabled = !quest;
@@ -168,12 +187,16 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
     select('Result for selected warband', 'result', Ledger.resultOptions, b.result || inferred) +
     (discrepancies.length ? `<label class="full battle-record-discrepancy"><input type="checkbox" name="scoreAcknowledged" required> Save this result with score differences in ${discrepancies.length === 1 ? 'round' : 'rounds'} ${discrepancies.join(', ')}</label>` : '');
   const rewardFields = Aftermath.preset(pack, c.resource) +
-    field('Warband Glory Points change', 'delta', b.delta ?? 0, { type: 'number' }) + field('Opponent Glory Points change', 'oppDelta', b.oppDelta ?? 0, { type: 'number' }) +
-    (c.resource ? field(`Warband ${c.resource} change`, 'resourceDelta', b.resourceDelta ?? 0, { type: 'number' }) +
+    field('Warband Glory Points change', 'delta', (b.delta ?? 0) - (b.buildingGlory ?? 0), { type: 'number' }) + field('Opponent Glory Points change', 'oppDelta', b.oppDelta ?? 0, { type: 'number' }) +
+    (c.resource ? field(`Warband ${c.resource} change`, 'resourceDelta', (b.resourceDelta ?? 0) - (b.buildingResource ?? 0), { type: 'number' }) +
       field(`Opponent ${c.resource} change`, 'oppResourceDelta', b.oppResourceDelta ?? 0, { type: 'number' }) : '') +
+    (availableBuildings.glory || availableBuildings.resource ? `<p class="full meta" data-building-rewards>${escape(buildingNotes(b.date || Ledger.date()))}</p>` : '') +
     field('Quest points acquired', 'questPoints', 0, { type: 'number', min: 0 }) + '<p class="meta battle-quest-target" id="battle-quest-target"></p>';
   const awardsFields = `<fieldset class="awards full"><legend>Unit awards</legend><p class="meta">Enter Renown earned and Battle Scars gained in this battle.</p>
-    ${Aftermath.renownGuide(pack)}<div id="battle-awards"></div></fieldset>`;
+    ${Aftermath.renownGuide(pack)}<div id="battle-awards"></div></fieldset>` + (treatment ?
+    '<p class="full meta">Infirmary · Choose one unit and enter your D3 roll to heal that many Battle Scars.</p>' +
+    select('Unit to treat', 'infirmaryUnit', treatmentChoices(primary), b.infirmaryUnit || '') +
+    field('Infirmary D3 roll', 'infirmaryRoll', b.infirmaryRoll ?? '', { type: 'number', min: 1, max: 3 }) : '');
   const fields = Aftermath.header() +
     Aftermath.step('result', 'Battle result', 'Result and scores reviewed', resultFields, true) +
     Aftermath.step('rewards', 'Campaign rewards and quest', 'Glory, resources and quest progress reviewed', rewardFields) +
@@ -196,6 +219,25 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
       if (!delta && !scars && !stats.kills && !stats.questPoints && !stats.dead) return [];
       return [{ ...award, id: previous?.id || Ledger.id(), delta, scars, ...stats }];
     });
+    const benefits = buildingBenefits(v.date);
+    let infirmary = {};
+    if (v.infirmaryUnit) {
+      const unit = treatableUnits(v.armyId).find(item => item.id === v.infirmaryUnit);
+      if (!benefits.infirmary || !unit) throw new Error('Choose a unit eligible for Infirmary treatment on this battle date.');
+      const roll = whole(v.infirmaryRoll, 'Infirmary D3 roll', 1);
+      if (roll > 3) throw new Error('Enter an Infirmary D3 roll from 1 to 3.');
+      const award = awards.find(item => item.armyId === v.armyId && item.unitId === unit.id);
+      const timeline = CampaignStore.data.battles;
+      const position = existing ? timeline.indexOf(existing) : timeline.length;
+      const history = timeline.filter((battle, index) => battle !== existing &&
+        (battle.date < v.date || (battle.date === v.date && index < position)));
+      const healed = Math.min(roll, Ledger.unitBattleScars(unit, v.armyId, history) + (award?.scars ?? 0));
+      if (!healed) throw new Error('That unit has no Battle Scars to heal.');
+      if (award) award.healed = healed;
+      else awards.push({ id: drafts.get(awardKey(v.armyId, unit.id))?.id || Ledger.id(), armyId: v.armyId,
+        unitId: unit.id, unitName: unit.name, delta: 0, scars: 0, healed });
+      infirmary = { infirmaryUnit: unit.id, infirmaryRoll: roll };
+    }
     const campaignOpponent = campaignOpponents.get(v.opponentArmyId);
     const sameOpponent = campaignOpponent && campaignOpponent.id === b.opponentMemberId;
     const opponentName = sameOpponent ? b.opponent : campaignOpponent?.name;
@@ -207,9 +249,11 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
       ...(shared ? { pairingId: session?.route.matchId ?? v.pairingId ?? b.pairingId ?? '' } : {}),
       victoryPoints: v.victoryPoints == null || v.victoryPoints === '' ? null : whole(v.victoryPoints, 'Your victory points', 0),
       opponentVictoryPoints: v.opponentVictoryPoints == null || v.opponentVictoryPoints === '' ? null : whole(v.opponentVictoryPoints, 'Opponent victory points', 0),
-      result: v.result, battleplan: v.battleplan.trim(), notes: v.notes.trim(), delta: whole(v.delta, 'Warband Glory Points change'), oppDelta: whole(v.oppDelta ?? 0, 'Opponent Glory Points change'),
-      resourceDelta: c.resource ? whole(v.resourceDelta, 'Warband campaign resource change') : b.resourceDelta ?? 0,
+      result: v.result, battleplan: v.battleplan.trim(), notes: v.notes.trim(), delta: whole(v.delta, 'Warband Glory Points change') + benefits.glory,
+      oppDelta: whole(v.oppDelta ?? 0, 'Opponent Glory Points change'),
+      resourceDelta: c.resource ? whole(v.resourceDelta, 'Warband campaign resource change') + benefits.resource : b.resourceDelta ?? 0,
       oppResourceDelta: c.resource ? whole(v.oppResourceDelta ?? 0, 'Opponent campaign resource change') : b.oppResourceDelta ?? 0,
+      ...(benefits.glory ? { buildingGlory: benefits.glory } : {}), ...(benefits.resource ? { buildingResource: benefits.resource } : {}), ...infirmary,
       questId: quest?.id ?? '', questPoints, rounds: Ledger.normalizeBattleRounds(b.rounds ?? seed?.rounds), awards };
     const finish = result => {
       aftermath.clear();
@@ -222,7 +266,11 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
 
     const battles = CampaignStore.data.battles;
     const previous = existing && { ...existing };
-    if (existing) Object.assign(existing, values);
+    if (existing) {
+      delete existing.infirmaryUnit;
+      delete existing.infirmaryRoll;
+      Object.assign(existing, values);
+    }
     else {
       if (b.reviewKey && battles.some(battle => battle.reviewKey === b.reviewKey)) throw new Error('You already accepted this aftermath.');
       battles.push({ id: Ledger.id(), ...values });
@@ -254,6 +302,17 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
 
   const form = dialog.querySelector('form');
   refreshParticipants(form);
+  const refreshBuildingNotes = () => {
+    const element = form.querySelector('[data-building-rewards]');
+    const date = form.elements.date?.value;
+    if (element && date) element.textContent = buildingNotes(date);
+    if (treatment && form.elements.infirmaryUnit) {
+      const eligible = buildingBenefits(date).infirmary;
+      form.elements.infirmaryUnit.disabled = !eligible;
+      form.elements.infirmaryRoll.disabled = !eligible;
+    }
+  };
+  if (treatment || availableBuildings.glory || availableBuildings.resource) refreshBuildingNotes();
   let overrideResult = Boolean(b.result && b.result !== inferred);
   form.addEventListener('input', ({ target }) => {
     if (target.name === 'result') overrideResult = true;
@@ -264,6 +323,7 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
     }
   });
   form.addEventListener('change', event => {
+    if (event.target.name === 'date') refreshBuildingNotes();
     if (event.target.name === 'result') overrideResult = true;
     if (event.target.name === 'pairingId') {
       const pairing = pairings.find(item => item.id === event.target.value);
@@ -279,6 +339,7 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
   });
   Aftermath.mount(form, aftermath, {
     resource: c.resource,
+    buildingRewards: availableBuildings.glory || availableBuildings.resource ? buildingBenefits : undefined,
     onDraftChange: session || existing || review || seed ? undefined : exists => {
       const label = document.querySelector('[data-action="new-battle"]')?.lastChild;
       if (label?.nodeType === Node.TEXT_NODE) label.textContent = exists ? 'Resume aftermath' : 'Record battle';
@@ -302,6 +363,10 @@ function battleForm(existing, seed, campaignMembers = [], review, campaign = con
       questArmyId = undefined;
       form.querySelector('#battle-awards').replaceChildren();
       refreshParticipants(form);
+      if (treatment && form.elements.infirmaryUnit && typeof saved.fields.infirmaryUnit === 'string') {
+        form.elements.infirmaryUnit.value = saved.fields.infirmaryUnit;
+      }
+      refreshBuildingNotes();
     },
     snapshot() {
       const awards = new Map(drafts);
@@ -363,13 +428,15 @@ function viewBattle(b) {
     const name = owner?.units.find(u => u.id === a.unitId)?.name || a.unitName || 'Removed unit';
     const stats = battleStatsText(a);
     return `<div class="list-item split"><p>${escape(name)} <span class="meta">${escape(owner?.name || '')}</span></p><div class="facts meta">
-      ${a.delta ? `<span>${signed(a.delta)} Renown</span>` : ''}${a.scars ? `<span>${signed(a.scars)} Battle Scars</span>` : ''}
+      ${a.delta ? `<span>${signed(a.delta)} Renown</span>` : ''}${a.scars ? `<span>${signed(a.scars)} Battle Scars</span>` : ''}${a.healed ? `<span>Infirmary healed ${fmt(a.healed)} Battle Scars</span>` : ''}
       ${stats ? `<span>${stats}</span>` : ''}</div></div>`;
   }).join('');
   viewDialog(b.title, `<div class="split"><p class="meta">${makeDate(b.date)}${b.battleplan ? ` · ${escape(b.battleplan)}` : ''}</p>${badge(b.result)}</div>
     ${b.victoryPoints != null && b.opponentVictoryPoints != null ? span('Victory points', `${b.victoryPoints} – ${b.opponentVictoryPoints}`) : ''}
     <p><strong>${escape(first)}</strong> vs ${escape(second)}</p>${changes(Ledger.gloryPoints, b.delta, b.oppDelta)}
-    ${resource ? changes(resource, b.resourceDelta, b.oppResourceDelta) : ''}${b.questPoints ? span('Quest Points acquired', `${fmt(b.questPoints)} · ${quest?.title ?? 'Removed quest'}`) : ''}${b.notes ? `<p class="copy">${escape(b.notes)}</p>` : ''}
+    ${resource ? changes(resource, b.resourceDelta, b.oppResourceDelta) : ''}
+    ${b.buildingGlory ? span('Fortress bonus', `+${fmt(b.buildingGlory)} Glory Points`) : ''}${b.buildingResource && resource ? span('Trade Route bonus', `+${fmt(b.buildingResource)} ${resource}`) : ''}
+    ${b.questPoints ? span('Quest Points acquired', `${fmt(b.questPoints)} · ${quest?.title ?? 'Removed quest'}`) : ''}${b.notes ? `<p class="copy">${escape(b.notes)}</p>` : ''}
     ${recordedBattleRounds(b.rounds, first, second)}
     ${awards ? `<div><h3>Unit aftermath</h3>${awards}</div>` : ''}`, button('Edit battle', 'edit-battle', { id: b.id, type: 'primary' }));
 }

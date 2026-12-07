@@ -95,7 +95,7 @@ const renderCampaignMap = (() => {
     const boundary = provinceOutline(points);
     const [outline, detail] = kingdom ? keep : Object.hasOwn(landMarks, terrain) ? landMarks[terrain] : landMarks.fields;
     const description = [name, kingdom && 'Starting kingdom', owner || 'Unclaimed', faction,
-      battles && `${battles} ${battles === 1 ? 'battle' : 'battles'}`].filter(Boolean).join(' · ');
+      battles && `${battles} ${battles === 1 ? 'battle' : 'battles'}`, ...province.buildings].filter(Boolean).join(' · ');
     const action = canEdit ? 'campaign-edit-province' : canInspectGames && battles ? 'campaign-province-battles' : '';
     const border = owner ? `<path class="campaign-map-ownership-keyline" d="${boundary}"/>
       <path class="campaign-map-ownership" d="${boundary}" style="--province-owner:${color}"/>` : '';
@@ -175,7 +175,7 @@ const renderCampaignMap = (() => {
       const mark = owner ? `<span class="campaign-map-color" style="--province-owner:${color}" aria-hidden="true"></span>` : '';
       const ground = Object.hasOwn(CampaignMap.terrain, terrain) ? CampaignMap.terrain[terrain] : '';
       const summary = [kingdom ? 'Starting kingdom' : '', ground,
-        battles && `${fmt(battles)} ${battles === 1 ? 'battle' : 'battles'}`].filter(Boolean).join(' · ');
+        battles && `${fmt(battles)} ${battles === 1 ? 'battle' : 'battles'}`, ...province.buildings].filter(Boolean).join(' · ');
       const borders = neighbors.map(neighbor => names.get(neighbor)).filter(Boolean).join(', ');
       const actions = (canEdit ? button('Edit province', 'campaign-edit-province', { id, title: `Edit ${name}` }) : '') +
         (canConquer && !ownerId ? button('Conquer province', 'campaign-conquer-province', { id, title: `Conquer ${name}` }) : '') +
@@ -185,10 +185,11 @@ const renderCampaignMap = (() => {
     return `<details class="campaign-map-directory"${canConquer ? ' open' : ''}><summary>Provinces (${fmt(provinces.length)})</summary><ul>${rows}</ul></details>`;
   }
 
-  return ({ settings, mapStyle, provinces, members, games, canEdit, canConquer, canInspectGames = false }) => {
+  return ({ settings, mapStyle, provinces, members, games, buildings, canEdit, canConquer, canInspectGames = false }) => {
     if (!provinces.length) return empty('No campaign map', '');
     const owners = new Map(members.map(member => [member.id, member]));
     const gamesByProvince = Map.groupBy(games?.provinceBattles ?? [], game => game.provinceId);
+    const buildingsByProvince = Map.groupBy(CampaignAddons.buildingsEnabled(settings) ? buildings ?? [] : [], building => building.provinceId);
     const regions = provinces.map(province => {
       const points = pointList(province.points);
       const center = pointList([province.center])[0] ?? [0, 1].map(axis => Math.round(points.reduce((sum, point) => sum + point[axis], 0) / points.length));
@@ -196,6 +197,7 @@ const renderCampaignMap = (() => {
       const activeWarband = member?.armies.find(warband => warband.active);
       const color = Ledger.validColor(activeWarband?.color);
       return { ...province, points, center, color, faction: activeWarband?.faction,
+        buildings: (buildingsByProvince.get(province.id) ?? []).map(building => CampaignEconomy.buildings[building.kind]?.name).filter(Boolean),
         owner: province.ownerId ? member?.name || 'Campaign member' : '', battles: gamesByProvince.get(province.id)?.length ?? 0 };
     });
     const { theme } = mapStyle;

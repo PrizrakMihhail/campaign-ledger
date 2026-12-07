@@ -77,7 +77,9 @@ function campaignFields(c, { managed = false, creating = false, worldType, world
     field('World name', 'worldName', worldName, { placeholder: 'Optional', maxLength: 80 }) : field('Region', 'location', c.location);
   const addons = `<fieldset class="full campaign-addons"><legend>Campaign add-ons</legend>
     ${managed ? `<label><input type="checkbox" name="addonMap"${!creating && CampaignAddons.mapEnabled(c) ? ' checked' : ''}> Campaign atlas</label>
-    <p class="meta">Assign starting kingdoms, link games to provinces and track territory changes.</p>` : ''}
+    <p class="meta">Assign starting kingdoms, link games to provinces and track territory changes.</p>
+    <label><input type="checkbox" name="addonBuildings"${c.addons?.buildings === true ? ' checked' : ''}> Province buildings</label>
+    <p class="meta">Allow construction in controlled provinces while the atlas is enabled.</p>` : ''}
     <label><input type="checkbox" name="addonBattlepacks"${CampaignAddons.presetsEnabled(c) ? ' checked' : ''}> Battlepack presets</label>
     <p class="meta">Use the selected battlepack to guide aftermath, rewards and applicable progression.</p></fieldset>`;
   return field('Campaign name', 'name', c.name, { required: true, maxLength: managed ? 120 : 160 }) + select('Battlepack', 'pack', packs, c.pack) + region +
@@ -85,7 +87,7 @@ function campaignFields(c, { managed = false, creating = false, worldType, world
 }
 
 function campaignAddonValues(values) {
-  return { map: values.addonMap === 'on', battlepacks: values.addonBattlepacks === 'on' };
+  return { map: values.addonMap === 'on', battlepacks: values.addonBattlepacks === 'on', buildings: values.addonBuildings === 'on' };
 }
 
 function campaignValues(v) {

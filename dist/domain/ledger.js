@@ -183,7 +183,8 @@ const Ledger = (() => {
         title: str(q.title) || 'Unnamed quest', goal: str(q.goal), status: choice(q.status === 'Abandoned' ? 'Forfeited' : q.status, questStatuses, 'Active'),
         reward: str(q.reward), notes: str(q.notes), target: Math.max(0, integer(q.target)), progress: Math.max(0, integer(q.progress)),
       })),
-      ledger: records(a.ledger, l => ({ date: cleanDate(l.date), reason: str(l.reason), delta: integer(l.delta), kind: legacyResource || l.kind === 'resource' ? 'resource' : 'glory' })),
+      ledger: records(a.ledger, l => ({ date: cleanDate(l.date), reason: str(l.reason), delta: integer(l.delta), kind: legacyResource || l.kind === 'resource' ? 'resource' : 'glory',
+        ...(str(l.source) ? { source: l.source } : {}), ...(str(l.action) && str(l.battleId) ? { action: l.action, battleId: l.battleId } : {}) })),
     }));
     for (const army of armies) {
       const currentQuest = activeQuest(army);
@@ -221,8 +222,11 @@ const Ledger = (() => {
         delta: legacyResource ? 0 : integer(b.delta), oppDelta: legacyResource ? 0 : integer(b.oppDelta),
         resourceDelta: integer(legacyResource ? b.delta : b.resourceDelta), oppResourceDelta: integer(legacyResource ? b.oppDelta : b.oppResourceDelta),
         questId: str(b.questId), questPoints: Math.max(0, integer(b.questPoints)),
+        ...(b.buildingGlory === 10 ? { buildingGlory: 10 } : {}), ...(b.buildingResource === 1 ? { buildingResource: 1 } : {}),
+        ...(str(b.infirmaryUnit) && [1, 2, 3].includes(b.infirmaryRoll) ? { infirmaryUnit: b.infirmaryUnit, infirmaryRoll: b.infirmaryRoll } : {}),
         rounds: normalizeBattleRounds(b.rounds),
-        awards: records(b.awards, a => ({ armyId: str(a.armyId), unitId: str(a.unitId), unitName: str(a.unitName), delta: integer(a.delta), scars: Math.max(0, integer(a.scars)), ...unitBattleStats(a) })),
+        awards: records(b.awards, a => ({ armyId: str(a.armyId), unitId: str(a.unitId), unitName: str(a.unitName), delta: integer(a.delta), scars: Math.max(0, integer(a.scars)),
+          ...(integer(a.healed) > 0 ? { healed: Math.min(3, integer(a.healed)) } : {}), ...unitBattleStats(a) })),
       })),
       entries: records(value.entries, j => ({ title: str(j.title) || 'Untitled entry', date: cleanDate(j.date), armyId: str(j.armyId), body: str(j.body) })),
     };
@@ -345,10 +349,10 @@ const Ledger = (() => {
 
   function battleScarAwards(battles = [], armyId, unitId) {
     return battles.reduce((total, battle) => total + battle.awards.reduce((sum, award) =>
-      sum + (award.armyId === armyId && award.unitId === unitId ? award.scars ?? 0 : 0), 0), 0);
+      sum + (award.armyId === armyId && award.unitId === unitId ? (award.scars ?? 0) - (award.healed ?? 0) : 0), 0), 0);
   }
 
-  const unitBattleScars = (unit, armyId, battles) => (unit.battleScars ?? 0) + battleScarAwards(battles, armyId, unit.id);
+  const unitBattleScars = (unit, armyId, battles) => Math.max(0, (unit.battleScars ?? 0) + battleScarAwards(battles, armyId, unit.id));
   const rosterStatus = (unit, armyId, battles) => unitStatus(unit.status, unitBattleScars(unit, armyId, battles));
 
   function questBattlePoints(battles, armyId, questId) {

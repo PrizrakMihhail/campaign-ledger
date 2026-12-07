@@ -23,6 +23,8 @@ Personal ledgers work in your browser without an account or installation. Sign i
 - Sign in with Google and open **Campaign Management**. Start a campaign, join one by code, or open a campaign you already belong to.
 - Set the starting player count and world type when you create the campaign. The count includes the creator and determines the number of starting Kingdoms. The world type determines the atlas palette and terrain.
 - Campaign Masters can enable the atlas and battlepack presets in campaign creation or **Campaign Settings**. The atlas and presets start disabled in new campaigns. Existing campaigns keep their atlas and territory. Pausing an atlas preserves its map and ownership.
+- **Province buildings** is a separate add-on that requires the atlas. Players build from **Treasury** using their selected warband's Glory Points. Each player can build once per active stage. Buildings stay with the province, and each building type contributes at most once to an aftermath.
+- A Fortress costs 50 Glory Points, requires a capital province, and adds 10 Glory Points after a battle. An Infirmary costs 30 Glory Points and heals up to the entered D3 roll of Battle Scars from one unit during aftermath. A Trade Route costs 25 Glory Points and adds one configured campaign resource after a battle.
 - With the atlas enabled, players gain all four provinces of a free Kingdom on joining. A Kingdom is free while all four provinces are unclaimed. A Campaign Master or Moderator can assign a province or enable first conquest when no complete Kingdom is available.
 - After joining, open your personal ledger’s **Settings** to import one warband from another campaign. Its roster and unit progression carry over. The new campaign starts with its own battles, quests, and resource balances.
 - Campaign Masters can update settings and appoint a Moderator to help manage players and provinces. The owner can appoint a second Campaign Master or transfer ownership to another member.
@@ -47,6 +49,7 @@ Personal ledgers work in your browser without an account or installation. Sign i
 - Unit cards show advancement, recorded upgrades, the latest Renown or scar award, and progress toward a personal Renown goal or a supported battlepack rank.
 - Create custom Anvil of Apotheosis heroes, including their archetype, origin, flaw, mount, and upgrades.
 - Maintain a ledger of Glory Points and other campaign resources, including manual adjustments and rewards from battles.
+- Use **Treasury** to record Glory Point expenditures. With battlepack presets enabled, **Battlepack Actions** tracks supported roster purchases against individual battles for Ascension, Blighted Wilds, and Ravaged Coast. Ravaged Coast uses the preset shard costs. Spend on rules such as weapons or spells through the purchase log and enter the chosen rules in the roster or Arcane Tome.
 - Browse the profile library for available factions and units.
 - Import faction rules into an existing warband if it was created before the catalogue was available or its rules were not selected during creation.
 
@@ -90,6 +93,7 @@ For an existing shared-campaign database, apply the manual Supabase SQL in this 
 1. [Campaign membership departure](supabase/manual/campaign_membership_departure.sql)
 2. [Campaign add-ons](supabase/manual/campaign_addons.sql)
 3. [Campaign game features](supabase/manual/campaign_game_features.sql)
+4. [Campaign buildings](supabase/manual/campaign_buildings.sql)
 
 If a campaign changes independently in the browser and in the cloud, synchronization pauses and asks which complete version should replace the other. Export a backup before resolving a conflict when both versions need to be retained.
 

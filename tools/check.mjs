@@ -120,6 +120,20 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
 }
 
 const app = boot();
+assert.equal(app.run(`CampaignEconomy.rosterCost('Ravaged Coast', 0)`), 2);
+assert.equal(app.run(`CampaignEconomy.rosterCost('Ravaged Coast', 601)`), 15);
+assert.equal(app.run(`CampaignEconomy.rosterCost('Ascension', 140)`), 140);
+assert.equal(app.run(`CampaignEconomy.canUseAction({ ledger: [{ battleId: 'one', action: 'recruit' }] },
+  'one', 'reinforce', 'Blighted Wilds')`), false);
+assert.equal(app.run(`CampaignEconomy.canUseAction({ ledger: [{ battleId: 'one', action: 'recruit' }] },
+  'one', 'reinforce', 'Ascension')`), true);
+assert.equal(app.run(`Ledger.unitBattleScars({ id: 'hero', battleScars: 2 }, 'army', [{ awards: [
+  { armyId: 'army', unitId: 'hero', scars: 2, healed: 3 }] }])`), 1);
+assert.deepEqual(JSON.parse(app.run(`JSON.stringify(CampaignEconomy.aftermathBenefits({
+  settings: { addons: { map: true, buildings: true } }, provinces: [{ id: 1, ownerId: 'you' }, { id: 2, ownerId: 'rival' }],
+  buildings: [{ kind: 'fortress', provinceId: 1, date: '2026-12-01' }, { kind: 'fortress', provinceId: 1, date: '2026-12-02' },
+    { kind: 'infirmary', provinceId: 1, date: '2026-12-08' }, { kind: 'trade-route', provinceId: 2, date: '2026-12-01' }]
+}, 'you', '2026-12-07', true))`)), { glory: 10, resource: 0, infirmary: false });
 const aftermathStorage = new Map();
 const draftApp = boot({ saved: aftermathStorage });
 assert.equal(draftApp.run("Aftermath.glory('Ascension', 1250, 'major', true)"), 55);

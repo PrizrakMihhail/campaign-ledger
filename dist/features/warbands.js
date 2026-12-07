@@ -96,7 +96,7 @@ function warbands() {
 function warbandLedger(a, label, kind) {
   const transactions = Ledger.transactions(CampaignStore.data, a, kind);
   const balance = transactions.reduce((sum, transaction) => sum + transaction.delta, 0);
-  const history = transactions.length ? `<div class="table-scroll"><table><thead><tr><th>Date</th><th>Reason</th><th>Change</th><th>Action</th></tr></thead><tbody>${transactions.map(t => `<tr><td class="nowrap">${makeDate(t.date)}</td><td>${escape(t.reason)}</td><td>${signed(t.delta)}</td><td>${t.manual ? button('Edit', 'edit-resource', { id: t.id }) : button('View battle', 'view-battle', { id: t.id, type: 'link' })}</td></tr>`).join('')}</tbody></table></div>` : empty('No changes yet', 'Battle rewards and manual adjustments appear here.');
+  const history = transactions.length ? `<div class="table-scroll"><table><thead><tr><th>Date</th><th>Reason</th><th>Change</th><th>Action</th></tr></thead><tbody>${transactions.map(t => `<tr><td class="nowrap">${makeDate(t.date)}</td><td>${escape(t.reason)}</td><td>${signed(t.delta)}</td><td>${t.source === 'building' ? '' : t.battleId || !t.manual ? button('View battle', 'view-battle', { id: t.battleId || t.id, type: 'link' }) : button('Edit', 'edit-resource', { id: t.id })}</td></tr>`).join('')}</tbody></table></div>` : empty('No changes yet', 'Battle rewards and manual adjustments appear here.');
   return section(`${label} ledger`, `<p class="meta" style="margin-bottom:12px">Current balance <strong class="gold">${fmt(balance)}</strong></p>${history}`,
     button('Adjust balance', 'new-resource', { id: kind, title: `Adjust ${label} balance` }), 'coin');
 }
@@ -337,7 +337,7 @@ function unitForm(a, existing, { anvilHero = false, imported } = {}) {
   const fields = form.elements;
   const severity = form.querySelector('#battle-scar-severity');
   function refreshScars() {
-    const count = Ledger.integer(fields.battleScars.value) + awardedScars;
+    const count = Math.max(0, Ledger.integer(fields.battleScars.value) + awardedScars);
     const label = Ledger.battleScarSeverity(count);
     severity.textContent = awardedScars ? `${fmt(count)} total (${fmt(awardedScars)} from battles) · ${label}` : label;
     const mustRetire = Ledger.unitStatus('Active', count) === 'Retired';
@@ -419,11 +419,12 @@ function unitHistory(a, u) {
   const total = u.renown + history.reduce((sum, award) => sum + award.delta, 0);
   const scars = Ledger.unitBattleScars(u, a.id, CampaignStore.data.battles);
   const list = history.map(row => `<div class="list-item split"><div><strong>${escape(row.title)}</strong><p class="meta">${makeDate(row.date)}</p></div>
-    <div class="facts meta">${row.delta ? `<span>${signed(row.delta)} Renown</span>` : ''}${row.scars ? `<span>${signed(row.scars)} Battle Scars</span>` : ''}</div></div>`).join('');
+    <div class="facts meta">${row.delta ? `<span>${signed(row.delta)} Renown</span>` : ''}${row.scars ? `<span>${signed(row.scars)} Battle Scars</span>` : ''}${row.healed ? `<span>Infirmary healed ${fmt(row.healed)} Battle Scars</span>` : ''}</div></div>`).join('');
   viewDialog(`${u.name} · Battle history`, `<p><strong class="gold">${fmt(total)}</strong> total Renown</p><p class="meta">Base Renown · ${fmt(u.renown)}</p><p class="meta">Total Battle Scars · ${fmt(scars)}</p>${list || empty('No battle awards yet', '')}`);
 }
 
 function resourceForm(a, existing, kind = existing?.kind ?? 'glory') {
+  if (!a || existing?.source) return;
   const row = existing || {};
   const label = kind === 'resource' ? CampaignStore.data.campaign.resource : Ledger.gloryPoints;
   formDialog(existing ? `Edit ${label} adjustment` : `Adjust ${label}`,

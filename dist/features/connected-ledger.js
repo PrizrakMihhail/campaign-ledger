@@ -67,7 +67,8 @@ function connectedOverview() {
   if (!campaign || !CampaignAddons.mapEnabled(campaign.settings)) return '';
   const held = campaign.provinces.filter(province => province.ownerId === Account.user.id).length;
   return section('Campaign map', renderCampaignMap({ ...campaign, canEdit: false, canConquer: false }),
-    `<span class="meta">${escape(campaign.settings.stage || '')} · ${fmt(held)} ${held === 1 ? 'province' : 'provinces'} held</span>`);
+    `<div class="actions"><span class="meta">${escape(campaign.settings.stage || '')} · ${fmt(held)} ${held === 1 ? 'province' : 'provinces'} held</span>
+    ${CampaignAddons.buildingsEnabled(campaign.settings) ? pageLink('Province buildings', 'treasury') : ''}</div>`);
 }
 
 function reviewConnectedBattle(key) {

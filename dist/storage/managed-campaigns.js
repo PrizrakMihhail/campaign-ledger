@@ -43,6 +43,10 @@ const ManagedCampaigns = (() => {
       } catch (error) {
         if (error.code !== 'PGRST202' && error.code !== '42883') throw error;
       }
+      if (CampaignAddons.buildingsEnabled(campaign.settings)) {
+        try { campaign.buildings = await rpc('buildings', { p_campaign: id }); }
+        catch (error) { if (error.code !== 'PGRST202' && error.code !== '42883') throw error; }
+      }
       return campaign;
     },
     listOpponents: id => rpc('opponents', { p_campaign: id }),
@@ -76,6 +80,9 @@ const ManagedCampaigns = (() => {
     saveLedger(id, data, expectedRevision) {
       const ledger = Ledger.normalize(data);
       return rpc('save_ledger', { p_campaign: id, p_ledger: ledger, p_armies: summaries(ledger), p_revision: expectedRevision });
+    },
+    build(id, stageId, provinceId, kind, armyId, revision) {
+      return rpc('build', { p_campaign: id, p_stage: stageId, p_province: provinceId, p_kind: kind, p_army: armyId, p_revision: revision });
     },
     importArmy(id, data, expectedRevision) {
       const ledger = Ledger.normalize(data);

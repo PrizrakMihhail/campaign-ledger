@@ -18,7 +18,7 @@ const Aftermath = (() => {
   const draftFields = [
     'armyId', 'opponentArmyId', 'opponent', 'title', 'date', 'battleplan', 'pairingId', 'provinceId',
     'victoryPoints', 'opponentVictoryPoints', 'scoreAcknowledged', 'result', 'delta', 'oppDelta',
-    'resourceDelta', 'oppResourceDelta', 'questPoints', 'notes',
+    'resourceDelta', 'oppResourceDelta', 'questPoints', 'notes', 'infirmaryUnit', 'infirmaryRoll',
     'aftermath-points', 'aftermath-victory', 'aftermath-survival', 'aftermath-roll',
     'aftermath-shores', 'aftermath-extra', 'aftermath-tokens', 'aftermath-base-glory', 'aftermath-bonus-glory',
   ];
@@ -171,7 +171,7 @@ const Aftermath = (() => {
     return { target, total };
   }
 
-  function mount(form, draft, { restore, snapshot, reset, resource, onDraftChange }) {
+  function mount(form, draft, { restore, snapshot, reset, resource, onDraftChange, buildingRewards }) {
     if (!form.querySelector('[data-aftermath-checklist]')?.dataset) return;
     const sections = [...form.querySelectorAll('[data-aftermath-step]')];
     const controls = form.elements;
@@ -208,8 +208,10 @@ const Aftermath = (() => {
       form.querySelector('[data-aftermath-progress]').textContent = `${completed} of ${sections.length} checked`;
       const own = [...form.querySelectorAll('[data-award]')].filter(row => row.dataset.army === controls.armyId.value);
       const sum = name => own.reduce((total, row) => total + (row.querySelector(name).valueAsNumber || 0), 0);
+      const bonuses = buildingRewards?.(controls.date.value);
       const changes = [
-        [controls.delta.valueAsNumber, 'Glory Points'], [controls.resourceDelta?.valueAsNumber, resource],
+        [(controls.delta.valueAsNumber || 0) + (bonuses?.glory ?? 0), 'Glory Points'],
+        [(controls.resourceDelta?.valueAsNumber || 0) + (bonuses?.resource ?? 0), resource],
         [controls.questPoints.valueAsNumber, 'Quest Points'], [sum('[data-renown]'), 'Renown'], [sum('[data-scars]'), 'Battle Scars'],
       ].filter(([value]) => value).map(([value, name]) => `${Ledger.signed(value)} ${name}`);
       const effects = form.querySelector('[data-aftermath-effects]');

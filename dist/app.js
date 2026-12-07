@@ -8,6 +8,7 @@ const signInReturnKey = 'ptg_sign_in_return';
 const pages = {
   overview: ['Overview', 'overview', overview], warbands: ['Warbands', 'shield', warbands], battles: ['Battles', 'battle', battles],
   'arcane-tome': ['Arcane Tome', 'spell', arcaneTome],
+  treasury: ['Treasury', 'coin', campaignTreasury], 'battlepack-actions': ['Battlepack Actions', 'book', campaignBattlepackActions],
   'battle-view': ['Battle View', null, battleView],
   quests: ['Quests', 'flag', quests], chronicle: ['Chronicle', 'book', chronicle], settings: ['Settings', 'settings', settings],
 };
@@ -100,7 +101,8 @@ function render() {
   const navPage = page === 'battle-view' ? 'warbands' : page;
   const managementPage = managed ? `campaign-management/${managed.id}` : 'campaign-management';
   document.querySelector('.brand').setAttribute('href', ledgerHash('overview'));
-  document.querySelector('#nav').innerHTML = Object.entries(pages).filter(([, [, glyph]]) => glyph)
+  document.querySelector('#nav').innerHTML = Object.entries(pages).filter(([key, [, glyph]]) => glyph &&
+    (key !== 'battlepack-actions' || CampaignEconomy.pack(CampaignStore.data.campaign)))
     .map(([key, [label, glyph]]) => {
       const pending = key === 'battles' && pendingBattleReviews().length;
       return `<a class="nav-link${pending ? ' pending-aftermath' : ''}" href="${ledgerHash(key)}"${navPage === key ? ' aria-current="page"' : ''}>${icon(glyph)}${label}${pending ? '<span class="meta">Review pending</span>' : ''}</a>`;
@@ -319,10 +321,13 @@ const actions = {
     });
   },
   'new-resource': kind => resourceForm(viewedArmy(), undefined, kind),
+  'spend-glory': spendGloryForm,
+  'purchase-battlepack-action': battlepackPurchase,
+  'construct-building': constructBuilding,
   'edit-resource': id => resourceForm(viewedArmy(), viewedArmy().ledger.find(item => item.id === id)),
   'remove-resource': id => {
     const list = viewedArmy().ledger;
-    removeRecord(list, list.find(item => item.id === id), 'Delete adjustment?', 'The warband’s balance will be recalculated.');
+    removeRecord(list, list.find(item => item.id === id && !item.source), 'Delete adjustment?', 'The warband’s balance will be recalculated.');
   },
   'new-battle': (_id, trigger) => openBattleForm(undefined, undefined, trigger),
   'review-shared-battle': reviewConnectedBattle,

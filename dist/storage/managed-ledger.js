@@ -149,6 +149,24 @@ const ManagedLedger = (() => {
       entries.clear();
     },
     save,
+    async build(id, stage, province, kind, armyId) {
+      const entry = entryFor(id);
+      await flush(id);
+      if (!entry || entry !== this.current || entry.dirty || entry.conflict) throw new Error('Sync the current ledger before building.');
+      entry.saving = (async () => {
+        const { data, revision } = await ManagedCampaigns.build(id, stage, province, kind, armyId, entry.revision);
+        Object.assign(entry, { data: Ledger.normalize(data), revision });
+        write(entry);
+      })();
+      try { await entry.saving; }
+      catch (error) {
+        if (error.code === 'P0002') { entry.conflict = 'cloud'; entry.error = error.message; }
+        throw error;
+      } finally {
+        entry.saving = null;
+        entry.notify?.(id);
+      }
+    },
     async recordStageBattle(id, battle) {
       const entry = entryFor(id);
       await flush(id);
