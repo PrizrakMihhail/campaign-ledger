@@ -2,6 +2,10 @@
 
 const unitRenown = (warband, unit, battles) => unit.renown + Ledger.battleRenown({ battles }, warband.id, unit.id);
 const unitWarscroll = unit => unit.warscroll?.trim() || unit.name?.trim();
+function catalogueUnitName(unit, entry) {
+  const name = Ledger.unitName(unit);
+  return entry?.deprecated && !name.endsWith(' (deprecated)') ? name + ' (deprecated)' : name;
+}
 function unitCatalogueEntry(warband, unit) {
   const name = unitWarscroll(unit);
   const canonical = BattleCatalogue.groupName(warband.faction) === 'Khazalite Holds' ? WarbandProfiles.find(name)?.name : undefined;

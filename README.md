@@ -116,7 +116,9 @@ The faction catalogue includes Age of Sigmar factions, unit profiles, Battle For
 
 The **Refresh Wahapedia catalogue** workflow checks for updates every Friday at 18:23 Tallinn time. It runs the [Wahapedia](https://wahapedia.ru/) importer and site checks, then opens or updates a pull request if the generated files differ from the default branch. Merge that pull request to publish the update. For the first run, enable **Allow GitHub Actions to create and approve pull requests** under **Settings → Actions → General**, then use **Run workflow** on the default branch to verify the setup.
 
-Imported content is copied into your warband. You can edit or remove it without changing the catalogue, and a later catalogue refresh will not overwrite your saved customizations. Existing warbands are not changed automatically; use **Import faction rules** to choose which new catalogue entries to add.
+If a warscroll disappears from Wahapedia, the ledger marks it **(deprecated)** in the profile library and on existing roster cards. Your units keep their saved points, names, and history. You can still view the last known profile, but it no longer appears in **Add unit** or recruitment lists. If the profile returns, it becomes available again.
+
+Imported content is copied into your warband. You can edit or remove it without changing the catalogue, and a later catalogue refresh will not overwrite your saved customizations. Use **Import faction rules** to choose which new catalogue entries to add.
 
 Wahapedia is an unofficial rules reference. For tournament play or rules disputes, check the current official publications and errata.
 

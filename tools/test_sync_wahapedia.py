@@ -1,12 +1,38 @@
-"""Offline regression checks for faction discovery."""
+"""Offline regression checks for catalogue refreshes and faction rules."""
 
 import unittest
 from pathlib import Path
 
-from sync_wahapedia import include_bundled_factions, parse_faction_rules, manifestation_profile, link_manifestations
+from sync_wahapedia import include_bundled_factions, parse_faction_rules, manifestation_profile, link_manifestations, retain_deprecated
 
 
 class FactionDiscoveryTests(unittest.TestCase):
+    def test_retirement_and_return(self):
+        faction = {"name": "Fyreslayers", "count": 1}
+        unit = {"name": "Runic Fyrewall", "faction": "Fyreslayers", "kind": "", "points": 30, "profile": {"health": "6"}}
+        old = [{"faction": faction, "entries": [unit], "rules": {}}]
+        for _ in range(2):
+            factions, entries = [], []
+            retain_deprecated(old, factions, entries, {})
+            self.assertEqual(entries, [{**unit, "name": "Runic Fyrewall (deprecated)", "deprecated": True}])
+            self.assertEqual(factions, [{**faction, "deprecated": True}])
+            old = [{"faction": factions[0], "entries": entries, "rules": {}}]
+        returned = [{**unit, "kind": "Legends", "points": 40}]
+        retain_deprecated(old, [faction], returned, {})
+        self.assertEqual(len(returned), 1)
+        self.assertNotIn("deprecated", returned[0])
+
+    def test_missing_manifestation_keeps_lore_and_old_profile(self):
+        summon = {"name": "SUMMON RUNIC FYREWALL", "unitLinks": []}
+        rules = {"Fyreslayers": {"lores": {"manifestation": [{"entries": [summon]}]}}}
+        factions = [{"name": "Fyreslayers"}]
+        entries = [{"name": "Guard", "faction": "Fyreslayers", "kind": ""}]
+        link_manifestations(factions, entries, rules)
+        self.assertNotIn("manifestation", summon)
+        retain_deprecated([{"faction": factions[0], "entries": [{**entries[0], "name": "Runic Fyrewall"}]}], factions, entries, rules)
+        self.assertEqual(factions[0]["count"], 2)
+        self.assertTrue(entries[1]["deprecated"])
+
     def test_army_of_renown_traits_are_separate_from_standard_and_spearhead(self):
         card = '<table><td class="abHeader">Passive</td></table><div class="abBody"><b>{}</b><br>Effect: Test.</div>'
         page = '<h2 id="Battle-Traits">Battle Traits</h2>' + card.format('STANDARD')
@@ -54,6 +80,9 @@ class FactionDiscoveryTests(unittest.TestCase):
         self.assertGreater(khazalite["count"], 0)
         self.assertTrue(any(entry["faction"] == "Fyreslayers" and entry["name"] == "Original" for entry in entries))
         self.assertFalse(any(faction["name"] == "White Dwarf" for faction in factions))
+        missing = []
+        include_bundled_factions(missing, [], catalogue, [{"name": "Fyreslayers"}])
+        self.assertFalse(any(faction["name"] == "Fyreslayers" for faction in missing))
         before = (len(factions), len(entries))
         include_bundled_factions(factions, entries, catalogue)
         self.assertEqual((len(factions), len(entries)), before)

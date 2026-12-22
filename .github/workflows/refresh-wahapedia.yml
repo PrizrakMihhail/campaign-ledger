@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Check importer
+        run: python tools/test_sync_wahapedia.py
+
       - name: Refresh faction data
         timeout-minutes: 10
         run: python tools/sync_wahapedia.py

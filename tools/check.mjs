@@ -70,7 +70,7 @@ const fixture = {
   entries: [{ id: 'entry', title: 'A Light on the Old Road', date: '2026-11-14', armyId: 'forge', body: 'The second beacon burned through the night. Even from the valley floor, Dagna could see the old road take shape in its light.' }],
 };
 
-function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh = false } = {}) {
+function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh = false, beforeCatalogue } = {}) {
   if (!fresh && saved.size === 0) saved.set(key, JSON.stringify(fixture));
   const elements = new Map();
   const events = new Map();
@@ -115,11 +115,34 @@ function boot({ page = 'overview', saved = new Map(), session = new Map(), fresh
     location: { hash: `#${page}` },
     setTimeout() {}, clearTimeout() {}, queueMicrotask, structuredClone,
   });
-  for (const script of scripts) script.runInContext(context);
+  for (const [index, script] of scripts.entries()) {
+    if (beforeCatalogue && entryPaths[index] === 'domain/battle-catalogue.js') runInContext(beforeCatalogue, context);
+    script.runInContext(context);
+  }
   return { elements, events, context, run: code => runInContext(code, context) };
 }
 
 const app = boot();
+const retired = boot({ beforeCatalogue: `
+  const original = { faction: 'Khazalite Holds', name: 'Old guard', kind: '', category: 'Infantry', size: 5, points: 90, profile: { health: '2' } };
+  BattleCatalogueData.entries.push(original);
+  WahapediaCatalogueData.entries.push({ ...original, name: 'Old guard (deprecated)', deprecated: true, points: 120 });
+` });
+retired.run(`
+  const legacyArmy = activeArmy();
+  const legacyUnit = legacyArmy.units[0];
+  legacyUnit.warscroll = 'Old guard';
+  const legacyProfile = BattleCatalogue.find(legacyArmy.faction, 'Old guard (deprecated)');
+  legacyUnit.points = legacyProfile.points + 10;
+`);
+assert.equal(retired.run('unitCatalogueEntry(legacyArmy, legacyUnit) === legacyProfile'), true);
+assert.equal(retired.run('BattleCatalogue.list(legacyArmy.faction).some(e => e.name.startsWith("Old guard"))'), false);
+assert.equal(retired.run('legacyProfile.points'), 120);
+assert.match(retired.run('libraryResults({ group: legacyArmy.faction, query: "Old guard" })'), /Old guard \(deprecated\)/);
+assert.equal(retired.run('basePointsReference(legacyArmy, legacyUnit)'), undefined);
+assert.match(retired.run('unitCard(legacyArmy, legacyUnit)'), /Dagna Emberhand \(deprecated\)/);
+assert.match(retired.run('unitDatacard(legacyArmy, legacyUnit, [])'), /Dagna Emberhand \(deprecated\)/);
+assert.equal(retired.run('legacyUnit.name'), 'Dagna Emberhand');
 const buildingsSettingsApp = boot();
 let buildingsInstall = 'missing';
 let savedBuildings;
@@ -1067,7 +1090,7 @@ assert.equal(app.run(`textPickerChoices([{name:'Khazalite Holds'}], ' My custom 
 app.run('viewWarbandDatacards(activeArmy(), checkedUnit)');
 assert.match(app.elements.get('#dialog').innerHTML, /Test Path upgrade/);
 app.run(`checkedUnit.type = 'Terrain'; viewWarbandDatacards(activeArmy(), checkedUnit);`);
-assert.match(app.elements.get('#dialog').innerHTML, /class="dc-unit-type">Terrain<\/span>/);
+assert.match(app.elements.get('#dialog').innerHTML, /class="dc-unit-type">Terrain(?: · [^<]+)?<\/span>/);
 
 app.run(`
   checkedUnit.points = 120;

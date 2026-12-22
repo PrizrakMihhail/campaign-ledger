@@ -100,7 +100,7 @@ function progressionContent(warband, unit, battles, renown, profile) {
 }
 
 function datacard(profile, unit, renown, entry, { printControls = false, warlord = false, faction = entry?.faction, warbandColor, progression = '', showProgression = true } = {}) {
-  const name = unit?.name || entry?.name || profile.name;
+  const name = unit && entry?.deprecated ? catalogueUnitName(unit, entry) : unit?.name || entry?.name || profile.name;
   const category = unit ? Ledger.unitType(unit.type) : profile?.category || entry?.category;
   const points = unit ? Ledger.unitPoints(unit) : entry?.points;
   const size = unit ? Ledger.unitSize(unit, entry?.size) : entry?.size;

@@ -24,7 +24,7 @@ function viewProfileLibrary(reset = false) {
 
 function libraryResults({ group, query }) {
   const term = query.trim().toLowerCase();
-  const units = BattleCatalogue.list(group).filter(entry => entry.name.toLowerCase().includes(term));
+  const units = BattleCatalogue.list(group, { includeDeprecated: true }).filter(entry => entry.name.toLowerCase().includes(term));
   const rows = units.map(entry => `<tr>
     <td>${escape(entry.name)}${entry.kind ? `<span class="meta row-sub">${escape(entry.kind)}</span>` : ''}</td>
     <td>${fmt(entry.points)}</td><td>${modelCount(entry.size)}</td>

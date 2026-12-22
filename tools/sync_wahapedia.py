@@ -464,7 +464,7 @@ def fetch_all_rules(factions: list[dict]) -> dict[str, dict]:
     return rules
 
 
-def include_bundled_factions(factions: list[dict], entries: list[dict], catalogue: Path) -> None:
+def include_bundled_factions(factions: list[dict], entries: list[dict], catalogue: Path, previous=()) -> None:
     """Discover newer factions missing from the upstream CSV snapshot.
 
     Keep their bundled warscroll snapshot, but fetch their rules from their own
@@ -473,6 +473,8 @@ def include_bundled_factions(factions: list[dict], entries: list[dict], catalogu
     text = catalogue.read_text(encoding="utf-8-sig")
     bundled = json.loads(text.split("entries: ", 1)[1].rsplit("}", 1)[0])
     known = {key(faction["name"]) for faction in factions}
+    # A formerly exported faction is no longer a new, CSV-pending faction.
+    known.update(key(f["name"]) for f in previous if f.get("warscrollSource") != "bundled catalogue")
     by_faction: dict[str, list[dict]] = defaultdict(list)
     for entry in bundled:
         by_faction[entry["faction"]].append(entry)
@@ -533,13 +535,17 @@ class _Tree(HTMLParser):
         self.stack[-1].children.append(data)
 
 
+class MissingWarscroll(ValueError):
+    pass
+
+
 def manifestation_profile(page: bytes, url: str, faction: str, name: str) -> dict:
     document = page.decode("utf-8-sig")
     tree = _Tree(document).root
     sheets = tree.find("datasheet")
     sheet = next((node for node in sheets if node.find("wsHeaderIn") and key(node.find("wsHeaderIn")[0].text()) == key(name)), None)
     if sheet is None:
-        raise ValueError(f"Manifestation warscroll not found: {url}")
+        raise MissingWarscroll(f"Manifestation warscroll not found: {url}")
     stats = {}
     for field, class_name in {"move": "wsMove", "health": "wsWounds", "save": "wsSave", "banishment": "wsBravery", "ward": "wsWard"}.items():
         nodes = sheet.find(class_name)
@@ -588,15 +594,59 @@ def link_manifestations(factions: list[dict], entries: list[dict], rules: dict[s
                 if not matches:
                     links = [link for link in summon.get("unitLinks", []) if unit_key(link.rsplit("/", 1)[-1]) == unit_key(unit_name)]
                     if not links:
-                        raise ValueError(f"No manifestation reference for {name}: {summon['name']}")
-                    entry = manifestation_profile(download_url(links[0]), links[0], name, unit_name.title())
+                        print(f"No manifestation reference for {name}: {summon['name']}", file=sys.stderr)
+                        continue
+                    try:
+                        entry = manifestation_profile(download_url(links[0]), links[0], name, unit_name.title())
+                    except MissingWarscroll as error:
+                        print(error, file=sys.stderr)
+                        continue
+                    except RuntimeError as error:
+                        if not isinstance(error.__cause__, HTTPError) or error.__cause__.code not in (404, 410):
+                            raise
+                        print(error, file=sys.stderr)
+                        continue
                     entries.append(entry)
                     matches = [entry]
                 entry = matches[0]
                 entry["category"] = "Manifestation"
                 summon["manifestation"] = {"faction": name, "name": entry["name"]}
         faction["count"] = sum(entry["faction"] == name for entry in entries)
-    entries.sort(key=lambda entry: (entry["faction"].casefold(), entry["name"].casefold(), entry["kind"]))
+
+
+def previous_catalogue(output: Path) -> list[dict]:
+    manifest = output / "index.json"
+    if not manifest.exists():
+        return []
+    return [json.loads((output / "factions" / (f["slug"] + ".json")).read_text(encoding="utf-8"))
+            for f in json.loads(manifest.read_text(encoding="utf-8"))["factions"]]
+
+
+def retain_deprecated(previous: list[dict], factions: list[dict], entries: list[dict], rules: dict) -> None:
+    def identity(entry):
+        # Moving to Legends changes the classification, not the warscroll.
+        kind = "" if entry["kind"] == "Legends" else entry["kind"]
+        return key(entry["faction"]), key(entry["name"].removesuffix(" (deprecated)")), key(kind)
+
+    current = {identity(entry) for entry in entries}
+    groups = {key(f["name"]): f for f in factions}
+    for snapshot in previous:
+        old = snapshot["faction"]
+        group = groups.get(key(old["name"]))
+        if not group:
+            group = {**old, "deprecated": True, "count": 0}
+            factions.append(group)
+            rules[group["name"]] = snapshot["rules"]
+        for entry in snapshot["entries"]:
+            if identity(entry) in current:
+                continue
+            name = entry["name"].removesuffix(" (deprecated)")
+            entries.append({**entry, "faction": group["name"], "name": name + " (deprecated)", "deprecated": True})
+            group["count"] += 1
+            if not entry.get("deprecated"):
+                print(f"Deprecated: {group['name']} / {name}")
+    factions.sort(key=lambda f: f["name"].casefold())
+    entries.sort(key=lambda e: (e["faction"].casefold(), e["name"].casefold(), e["kind"]))
 
 
 def atomic_write(path: Path, content: str) -> None:
@@ -629,9 +679,11 @@ def main() -> int:
     try:
         exports = {name: parse_export(name, download(name)) for name in EXPORTS}
         update, factions, entries = build(exports)
-        include_bundled_factions(factions, entries, args.bundled_catalogue)
+        previous = previous_catalogue(args.output) or previous_catalogue(Path("dist/data/wahapedia"))
+        include_bundled_factions(factions, entries, args.bundled_catalogue, [p["faction"] for p in previous])
         rules = fetch_all_rules(factions)
         link_manifestations(factions, entries, rules)
+        retain_deprecated(previous, factions, entries, rules)
         write_outputs(args.output, args.javascript, update, factions, entries, rules)
     except (RuntimeError, ValueError, UnicodeError) as error:
         print(f"Wahapedia sync failed: {error}", file=sys.stderr)

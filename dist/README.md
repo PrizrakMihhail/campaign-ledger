@@ -51,10 +51,6 @@ The app loads scripts in dependency order, with `app.js` last. The downloaded da
 
 - [check.mjs](tools/check.mjs) validates the current app and its data.
 - [sync_wahapedia.py](tools/sync_wahapedia.py) downloads Wahapedia's documented AoS 4 CSV export and writes a JSON manifest, one JSON file per faction, and the browser catalogue used by the deployed ledger. It uses only Python's standard library. GitHub Pages uses the committed catalogue unless the optional refresh is selected in a manual run.
-- [build_catalogue.py](tools/build_catalogue.py) regenerates the shipped catalogue from a Battle Profiles PDF and a Wahapedia CSV export. It uses `pdfplumber`.
-- [update_khazalite_warscrolls.py](tools/update_khazalite_warscrolls.py) applies Khazalite Holds profile details from a saved faction warscroll page. It uses `lxml`.
-
-Run the two Python tools in this order when refreshing the catalogue. Keep the input downloads outside the published directory.
 
 To reproduce the deployment-time Wahapedia import locally, run:
 
@@ -73,12 +69,7 @@ The generated JSON manifest is `dist/data/wahapedia/index.json`; faction files a
 
 Dropdown labels and text-picker choices use title case while retaining their original selection values. All imported records remain editable copies, and custom items remain available. A failed download or validation stops a deployment that explicitly requested a refresh. A successful refresh applies to that deployment. Commit a locally generated refresh to include it in later deployments.
 
-```text
-python tools/build_catalogue.py <battle-profiles.pdf> <csv-folder> dist/data/battle-catalogue-data.js
-python tools/update_khazalite_warscrolls.py dist/data/battle-catalogue-data.js <warscrolls.html> --retrieved <YYYY-MM-DD>
-```
-
-Use `--abilities-only` in place of `--retrieved` and its date to refresh abilities alone on an existing catalogue. Check the generated diff and rerun `node tools/check.mjs` before publishing.
+Keep the previous manifest and faction JSON files in the output directory between refreshes. The importer carries missing profiles forward with their last known points and a single `(deprecated)` suffix. A previously exported faction that disappears is retained for existing rosters. A move to Legends alone does not retire a profile. Returning profiles replace the archived copy automatically. Missing manifestation references leave the summoning rule available without adding a unit.
 
 ## Publish with GitLab Pages
 

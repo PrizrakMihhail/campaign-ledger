@@ -5,7 +5,7 @@ const shownPointsReview = new WeakMap();
 function basePointsReference(warband, unit) {
   if (!unit.warscroll?.trim() || unit.anvil) return;
   const entry = unitCatalogueEntry(warband, unit);
-  if (Number.isSafeInteger(entry?.points) && entry.points >= 0) {
+  if (!entry?.deprecated && Number.isSafeInteger(entry?.points) && entry.points >= 0) {
     return { key: BattleCatalogue.pointsKey(entry), points: entry.points };
   }
 }
@@ -111,7 +111,7 @@ function unitCard(a, unit) {
   const battleScars = Ledger.unitBattleScars(unit, a.id, CampaignStore.data.battles);
   const scarSeverity = Ledger.battleScarSeverity(battleScars);
   const status = Ledger.unitStatus(unit.status, battleScars);
-  return `<article class="card unit-card"><div class="unit-card-header"><h3>${escape(Ledger.unitName(unit))}</h3><div class="unit-card-badges">${Ledger.warlord(a)?.id === unit.id ? badge('Warlord') : ''}${unit.anvil ? badge('Anvil hero', 'anvil-hero') : ''}${unit.reinforced ? badge('Reinforced') : ''}${badge(status)}</div></div><p class="meta unit-card-type">${unitIcon(type)}<span>${escape(summary)}</span></p>
+  return `<article class="card unit-card"><div class="unit-card-header"><h3>${escape(catalogueUnitName(unit, entry))}</h3><div class="unit-card-badges">${Ledger.warlord(a)?.id === unit.id ? badge('Warlord') : ''}${unit.anvil ? badge('Anvil hero', 'anvil-hero') : ''}${unit.reinforced ? badge('Reinforced') : ''}${badge(status)}</div></div><p class="meta unit-card-type">${unitIcon(type)}<span>${escape(summary)}</span></p>
     ${size ? `<p class="meta"><strong>${fmt(size)}</strong> ${size === 1 ? 'model' : 'models'}</p>` : ''}
     ${progressionContent(a, unit, CampaignStore.data.battles, renown, profile)}
     ${span('Enhancements', unit.enhancements)}${battleScars ? span('Battle Scars', scarSeverity === '-' ? fmt(battleScars) : `${fmt(battleScars)} · ${scarSeverity}`) : ''}${span('Scars', unit.scars)}${unit.notes ? `<p class="meta copy">${escape(unit.notes)}</p>` : ''}
@@ -232,7 +232,7 @@ function addManifestationUnits(warband, lore) {
     const link = item.manifestation;
     if (!link) continue;
     const record = BattleCatalogue.find(link.faction, link.name);
-    if (!record || warband.units.some(unit => unitWarscroll(unit)?.toLowerCase() === record.name.toLowerCase())) continue;
+    if (!record || record.deprecated || warband.units.some(unit => unitWarscroll(unit)?.toLowerCase() === record.name.toLowerCase())) continue;
     warband.units.push({ id: Ledger.id(), name: record.name, warscroll: record.name, type: 'Manifestation', points: 0, size: record.size || 1,
       renown: 0, rank: '', path: '', reinforced: false, upgrades: [], status: 'Active', enhancements: '', scars: '', notes: '', battleScars: 0, profileEdits: null, anvil: null });
   }
