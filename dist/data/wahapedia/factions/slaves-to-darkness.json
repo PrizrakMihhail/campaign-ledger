@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "StD",
     "name": "Slaves to Darkness",
@@ -88,7 +88,7 @@
           {
             "name": "DAEMONIC REINFORCEMENTS",
             "timing": "Once Per Turn (Army), Any Movement Phase",
-            "declare": "Pick a friendly non-non-HERO LEGION OF THE FIRST PRINCE DAEMON INFANTRY or CAVALRY unit that has been destroyed to be the target.",
+            "declare": "Pick a friendly non-HERO LEGION OF THE FIRST PRINCE DAEMON INFANTRY or CAVALRY unit that has been destroyed to be the target.",
             "effect": "Set up a replacement unit with half the number of models from the target unit (rounding up) wholly within 12\" of a friendly Be’lakor and more than 9\" from all enemy units.",
             "unitLinks": [
               "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Be-lakor-the-Dark-Master"
@@ -360,7 +360,7 @@
     {
       "faction": "Slaves to Darkness",
       "name": "Abraxia, Spear of the Everchosen",
-      "points": 230,
+      "points": 220,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -371,7 +371,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Abraxia-Spear-of-the-Everchosen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -460,7 +460,7 @@
     {
       "faction": "Slaves to Darkness",
       "name": "Archaon, the Everchosen",
-      "points": 780,
+      "points": 760,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -471,7 +471,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Archaon-the-Everchosen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -574,7 +574,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Athol-Khul",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -622,7 +622,7 @@
       "canReinforce": false,
       "flavour": "Athol Khul was once the champion of his people, his name known to the prophet-monarchs of Aridian and honoured by warriors all across the Great Parch. Formidable and fair-handed, he was respected even by those who considered him a foe – and yet Athol was also a man wracked with doubt, harbouring ever-deepening concerns about the spread of grasping civilisations into Aqshy’s tribal heartlands. Through these fears, the influence of the Blood God began to take hold of him, and the Spear-Carrier took his first steps along a red road of skulls…",
       "regimentOptions": "Any %000007612Darkoath%",
-      "notes": "Legends Warscroll\nThis unit cannot be included in an army with any other UNIQUE units."
+      "notes": "Legends Warscroll\nYou cannot include this unit and Korghos Khul or Khul Ascended in the same army."
     },
     {
       "faction": "Slaves to Darkness",
@@ -638,7 +638,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Beasts-of-Nurgle",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -655,10 +655,10 @@
           {
             "name": "Attention Seekers",
             "timing": "Once Per Turn (Army), Any Charge Phase",
-            "effect": "Declare: If this unit is not in combat, pick the closest enemy unit to it to be the target. If 2 or more enemy units are tied to be the closest, you can pick which is the target. Then, make a charge roll of 2D6.\nEffect: This unit can move a distance up to the value of the charge roll. During that move, this unit can move into combat and can pass through models in the target unit, but it must end that move within 1\" of the target. If it does so, this unit has charged. Then, inflict D3 mortal damage on the target.",
+            "effect": "Declare: If this unit is not in combat, pick the closest enemy unit to it to be the target. If 2 or more enemy units are tied to be the closest, you can pick which is the target. Then, make a charge roll of 2D6.\nEffect: This unit can move a distance up to the value of the charge roll. During that move, this unit can move into combat and can pass through models in the target unit, but it must end that move within 1\" of the target. Then, inflict D3 mortal damage on the target.",
             "kind": "Ability",
             "type": "Offensive",
-            "keywords": "Core, Charge, Move",
+            "keywords": "Core, Move, Charge",
             "phase": "Charge Phase"
           },
           {
@@ -685,7 +685,7 @@
       "source": "Maggotkin of Nurgle",
       "canReinforce": false,
       "flavour": "As stupid as they are enthusiastic, Beasts of Nurgle bound forth with burbles of joy. Huge, slug-like abominations, they gleefully assail their luckless playmates until their joy proves lethal, before bounding off after new victims.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
@@ -701,7 +701,7 @@
         "control": "10",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Be-lakor-the-Dark-Master",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -796,7 +796,7 @@
     {
       "faction": "Slaves to Darkness",
       "name": "Bloodcrushers",
-      "points": 150,
+      "points": 160,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -807,7 +807,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Bloodcrushers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -826,7 +826,7 @@
           {
             "name": "SLAUGHTEROUS CHARGE",
             "timing": "Any Charge Phase",
-            "effect": "Declare: If this unit charged this turn, pick an enemy unit within 1\" of it to be the target.\nEffect: Make a crushing charge roll of D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "effect": "Declare: If this unit charged this turn, pick an enemy unit within 1\" of it to be the target.\nEffect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Charge Phase"
@@ -856,12 +856,12 @@
       "source": "Blades of Khorne",
       "canReinforce": true,
       "flavour": "The ground shakes beneath the onrushing fury of the Bloodcrushers before they crash into the enemy with the force of a falling mountain. Those not crushed beneath the Juggernauts’ hooves are slain by the swinging hellblades of the beasts’ riders.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
       "name": "Bloodletters",
-      "points": 170,
+      "points": 180,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -872,7 +872,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Bloodletters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -912,12 +912,12 @@
       "source": "Blades of Khorne",
       "canReinforce": true,
       "flavour": "Beneath unholy icons and blood-soaked banners, letting loose roaring battle cries and terrifying blasts from brazen horns, the Bloodletters of Khorne surge forwards in a tide of corded muscle and hellforged swords to maim and slaughter their foes.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
       "name": "Centaurion Marshal",
-      "points": 120,
+      "points": 100,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -927,7 +927,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Centaurion-Marshal",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -979,7 +979,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1057,7 +1057,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Chosen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1111,7 +1111,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Furies",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1163,7 +1163,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Knights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1225,11 +1225,10 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Legionnaires",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
-          "UNDIVIDED",
           "CHAMPION (1/8)",
           "INFANTRY"
         ],
@@ -1276,7 +1275,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Lord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1329,7 +1328,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Lord-on-Daemonic-Mount",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1391,7 +1390,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Lord-on-Karkadrak",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1461,7 +1460,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Lord-on-Manticore-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1532,7 +1531,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Sorcerer-Lord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1585,7 +1584,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Sorcerer-Lord-on-Manticore",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1657,7 +1656,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Spawn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1715,7 +1714,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Warriors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1768,7 +1767,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Chaos-Warshrine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1850,7 +1849,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Corvus-Cabal",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1923,7 +1922,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Cypher-Lords",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -1996,7 +1995,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Daemon-Prince",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2068,7 +2067,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkfire-Daemonrift",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -2131,7 +2130,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkoath-Chieftain",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -2193,7 +2192,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkoath-Chieftain-on-Warsteed",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -2263,7 +2262,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkoath-Fellriders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -2356,7 +2355,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkoath-Marauders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -2408,7 +2407,7 @@
     {
       "faction": "Slaves to Darkness",
       "name": "Darkoath Savagers",
-      "points": 90,
+      "points": 110,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -2418,7 +2417,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkoath-Savagers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -2470,7 +2469,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkoath-Warqueen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -2522,7 +2521,7 @@
     {
       "faction": "Slaves to Darkness",
       "name": "Darkoath Wilderfiend",
-      "points": 120,
+      "points": 130,
       "size": 1,
       "kind": "",
       "category": "Other",
@@ -2533,7 +2532,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Darkoath-Wilderfiend",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -2612,7 +2611,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Eightfold-Doom-Sigil",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -2651,7 +2650,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Eternus-Blade-of-the-First-Prince",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -2694,7 +2693,7 @@
             "Companion"
           ],
           [
-            "Death Glaive and Skull Flail",
+            "Deathglaive and Skull Flail",
             "6",
             "3+",
             "3+",
@@ -2723,7 +2722,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Exalted-Hero-of-Chaos",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -2776,7 +2775,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Fiends",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2832,7 +2831,7 @@
       "source": "Hedonites of Slaanesh",
       "canReinforce": true,
       "flavour": "Horrific nightmares given bestial shape, Fiends of Slaanesh emit a harsh, trilling call as they race towards their prey. A dream-inducing scent hangs thick around the Fiends, reducing their foes to a stupor and sapping them of their will to fight.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
@@ -2848,7 +2847,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Flamers-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2899,7 +2898,7 @@
       "source": "Disciples of Tzeentch",
       "canReinforce": true,
       "flavour": "Bounding in a disturbing fashion, Flamers of Tzeentch spring towards the foe spouting the warpfires of Chaos. Yet the Changer of the Ways is fickle, and fires that have burnt out may once more leap to life, guiding even more flames to the target.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
@@ -2914,7 +2913,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Fomoroid-Crusher",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -2977,7 +2976,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Gaunt-Summoner",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3066,7 +3065,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Gaunt-Summoner-on-Disc-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3164,7 +3163,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Godsworn-Hunt",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -3240,7 +3239,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Gorebeast-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3308,7 +3307,7 @@
     {
       "faction": "Slaves to Darkness",
       "name": "Gunnar Brand",
-      "points": 180,
+      "points": 190,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3318,7 +3317,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Gunnar-Brand",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -3381,7 +3380,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Hellflayer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3445,7 +3444,7 @@
       "source": "Hedonites of Slaanesh",
       "canReinforce": false,
       "flavour": "Hellflayer chariots drive through the meadows of Slaanesh’s realm, dismembering those cursed to lie there in purgatory. On the battlefields of the Mortal Realms, they are roving weapons of war, their many scythes delivering death by a thousand cuts.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
@@ -3460,7 +3459,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Horns-of-Hashut",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3524,7 +3523,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Iron-Golem",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3598,7 +3597,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Khagra-s-Ravagers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3661,7 +3660,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Mindstealer-Sphiranx",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3711,7 +3710,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Mutalith-Vortex-Beast",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3788,9 +3787,9 @@
         "move": "-",
         "health": "12",
         "save": "4+",
-        "control": "0",
+        "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Nexus-Chaotica",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3846,7 +3845,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Ogroid-Myrmidon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3919,7 +3918,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Ogroid-Theridons",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -3972,7 +3971,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Plaguebearers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -4012,7 +4011,7 @@
       "source": "Maggotkin of Nurgle",
       "canReinforce": true,
       "flavour": "Plaguebearers trudge to battle amidst the drone of flies’ wings and endless counting. These daemons tally the diseases unleashed upon the realms, all the while stabbing and hacking at their enemies with filthy plagueswords.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
@@ -4027,7 +4026,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Raptoryx",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4086,7 +4085,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Realmscourge-Rupture",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4137,7 +4136,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Scions-of-the-Flame",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4190,7 +4189,7 @@
     {
       "faction": "Slaves to Darkness",
       "name": "Scourge of Aqshy Chaos Lord on Karkadrak",
-      "points": 200,
+      "points": 190,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -4200,7 +4199,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Scourge-of-Aqshy-Chaos-Lord-on-Karkadrak",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4270,7 +4269,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Scourge-of-Aqshy-Chaos-Warriors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4325,7 +4324,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Scourge-of-Ghyran-Abraxia-Spear-of-the-Everchosen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4346,7 +4345,7 @@
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of The Thanatorg’s Claws and Fangs is 4.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of The Thanatorg’s Vicious Claws is 4.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
@@ -4396,7 +4395,7 @@
             "Anti-HERO (+1 Rend), Charge (+1 Damage)"
           ],
           [
-            "The Thanatorg’s Claws and Fangs",
+            "The Thanatorg’s Vicious Claws",
             "6",
             "4+",
             "2+",
@@ -4426,7 +4425,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Screamers-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -4473,7 +4472,7 @@
       "source": "Disciples of Tzeentch",
       "canReinforce": true,
       "flavour": "Speeding blurs that leave shimmering trails of change-magic in the air, Screamers streak across the skies with a wailing cry. They slash any foes they pass with razor-sharp horns and fins before darting down to savage their chosen quarry.",
-      "description": "This unit can only be taken in a Legion of the First Prince Army of Renown"
+      "notes": "This unit can only be included in a LEGION OF THE FIRST PRINCE army."
     },
     {
       "faction": "Slaves to Darkness",
@@ -4488,7 +4487,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Singri-Brand",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -4572,7 +4571,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Slaughterbrute",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -4652,7 +4651,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Soul-Grinder",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -4753,7 +4752,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Spire-Tyrants",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4804,7 +4803,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Splintered-Fang",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4865,7 +4864,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Tarantulos-Brood",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -4938,7 +4937,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/The-Gnarlspirit-Pack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -5002,7 +5001,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/The-Oathsworn-Kin",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DARKOATH",
@@ -5077,7 +5076,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/The-Unmade",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -5137,7 +5136,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Untamed-Beasts",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",
@@ -5197,7 +5196,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/slaves-to-darkness/Varanguard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SLAVES TO DARKNESS",

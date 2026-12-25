@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "KB",
     "name": "Kruleboyz",
@@ -214,7 +214,7 @@
             {
               "name": "MORK’S KUNNIN’",
               "timing": "Your Hero Phase",
-              "declare": "Pick a friendly KRULEBOYZ WIZARD to cast this spell, pick a visible friendly KRULEBOYZ unit wholly within 12\" of them, then make a casting roll of 2D6.",
+              "declare": "Pick a friendly KRULEBOYZ WIZARD to cast this spell, pick a visible friendly KRULEBOYZ unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",
               "effect": "Until the start of your next turn, add 1 to save rolls for the target.",
               "value": "6",
               "unitLinks": []
@@ -281,7 +281,7 @@
     {
       "faction": "Kruleboyz",
       "name": "Beast-skewer Killbow",
-      "points": 130,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -291,7 +291,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Beast-skewer-Killbow",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -361,7 +361,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Breaka-boss-on-Mirebrute-Troggoth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -440,7 +440,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Da-Kunnin-Krew",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -492,7 +492,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Daggok-s-Stab-ladz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -546,13 +546,14 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Foot-of-Gork",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DESTRUCTION",
           "IRONJAWZ",
           "KRULEBOYZ",
           "ENDLESS SPELL",
           "MANIFESTATION",
-          "WARD (6+ Destruction)"
+          "WARD (6+)"
         ],
         "abilities": [
           "Multiple Parts",
@@ -595,7 +596,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Gobsprakk-the-Mouth-of-Mork",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -710,7 +711,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Gork-Roara",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -761,7 +762,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Gutrippaz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -813,7 +814,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Hobgrot-Slittaboss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -874,7 +875,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Hobgrot-Slittaz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -938,7 +939,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Killaboss-on-Corpse-rippa-Vulcha",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -947,13 +948,13 @@
           "MONSTER"
         ],
         "abilities": [
-          "Battle Damage",
+          "Battle Damaged",
           "Vulcha Dive",
           "Commanding View"
         ],
         "abilityDetails": [
           {
-            "name": "Battle Damage",
+            "name": "Battle Damaged",
             "timing": "Passive",
             "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Vulcha’s Talons and Beak is 5.",
             "kind": "Ability",
@@ -1028,7 +1029,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Killaboss-on-Great-Gnashtoof",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1097,7 +1098,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Killaboss-with-Stab-grot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1129,7 +1130,7 @@
           {
             "name": "Keep ’Em In Line",
             "timing": "Reaction: You declared the ‘%000009661All-out Attack%’ command for a friendly %000011275KRULEBOYZ INFANTRY% unit",
-            "effect": "Effect: If this unit is wholly within 12\" of the unit using the ‘All-out Attack’ command, add 1 to wound rolls for combat attacks made by that unit for the rest of the phase.",
+            "effect": "Effect: If this unit is wholly within 12\" of the unit using the ‘All-out Attack’ command, add 1 to wound rolls for that unit’s combat attacks for the rest of the phase.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase",
@@ -1177,7 +1178,7 @@
         "control": "15",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Kragnos-the-End-of-Empires-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1287,7 +1288,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Man-skewer-Boltboyz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1368,7 +1369,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Marshcrawla-Sloggoth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1435,7 +1436,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Monsta-killaz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1506,7 +1507,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Morkspit-Marsh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1555,7 +1556,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Murknob-with-Belcha-banna",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1615,7 +1616,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Scourge-of-Aqshy-Killaboss-on-Great-Gnashtoof",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1684,7 +1685,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Scourge-of-Aqshy-Killaboss-with-Stab-grot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1745,7 +1746,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Scourge-of-Ghyran-Killaboss-on-Great-Gnashtoof",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1814,7 +1815,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Scourge-of-Ghyran-Swampboss-Skumdrekk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1884,7 +1885,7 @@
     {
       "faction": "Kruleboyz",
       "name": "Snatchaboss on Sludgeraker Beast",
-      "points": 180,
+      "points": 170,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1894,7 +1895,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Snatchaboss-on-Sludgeraker-Beast",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -1982,7 +1983,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Swampboss-Skumdrekk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",
@@ -2079,7 +2080,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kruleboyz/Swampcalla-Shaman-with-Pot-grot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "KRULEBOYZ",

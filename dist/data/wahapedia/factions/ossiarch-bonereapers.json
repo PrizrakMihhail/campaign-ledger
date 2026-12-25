@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "OB",
     "name": "Ossiarch Bonereapers",
@@ -230,7 +230,7 @@
             "name": "UNFALTERING PACE",
             "timing": "Reaction: You declared a RUN ability for a friendly OSSIARCH BONEREAPERS unit",
             "declare": "",
-            "effect": "Used By: The unit using RUN ability\nIf you roll a 1-3 when determining the distance that unit can move, you can use a value of 4 instead.",
+            "effect": "Used By: The unit using that RUN ability\nIf you roll a 1-3 when determining the distance that unit can move, you can use a value of 4 instead.",
             "unitLinks": []
           }
         ]
@@ -395,7 +395,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Arch-Kavalos-Zandtos",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -469,7 +469,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Arkhan-the-Black-Mortarch-of-Sacrament",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -575,18 +575,18 @@
         "save": "4+",
         "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Bone-tithe-Nexus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
           "FACTION TERRAIN"
         ],
         "abilities": [
-          "Deadly Aura"
+          "Deathly Aura"
         ],
         "abilityDetails": [
           {
-            "name": "Deadly Aura",
+            "name": "Deathly Aura",
             "timing": "Passive",
             "effect": "Effect: Enemy units cannot be set up within X\" of this terrain feature, where X is determined by the current battle round, as follows:\n$000002415",
             "kind": "Ability",
@@ -625,7 +625,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Bone-tithe-Shrieker",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -689,7 +689,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Gothizzar-Harvester",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -757,7 +757,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Immortis-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -807,10 +807,9 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Kainan-s-Reapers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
-          "MORTISAN",
           "OSSIARCH BONEREAPERS",
           "INFANTRY",
           "UNIQUE",
@@ -868,7 +867,7 @@
     {
       "faction": "Ossiarch Bonereapers",
       "name": "Katakros, Mortarch of the Necropolis",
-      "points": 450,
+      "points": 420,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -879,7 +878,7 @@
         "control": "10",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Katakros-Mortarch-of-the-Necropolis",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -891,7 +890,7 @@
           "WARMASTER"
         ],
         "abilities": [
-          "Battle Damaged",
+          "Fractured Command",
           "Mortarch of the Necropolis",
           "Supreme Lord of the Bonereaper Legions",
           "You Dare?!",
@@ -899,7 +898,7 @@
         ],
         "abilityDetails": [
           {
-            "name": "Battle Damaged",
+            "name": "Fractured Command",
             "timing": "Passive",
             "effect": "Effect: While this unit has 10 or more damage points, the number after its RELENTLESS DISCIPLINE keyword is 4.",
             "kind": "Ability",
@@ -988,7 +987,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Kavalos-Deathriders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1039,7 +1038,7 @@
     {
       "faction": "Ossiarch Bonereapers",
       "name": "Kavalos War Chariot",
-      "points": 140,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -1050,7 +1049,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Kavalos-War-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1119,7 +1118,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Liege-Kavalos",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1181,7 +1180,7 @@
     {
       "faction": "Ossiarch Bonereapers",
       "name": "Liege-Kavalos on War Chariot",
-      "points": 180,
+      "points": 150,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1192,7 +1191,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Liege-Kavalos-on-War-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1264,7 +1263,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Liege-Mortek",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1302,7 +1301,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The infantry field officers of the Ossiarch legions, Liege-Morteks often fight among Mortek troops, improving their efficiency and cohesion in battle. With but a gesture, they can unleash devastating assaults that send their foes reeling.",
-      "regimentOptions": "0-1 %000020958Mortek Crawler%, 0-1 %000025321MORTISAN VIZIER%, Any %000011360INFANTRY%",
+      "regimentOptions": "0-1 %000025321Mortisan Vizier%, 0-1 %000020958Mortek Crawler%, Any %000011360Infantry%",
       "notes": "This HERO can join an eligible regiment as a Legion Subcommander."
     },
     {
@@ -1319,7 +1318,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Morghast-Archai",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1379,7 +1378,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Morghast-Harbingers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1430,7 +1429,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortek-Crawler",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1502,7 +1501,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortek-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1527,7 +1526,7 @@
         ],
         "melee": [
           [
-            "Nadirite Weapons",
+            "Nadirite Blades",
             "2",
             "3+",
             "4+",
@@ -1555,7 +1554,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortek-Triaxes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1637,7 +1636,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortis-Reapers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1697,7 +1696,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortisan-Boneshaper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1746,7 +1745,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Boneshaper's art is that of creation, not destruction. Though their ossified talons can rake through flesh, they focus their efforts on regenerating the Ossiarch regiments around them, creating new constructs from shattered remains.",
-      "regimentOptions": "Any %000011360INFANTRY%, 0-1 %000020957Gothizzar Harvester%",
+      "regimentOptions": "0-1 %000020957Gothizzar Harvester%, Any %000011360Infantry%",
       "notes": "This HERO can join an eligible regiment as a Mortisan Vizier."
     },
     {
@@ -1763,7 +1762,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortisan-Ossifector",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1819,7 +1818,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortisan-Soulmason",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1877,7 +1876,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Mortisan-Soulreaper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -1925,7 +1924,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Soulreapers are the more destructive members of the Mortisan order. It is their role to cut the souls from the enemy with their magical scythes, using the harvested spirits to sap their enemies' strength or fuel a burst of deathly energy.",
-      "regimentOptions": "Any %000011360INFANTRY%, 0-1 %000020957Gothizzar Harvester%",
+      "regimentOptions": "0-1 %000020957Gothizzar Harvester%, Any %000011360Infantry%",
       "notes": "This HERO can join an eligible regiment as a Mortisan Vizier."
     },
     {
@@ -1942,7 +1941,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Nagash-Supreme-Lord-of-the-Undead",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2048,7 +2047,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Necropolis-Stalkers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2098,7 +2097,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Nightmare-Predator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2139,7 +2138,7 @@
     {
       "faction": "Ossiarch Bonereapers",
       "name": "Scourge of Aqshy Mortis Reapers",
-      "points": 90,
+      "points": 80,
       "size": 5,
       "kind": "Scourge of Aqshy",
       "category": "Infantry",
@@ -2150,7 +2149,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Scourge-of-Aqshy-Mortis-Reapers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2211,7 +2210,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Scourge-of-Aqshy-Vokmortian-Master-of-the-Bone-tithe",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2291,7 +2290,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Scourge-of-Ghyran-Mortek-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2310,7 +2309,8 @@
             "effect": "Effect: For the rest of the phase, subtract 1 from the Rend characteristic of weapons used for attacks that target that friendly unit.",
             "kind": "Ability",
             "type": "Defensive",
-            "phase": "Defensive reaction"
+            "phase": "Defensive reaction",
+            "reaction": true
           }
         ],
         "melee": [
@@ -2344,7 +2344,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Scourge-of-Ghyran-Mortisan-Boneshaper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "MORTISAN",
@@ -2410,7 +2410,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Soulstealer-Carrion",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2462,7 +2462,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Teratic-Cohort",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2531,7 +2531,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Thanatek-s-Tithe",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2594,7 +2594,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/The-Grand-Necromystic",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",
@@ -2652,8 +2652,8 @@
       "source": "Petrifex Elite",
       "canReinforce": false,
       "flavour": "The Grand Necromystic is the head of the Necrosian Cabal and the de facto ruler of the Petrifex Elite. It is said that no one has ever seen the Grand Necromystic’s true form, and there are rumours that he may not have one at all, preferring to inhabit the form of one of his many bone constructs.",
-      "regimentOptions": "Any %000018925PETRIFEX ELITE% units",
-      "notes": "Legends Warscroll"
+      "regimentOptions": "Any %000018925PETRIFEX ELITE%",
+      "notes": "Legends Warscroll\nThis unit can only be included in a Petrifex Elite Army of Renown."
     },
     {
       "faction": "Ossiarch Bonereapers",
@@ -2669,7 +2669,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ossiarch-bonereapers/Vokmortian-Master-of-the-Bone-tithe",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "OSSIARCH BONEREAPERS",

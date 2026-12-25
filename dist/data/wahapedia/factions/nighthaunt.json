@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "NT",
     "name": "Nighthaunt",
@@ -320,7 +320,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Awlrach-the-Drowner",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -383,7 +383,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Black-Coach",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -463,7 +463,7 @@
     {
       "faction": "Nighthaunt",
       "name": "Bladegheist Revenants",
-      "points": 200,
+      "points": 190,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -474,7 +474,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Bladegheist-Revenants",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -525,7 +525,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Cairn-Wraith",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -562,7 +562,7 @@
       "source": "Battletome Supplement: Nighthaunt",
       "canReinforce": false,
       "flavour": "The scythe-wielding horrors known as Cairn Wraiths were once mass murderers or cruel executioners, mortals who developed such a taste for killing that upon death their unquiet spirits rose from the underworlds to continue their spree of terror and eager butchery.",
-      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616INFANTRY%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This unit will move to Warhammer Legends on 1 June 2026.\nThis HERO can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -579,7 +579,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Chainghasts",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -643,7 +643,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Chainrasps",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -695,7 +695,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Craventhrone-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -749,7 +749,7 @@
     {
       "faction": "Nighthaunt",
       "name": "Dreadblade Harrows",
-      "points": 120,
+      "points": 110,
       "size": 2,
       "kind": "",
       "category": "Cavalry",
@@ -760,7 +760,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Dreadblade-Harrows",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -830,7 +830,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Dreadscythe-Harridans",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -882,7 +882,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Glaivewraith-Stalkers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -901,8 +901,7 @@
             "effect": "Effect: For the rest of the turn, each time this unit makes a pile-in move, add 3\" to the distance it can move.",
             "kind": "Ability",
             "type": "Movement",
-            "phase": "Combat Phase",
-            "reaction": true
+            "phase": "Combat Phase"
           }
         ],
         "melee": [
@@ -920,7 +919,7 @@
       "source": "Battletome Supplement: Nighthaunt",
       "canReinforce": true,
       "flavour": "A Glaivewraith Stalker is an unstoppable force. Its long blade always points at the beating heart of its intended victim. Though it drifts slowly towards its quarry, it is inevitable that the hunter’s glaive will one day pierce the chest of its prey.",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2026."
+      "notes": "This unit moved to Warhammer Legends on 1 June 2026."
     },
     {
       "faction": "Nighthaunt",
@@ -936,7 +935,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Grimghast-Reapers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -988,7 +987,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Guardian-of-Souls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1026,7 +1025,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "As mortals, the Guardians of Souls dabbled in the dark arts of undeath, but after realising they trod a perilous downward spiral, they stepped away – a weakness of morality that the Great Necromancer neither forgot nor forgave. Upon their deaths, Nagash remade these former magic users as unliving conduits for the necromantic energy they once spurned.",
-      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616INFANTRY%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This HERO can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -1043,7 +1042,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Hexwraiths",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1104,7 +1103,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Knight-of-Shrouds",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1156,7 +1155,7 @@
     {
       "faction": "Nighthaunt",
       "name": "Knight of Shrouds on Ethereal Steed",
-      "points": 160,
+      "points": 140,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1167,7 +1166,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Knight-of-Shrouds-on-Ethereal-Steed",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1228,7 +1227,7 @@
     {
       "faction": "Nighthaunt",
       "name": "Krulghast Cruciator",
-      "points": 150,
+      "points": 160,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1239,7 +1238,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Krulghast-Cruciator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1288,7 +1287,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Krulghast Cruciators are nightmarish even amongst the ranks of the undead, and their malice is distilled to an almost elemental sadism. Upon their bent backs, they carry the torture racks that finally broke them, for each Cruciator died during horrific bodily punishment and is keen to visit the same fate upon their foes.",
-      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616INFANTRY%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This Hero can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -1305,7 +1304,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Kurdoss-Valentian-the-Craven-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1358,7 +1357,7 @@
     {
       "faction": "Nighthaunt",
       "name": "Lady Olynder, Mortarch of Grief",
-      "points": 320,
+      "points": 300,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1369,7 +1368,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Lady-Olynder-Mortarch-of-Grief",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1447,7 +1446,7 @@
     {
       "faction": "Nighthaunt",
       "name": "Lord Executioner",
-      "points": 160,
+      "points": 150,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1458,7 +1457,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Lord-Executioner",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1504,7 +1503,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Bearing the notched axes of their former trade, the Lord Executioners are sent to claim the lives of those who have escaped the justice of Nagash. The spirits of the wrongfully executed drift around these gheists, crying out their anguish even as they intercept blows meant to harm their slayer. Even in life these figures were held in fear, for their calling was that of the headsman, a role they performed with sadistic relish.",
-      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616INFANTRY%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This HERO can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -1521,7 +1520,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Lord-Vitriolic",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1570,7 +1569,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "An arch poisoner, a Lord Vitriolic creates all manner of potions that they hurl at their foes. Fear-inducing gases, scorching acids and spirit-withering elixirs are all part of their deadly alchemical arsenal each baleful concoction blighting the soul as well as the flesh.",
-      "regimentOptions": "Any %000011616INFANTRY%, 0-1 %000017354Black Coach%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This HERO can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -1587,7 +1586,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Mortalis-Terminexus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1602,7 +1601,7 @@
           {
             "name": "Keeper of Mortality",
             "timing": "Your Hero Phase",
-            "effect": "Declare: Pick a visible friendly NIGHTHAUNT unit within 3\" of this MANIFESTATION to be the target.\nEffect: Roll a dice. On a 2+, pick 1 of the following effects:\n• Add 1 to run rolls and charge rolls for target for the rest of the turn.\n• Heal (3) the target.",
+            "effect": "Declare: Pick a visible friendly NIGHTHAUNT unit within 3\" of this MANIFESTATION to be the target.\nEffect: Roll a dice. On a 2+, pick 1 of the following effects:\n• Add 1 to run rolls and charge rolls for the target for the rest of the turn.\n• Heal (3) the target.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Hero Phase"
@@ -1627,7 +1626,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Myrmourn-Banshees",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1679,7 +1678,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Nagash-Supreme-Lord-of-the-Undead",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1784,7 +1783,7 @@
         "control": "-",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Nexus-of-Grief",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1842,11 +1841,11 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Pyregheists",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
-          "CHAMPION",
+          "CHAMPION (1/8)",
           "FLY",
           "INFANTRY",
           "WARD (5+)"
@@ -1906,7 +1905,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Reikenor-the-Grimhailer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -1991,7 +1990,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Scourge-of-Aqshy-Black-Coach",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2070,7 +2069,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Scourge-of-Aqshy-Spirit-Hosts-2",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2122,7 +2121,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Scourge-of-Ghyran-Black-Coach",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2163,7 +2162,7 @@
         ],
         "melee": [
           [
-            "Wraith’s Spectral Weapons",
+            "Wraiths’ Spectral Weapons",
             "5",
             "3+",
             "3+",
@@ -2201,7 +2200,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Scourge-of-Ghyran-Kurdoss-Valentian-the-Craven-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2265,7 +2264,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Scriptor-Mortis",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2301,7 +2300,7 @@
             "Malicious Quill",
             "3",
             "4+",
-            "4+",
+            "3+",
             "-",
             "1",
             "Crit (Auto-wound)"
@@ -2311,7 +2310,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Should a Scriptor Mortis learn the name of a one who has slighted Nagash, they will note it down, assigning the offender's soul to a fitting underworld. With a final flourish of their quill, the Scriptor can bring their target's existence to a sudden end. The condemned may strive to banish their sinister judge before the sentence is carried out, but given the presence of the other Nighthaunt drawn to the gheist's flickering witchlight candles, this is easier said than done.",
-      "regimentOptions": "Any %000011616INFANTRY%, 0-1 %000017354Black Coach%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This HERO can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -2328,7 +2327,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Shyish-Reaper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2380,7 +2379,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Spirit-Hosts",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2431,7 +2430,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Spirit-Torment",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2468,7 +2467,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Spirit Torments are Nagash’s spectral gaolers. Lords of the Great Oubliette, a continent-sized underworld honeycombed with freezing dungeons and pitch-black cells, they trammel the life force of the slain into the massive padlocks they bear. Escape from these eldritch clasps is all but impossible – it is said they are even able to capture the discorporating energies of Stormcast Eternals before they can return to the heavens.",
-      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616INFANTRY%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This HERO can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -2485,7 +2484,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/The-Headsmen-s-Curse",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2524,7 +2523,7 @@
             "4+",
             "-",
             "1",
-            ""
+            "Crit (Auto-wound)"
           ]
         ]
       },
@@ -2548,7 +2547,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Thorns-of-the-Briar-Queen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2588,7 +2587,7 @@
             "3+",
             "2",
             "D3",
-            "Shoot in Combat"
+            "Shoot in Combat, Crit (Auto-wound)"
           ]
         ],
         "melee": [
@@ -2632,7 +2631,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Tomb-Banshee",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",
@@ -2672,7 +2671,7 @@
             "3+",
             "2",
             "D3",
-            "Shoot in Combat"
+            "Shoot in Combat, Crit (Auto-wound)"
           ]
         ],
         "melee": [
@@ -2690,7 +2689,7 @@
       "source": "Battletome Supplement: Nighthaunt",
       "canReinforce": false,
       "flavour": "Tomb Banshees are apparitions of revenge who have dwelt long upon the dark deed that robbed them of their life, love or contentment. A single hate-filled scream from a Tomb Banshee can freeze the life from even the bravest warrior.",
-      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616INFANTRY%, 0-1 %000017405Scourge of Ghyran Black Coach%, 0-1 %000024754Scourge of Aqshy Black Coach%",
+      "regimentOptions": "0-1 %000017354Black Coach%, Any %000011616Infantry%",
       "notes": "This unit will move to Warhammer Legends on 1 June 2026.\nThis HERO can join an eligible regiment as a Cursed Soul."
     },
     {
@@ -2707,7 +2706,7 @@
         "ward": "6+",
         "banishment": "8",
         "url": "https://wahapedia.ru/aos4/factions/nighthaunt/Vault-of-Souls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "NIGHTHAUNT",

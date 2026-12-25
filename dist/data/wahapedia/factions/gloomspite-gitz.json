@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "GG",
     "name": "Gloomspite Gitz",
@@ -210,7 +210,7 @@
             "name": "GROTS UPON GROTS",
             "timing": "Once Per Turn (Army), End of Any Turn",
             "declare": "Pick a friendly non-SQUIG MOONCLAN unit that is contesting an objective to be the target.",
-            "effect": "For the rest of the turn, add 1 to the control score of the target unit for each model in that unit that is not contesting any objectives.",
+            "effect": "For the rest of the turn, add 1 to the control score of the target for each model in that unit that is not contesting any objectives.",
             "unitLinks": []
           }
         ]
@@ -286,7 +286,7 @@
           "points": 0,
           "entries": [
             {
-              "name": "BRIGHT FRIGHT",
+              "name": "ITCHY NUISANCE",
               "timing": "Your Hero Phase",
               "declare": "Pick a friendly GLOOMSPITE GITZ WIZARD to cast this spell, pick an objective within 18\" of this unit to be the target, then make a casting roll of 2D6.",
               "effect": "Until the start of your next turn, subtract 1 from wound rolls for attacks made by enemy units while they are contesting the target objective.",
@@ -294,7 +294,7 @@
               "unitLinks": []
             },
             {
-              "name": "GITSPEED",
+              "name": "LOONSHRINE GLOW",
               "timing": "Your Hero Phase",
               "declare": "Pick a friendly GLOOMSPITE GITZ WIZARD to cast this spell, then make a casting roll of 2D6.",
               "effect": "For the rest of the turn, if a friendly Bad Moon Loonshrine uses the ‘Moonclan Lairs’ ability, you can set up the replacement unit wholly within 6\" of this unit and more than 3\" from all enemy units instead of wholly within 12\" of that Bad Moon Loonshrine.",
@@ -304,7 +304,7 @@
               ]
             },
             {
-              "name": "GAZE OF GLAREFACE",
+              "name": "PUFFBALLOONS",
               "timing": "Your Hero Phase",
               "declare": "Pick a friendly GLOOMSPITE GITZ WIZARD to cast this spell, pick a visible friendly GLOOMSPITE GITZ unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",
               "effect": "Until the start of your next turn, each time an ability inflicts damage points on the target, after the ability has been resolved, the target can move up to 3\". It can move through the combat ranges of enemy units but can only end that move in combat with units it was in combat with at the start of that move. It does not have to end the move in combat.",
@@ -397,7 +397,7 @@
         "save": "5+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Aleguzzler-Gargant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -469,13 +469,13 @@
         ]
       },
       "source": "Legends Warscrolls",
-      "canReinforce": true,
+      "canReinforce": false,
       "flavour": "Aleguzzler Gargants that accompany Gloomspite hordes into battle are often combating raging hangovers from drinking too much crude fungus brew. They fight for more barrels of the same foul stuff, so that they can get inebriated all over again."
     },
     {
       "faction": "Gloomspite Gitz",
       "name": "Arachnarok Spider with Flinger",
-      "points": 210,
+      "points": 190,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -485,7 +485,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Arachnarok-Spider-with-Flinger",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARACHNAROK",
           "DESTRUCTION",
@@ -593,7 +593,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Arachnarok Spider with Spiderfang Warparty",
-      "points": 200,
+      "points": 180,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -603,7 +603,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Arachnarok-Spider-with-Spiderfang-Warparty",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARACHNAROK",
           "DESTRUCTION",
@@ -702,7 +702,7 @@
         "save": "4+",
         "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Bad-Moon-Loonshrine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -742,7 +742,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Boingrot-Bounderz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -803,7 +803,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Borgit-s-Beastgrabbaz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -883,7 +883,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Dankhold-Troggboss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -955,7 +955,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Dankhold-Troggoth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1024,7 +1024,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Doom-Diver-Catapult",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -1084,7 +1084,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Droggz Da Sunchompa",
-      "points": 150,
+      "points": 130,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1094,7 +1094,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Droggz-Da-Sunchompa",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -1165,7 +1165,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Fellwater Troggoths",
-      "points": 160,
+      "points": 150,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -1175,7 +1175,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Fellwater-Troggoths",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1235,7 +1235,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Frazzlegit Shaman on War-Wheela",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1245,7 +1245,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Frazzlegit-Shaman-on-War-Wheela",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -1315,7 +1315,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Fungoid-Cave-Shaman",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1366,7 +1366,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Gobbapalooza",
-      "points": 150,
+      "points": 140,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -1376,7 +1376,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Gobbapalooza",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1436,7 +1436,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Grinkrak-s-Looncourt",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1520,7 +1520,7 @@
         "control": "15",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Kragnos-the-End-of-Empires",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1614,7 +1614,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "A roaring, trampling god of earthquakes and wanton destruction, Kragnos is known as the End of Empires. Already a natural disaster made manifest, his rampages are further augmented by his legendary armaments. The shield Tuskbreaker is said to have been cast aside by Gorkamorka himself; the spells of enemy mages break instantly upon its surface, supposedly due to the residual divine essence that suffuses it. The Dread Mace, Kragnos’s massive studded club, is powerful enough to shatter walls of solid rock. Legends say that he retrieved the weapon’s head from an ancient geomantic nexus, and that it is infused with Ghur’s own destructive animus.",
-      "regimentOptions": "Any %000000550GLOOMSPITE GITZ%, 0-1 %000015381Top Dog%, 0-1 %000013838Moonclan Agitator%"
+      "regimentOptions": "0-1 %000015381Top Dog%, 0-1 %000013838Moonclan Agitator%, Any %000000550Gloomspite Gitz%"
     },
     {
       "faction": "Gloomspite Gitz",
@@ -1630,7 +1630,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Loonboss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1677,7 +1677,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Loonbosses are the warlords of the Moonclan skraps. They relish a fight, and the weapons they wield are laden with so many spiteful enchantments that they can carve clean through steel plate. However, Loonbosses never fight fair. Ducking and weaving around their enemies, they hurl mobs of cackling grots at them to wear them down before finishing them off with a slice to the throat or a blow between the shoulder blades.",
-      "regimentOptions": "Any %000000543MOONCLAN%, 0-1 %000015267Doom Diver Catapult%",
+      "regimentOptions": "0-1 %000015267Doom Diver Catapult%, Any %000000543Moonclan%",
       "notes": "This HERO can join an eligible regiment as a Moonclan Agitator."
     },
     {
@@ -1693,7 +1693,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Loonboss-on-Giant-Cave-Squig",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1710,7 +1710,7 @@
           {
             "name": "Let’s Get Bouncin’!",
             "timing": "Reaction: You declared a FIGHT ability for this unit",
-            "effect": "Effect: Pick a friendly non-HERO MOONCLAN CAVALRY unit that has not used a FIGHT ability this turn and is within this unit’s combat range to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved.",
+            "effect": "Effect: Pick a friendly non-HERO MOONCLAN CAVALRY unit that has not used a FIGHT ability this turn and is within this unit’s combat range to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved.\nIf it is picked to do so, add 1 to wound rolls for the target’s combat attacks for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase",
@@ -1757,7 +1757,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Loonboss-on-Mangler-Squigs",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1856,7 +1856,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Loonboss-with-Giant-Cave-Squig",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1927,7 +1927,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Loonsmasha-Fanatics",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -1995,7 +1995,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Madcap-Shaman",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2048,7 +2048,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Malevolent-Moon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2099,7 +2099,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Mangler-Squigs",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2187,7 +2187,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Mollog",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2279,7 +2279,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Moonclan-Shootas",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2343,7 +2343,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Moonclan-Stabbas",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2396,7 +2396,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Mork-s-Mighty-Mushroom",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2435,7 +2435,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Rabble-Rowza",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2518,7 +2518,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Rippa-s-Snarlfangs",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -2590,7 +2590,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Rockgut-Troggoths",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2652,7 +2652,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Scourge-of-Aqshy-Fellwater-Troggoths",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2723,7 +2723,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Scourge-of-Aqshy-Sunsteala-Wheelas",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -2768,7 +2768,7 @@
             ""
           ],
           [
-            "Snarlfangs’ Frothing Jaws",
+            "Snarlfang’s Frothing Jaws",
             "6",
             "4+",
             "3+",
@@ -2796,7 +2796,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Scourge-of-Ghyran-Loonsmasha-Fanatics",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2857,7 +2857,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Scourge-of-Ghyran-Sporesplatta-Fanatics",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2917,7 +2917,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Scrapskuttle-s-Arachnacauldron",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -2967,7 +2967,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Scuttleboss-on-Gigantic-Spider",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3037,7 +3037,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Scuttletide",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3086,7 +3086,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Skitterstrand Arachnarok",
-      "points": 180,
+      "points": 160,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -3096,7 +3096,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Skitterstrand-Arachnarok",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARACHNAROK",
           "DESTRUCTION",
@@ -3174,7 +3174,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Skragrott, the Loonking",
-      "points": 200,
+      "points": 190,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3185,7 +3185,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Skragrott-the-Loonking",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3229,8 +3229,7 @@
             "effect": "Effect: Each time a friendly MOONCLAN unit wholly within 12\" of this unit uses the ‘Redeploy’ command, no command points are spent.",
             "kind": "Ability",
             "type": "Movement",
-            "phase": "Movement Phase",
-            "reaction": true
+            "phase": "Movement Phase"
           }
         ],
         "melee": [
@@ -3248,12 +3247,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Skragrott carved his way into history when he defeated the orruks of Ayadah at the head of hundreds of thousands of grots. He attributes his success to the Bad Moon, which he claims once spoke to him as he slept. When Skragrott awoke, a fungal crown was deeply rooted upon his brow, and a stave capped with a Badloon Bossfungus lay at his side. This was seen as proof by all the Moonclans of his right to rule and a conduit through which he could channel their sinister god’s power.",
-      "regimentOptions": "Any %000000550GLOOMSPITE GITZ%, 0-1 %000013838Moonclan Agitator%, 0-1 %000015381Top Dog%"
+      "regimentOptions": "0-1 %000015381Top Dog%, 0-1 %000013838Moonclan Agitator%, Any %000000550Gloomspite Gitz%"
     },
     {
       "faction": "Gloomspite Gitz",
       "name": "Snarlboss",
-      "points": 100,
+      "points": 90,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3263,7 +3262,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Snarlboss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -3323,7 +3322,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Snarlboss on War-Wheela",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3333,7 +3332,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Snarlboss-on-War-Wheela",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -3422,7 +3421,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Snarlfang-Riders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -3485,7 +3484,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Snarlpack Cavalry",
-      "points": 100,
+      "points": 90,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -3495,7 +3494,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Snarlpack-Cavalry",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -3564,7 +3563,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Sneaky-Snufflers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3623,7 +3622,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Spider-Riders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3696,7 +3695,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Sporesplatta-Fanatics",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3754,7 +3753,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Squig-Herd",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3832,7 +3831,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Squig-Hoppers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3893,7 +3892,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Squigboss-with-Gnasha-Squig",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -3955,7 +3954,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Sunsteala-Wheelas",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -4017,7 +4016,7 @@
     {
       "faction": "Gloomspite Gitz",
       "name": "Trugg, the Troggoth King",
-      "points": 340,
+      "points": 320,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -4027,7 +4026,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Trugg-the-Troggoth-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -4118,7 +4117,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Webspinner-Shaman",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",
@@ -4183,7 +4182,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Webspinner-Shaman-on-Arachnarok-Spider",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARACHNAROK",
           "DESTRUCTION",
@@ -4303,7 +4302,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Wolfgit-Retinue",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GITMOB",
@@ -4375,7 +4374,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/gloomspite-gitz/Zarbag-s-Gitz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GLOOMSPITE GITZ",

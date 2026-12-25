@@ -1,12 +1,12 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "BoK",
     "name": "Blades of Khorne",
     "slug": "blades-of-khorne",
     "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne",
-    "count": 44
+    "count": 45
   },
   "rules": {
     "battleTraits": [
@@ -438,7 +438,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bleeding-Icon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -478,7 +478,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Blood-Warriors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -530,7 +530,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodcrushers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -556,7 +556,7 @@
         ],
         "melee": [
           [
-            "Juggernaut’s Brazen Hooves",
+            "Juggernaut’s Brass Hooves",
             "2",
             "4+",
             "3+",
@@ -582,7 +582,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Bloodletters",
-      "points": 150,
+      "points": 160,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -593,7 +593,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodletters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -636,7 +636,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Bloodmaster, Herald of Khorne",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -647,7 +647,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodmaster-Herald-of-Khorne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -702,7 +702,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodreavers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -754,7 +754,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodsecrator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -778,7 +778,7 @@
           {
             "name": "Rage of Khorne",
             "timing": "Once Per Battle (Army), Any Combat Phase",
-            "effect": "Effect: Add 1 to the Attacks characteristics of melee weapons used by friendly BLOODBOUND units for the rest of the turn.",
+            "effect": "Effect: Add 1 to the Attacks characteristic of friendly BLOODBOUND units’ melee weapons for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
@@ -815,7 +815,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodstoker",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -868,7 +868,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodthirster-of-Insensate-Rage",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -942,7 +942,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Bloodthirster-of-Unfettered-Fury",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -969,7 +969,7 @@
           {
             "name": "Beckon The Hunt",
             "timing": "Once Per Turn (Army), Your Movement Phase",
-            "effect": "Declare: Pick a friendly non-UNIQUE BLADES OF KHORNE DAEMON unit to be the target.\nEffect: For the rest of the turn, when making charge rolls for the target, roll l additional dice, to a maximum of 3, and discard 1 dice of your choice.",
+            "effect": "Declare: Pick a friendly non-UNIQUE BLADES OF KHORNE DAEMON unit to be the target.\nEffect: For the rest of the turn, when making charge rolls for the target, roll 1 additional dice, to a maximum of 3, and discard 1 dice of your choice.",
             "kind": "Ability",
             "type": "Movement",
             "phase": "Movement Phase"
@@ -1027,7 +1027,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Claws-of-Karanak",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1076,7 +1076,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Deathbringer",
-      "points": 110,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1086,7 +1086,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Deathbringer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1150,7 +1150,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Flesh-Hounds",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -1210,7 +1210,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Garrek-s-Reavers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1272,7 +1272,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Gorechosen-of-Dromm",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1326,7 +1326,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Herald-of-Khorne-on-Blood-Throne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -1389,7 +1389,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Hexgorger-Skulls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -1449,7 +1449,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Kamandora-s-Blades",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1501,7 +1501,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Karanak",
-      "points": 110,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1512,7 +1512,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Karanak",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -1574,7 +1574,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Khorgorath",
-      "points": 120,
+      "points": 90,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -1584,7 +1584,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Khorgorath",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1644,7 +1644,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Khul-Ascended",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -1665,7 +1665,7 @@
           {
             "name": "Ascended Warlord",
             "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Effect: Roll a dice. On a 3+, add 1 to the Attacks characteristic of this unit’s Axe of Khorne for each other friendly BLADES OF KH0RNE unit that is within this unit’s combat range and is in combat.",
+            "effect": "Effect: Roll a dice. On a 3+, add 1 to the Attacks characteristic of this unit’s Axe of Khorne for each other friendly BLADES OF KHORNE unit that is within this unit’s combat range and is in combat.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Rampage",
@@ -1704,7 +1704,7 @@
       "canReinforce": false,
       "flavour": "Following the Vermindoom, Korghos Khul passed into the mists of blood-soaked myth. Not even his own followers truly knew what had become of their warlord, for those who fought alongside him in that last battle against the Hammers of Sigmar were consumed by apocalyptic fires. And yet legend tells that Khul endures. As the Hour of Ruin descended he was remade as a Daemon Prince of Khorne – a slaughterous demigod empowered by the howls of the faithful. He is cruel conquest and massacre made flesh, and wherever he roams, empires burn.",
       "regimentOptions": "0-1 %000012598Slaughter Seeker%, Any %000006190BLADES OF KHORNE%",
-      "notes": "Legends Warscroll"
+      "notes": "Legends Warscroll\nYou cannot include this unit and Athol Khul or Korghos Khul in the same army."
     },
     {
       "faction": "Blades of Khorne",
@@ -1720,7 +1720,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Korghos-Khul",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1787,7 +1787,7 @@
       "canReinforce": false,
       "flavour": "Warlord of the legendary Goretide, Korghos Khul is rightly feared across the Mortal Realms. His campaigns of conquest have earned him many boons from Khorne – principal amongst them an axe capable of ripping open the skin of reality, and the enormous Flesh Hound known as Grizzlemaw that fights by his side. Khul, though, is more than a mere butcher. He has turned his horde of cannibals and killers into a true army – still driven by a need to slaughter, but also able to heed both his commands and those of his favoured generals.",
       "regimentOptions": "Any %000012597Bloodbound Warmonger%, Any %000006190Blades of Khorne%",
-      "notes": "Legends Warscroll"
+      "notes": "Legends Warscroll\nYou cannot include this unit and Athol Khul or Khul Ascended in the same army."
     },
     {
       "faction": "Blades of Khorne",
@@ -1802,7 +1802,7 @@
         "save": "2+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Lord-of-Khorne-on-Juggernaut",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1872,7 +1872,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Magore-s-Fiends",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1934,7 +1934,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Mighty-Lord-of-Khorne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -1993,7 +1993,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Mighty Skullcrushers",
-      "points": 200,
+      "points": 190,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -2003,7 +2003,7 @@
         "save": "2+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Mighty-Skullcrushers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2064,7 +2064,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Realmgore-Ritualist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2088,7 +2088,7 @@
         ],
         "melee": [
           [
-            "Ritual Dagger",
+            "Ritual Athame",
             "2",
             "3+",
             "3+",
@@ -2117,7 +2117,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Scourge-of-Aqshy-Blood-Warriors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2170,7 +2170,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Scourge-of-Aqshy-Bloodletters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -2226,7 +2226,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Scourge-of-Ghyran-Bloodcrushers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -2261,7 +2261,7 @@
             "Charge (+1 Damage), Crit (Mortal), Blood-hungry"
           ],
           [
-            "Juggernaut’s Brazen Hooves",
+            "Juggernaut’s Brass Hooves",
             "2",
             "4+",
             "3+",
@@ -2289,7 +2289,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Scourge-of-Ghyran-Mighty-Lord-of-Khorne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2346,7 +2346,7 @@
       "source": "Scourge of Ghyran - Blades of Khorne",
       "canReinforce": false,
       "flavour": "The greatest of the Blood God’s mortal warlords are the Mighty Lords of Khorne. These hulking figures feast on violence and bloodshed, charging into battle at the head of their berserk warriors. Many of these arch-slaughterers have sworn an oath to drown Ghyran in blood. Each swipe of their daemonic axes tears at the realm’s integrity, allowing Khorne’s fury to spill through the breaches.",
-      "regimentOptions": "Any %000012597Bloodbound Warmonger%, Any %000006190BLADES OF KHORNE%",
+      "regimentOptions": "Any %000012597Bloodbound Warmonger%, Any %000008071BLOODBOUND%",
       "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2025-26 battlepack."
     },
     {
@@ -2362,7 +2362,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Scyla-Anfingrimm",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2413,7 +2413,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Skarbrand",
-      "points": 430,
+      "points": 420,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2424,7 +2424,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skarbrand",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -2505,7 +2505,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skarr-Bloodwrath",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2556,8 +2556,73 @@
     },
     {
       "faction": "Blades of Khorne",
+      "name": "Skull Altar",
+      "points": 0,
+      "size": 1,
+      "kind": "",
+      "category": "Terrain",
+      "profile": {
+        "move": "-",
+        "health": "10",
+        "save": "4+",
+        "control": "-",
+        "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skull-Altar",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "BLADES OF KHORNE",
+          "CHAOS",
+          "FACTION TERRAIN"
+        ],
+        "abilities": [
+          "Words of Hate",
+          "Ascend The Altar",
+          "Hatred of Sorcery",
+          "Descend The Altar"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Words of Hate",
+            "timing": "Passive",
+            "effect": "Effect: While this terrain feature has an Invoker:\n• Add 1 to chanting rolls for the Invoker.\n• The Invoker cannot use MOVE abilities.\n• Instead of measuring range or visibility to the Invoker, measure to this terrain feature instead.\n• All attacks that would target the Invoker target this terrain feature instead.\n• If this terrain feature is destroyed, before removing it from the battlefield, inflict D3 mortal damage on the Invoker. Then,",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "Ascend The Altar",
+            "timing": "Your Hero Phase",
+            "effect": "Declare: If this terrain feature does not have an Invoker, pick a friendly BLADES OF KHORNE INFANTRY PRIEST within 3\" of it and not in combat to be the target.\nEffect: Place the target on this terrain feature. The target is now an Invoker (see ’Words of Hate’).",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "Hatred of Sorcery",
+            "timing": "Once Per Turn, Your Hero Phase",
+            "effect": "Declare: If this terrain feature has an Invoker, pick up to D3 enemy ENDLESS SPELLS within 18\" of this terrain feature to be the targets(s) and make a banishment roll of 2D6 for each target.\nEffect: Resolve the effect of the ’Banish Manifestation’ ability for each target. If any ENDLESS SPELLS are banished by this ability, you gain 1 blood tithe point.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "Descend The Altar",
+            "timing": "Your Movement Phase",
+            "effect": "Effect: If this terrain feature has an Invoker that was not placed on it this turn, set up the Invoker on the battlefield wholly within 6\" of this terrain feature and not in combat. That unit is no longer an Invoker.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase"
+          }
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Rising from the ground, the Skull Altar is formed out of the violent tributes heaped in offering for Khorne’s throne. From atop the grisly pedestal, a priest of Khorne roars out invectives, evoking the judgements of the Blood God to smite down all signs of weakness or wizardry.",
+      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Impassable"
+    },
+    {
+      "faction": "Blades of Khorne",
       "name": "Skull Cannon",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -2568,7 +2633,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skull-Cannon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -2584,7 +2649,7 @@
           {
             "name": "Grind Their Bones, Seize Their Skulls",
             "timing": "Passive",
-            "effect": "Effect: If any enemy models are slain by a FIGHT ability used by this unit, after that FIGHT ability has been resolved, this unit can immediately use a SHOOT ability as if it were your shooting phase.",
+            "effect": "Effect: If any enemy models are slain by a FIGHT ability used by this unit, after that FIGHT ability is resolved, this unit can immediately use a SHOOT ability as if it were your shooting phase.",
             "kind": "Ability",
             "type": "Shooting",
             "phase": "Shooting Phase"
@@ -2648,7 +2713,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skullgrinder",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2710,7 +2775,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skullmaster-Herald-of-Khorne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -2749,10 +2814,10 @@
             "3+",
             "2",
             "2",
-            "Blood-hungry, Crit (Mortal)"
+            "Blood-hungry, Crit (2 Hits)"
           ],
           [
-            "Juggernaut’s Brazen Hooves",
+            "Juggernaut’s Brass Hooves",
             "2",
             "4+",
             "3+",
@@ -2766,7 +2831,7 @@
       "canReinforce": false,
       "flavour": "The war cry of the Skullmaster rings out over the thunderous hoofbeats of its ironclad steed moments before it slams into the foe with titanic force. Armour buckles, flesh tears, bones shatter and blood falls like rain as the Herald exults in the carnage.",
       "regimentOptions": "Any %000012599DAEMON CAVALRY%, Any %000012600WAR MACHINE%",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2026."
+      "notes": "This unit moved to Warhammer Legends on 1 June 2026."
     },
     {
       "faction": "Blades of Khorne",
@@ -2781,7 +2846,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skullreapers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2822,7 +2887,7 @@
     {
       "faction": "Blades of Khorne",
       "name": "Skulltaker",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2833,7 +2898,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Skulltaker",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -2905,7 +2970,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Slaughterpriest",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -2968,7 +3033,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Valkia-The-Bloody",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",
@@ -3026,7 +3091,7 @@
       "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "To incur Valkia’s wrath is to invite death. She streaks down from the skies like a bolt of crimson lightning, driving her spear with such force that she impales multiple foes in a spectacularly gruesome fashion. With her comes the Blood God’s judgement, for wherever Valkia goes, the eye of Khorne follows.",
-      "regimentOptions": "Any %000008071BLOODBOUND%, 0-1 %000012597Bloodbound Warmonger%"
+      "regimentOptions": "0-1 %000012597Bloodbound Warmonger%, Any %000008071Bloodbound%"
     },
     {
       "faction": "Blades of Khorne",
@@ -3042,7 +3107,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Wrath-of-Khorne-Bloodthirster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -3087,7 +3152,7 @@
           {
             "name": "Commander Of Tyrants",
             "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick another visible friendly non-UNIQUE BLADES OF KHORNE DAEMON unit to be the target.\nEffect: Add 1 to the Attacks characteristic of each target’s melee weapons for the rest of the turn.",
+            "effect": "Declare: Pick another visible friendly non-UNIQUE BLADES OF KHORNE DAEMON unit to be the target.\nEffect: Add 1 to the Attacks characteristic of the target’s melee weapons for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
@@ -3120,7 +3185,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Wrath of Khorne Bloodthirsters are the Lord of Battle’s agents of vengeance, sent to claim the skulls of those who have offended him. With hellforged weapons and breath of purest hellfire, they annihilate their quarry in shocking displays of infernal power.",
-      "regimentOptions": "0-1 %000012598Slaughter Seeker%, Any %000006190BLADES OF KHORNE%, 0-1 %000013866Baleful Lord%"
+      "regimentOptions": "0-1 %000012598Slaughter Seeker%, 0-1 %000013866Baleful Lord%, Any %000006190Blades of Khorne%"
     },
     {
       "faction": "Blades of Khorne",
@@ -3136,7 +3201,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Wrath-Axe",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "CHAOS",
@@ -3187,7 +3252,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne/Wrathmongers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BLADES OF KHORNE",
           "BLOODBOUND",

@@ -1,12 +1,12 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "MoN",
     "name": "Maggotkin of Nurgle",
     "slug": "maggotkin-of-nurgle",
     "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle",
-    "count": 40
+    "count": 41
   },
   "rules": {
     "battleTraits": [
@@ -173,7 +173,7 @@
             ]
           },
           {
-            "name": "SICKLY SORES",
+            "name": "SICKLY SPORES",
             "timing": "Passive",
             "declare": "",
             "effect": "While a friendly GARDENERS OF NURGLE INFANTRY unit is wholly within 12\" of a friendly Feculent Gnarlmaw, ignore the first damage point that would be allocated to it in each phase.",
@@ -202,9 +202,9 @@
         "abilities": [
           {
             "name": "VECTORS OF CONTAGION",
-            "timing": "Passive",
-            "declare": "",
-            "effect": "Add 5 to the control scores of friendly non-HERO ROTBRINGERS units while they are wholly within 12\" of any friendly MAGGOTKIN OF NURGLE DAEMON units.",
+            "timing": "Once Per Turn (Army), End of Any Turn",
+            "declare": "Pick a DISEASED enemy unit that is in combat with a both a friendly ROTBRINGERS unit and a friendly MAGGOTKIN OF NURGLE DAEMON unit to be the target.",
+            "effect": "For the rest of the turn, the target has a maximum control score of 1.",
             "unitLinks": []
           }
         ]
@@ -214,9 +214,9 @@
         "abilities": [
           {
             "name": "DENIZENS OF THE GARDEN",
-            "timing": "Passive",
+            "timing": "Once Per Turn (Army), Reaction: You declared the ‘Power Through’ command for a friendly MAGGOTKIN OF NURGLE unit",
             "declare": "",
-            "effect": "Companion weapons used by friendly MAGGOTKIN OF NURGLE units have Crit (2 Hits).",
+            "effect": "Pick a friendly MAGGOTKIN OF NURGLE CAVALRY or BEAST unit to be frolicking. After that ‘Power Through’ command has been resolved, the frolicking unit can immediately use the ‘Power Through’ command without any command points being spent. When it does so, the target of that command does not have to have a lower Health characteristic.",
             "unitLinks": []
           }
         ]
@@ -226,9 +226,9 @@
         "abilities": [
           {
             "name": "FILTH-LADEN DAEMONIC BLOOMS",
-            "timing": "Passive",
+            "timing": "Reaction: You declared a RUN ability for a friendly MAGGOTKIN OF NURGLE unit",
             "declare": "",
-            "effect": "Each time you make a run roll for a friendly non-MONSTER MAGGOTKIN OF NURGLE DAEMON unit, you can change that roll to a 4.",
+            "effect": "Used By: The unit using that RUN ability.\nIf you roll a 1-3 when determining the distance that unit can move, you can use a value of 4 instead.",
             "unitLinks": []
           }
         ]
@@ -381,7 +381,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Beast-of-Nurgle",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -431,7 +431,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Belga the Cystwitch",
-      "points": 130,
+      "points": 140,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -442,7 +442,7 @@
         "control": "3",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Belga-the-Cystwitch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -509,7 +509,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Bloab-Rotspawned",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -537,7 +537,7 @@
           {
             "name": "Miasma of Pestilence",
             "timing": "Your Hero Phase",
-            "effect": "Declare: Pick a visible friendly unit within 12\" of this unit to be the target, then make a casting roll of 2D6.\nEffect: Until the start of your next turn, other than the Companion weapon ability, weapon abilities for attacks that target that friendly unit have no effect.",
+            "effect": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6.\nEffect: Until the start of your next turn, other than the Companion weapon ability, weapon abilities for attacks that target that friendly unit have no effect.",
             "kind": "Ability",
             "type": "Defensive",
             "keywords": "Spell",
@@ -607,7 +607,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Cankerborn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -681,7 +681,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Doktor-Festus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -719,7 +719,7 @@
         ],
         "melee": [
           [
-            "Plague Staf",
+            "Plague Staff",
             "3",
             "4+",
             "3+",
@@ -749,7 +749,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Epidemius-Tallyman-of-Nurgle",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -796,12 +796,81 @@
       "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "Sat upon his mouldering palanquin, borne aloft by a mound of Nurglings, Epidemius gazes across the battlefield with jaded contempt. As his endless tally of Nurgle’s diseases rises, so do the Plague God’s minions become empowered.",
-      "regimentOptions": "Any %000003796DAEMON%, 0-1 %000012254Plague Scion%"
+      "regimentOptions": "0-1 %000012254Plague Scion%, Any %000003796Daemon%"
+    },
+    {
+      "faction": "Maggotkin of Nurgle",
+      "name": "Feculent Gnarlmaw",
+      "points": 0,
+      "size": 1,
+      "kind": "",
+      "category": "Terrain",
+      "profile": {
+        "move": "-",
+        "health": "7",
+        "save": "5+",
+        "control": "-",
+        "ward": "5+",
+        "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Feculent-Gnarlmaw",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "CHAOS",
+          "MAGGOTKIN OF NURGLE",
+          "FACTION TERRAIN",
+          "WARD (5+)"
+        ],
+        "abilities": [
+          "Riddled With Disease",
+          "Rot-Blossom",
+          "Tendrils of Corruption"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Riddled With Disease",
+            "timing": "Passive",
+            "effect": "Effect: Each time a friendly MAGGOTKIN OF NURGLE DAEMON unit wholly within 12\" of this terrain feature uses the ‘Rally’ command, you can make 1 additional rally roll of D6. If that unit is a non-HERO unit, you can make 3 additional rally rolls of D6 instead.",
+            "kind": "Ability",
+            "type": "Rallying",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "Rot-Blossom",
+            "timing": "Passive",
+            "effect": "Effect: Friendly ROTBRINGERS units have WARD (5+) while they are wholly within 12\" of this terrain feature",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "Tendrils of Corruption",
+            "timing": "Any Movement Phase",
+            "effect": "Effect: For the rest of the phase, this terrain feature has a Move characteristic of 3\" and can immediately move 3\". It cannot move through or end that move within the combat ranges of enemy units and it cannot end that move on an objective or another terrain feature.\nDesigner’s Note: This terrain feature cannot use MOVE, RUN, RETREAT or CHARGE abilities.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase"
+          }
+        ],
+        "melee": [
+          [
+            "Maggot-infested Mouth",
+            "4",
+            "4+",
+            "3+",
+            "1",
+            "D3",
+            ""
+          ]
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Wherever Nurgle’s armies gather, Feculent Gnarlmaws take root. These disgusting trees ring with the tolling of entropic chimes and shed rot- wet blossom to carpet the befouled earth beneath their boughs.",
+      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Impassable."
     },
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Festus the Leechlord",
-      "points": 290,
+      "points": 270,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -812,7 +881,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Festus-the-Leechlord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -855,6 +924,7 @@
             "effect": "Declare: If this unit did not charge this turn, pick an enemy unit in combat with it to be the target. You cannot pick a MANIFESTATION or terrain feature.\nEffect: You and your opponent must roll off. Add this unit’s Control characteristic to your roll and the target’s Control characteristic to your opponent’s roll. If your roll is higher, apply the corresponding effect:\n• If the target is a HERO or MONSTER, inflict an amount of mortal damage on the target equal to the difference between your roll and your opponent’s roll.\n• If the target is a non-HERO non-MONSTER unit, 1 model in",
             "kind": "Ability",
             "type": "Offensive",
+            "keywords": "Rampage",
             "phase": "Combat Phase"
           },
           {
@@ -906,7 +976,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Gelgus-Pust-the-Prince-of-Sores",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -988,7 +1058,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Grandfather-s-Gardeners",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1042,7 +1112,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Great Unclean One",
-      "points": 380,
+      "points": 360,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1053,7 +1123,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Great-Unclean-One",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1152,7 +1222,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Gutrot-Spume",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1180,7 +1250,7 @@
           {
             "name": "Pestilential Beachhead",
             "timing": "Your Movement Phase",
-            "effect": "Declare: Pick this unit if it is aboard the Slime Fleet.\nEffect: Set up this unit on the battlefield, wholly within 7\" of a battlefield edge and more than 9\" from all enemy units. Then set up every other friendly unit that is aboard the Slime Fleet on the battlefield wholly within 7\" of a battlefield edge, wholly within 7\" of this unit and more than 9\" from all enemy units.",
+            "effect": "Declare: Pick this unit if it is aboard the Slime Fleet.\nEffect: Set up this unit on the battlefield, wholly within 7\" of a battlefield edge and more than 9\" from all enemy units. Then set up each other friendly unit that is aboard the Slime Fleet on the battlefield wholly within 7\" of this unit, wholly within 7\" of a battlefield edge and more than 9\" from all enemy units.",
             "kind": "Ability",
             "type": "Movement",
             "phase": "Movement Phase"
@@ -1214,7 +1284,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Harbinger of Decay",
-      "points": 140,
+      "points": 150,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1225,7 +1295,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Harbinger-of-Decay",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1300,7 +1370,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Horticulous-Slimux",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1370,7 +1440,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Lord of Afflictions",
-      "points": 170,
+      "points": 150,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1381,7 +1451,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Lord-of-Afflictions",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1453,7 +1523,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Lord-of-Blights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1516,7 +1586,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Lord-of-Plagues",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1579,7 +1649,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Morbidex-Twiceborn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1607,7 +1677,7 @@
           {
             "name": "Lord of Nurglings",
             "timing": "Passive",
-            "effect": "Effect: While any friendly Nurglings units are wholly within 12\" of this unit:\n• Ignore the first damage point that would be allocated to that Nurglings unit each phase.\n• That Nurglings unit can ignore the effect of the ‘Beast’ ability.",
+            "effect": "Effect: While a friendly Nurglings unit is wholly within 12\" of this unit:\n• Ignore the first damage point that would be allocated to that Nurglings unit each phase.\n• That Nurglings unit can ignore the effect of the ‘Beast’ ability.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn"
@@ -1682,7 +1752,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Nurglings",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1742,7 +1812,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Orghotts-Daemonspew",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1836,7 +1906,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Pestigors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -1879,7 +1949,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Plague Drones",
-      "points": 150,
+      "points": 140,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -1890,7 +1960,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Plague-Drones",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1963,7 +2033,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Plaguebearers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2006,7 +2076,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Pox-Wretches",
-      "points": 110,
+      "points": 120,
       "size": 14,
       "kind": "",
       "category": "Infantry",
@@ -2017,7 +2087,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Pox-Wretches",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2078,7 +2148,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Poxbringer-Herald-of-Nurgle",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2123,7 +2193,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Pusgoyle Blightlords",
-      "points": 190,
+      "points": 180,
       "size": 2,
       "kind": "",
       "category": "Cavalry",
@@ -2134,7 +2204,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Pusgoyle-Blightlords",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2159,7 +2229,7 @@
           {
             "name": "Relentless Attackers",
             "timing": "Passive",
-            "effect": "Effect: Add 1 to the Rend characteristic of this unit’s FLYRIDER’S ARSENAL for attacks that target units contesting an objective.",
+            "effect": "Effect: Add 1 to the Rend characteristic of this unit’s FLYRIDER’S ARSENAL for attacks that target enemy units contesting an objective.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
@@ -2204,7 +2274,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Pusgoyle-Blightlords-1-model-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2275,7 +2345,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Putrid-Blightkings",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2328,7 +2398,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Rotbringer-Sorcerer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2366,7 +2436,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Rotbringer Sorcerers are masters of unclean magics, capable of afflicting enemies with glistening boils or transforming earth into sucking quagmires. They revel in acts of corruption and are even able to infect the magic cast by their foes.",
-      "regimentOptions": "Any %000012255ROTBRINGERS%, 0-1 %000012253Rotbringer Lord%",
+      "regimentOptions": "0-1 %000012253Rotbringer Lord%, Any %000012255Rotbringers%",
       "notes": "This HERO can join an eligible regiment as a Rotbringer Lord"
     },
     {
@@ -2383,7 +2453,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Rotigus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2421,7 +2491,7 @@
           {
             "name": "Mountain of Loathsome Flesh",
             "timing": "Once Per Turn (Army), Any Charge Phase",
-            "effect": "Declare: If this unit charged this phase, roll a dice. On a 3+, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a number of dice equal to the number of models in the target unit. For each 5+, inflict 1 mortal damage on the target.",
+            "effect": "Declare: If this unit charged this turn, roll a dice. On a 3+, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a number of dice equal to the number of models in the target unit. For each 5+, inflict 1 mortal damage on the target.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Rampage",
@@ -2479,7 +2549,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Rotmire-Creed",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2543,7 +2613,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Rotswords",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2586,7 +2656,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Scourge of Aqshy Putrid Blightkings",
-      "points": 140,
+      "points": 150,
       "size": 5,
       "kind": "Scourge of Aqshy",
       "category": "Infantry",
@@ -2597,7 +2667,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Scourge-of-Aqshy-Putrid-Blightkings",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2649,7 +2719,7 @@
     {
       "faction": "Maggotkin of Nurgle",
       "name": "Scourge of Aqshy Sloven Knights",
-      "points": 180,
+      "points": 170,
       "size": 3,
       "kind": "Scourge of Aqshy",
       "category": "Cavalry",
@@ -2660,7 +2730,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Scourge-of-Aqshy-Sloven-Knights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2722,7 +2792,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Scourge-of-Ghyran-Rotigus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2837,7 +2907,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Shaman-Foulhoof",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -2904,7 +2974,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Sloppity-Bilepiper-Herald-of-Nurgle",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2958,7 +3028,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Sloven-Knights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -3019,7 +3089,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/Spoilpox-Scrivener-Herald-of-Nurgle",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3094,7 +3164,7 @@
         "control": "10",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/The-Glottkin",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",
@@ -3144,7 +3214,7 @@
           {
             "name": "Blighted Stampede",
             "timing": "Once Per Turn (Army), Reaction: You declared the ‘%000009844Counter-charge%’ command for this unit",
-            "effect": "Effect: Pick up to 2 friendly MAGGOTKIN OF NURGLE units wholly within 12\" of this unit to be the targets. After the ‘Counter-charge’ command for this unit has been resolved, if this unit charged, each of the targets can immediately use the ‘Counter-charge’ command in an order of your choosing without any command points being spent.",
+            "effect": "Effect: Pick up to 2 friendly MAGGOTKIN OF NURGLE units wholly within 12\" of this unit to be the targets. After the ‘Counter-charge’ command for this unit has been resolved, if this unit charged, each target can immediately use the ‘Counter-charge’ command in an order of your choosing without any command points being spent.",
             "kind": "Ability",
             "type": "Movement",
             "keywords": "Rampage",
@@ -3209,7 +3279,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle/The-Wurmspat",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MAGGOTKIN OF NURGLE",

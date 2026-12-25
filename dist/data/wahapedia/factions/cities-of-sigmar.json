@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "CoS",
     "name": "Cities of Sigmar",
@@ -16,7 +16,7 @@
         "declare": "Pick a friendly CITIES OF SIGMAR unit to use this ability, then pick 2 other visible friendly CITIES OF SIGMAR units wholly within 12\" of it to be the targets.\nThe unit using this ability and the targets:\n• cannot be under orders.\n• must each be a different unit type.",
         "effect": "For the rest of the battle round, the unit using this ability and the targets are under orders.\nDesigner’s Note: ‘Unit type’ refers to the name of the warscroll (Core Rules, 4.0), e.g. ‘Freeguild Cavalier-Marshal’ or ‘Cannonade Cogfort’.",
         "unitLinks": [
-          "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Cavalier-Marshal-1",
+          "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Cavalier-Marshal",
           "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Cannonade-Cogfort"
         ]
       },
@@ -81,10 +81,8 @@
             "name": "DUARDRAZHAL",
             "timing": "Passive",
             "declare": "",
-            "effect": "Friendly DUARDIN ASCENDANT units are unified while they are wholly within 12\" of at least 1 FYRESLAYERS, 1 KHARADRON OVERLORDS and 1 CITIES OF SIGMAR DUARDIN unit.",
-            "unitLinks": [
-              "https://wahapedia.ru/aos4/factions/khazalite-holds/Scourge-of-Ghyran-Auric-Runeson-on-Magmadroth"
-            ]
+            "effect": "Friendly DUARDIN ASCENDANT units are unified while they are wholly within 12\" of at least 1 KHAZALITE HOLDS, 1 KHARADRON OVERLORDS and 1 CITIES OF SIGMAR DUARDIN unit.",
+            "unitLinks": []
           },
           {
             "name": "'AS THE ANCESTORS INTENDED!'",
@@ -109,7 +107,7 @@
           },
           {
             "name": "'SETTLE EVERY GRUDGE! KHAZUK!'",
-            "timing": "Once Per Turn (Army), Any Comhat Phase",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
             "declare": "Pick a friendly unified DUARDIN ASCENDANT INFANTRY unit to be the target.",
             "effect": "Add 1 to the Attacks characteristic of the target’s melee weapons for the rest of the turn.",
             "unitLinks": []
@@ -317,7 +315,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Alchemite-Warforger",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -369,8 +367,9 @@
         "health": "2",
         "save": "6+",
         "control": "1",
+        "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Allies-of-the-Free-Cities-Auric-Hearthguard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -436,7 +435,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Allies-of-the-Free-Cities-Vanari-Auralan-Sentinels",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -501,10 +500,11 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Allies-of-the-Free-Cities-Vanari-Auralan-Wardens",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
+          "ORDER",
           "ALLIES OF THE FREE CITIES",
           "CHAMPION",
           "INFANTRY"
@@ -552,8 +552,9 @@
         "health": "2",
         "save": "5+",
         "control": "1",
+        "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Allies-of-the-Free-Cities-Vulkyn-Flameseekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -598,16 +599,16 @@
         ]
       },
       "source": "",
-      "canReinforce": false,
+      "canReinforce": true,
       "flavour": "Vulkyn Flameseekers are strange duardin who roam the realms in search of Magmadroth eggs – a precious resource that holds both spiritual and practical significance in Fyreslayer society. Accompanied by hunting beasts and wielding a variety of deadly weaponry, they sometimes join Sigmarite crusades heading into enemy- held territories.",
       "regimentOptions": "Duardin, Infantry",
-      "notes": "This unit cannot be reinforced.\nThis unit can only be taken in an Allies of the Free Cities Army of Renown.",
+      "notes": "This unit can only be taken in an Allies of the Free Cities Army of Renown.",
       "description": "Each model in this unit is armed with Vulkyn Weapons.\n• 1/9 models is a Kyndledroth and must replace their weapons with Kyndledroth’s Fangs.\n• The champion is a Vulkyn Runefather and cannot replace their weapons."
     },
     {
       "faction": "Cities of Sigmar",
       "name": "Amethyst Knellmage",
-      "points": 110,
+      "points": 100,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -617,7 +618,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Amethyst-Knellmage",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -682,7 +683,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Aqshian-Pyrocaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -747,7 +748,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Assassin",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -808,7 +809,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Battlemage",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -861,7 +862,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Battlemage-on-Celestial-Hurricanum",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -917,7 +918,7 @@
       "canReinforce": false,
       "flavour": "Celestial Battlemages harness the cosmic power of High Azyr to bring down storms and send arcs of lightning cascading through the ranks of the enemy, unleashing raw elemental power that is terrible to witness.",
       "regimentOptions": "Any %000023640Sigmarite Infantry%, Any %000023646Sigmarite Cavalry%",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2027. 120 x 92mm"
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
@@ -932,7 +933,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Battlemage-on-Griffon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -1002,7 +1003,7 @@
       "canReinforce": false,
       "flavour": "When mounted atop a furious, twin-headed Ghurish griffon, a Battlemage of the Amber College can lay waste to their foes from afar or strike from on high in a vicious frenzy of stabbing beaks and ripping talons.",
       "regimentOptions": "Any %000023640Sigmarite Infantry%, Any %000023646Sigmarite Cavalry%",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2027. 120 x 92mm"
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
@@ -1017,7 +1018,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Battlemage-on-Luminark-of-Hysh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -1054,7 +1055,7 @@
             "24\"",
             "1",
             "2+",
-            "3#",
+            "#3",
             "—",
             "—",
             ""
@@ -1085,7 +1086,7 @@
       "canReinforce": false,
       "flavour": "Powerful Light Wizards from the upper echelons of the Collegiate Arcane sometimes ride to war upon a Luminark of Hysh, directing its searing beam of light to vaporise the direst threats of the enemy whilst deftly casting scouring sorceries of their own.",
       "regimentOptions": "Any %000023640Sigmarite Infantry%, Any %000023646Sigmarite Cavalry%",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2027. 120 x 92mm"
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
@@ -1100,7 +1101,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Black-Ark-Corsairs",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -1165,7 +1166,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Black-Ark-Fleetmaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -1218,7 +1219,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Black-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -1271,7 +1272,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Bleakswords",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -1324,7 +1325,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Brethren-of-the-Bolt",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -1388,7 +1389,7 @@
     {
       "faction": "Cities of Sigmar",
       "name": "Callis and Toll",
-      "points": 240,
+      "points": 220,
       "size": 2,
       "kind": "",
       "category": "Hero",
@@ -1398,7 +1399,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Callis-and-Toll",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -1456,7 +1457,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Deadly with sword and pistol, Hanniver Toll is a veteran hunter of witches, fiends, monsters and insurrectionists. Backed up by the two-fisted firepower of ex-Freeguild soldier Armand Callis, he wages a ceaseless war against the enemies of Sigmar.",
-      "regimentOptions": "1 %000023505Toll’s Companions%, Any %000023640Sigmarite Infantry%"
+      "regimentOptions": "%000023505Toll’s Companions% (required), Any %000023640Sigmarite Infantry%"
     },
     {
       "faction": "Cities of Sigmar",
@@ -1471,7 +1472,7 @@
         "save": "3+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Cannonade-Cogfort",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -1582,7 +1583,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Celestial-Hurricanum",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -1641,7 +1642,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Cogsmith",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -1695,7 +1696,7 @@
     {
       "faction": "Cities of Sigmar",
       "name": "Conqueror Cogfort",
-      "points": 420,
+      "points": 400,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1705,7 +1706,7 @@
         "save": "3+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Conqueror-Cogfort",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -1815,7 +1816,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Dark-Riders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -1889,7 +1890,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Darkshards",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -1955,7 +1956,7 @@
         "control": "-",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Dawners-Triumph",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2004,7 +2005,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Drakespawn-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -2063,7 +2064,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Drakespawn-Knights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -2125,7 +2126,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Dreadlord-on-Black-Dragon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -2143,7 +2144,7 @@
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Black Dragon’s Jaws Claws is 4.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Black Dragon’s Claws is 4.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
@@ -2212,7 +2213,7 @@
       "canReinforce": false,
       "flavour": "The feared warlords of the Order Serpentis delight in inflicting pain and terror upon their foes. They ride to war on obsidian-scaled dragons that can lay waste to entire armies with their dagger-like claws and foul, choking breath.",
       "regimentOptions": "0-1 %000023451Black Ark Fleetmaster%, Any %000005534Aelf%",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2027. 105 x 70mm"
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
@@ -2227,7 +2228,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Dreadspears",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -2270,7 +2271,7 @@
     {
       "faction": "Cities of Sigmar",
       "name": "Erasmus Zonn, the Enlightened One",
-      "points": 160,
+      "points": 150,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2280,7 +2281,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Erasmus-Zonn-the-Enlightened One",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2367,7 +2368,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Executioners",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -2420,7 +2421,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Flagellants",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2471,7 +2472,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Cavalier-Marshal",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2554,7 +2555,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Cavaliers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2615,7 +2616,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Command-Corps-Adjutants",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2667,7 +2668,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Command-Corps-Auxiliaries",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2729,7 +2730,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Command-Corps-Whisperblade-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2780,7 +2781,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Fusiliers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2854,7 +2855,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Gallants-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2915,7 +2916,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Grenadiers-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -2979,7 +2980,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Marshal-and-Relic-Envoy",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3055,7 +3056,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Marshal-on-Griffon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3122,7 +3123,7 @@
       "canReinforce": false,
       "flavour": "A Freeguild Marshal mounted upon a noble griffon surveys the battlefield from on high. Identifying where their presence is most required, they descend like a speeding comet to lay waste to their enemies, inspiring their comrades with word and deed.",
       "regimentOptions": "0-1 %000011657Freeguild Veteran%, 0-1 %000025319Thaumaturgical Specialist%, Any %000023612Sigmarite%",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2027. 120 x 92mm"
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
@@ -3137,7 +3138,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Freeguild-Steelhelms",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3191,7 +3192,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Fusil-Major-on-Ogor-Warhulk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3245,7 +3246,7 @@
     {
       "faction": "Cities of Sigmar",
       "name": "Galen and Doralia ven Denst",
-      "points": 140,
+      "points": 130,
       "size": 2,
       "kind": "",
       "category": "Hero",
@@ -3255,7 +3256,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Galen-and-Doralia-ven-Denst",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3340,7 +3341,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Gate-Gargants",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3414,7 +3415,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Gyrobomber-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -3478,7 +3479,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Gyrocopter",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -3542,7 +3543,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Hammerers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -3597,7 +3598,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Hexbane-s-Hunters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3682,7 +3683,7 @@
         "save": "3+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Immolator-Cogfort",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3785,7 +3786,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Ironbreakers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -3839,7 +3840,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Irondrakes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -3888,14 +3889,14 @@
       },
       "source": "Battletome Supplement: Cities of Sigmar",
       "canReinforce": true,
-      "flavour": "Armed with a terrifying array of heavy weaponry, Irondrakes overwhelm their foes with torrents of f lesh-melting flame and volleys of high-explosive missiles, relying upon master-crafted gromril armour to fend off all retaliation.",
+      "flavour": "Armed with a terrifying array of heavy weaponry, Irondrakes overwhelm their foes with torrents of flesh-melting flame and volleys of high-explosive missiles, relying upon master-crafted gromril armour to fend off all retaliation.",
       "regimentOptions": "Duardin, Infantry",
       "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
       "name": "Ironweld Great Cannon",
-      "points": 140,
+      "points": 130,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -3905,7 +3906,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Ironweld-Great-Cannon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -3967,7 +3968,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Jorvan-Kreel-Heir-of-the-Kraken-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -4039,7 +4040,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Kharibdyss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -4061,7 +4062,7 @@
           },
           {
             "name": "Abyssal Howl",
-            "timing": "Once Per Turn (Army), End of Any Turn",
+            "timing": "Once Per Turn (Army), End of Your Turn",
             "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, the target has a maximum control score of 1 for the rest of the turn.",
             "kind": "Ability",
             "type": "Control",
@@ -4090,7 +4091,7 @@
     {
       "faction": "Cities of Sigmar",
       "name": "Linebreaker Cogfort",
-      "points": 450,
+      "points": 430,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -4100,7 +4101,7 @@
         "save": "3+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Linebreaker-Cogfort",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -4212,7 +4213,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Longbeards",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -4249,7 +4250,7 @@
       },
       "source": "Battletome Supplement: Cities of Sigmar",
       "canReinforce": true,
-      "flavour": "Longbeards are the oldest and most experienced duardin warriors, as evidenced by their great, f lowing beards and tendency to grumble on relentlessly about their enemies and allies alike – even in the thick of battle.",
+      "flavour": "Longbeards are the oldest and most experienced duardin warriors, as evidenced by their great, flowing beards and tendency to grumble on relentlessly about their enemies and allies alike – even in the thick of battle.",
       "regimentOptions": "Duardin, Infantry",
       "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
@@ -4266,7 +4267,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Luminark-of-Hysh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -4301,7 +4302,7 @@
             "24\"",
             "1",
             "2+",
-            "3#",
+            "#3",
             "—",
             "—",
             ""
@@ -4328,7 +4329,7 @@
     {
       "faction": "Cities of Sigmar",
       "name": "Mallus Forgepriest",
-      "points": 130,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -4338,7 +4339,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Mallus-Forgepriest-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -4392,7 +4393,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Pontifex-Zenestra-Matriarch-of-the-Great-Wheel",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -4467,7 +4468,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Runelord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -4532,7 +4533,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Scourge-of-Aqshy-Alchemite-Warforger",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -4586,7 +4587,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Scourge-of-Aqshy-Pontifex-Zenestra-Matriarch-of-the-Great-Wheel",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -4662,7 +4663,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Scourge-of-Ghyran-Freeguild-Cavaliers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "HUMAN",
@@ -4725,7 +4726,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Scourge-of-Ghyran-Pontifex-Zenestra",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "HUMAN",
@@ -4792,7 +4793,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Scourgerunner-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -4864,7 +4865,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Sorceress",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -4881,7 +4882,7 @@
           {
             "name": "Cruel Sacrifice",
             "timing": "Once Per Turn (Army), Your Hero Phase",
-            "effect": "Declare: Pick a friendly CITIES OF SIGMAR AELF unit wholly within 6\" of this unit to be the target.\nEffect: Add 1 to casting rolls for this unit for the rest of the turn. Then, roll a dice. On a 4+, 1 model in the target unit is slain.",
+            "effect": "Declare: Pick a visible friendly CITIES OF SIGMAR AELF unit wholly within 6\" of this unit to be the target.\nEffect: Add 1 to casting rolls for this unit for the rest of the turn. Then, roll a dice. On a 4+, 1 model in the target unit is slain.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Hero Phase"
@@ -4926,7 +4927,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Sorceress-on-Black-Dragon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -5022,7 +5023,7 @@
       "source": "Battletome Supplement: Cities of Sigmar",
       "canReinforce": false,
       "flavour": "Many Sorceresses go to war upon fearsome Black Dragons, delighting in the terror in the eyes of their enemies as the scaled beasts spit clouds of choking fumes and rip their prey apart with sword-sized talons.",
-      "regimentOptions": "0-1 %000023451Black Ark Fleetmaster%, Any %000005534AELF%",
+      "regimentOptions": "0-1 %000023451Black Ark Fleetmaster%, Any %000005534Aelf%",
       "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
@@ -5038,7 +5039,7 @@
         "save": "2+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Steam-Tank",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -5096,7 +5097,7 @@
       "canReinforce": false,
       "flavour": "Clanking monstrosities of steel and iron, Steam Tanks rattle across the battlefield, blasting away at targets with their cannons and steam-spewing guns while grinding yet more to paste beneath their metal-clad wheels.",
       "regimentOptions": "Sigmarite, War Machine",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2027. 120 x 92mm"
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
@@ -5111,7 +5112,7 @@
         "save": "2+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Steam-Tank-Commander",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -5203,7 +5204,7 @@
     {
       "faction": "Cities of Sigmar",
       "name": "Tahlia Vedra, Lioness of the Parch",
-      "points": 340,
+      "points": 320,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -5214,7 +5215,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Tahlia-Vedra-Lioness-of-the-Parch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -5315,7 +5316,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Toll-s-Companions",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -5386,7 +5387,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/War-Hydra",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "CITIES OF SIGMAR",
@@ -5459,7 +5460,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Warden-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "DUARDIN",
@@ -5483,7 +5484,7 @@
           {
             "name": "Fearless Leader",
             "timing": "Reaction: You declared a %000010870FIGHT ability% for this unit",
-            "effect": "Effect: Pick a friendly non-HERO CITIES OF SIGMAR DUARDIN unit that has not used a FIGHT ability this turn and is within this unit’s combat range to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved.",
+            "effect": "Effect: Pick a friendly CITIES OF SIGMAR DUARDIN unit that has not used a FIGHT ability this turn and is within this unit’s combat range to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase",
@@ -5505,13 +5506,13 @@
       "source": "Battletome Supplement: Cities of Sigmar",
       "canReinforce": false,
       "flavour": "Warden Kings are the leaders of the Dispossessed duardin, venerable fighters and strategists who seek out the most fearsome enemy combatants and bludgeon them to death with rune-carved warhammers.",
-      "regimentOptions": "0-1 %000023452Cogsmith%, Any %000001989DUARDIN%",
+      "regimentOptions": "0-1 %000023452Cogsmith%, Any %000001989Duardin%",
       "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Cities of Sigmar",
       "name": "Wildercorps Hunters",
-      "points": 120,
+      "points": 110,
       "size": 11,
       "kind": "",
       "category": "Infantry",
@@ -5521,7 +5522,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Wildercorps-Hunters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",
@@ -5605,7 +5606,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/cities-of-sigmar/Wisper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CITIES OF SIGMAR",
           "ORDER",

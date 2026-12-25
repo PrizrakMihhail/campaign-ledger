@@ -1,104 +1,175 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "SN",
     "name": "Seraphon",
     "slug": "seraphon",
     "url": "https://wahapedia.ru/aos4/factions/seraphon",
-    "count": 40
+    "count": 43
   },
   "rules": {
     "battleTraits": [
       {
-        "name": "THE GREAT PLAN",
+        "name": "WILL OF THE OLD ONES",
         "timing": "Once Per Battle, Deployment Phase",
-        "declare": "You must use this ability. Pick an ASTERISM ability to be prophesied.",
-        "effect": "That ASTERISM ability can be used for the rest of the battle, but the others cannot, unless prophesied by the ‘Further the Great Plan’ ability.",
-        "unitLinks": []
-      },
-      {
-        "name": "FURTHER THE GREAT PLAN",
-        "timing": "Once Per Battle Round, Start of Battle Round",
-        "declare": "You cannot use this ability in the first battle round. Pick an ASTERISM that you have prophesied. You cannot pick an ASTERISM that you have previously picked this battle. If you do not meet the condition below that corresponds to that ASTERISM, this ability has no effect.\n• Itzl the Tamer: 3 or more enemy units have been destroyed.\n• Quetzl the Preserver: There are no enemy units wholly within friendly territory.\n• Sotek the Deliverer: The enemy general is in combat or has been destroyed.\n• Tepok the Seer: There are any friendly SLANN units on the battlefield and no friendly SLANN units are in combat or have been destroyed.",
-        "effect": "Pick an ASTERISM ability to be prophesied. Its effects apply in addition to those of all other prophesied ASTERISM abilities.",
-        "unitLinks": []
-      },
-      {
-        "name": "ITZL THE TAMER",
-        "timing": "Passive",
         "declare": "",
-        "effect": "Companion weapons used by friendly SERAPHON units have Crit (2 Hits).",
+        "effect": "Pick 1 of the following asterisms to witness:\n• Coils of Sotek\n• Rays of Chotec\n• Jaws of Itzl\n• Eye of Tepok",
         "unitLinks": []
       },
       {
-        "name": "QUETZL THE PRESERVER",
-        "timing": "Passive",
-        "declare": "",
-        "effect": "Subtract 1 from the Rend characteristic of melee weapons for attacks that target friendly SERAPHON units that are wholly within friendly territory.",
+        "name": "HEED THE STARS",
+        "timing": "Start of Any Turn",
+        "declare": "You can use this ability if the condition of a stage of the Great Plan is being met and you have not already completed that stage.",
+        "effect": "You have now completed that stage of the Great Plan. Pick 1 of the following asterisms to witness:\n• Coils of Sotek\n• Rays of Chotec\n• Jaws of Itzl\n• Eye of Tepok\nDesigner’s Note: You can use this ability more than once per turn.",
         "unitLinks": []
       },
       {
-        "name": "SOTEK THE DELIVERER",
-        "timing": "Passive",
-        "declare": "",
-        "effect": "Add 2 to the Move characteristic of friendly SERAPHON units.",
+        "name": "COILS OF SOTEK",
+        "timing": "Once Per Battle Round (Army), Any Hero Phase",
+        "declare": "You can only use this ability if you have witnessed the ‘Coils of Sotek’ asterism. Pick a friendly SERAPHON unit to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON unit to be a target.",
+        "effect": "For each target, pick an enemy unit in combat with that target. For the rest of the turn, subtract 1 from the Attacks characteristic of melee weapons used by those enemy units while they are in combat with any of the targets.",
         "unitLinks": []
       },
       {
-        "name": "TEPOK THE SEER",
-        "timing": "Passive",
-        "declare": "",
-        "effect": "Add 1 to casting rolls for friendly SERAPHON units.",
+        "name": "EYE OF TEPOK",
+        "timing": "Once Per Battle Round (Army), Any Hero Phase",
+        "declare": "You can only use this ability if you have witnessed the ‘Eye of Tepok’ asterism. Pick a friendly SERAPHON unit to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON unit to be a target.",
+        "effect": "The next time each target uses a SPELL or PRAYER ability this turn, when making the casting roll or chanting roll, add 1 to the number of dice rolled, to a maximum of 3, then remove 1 dice of your choice and use the remaining dice as the roll.",
+        "unitLinks": []
+      },
+      {
+        "name": "RAYS OF CHOTEC",
+        "timing": "Once Per Battle Round (Army), Any Movement Phase",
+        "declare": "You can only use this ability if you have witnessed the ‘Rays of Chotec’ asterism. Pick a friendly SERAPHON unit to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON unit to be a target.",
+        "effect": "For the rest of the turn, the target can still use SHOOT and/or CHARGE abilities even if it used a RUN ability in the same turn.",
+        "unitLinks": []
+      },
+      {
+        "name": "JAWS OF ITZL",
+        "timing": "Once Per Battle Round (Army), Any Combat Phase",
+        "declare": "You can only use this ability if you have witnessed the ‘Jaws of Itzl’ asterism. Pick a friendly SERAPHON unit to be a target. If you have witnessed 3 or more asterisms, you can pick an additional friendly SERAPHON unit to be a target.",
+        "effect": "For the rest of the turn, the following effects apply to each target while it is within 6\" of any damaged enemy units:\n• Add 1 to the Attacks characteristic of its Companion weapons.\n• If it is a MONSTER, add 1 to the Damage characteristic of its Companion weapons.",
         "unitLinks": []
       }
     ],
-    "armiesOfRenown": [],
-    "battleFormations": [
+    "armiesOfRenown": [
       {
-        "name": "Eternal Starhost",
-        "abilities": [
+        "id": "envoys-of-tepok",
+        "name": "Envoys of Tepok",
+        "battleTraits": [
           {
-            "name": "CELESTIAL TRANSLOCATION",
-            "timing": "Once Per Turn (Army), Your Movement Phase",
-            "declare": "Pick a friendly SERAPHON unit wholly within 12\" of a friendly SERAPHON WIZARD to use this ability.",
-            "effect": "Remove that unit from the battlefield and set it up again on the battlefield more than 9\" from all enemy units.",
-            "unitLinks": []
-          }
-        ]
-      },
-      {
-        "name": "Sunclaw Starhost",
-        "abilities": [
-          {
-            "name": "VENGEANCE OF AZYR",
-            "timing": "Once Per Turn (Army), End of Any Turn",
-            "declare": "Pick up to 3 friendly SAURUS or KROXIGOR units that are in combat to be the targets.",
-            "effect": "For each target:\n• Make a pile-in move.\n• Then, pick an enemy unit in combat with the target and roll a D3. On a 2+, inflict an amount of mortal damage on that enemy unit equal to the roll.",
-            "unitLinks": []
-          }
-        ]
-      },
-      {
-        "name": "Shadowstrike Starhost",
-        "abilities": [
-          {
-            "name": "NIMBLE AND QUICK",
-            "timing": "Once Per Turn (Army), Your Shooting Phase",
-            "declare": "Pick up to 3 friendly SKINK INFANTRY or SKINK CAVALRY units that are not in combat to be the targets.",
-            "effect": "Each target can move D6\". Each target cannot move into combat during any part of that move.",
-            "unitLinks": []
-          }
-        ]
-      },
-      {
-        "name": "Thunderquake Starhost",
-        "abilities": [
-          {
-            "name": "SCALY MONSTROSITIES",
+            "name": "A DOOM FORETOLD",
             "timing": "Passive",
             "declare": "",
-            "effect": "Add 2 to the Health characteristic of friendly SERAPHON MONSTER units.",
+            "effect": "The friendly Blessed Tetaxi is prophesying doom.",
+            "unitLinks": [
+              "https://wahapedia.ru/aos4/factions/seraphon/Blessed-Tetaxi-Prophet-of-Tepok"
+            ]
+          },
+          {
+            "name": "TEPOK’S WRATH",
+            "timing": "Passive",
+            "declare": "",
+            "effect": "Each time you make an unmodified chanting roll of 1 for a friendly ENVOYS OF TEPOK PRIEST, after the ability has been resolved, each other friendly ENVOYS OF TEPOK SKINK unit that is wholly within 12\" of that PRIEST and not in combat can immediately move up to D6\". They cannot end that move in combat and must end that move further away from that PRIEST.",
+            "unitLinks": []
+          },
+          {
+            "name": "PREVENT THE COMING DARKNESS",
+            "timing": "Passive",
+            "declare": "",
+            "effect": "While a friendly unit is prophesying doom:\n• Add 1 to chanting rolls for that unit.\n• Add 1 to run rolls for that unit.\n• That unit’s melee weapons have Crit (Auto- wound), including Companion weapons.",
+            "unitLinks": []
+          },
+          {
+            "name": "GROWING HYSTERIA",
+            "timing": "Once Per Turn (Army), End of Any Turn",
+            "declare": "For each friendly unit that is prophesying doom, pick another friendly ENVOYS OF TEPOK SKINK unit within 3\" of them to be a target.",
+            "effect": "For each target, make a nervous muttering roll of D6. On a 4+, the target is prophesying doom for the rest of the battle.",
+            "unitLinks": []
+          }
+        ]
+      },
+      {
+        "id": "starborne-warhost",
+        "name": "Starborne Warhost",
+        "battleTraits": [
+          {
+            "name": "STELLAR CONJUNCTION",
+            "timing": "Once Per Turn (Army), Deployment Phase",
+            "declare": "",
+            "effect": "Pick 1 of the following star maps to shine on the battlefield for the rest of the battle. The long and short edges of the star map align with the long and short edges of the battlefield. You can choose the orientation of the star map. Set up a flat 40mm celestial node in each of the locations depicted on the star map you picked.",
+            "unitLinks": []
+          },
+          {
+            "name": "QUETZL’S DEFIANCE",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "declare": "You can use this ability if you have not used any other ASTERISM abilities this turn. Pick 2 friendly celestial nodes. Draw a straight line between the closest points of those celestial nodes and pick up to 3 friendly STARBORNE units the line passes across to be targets.",
+            "effect": "Subtract 1 from the Rend characteristic of weapons used for attacks that target those units until the start of your next turn.",
+            "unitLinks": []
+          },
+          {
+            "name": "SOTEK’S HUNGER",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "declare": "You can use this ability if you have not used any other ASTERISM abilities this turn. Pick 2 friendly celestial nodes. Draw a straight line between the closest points of those celestial nodes and pick up to 3 friendly STARBORNE units the line passes across to be targets.",
+            "effect": "Add 1 to wound rolls for the targets’ combat attacks until the start of your next turn.",
+            "unitLinks": []
+          },
+          {
+            "name": "XHOLANKHA’S WANDERINGS",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "declare": "You can use this ability if you have not used any other ASTERISM abilities this turn. Pick a friendly STARBORNE unit wholly within 9\" of a friendly celestial node to be the target.",
+            "effect": "Remove the target from the battlefield and set it up again wholly within 6\" of a different celestial node and more than 9\" from all enemy units.",
+            "unitLinks": []
+          }
+        ]
+      }
+    ],
+    "battleFormations": [
+      {
+        "name": "Thunderquake Warhost",
+        "abilities": [
+          {
+            "name": "LIVING BASTIONS",
+            "timing": "Passive",
+            "declare": "",
+            "effect": "Friendly SERAPHON units have WARD (6+) while they are wholly within 12\" of a friendly SERAPHON MONSTER.",
+            "unitLinks": []
+          }
+        ]
+      },
+      {
+        "name": "Brightfang Warhost",
+        "abilities": [
+          {
+            "name": "EXPERT BEASTHANDLERS",
+            "timing": "Passive",
+            "declare": "",
+            "effect": "Companion weapons used by friendly SERAPHON units can be affected by SPELL and PRAYER abilities used by friendly SERAPHON units.",
+            "unitLinks": []
+          }
+        ]
+      },
+      {
+        "name": "Shadowstrike Warhost",
+        "abilities": [
+          {
+            "name": "STEALTHY STALKERS",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "declare": "Pick a terrain feature to be the target.",
+            "effect": "Until the start of your next turn, while every model in a friendly non-MONSTER SERAPHON unit is within 1\" of the target, that unit is only visible to enemy units within its combat range.",
+            "unitLinks": []
+          }
+        ]
+      },
+      {
+        "name": "Swiftfeather Warhost",
+        "abilities": [
+          {
+            "name": "AGILE SKIRMISHERS",
+            "timing": "Once Per Turn (Army), End of Your Turn",
+            "declare": "Pick up to 3 friendly SERAPHON units that are not in combat to be the targets.",
+            "effect": "Each target can move D6\". It cannot move into combat during any part of that move and cannot end that move in combat.",
             "unitLinks": []
           }
         ]
@@ -112,64 +183,65 @@
           "points": 0,
           "entries": [
             {
-              "name": "MYSTICAL UNFORGING",
+              "name": "EMPOWER CELESTITE",
               "timing": "Your Hero Phase",
-              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a visible enemy unit within 12\" of them to be the target, then make a casting roll of 2D6.",
-              "effect": "Subtract 1 from the Rend characteristic of the target’s weapons until the start of your next turn.",
-              "value": "6",
+              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a visible friendly SAURUS or KROXIGOR unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",
+              "effect": "Add 1 to the Rend characteristic of the target’s melee weapons for the rest of the turn.",
+              "value": "7",
+              "unitLinks": []
+            },
+            {
+              "name": "CELESTIAL REINFORCEMENTS",
+              "timing": "Your Hero Phase",
+              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a friendly non-HERO non-MONSTER SERAPHON unit that has been destroyed to be the target, then make a casting roll of 2D6. Subtract 1 from the casting roll if it is the enemy turn.",
+              "effect": "Set up a replacement unit with half the number of models from the target unit (rounding up) wholly within 12\" of the caster and more than 9\" from all enemy units.",
+              "value": "7",
               "unitLinks": []
             },
             {
               "name": "COMET’S CALL",
               "timing": "Your Hero Phase",
-              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a visible enemy unit within 18\" of them to be the target, then make a casting roll of 2D6.",
-              "effect": "Roll a dice for each model in the target unit. For each 5+, inflict 1 mortal damage on the target.",
-              "value": "7",
-              "unitLinks": []
-            },
-            {
-              "name": "SPEED OF HUANCHI",
-              "timing": "Your Hero Phase",
-              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a visible friendly SERAPHON unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",
-              "effect": "Until the start of your next turn, the target can use a RUN ability and still use SHOOT and/or CHARGE abilities later in the turn.",
+              "declare": "Pick a friendly SERAPHON WIZARD to use this spell, pick a point on the battlefield within 18\" of them, then pick all enemy units within 3\" of that point to be a target. Then, make a casting roll of 2D6.",
+              "effect": "Inflict D3 mortal damage on each target.",
               "value": "6",
-              "unitLinks": []
-            }
-          ]
-        },
-        {
-          "name": "Lore of Primal Jungles",
-          "kind": "spell",
-          "points": 0,
-          "entries": [
-            {
-              "name": "LIGHT OF CHOTEC",
-              "timing": "Your Hero Phase",
-              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a visible friendly SERAPHON unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",
-              "effect": "Roll a number of dice equal to the number of damage points the target has. For each 4+, Heal (1) the target.",
-              "value": "6",
-              "unitLinks": []
-            },
-            {
-              "name": "THE EARTH TREMBLES",
-              "timing": "Your Hero Phase",
-              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a point on the battlefield within 18\" of them to be the target point, then make a casting roll of 2D6.",
-              "effect": "Draw a straight line between the target point and the closest part on the caster’s base. Roll a D3 for each unit (friendly and enemy) that has models passed across by this line. On a 2+, inflict an amount of mortal damage on that unit equal to the roll.",
-              "value": "8",
-              "unitLinks": []
-            },
-            {
-              "name": "EMPOWERED CELESTITE",
-              "timing": "Your Hero Phase",
-              "declare": "Pick a friendly SERAPHON WIZARD to cast this spell, pick a visible friendly SAURUS unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",
-              "effect": "Add 1 to the Rend characteristic of the target’s melee weapons for the rest of the turn.",
-              "value": "7",
               "unitLinks": []
             }
           ]
         }
       ],
-      "prayer": [],
+      "prayer": [
+        {
+          "name": "Prayers to The Old Ones",
+          "kind": "prayer",
+          "points": 0,
+          "entries": [
+            {
+              "name": "BITE OF CHOTEC",
+              "timing": "Your Hero Phase",
+              "declare": "Pick a friendly SERAPHON PRIEST to chant this prayer, pick a visible friendly SERAPHON unit wholly within 12\" of them to be the target, then make a chanting roll of D6.",
+              "effect": "If the chanting roll was 8+, you can pick another eligible unit to be a second target. Until the start of your next hero phase, the targets’ melee weapons have Crit (2 Hits).",
+              "value": "4",
+              "unitLinks": []
+            },
+            {
+              "name": "SPEED OF HUANCHI",
+              "timing": "Your Hero Phase",
+              "declare": "Pick a friendly SERAPHON PRIEST to chant this prayer, pick a visible friendly SKINK unit wholly within 12\" of them that was not set up this turn and is not in combat to be the target, then make a chanting roll of D6.",
+              "effect": "The target can move 5\". If the chanting roll was 7+, the target can move 8\" instead. It cannot move into combat during any part of that move. In addition, that unit counts as having used a RUN ability this turn.",
+              "value": "4",
+              "unitLinks": []
+            },
+            {
+              "name": "TEACHINGS OF TEPOK",
+              "timing": "Your Hero Phase",
+              "declare": "Pick a friendly SERAPHON PRIEST to chant this prayer, pick a visible friendly SERAPHON unit wholly within 12\" of them to be the target, then make a chanting roll of D6.",
+              "effect": "Until the start of the next turn, while the target is contesting an objective you control, ignore the effect of Charge (+1 Damage) for attacks that target that friendly unit. If the chanting roll was 7+, other than Companion, ignore the effect of weapon abilities for attacks that target that friendly unit instead.",
+              "value": "3",
+              "unitLinks": []
+            }
+          ]
+        }
+      ],
       "manifestation": []
     }
   },
@@ -177,7 +249,7 @@
     {
       "faction": "Seraphon",
       "name": "Aggradon Lancers",
-      "points": 200,
+      "points": 190,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -187,7 +259,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Aggradon-Lancers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -198,31 +270,40 @@
           "STANDARD BEARER (1/3)"
         ],
         "abilities": [
-          "Primal Rage"
+          "Invigorated by Slaughter",
+          "Shredding Charge"
         ],
         "abilityDetails": [
           {
-            "name": "Primal Rage",
-            "timing": "End of Any Turn",
-            "effect": "Effect: This unit must use this ability each turn.\nIf this unit used any FIGHT abilities this turn, place a rage token next to it, to a maximum of 3. If this unit did not use any FIGHT abilities this turn, remove all rage tokens it has.\nAdd 1 to the Attacks characteristic of this unit’s Companion weapons for each rage token it has until the end of the next turn.",
+            "name": "Invigorated by Slaughter",
+            "timing": "Passive",
+            "effect": "Effect: Each time this unit uses a FIGHT ability, after that ability has been resolved, Heal (D3) this unit.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "Shredding Charge",
+            "timing": "Once Per Turn (Army), Any Charge Phase",
+            "effect": "Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target.\nEffect: Roll a dice for each model in this unit that is within 3\" of the target. Add 1 to each roll if the target is INFANTRY. For each 4+, inflict 1 mortal damage on the target.",
             "kind": "Ability",
             "type": "Offensive",
-            "phase": "End of Turn"
+            "phase": "Charge Phase"
           }
         ],
         "melee": [
           [
-            "Celestite Spear and Club",
-            "3",
+            "Celestite Cavalry Weapon",
+            "2",
             "3+",
             "3+",
             "1",
             "1",
-            "Charge (+1 Damage), Anti-MONSTER (+1 Rend)"
+            "Anti-INFANTRY (+1 Rend), Charge (+1 Damage)"
           ],
           [
-            "Aggradon’s Rending Bites and Striking Talons",
-            "3",
+            "Aggradon’s Jaws and Talons",
+            "2",
             "4+",
             "3+",
             "2",
@@ -233,13 +314,13 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Packs of Aggradon Lancers charge ahead of the Seraphon warhosts, launching into the enemy with the force of blazing meteors and leaving the ground littered with ruptured corpses. Aggradons are no noble cavalry steeds but terrifying, rampaging killers that enter a frothing frenzy at the merest taste of blood. Eyes rolling over and drool spilling from their gore-slick jaws, they rip their prey to shreds, kicking out with powerful hind limbs tipped with sickle shaped talons.\nOnly the imperturbable saurus would ever dream of riding such a creature to war, and even amongst their ranks, only a few are capable of doing so. These rare beings are marked out by their distinctive crests, signifying them as the chosen spawn of Itzl, the master of beasts. Only they can approach an Aggradon without risk of evisceration and disembowelment, attaching harnesses and tail feathers to their chosen mount and daring to haul themselves onto its back. From that point on, rider and mount are inseparable, sharing the thrill of",
+      "flavour": "Aggradon Lancers are the shock cavalry of the Seraphon. They are terrors on the charge, often collapsing a section of the enemy battleline with the fury of their impact. Unlike some cavalry, they do not fear being locked in a melee, for the Aggradons themselves savour bloodshed and will continue to fight ferociously until the prey are torn to pieces.",
       "regimentOptions": "Saurus, Cavalry"
     },
     {
       "faction": "Seraphon",
       "name": "Bastiladon with Ark of Sotek",
-      "points": 230,
+      "points": 220,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -249,7 +330,7 @@
         "save": "2+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Bastiladon-with-Ark-of-Sotek",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -257,22 +338,23 @@
           "MONSTER"
         ],
         "abilities": [
-          "Ark of Sotek"
+          "Gauntlet of Serpents"
         ],
         "abilityDetails": [
           {
-            "name": "Ark of Sotek",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick up to 3 different enemy units within 9\" of this unit to be the targets.\nEffect: Roll a D3 for each target. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "name": "Gauntlet of Serpents",
+            "timing": "Once Per Turn (Army), Reaction: Opponent declared a CHARGE ability for a %000010532visible% enemy unit within 12\" of this unit",
+            "effect": "Effect: Your opponent must pick 1 of the following effects:\nAvoid the Swarm: That CHARGE ability has no effect.\nBrave the Serpents: Roll a number of dice equal to the unmodified charge roll. For each 4+, inflict 1 mortal damage on the target.",
             "kind": "Ability",
-            "type": "Offensive",
+            "type": "Special",
             "keywords": "Rampage",
-            "phase": "Combat Phase"
+            "phase": "Charge Phase",
+            "reaction": true
           }
         ],
         "ranged": [
           [
-            "Handlers’ Meteoric Javelins",
+            "Handlers’ Javelins",
             "12\"",
             "6",
             "4+",
@@ -293,8 +375,8 @@
             "Crit (Mortal), Companion"
           ],
           [
-            "Bludgeoning Tail",
-            "3",
+            "Javelins and Bludgeoning Tail",
+            "4",
             "3+",
             "3+",
             "1",
@@ -305,7 +387,7 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "A Bastiladon is a lumbering, living fortress with armour plating thick enough to deflect a cannonball. So charged are they with cosmic energies that even the spectral blades of gheists cannot breach them. Favoured in battle by skinks due to their stolid indifference to danger and their steady gait, Bastiladons are an everpresent sight amongst the hosts of the Seraphon, often hauling precious war-relics and crews of javelin-wielding warriors into battle.\nA Bastiladon’s solid, lumbering form is perfect for ferrying the Arks of Sotek, relics of the Serpent God. These devices open breaches in the fabric of space and time that are then connected to the snake-filled vaults of Sotek dedicated temples. Through these breaches pour wriggling swarms of venomous serpents that slither all over their prey and overwhelm them with lethally poisonous bites. Should any foes survive this experience, they are easily dealt with by a bone-crushing blow from the Bastiladon’s club-like tail or cut down by its skink handlers.",
+      "flavour": "The Arks of Sotek are one of the more mysterious relics of the Old Ones. From them issue forth a seemingly endless tide of venomous snakes – far more than can apparently fit inside the hollow interior of the artefact. Enemies who dare brave the swarm cannot possibly avoid the lethal bites of every one of the serpents, which actively seek out exposed areas of flesh and gaps in armour.",
       "regimentOptions": "Skink, Monster"
     },
     {
@@ -321,7 +403,7 @@
         "save": "2+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Bastiladon-with-Solar-Engine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -329,32 +411,32 @@
           "MONSTER"
         ],
         "abilities": [
-          "Tail Swipe"
+          "Concentrated Beam"
         ],
         "abilityDetails": [
           {
-            "name": "Tail Swipe",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice for each model in the target unit, to a maximum of 8. For each 5+, inflict 1 mortal damage on the target.",
+            "name": "Concentrated Beam",
+            "timing": "Once Per Turn (Army), Reaction: You declared the ‘Shoot’ ability for this unit and all of the attacks made by this unit’s Solar Engine target the same enemy unit",
+            "effect": "Effect: Remove all solar focus points from all enemy units that are not a target of that SHOOT ability. Then, give 1 solar focus point to the target of all the attacks made by this unit’s Solar Engine. Then, add X to the Damage characteristic of this unit’s Solar Engine for the rest of the phase, where X is equal to the number of solar focus points the target of those attacks has.",
             "kind": "Ability",
             "type": "Offensive",
-            "keywords": "Rampage",
-            "phase": "Combat Phase"
+            "phase": "Shooting Phase",
+            "reaction": true
           }
         ],
         "ranged": [
           [
             "Solar Engine",
-            "18\"",
+            "24\"",
             "3",
             "3+",
             "3+",
             "2",
-            "3",
+            "2",
             "Crit (2 Hits)"
           ],
           [
-            "Handlers’ Meteoric Javelins",
+            "Handlers’ Javelins",
             "12\"",
             "6",
             "4+",
@@ -366,8 +448,8 @@
         ],
         "melee": [
           [
-            "Bludgeoning Tail",
-            "3",
+            "Javelins and Bludgeoning Tail",
+            "4",
             "3+",
             "3+",
             "1",
@@ -378,13 +460,108 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "A Bastiladon is a lumbering, living fortress with armour plating thick enough to deflect a cannonball. So charged are they with cosmic energies that even the spectral blades of gheists cannot breach them. Favoured in battle by skinks due to their stolid indifference to danger and their steady gait, Bastiladons are an everpresent sight amongst the hosts of the Seraphon, often hauling precious war-relics and crews of javelin-wielding warriors into battle.\nThe sheer size and bulk of the Bastiladons makes them well suited as living mounts for the most dangerous of the Seraphon’s weapons. Foremost of these are the Solar Engines, particularly devastating artefacts said to be older than the Mortal Realms themselves. These glowing crystal mechanisms focus celestial energy into blinding beams that flash across the battlefield. Anything caught in their trajectory is bisected and incinerated in an instant. So fierce are the temperatures emitted by a Solar Engine that only the heat resistant scales of the Bastilad",
+      "flavour": "Covered from head to tail in protective scutes thicker than most shields, a Bastiladon is nearly impervious to attack. Those that carry the artefacts known as Solar Engines are living weapon platforms that loose focused beams of light that can burn through almost any defence.",
       "regimentOptions": "Skink, Monster"
     },
     {
       "faction": "Seraphon",
+      "name": "Blessed Tetaxi, Prophet of Tepok",
+      "points": 220,
+      "size": 1,
+      "kind": "",
+      "category": "Hero",
+      "profile": {
+        "move": "14\"",
+        "health": "10",
+        "save": "5+",
+        "control": "2",
+        "ward": "6+",
+        "url": "https://wahapedia.ru/aos4/factions/seraphon/Blessed-Tetaxi-Prophet-of-Tepok",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "ORDER",
+          "SERAPHON",
+          "SKINK",
+          "CAVALRY",
+          "FLY",
+          "HERO",
+          "PRIEST (2)",
+          "UNIQUE",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "Guardian of the Skies",
+          "Dark Omens",
+          "The Stone of Tehemundi",
+          "Tepok’s Will"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Guardian of the Skies",
+            "timing": "Passive",
+            "effect": "Effect: Subtract 1 from hit rolls for shooting attacks that target friendly SERAPHON units while they are wholly within 12\" of this unit.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "Dark Omens",
+            "timing": "Your Hero Phase",
+            "effect": "Declare: Pick a visible enemy unit within 12\" of this unit to be the target.\nEffect: The target is a dark omen for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "The Stone of Tehemundi",
+            "timing": "Your Hero Phase",
+            "effect": "Declare: Pick a visible enemy unit within 18\" of this unit to be the target, then make a chanting roll of D6.\nEffect: Roll a dice. If the target is a dark omen or the chanting roll was 8+, roll 2D6 instead. If the roll exceeds the target’s Health characteristic, 1 model in the target unit is slain.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "keywords": "Prayer",
+            "phase": "Hero Phase",
+            "pointsType": "Prayer",
+            "points": "4"
+          },
+          {
+            "name": "Tepok’s Will",
+            "timing": "Once Per Battle, End of Your Turn",
+            "effect": "Effect: If an enemy dark omen was destroyed this turn, pick 1 of the following asterisms to witness: ‘Coils of Sotek’, ‘Rays of Chotec’, ‘Jaws of Itzl’ or ‘Eye of Tepok’.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "End of Turn"
+          }
+        ],
+        "melee": [
+          [
+            "Seerstave of Tepok",
+            "3",
+            "4+",
+            "4+",
+            "1",
+            "D3",
+            ""
+          ],
+          [
+            "Ma’toq’s Beak and Claws",
+            "5",
+            "4+",
+            "3+",
+            "1",
+            "2",
+            "Companion"
+          ]
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Tetaxi is an enigma: a skink who commands the attention of the slann. At the mercy of unbidden visions of apocalypse, he is unusually erratic for a member of his cold-blooded race – and yet, his babbled predictions prove true with concerning frequency. Carried into battle upon the majestic flying titan Ma’toq, he seeks to undo those he believes to be architects of this coming doom.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074SERAPHON%"
+    },
+    {
+      "faction": "Seraphon",
       "name": "Engine of the Gods",
-      "points": 150,
+      "points": 200,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -394,7 +571,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Engine-of-the-Gods",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -403,39 +580,39 @@
         ],
         "abilities": [
           "Battle Damaged",
-          "Crest of Horns",
-          "Cosmic Engine"
+          "Cosmic Engine",
+          "Starlight Summons"
         ],
         "abilityDetails": [
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Stegadon’s Horns and Jaws is 4.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Stegadon’s Horns and Feet is 4.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
           },
           {
-            "name": "Crest of Horns",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit that charged this turn and is in combat with this unit to be the target.\nEffect: Roll a D3. On a 2+:\n• Inflict an amount of mortal damage on the target equal to the roll.\n• Add 1 to save rolls for attacks made by that enemy unit that target this unit for the rest of the turn.",
+            "name": "Cosmic Engine",
+            "timing": "Passive",
+            "effect": "Effect: For each of the following asterisms you have witnessed, apply the corresponding effect to friendly SERAPHON units while they are wholly within 12\" of this unit:\nCoils of Sotek: Add 3 to the control scores of those units.\nRays of Chotec: Add 1 to run rolls for those units.\nJaws of Itzl: Add 1 to wound rolls for combat attacks made by those units while they have not charged in the same turn.\nEye of Tepok: Add 1 to unbinding rolls for those units.",
             "kind": "Ability",
             "type": "Special",
-            "keywords": "Rampage",
-            "phase": "Combat Phase"
+            "phase": "Start of Turn"
           },
           {
-            "name": "Cosmic Engine",
-            "timing": "Your Hero Phase",
-            "effect": "Declare: Pick if this unit will harness or reserve the power of its cosmic engine.\nEffect: If it will reserve the power, place a cosmic power token next to this unit.\nIf it will harness the power, roll a dice and add the number of cosmic power tokens this unit has to the roll. Then, remove all cosmic power tokens this unit has and pick 1 of the following effects (if possible).\nHealing Light: On a 3+, you can Heal (D3) all friendly SERAPHON units wholly within 12\" of this unit.\nStarlight Summons: On a 5+, you can pick up to 3 friendly SERAPHON units wholly within 12\" of this unit. Return 1 slain model to each unit.\nTime Slows: On a 6+, you can pick up to 3 friendly",
+            "name": "Starlight Summons",
+            "timing": "Once Per Turn (Army), End of Any Turn",
+            "effect": "Declare: Pick up to 3 visible friendly SERAPHON PRIESTS wholly within 12\" of this unit to be the targets.\nEffect: Remove any number of ritual points from the targets and give them to this unit. This unit can have a maximum of 6 ritual points.\nThen, pick a friendly SERAPHON unit wholly within 12\" of this unit and return a number of slain models to it with a combined Health characteristic of up to the number of ritual points this unit has. Then, remove a number of ritual points from this unit equal to the combined Health characteristic of the models returned by this ability.",
             "kind": "Ability",
-            "type": "Special",
-            "phase": "Hero Phase"
+            "type": "Rallying",
+            "keywords": "Rampage",
+            "phase": "End of Turn"
           }
         ],
         "ranged": [
           [
-            "Handlers’ Meteoric Javelins",
+            "Skink Handlers’ Javelins",
             "12\"",
             "6",
             "4+",
@@ -447,7 +624,7 @@
         ],
         "melee": [
           [
-            "Stegadon’s Horns and Jaws",
+            "Stegadon’s Horns and Feet",
             "6",
             "4+",
             "2+",
@@ -459,12 +636,97 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Only the most ancient and formidable Stegadons are trusted to safeguard the arcane relics known as an Engine of the Gods. These arcane treasures were forged by the Old Ones in aeons past and possess the power to alter reality on a fundamental level. Crackling with the energy of a newborn star, one of these devices can send forth cascades of astral fire, restore the spark of life to slain Seraphon, or even unravel the pattern of time itself to ensure victory.\nThese effects are as powerful as they are unpredictable, for the precise knowledge of how to operate an Engine of the Gods was lost millennia ago. The skink attendants trained by the slann to weaponise these devices do so by pressing down upon a series of glowing glyph-plaques, memorising complex patterns of activation as best they can. In doing so, they channel and then direct the Engine’s vast reserves of power, trusting in the Old Ones that the results will be favourable. This is not always the case. It is not unknown for one of the sacred mach",
+      "flavour": "Only in the direst of circumstances will the Starmasters command an Engine of the Gods to be activated. Borne to battle atop a steadfast elder Stegadon, the power of these devices is unpredictable but often deadly to the enemies of the Seraphon.",
       "regimentOptions": "Skink, Monster"
     },
     {
       "faction": "Seraphon",
-      "name": "Hunters of Huanchi with Dartpipes",
+      "name": "Hunters of Huanchi",
+      "points": 90,
+      "size": 5,
+      "kind": "",
+      "category": "Infantry",
+      "profile": {
+        "move": "8\"",
+        "health": "1",
+        "save": "6+",
+        "control": "1",
+        "ward": "5+",
+        "url": "https://wahapedia.ru/aos4/factions/seraphon/Hunters-of-Huanchi",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "ORDER",
+          "SERAPHON",
+          "SKINK",
+          "CHAMPION",
+          "INFANTRY",
+          "MUSICIAN (1/5)",
+          "WARD (5+)"
+        ],
+        "abilities": [
+          "Chameleon Ambush",
+          "Hidden Hunters",
+          "Envenomed and Entangled"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Chameleon Ambush",
+            "timing": "Your Movement Phase",
+            "effect": "Declare: Pick this unit if it is in ambush.\nEffect: Set up this unit anywhere on the battlefield more than 9\" from all enemy units.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase"
+          },
+          {
+            "name": "Hidden Hunters",
+            "timing": "Deployment Phase",
+            "effect": "Declare: Pick this unit if it has not been deployed.\nEffect: Set up this unit in reserve in ambush. It has now been deployed.",
+            "kind": "Ability",
+            "type": "Special",
+            "keywords": "Deploy",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "Envenomed and Entangled",
+            "timing": "Once Per Turn (Army), Any Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that was targeted by this unit’s Bolas or Dartpipes this turn to be the target.\nEffect: Roll a dice. On a 3+, until the start of your next turn, subtract 1 from the number of dice rolled when making charge rolls for the target, to a minimum of 1.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Shooting Phase"
+          }
+        ],
+        "ranged": [
+          [
+            "Bolas or Dartpipe",
+            "12\"",
+            "1",
+            "3+",
+            "4+",
+            "-",
+            "1",
+            "Crit (Auto-wound)"
+          ]
+        ],
+        "melee": [
+          [
+            "Moonstone Club",
+            "2",
+            "4+",
+            "5+",
+            "-",
+            "1",
+            ""
+          ]
+        ]
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "Hunters of Huanchi armed stalk their prey with infinite patience. Able to blend perfectly into their environment, these peerless hunters silently creep up on their targets before unleashing a storm of envenomed blowdarts and entangling bolas.",
+      "regimentOptions": "Skink, Infantry"
+    },
+    {
+      "faction": "Seraphon",
+      "name": "Hunters of Huanchi with Dartpipes (deprecated)",
       "points": 80,
       "size": 5,
       "kind": "",
@@ -545,11 +807,12 @@
       "source": "",
       "canReinforce": true,
       "flavour": "To fight the Hunters of Huanchi is to wage war with the unseen. Before the enemy has even managed to uncover their scaled assailants, toxic darts riddle their flesh and send poison seeping into their veins. These peerless stalkers are a sub-species of skink who possess chameleonic powers gifted unto them by Huanchi, god of the hunt. They can blend their physical form with shadow-stuff and thus vanish seamlessly into their environment. Staying silent and motionless for hours on end, they wait for enemies to stumble helplessly into their trap before emerging to deal the killing strike.\nMany stalkpacks of Huanchi’s warriors favour the blowpipe, a traditional weapon of skink-kind that perfectly suits their inherent talents. These weapons are filled with darts dipped into the milky poisons secreted by certain species of frogs. These toxins can be blended and brewed to inflict a variety of effects, from total paralysis to extreme hallucinations. The most commonly used toxins cause almost sudden death. Bands",
-      "regimentOptions": "Skink, Infantry"
+      "regimentOptions": "Skink, Infantry",
+      "deprecated": true
     },
     {
       "faction": "Seraphon",
-      "name": "Hunters of Huanchi with Starstone Bolas",
+      "name": "Hunters of Huanchi with Starstone Bolas (deprecated)",
       "points": 90,
       "size": 5,
       "kind": "",
@@ -650,7 +913,8 @@
       "canReinforce": true,
       "flavour": "The Hunters of Huanchi are proficient with many weapons, for, unlike the majority of skinks, they are solitary and solemn beings who dedicate their entire lives to mastering the art of ambush warfare. Following the tenets laid down by their namesake deity, they prefer to stalk their prey unseen – only striking when the enemy’s guard is lowered and they are at their most vulnerable. Ranged weapons are their favoured tools for this purpose, for they suit a chameleon skink’s slight frame and dexterous ability.\nPerhaps the most devastating of these are the starstone bolas. These weapons consist of a leather strap containing multiple moonstone orbs, each charged with Azyrite energy. When thrown, the bolas unleash a sizzling blast that burns and blackens the target’s flesh. As the enemy reels, scorched and half blinded, they are skewered by volleys of hunter javelins launched with perfect accuracy. The Hunters of Huanchi do not hesitate to charge in amongst their prey to deal a killing blow. They swing light",
       "regimentOptions": "Skink, Infantry",
-      "description": "Each model in this unit is armed with Starstone Bolas and a Moonstone Club.\n• 1/5 models can replace their weapons with a Hunter Javelin.\n• The champion cannot replace their weapons."
+      "description": "Each model in this unit is armed with Starstone Bolas and a Moonstone Club.\n• 1/5 models can replace their weapons with a Hunter Javelin.\n• The champion cannot replace their weapons.",
+      "deprecated": true
     },
     {
       "faction": "Seraphon",
@@ -660,12 +924,12 @@
       "kind": "",
       "category": "Infantry",
       "profile": {
-        "move": "5\"",
+        "move": "6\"",
         "health": "6",
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Kroxigor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KROXIGOR",
           "ORDER",
@@ -673,175 +937,185 @@
           "INFANTRY"
         ],
         "abilities": [
-          "Brutal Blows"
+          "Thick Scales",
+          "Charge Breakers"
         ],
         "abilityDetails": [
           {
-            "name": "Brutal Blows",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to the Damage characteristic of this unit’s melee weapons for attacks that target an enemy unit that has 10 or more models.",
-            "kind": "Ability",
-            "type": "Offensive",
-            "phase": "Combat Phase"
-          }
-        ],
-        "melee": [
-          [
-            "Drakebite Maul",
-            "4",
-            "4+",
-            "2+",
-            "1",
-            "2",
-            "Anti-INFANTRY (+1 Rend)"
-          ],
-          [
-            "Moonstone Hammer",
-            "4",
-            "3+",
-            "2+",
-            "1",
-            "3",
-            "Anti-INFANTRY (+1 Rend)"
-          ]
-        ]
-      },
-      "source": "",
-      "canReinforce": true,
-      "flavour": "The largest and most physically dominant of all Seraphon, Kroxigor can rip a human in two with their bare claws and bite the head off an ogor with a single, snapping lunge. With scales as tough as diamond and massive spiked clubs in hand, they are unstoppable battering rams sent lumbering into the midst of the enemy to cause bloody havoc. As the broken forms of shattered foes are sent hurtling aside, the Kroxigor roar in triumph as their prey are left scrabbling desperately to escape the onslaught.\nFor all their incredible strength, Kroxigor are slow-witted creatures barely capable of uttering their own names in the Azyrite tongue. When not called upon to fight, they are utilised as heavy labour for the ever-expanding Seraphon temple-cities, hauling gigantic blocks of stone or pieces of rare technology into place. Even then, they require the prompting of skink overseers, who possess a potent connection to their gigantic kin – almost as if the Old Ones purposefully created them to work in concert. Kroxi",
-      "regimentOptions": "Kroxigor, Infantry",
-      "description": "Each model in this unit is armed with a Drakebite Maul.\n• 1/3 models can replace their Drakebite Maul with a Moonstone Hammer."
-    },
-    {
-      "faction": "Seraphon",
-      "name": "Kroxigor Warspawned",
-      "points": 200,
-      "size": 3,
-      "kind": "",
-      "category": "Infantry",
-      "profile": {
-        "move": "5\"",
-        "health": "6",
-        "save": "4+",
-        "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/seraphon/Kroxigor-Warspawned",
-        "retrieved": "2026-10-22",
-        "keywords": [
-          "KROXIGOR",
-          "ORDER",
-          "SERAPHON",
-          "INFANTRY"
-        ],
-        "abilities": [
-          "Spawn of Sotek",
-          "Heavy-scaled Skin"
-        ],
-        "abilityDetails": [
-          {
-            "name": "Spawn of Sotek",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to the Damage characteristic of this unit’s melee weapons while this unit is wholly within 12\" of any friendly SKINK INFANTRY or SKINK CAVALRY units in combat.",
-            "kind": "Ability",
-            "type": "Offensive",
-            "phase": "Combat Phase"
-          },
-          {
-            "name": "Heavy-scaled Skin",
+            "name": "Thick Scales",
             "timing": "Passive",
             "effect": "Effect: Subtract 1 from the Rend characteristic of ranged weapons used for shooting attacks that target this unit.",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Defensive reaction"
+          },
+          {
+            "name": "Charge Breakers",
+            "timing": "Once Per Turn (Army), Any Charge Phase",
+            "effect": "Effect: If this unit has not charged this turn and is in combat with an enemy unit that charged this turn, this unit can move up to 3\" but must end that move in combat with an enemy unit that charged this turn. If it does so, add 1 to the Damage characteristic of this unit’s melee weapons for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Charge Phase"
           }
         ],
         "melee": [
           [
-            "Starfang Warpick",
-            "4",
-            "3+",
+            "Drakebite Maul",
+            "3",
+            "4+",
+            "2+",
+            "1",
+            "2",
+            "Anti-charge (+1 Rend)"
+          ],
+          [
+            "Moonstone Hammer",
+            "3",
+            "4+",
+            "2+",
+            "1",
+            "3",
+            "Anti-charge (+1 Rend)"
+          ]
+        ]
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "Taller and bulkier than even the largest saurus, kroxigor are monstrously strong reptilian brutes. Though they possess neither the alacrity of the skinks nor the predatory viciousness of the saurus, they are rarely perturbed by anything. This, combined with their great mass, makes them excellent defenders, absorbing the impact of charges head-on and replying with crushing counter-blows.",
+      "regimentOptions": "Kroxigor, Infantry",
+      "description": "Each model in this unit is armed with a Drakebite Maul. 1/3 models can replace their Drakebite Maul with a Moonstone Hammer."
+    },
+    {
+      "faction": "Seraphon",
+      "name": "Kroxigor Warspawned",
+      "points": 220,
+      "size": 3,
+      "kind": "",
+      "category": "Infantry",
+      "profile": {
+        "move": "6\"",
+        "health": "6",
+        "save": "4+",
+        "control": "2",
+        "url": "https://wahapedia.ru/aos4/factions/seraphon/Kroxigor-Warspawned",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "KROXIGOR",
+          "ORDER",
+          "SERAPHON",
+          "INFANTRY"
+        ],
+        "abilities": [
+          "Thick Scales",
+          "Warspawned"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Thick Scales",
+            "timing": "Passive",
+            "effect": "Effect: Subtract 1 from the Rend characteristic of ranged weapons used for shooting attacks that target this unit.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "Warspawned",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Effect: If this unit charged this turn or this unit is contesting an objective you control, add 1 to the Attacks characteristic of this unit’s melee weapons for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
+        ],
+        "melee": [
+          [
+            "Drakefang War-pick",
+            "3",
+            "4+",
             "2+",
             "1",
             "3",
             "Anti-MONSTER (+1 Rend)"
           ],
           [
-            "Drakefang Warpick",
-            "4",
+            "Starfang War-pick",
+            "3",
             "4+",
             "2+",
             "1",
-            "2",
+            "4",
             "Anti-MONSTER (+1 Rend)"
           ]
         ]
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "The majority of Kroxigor have roles outside of combat, but the Kroxigor Warspawned exist solely to annihilate the enemies of the Old Ones. Once a rare breed, the Warspawned were mostly employed as temple guardians or honour guards for the slann. Yet as the wars for the realms grew more savage and desperate, they began to spawn in greater numbers, as if summoned by the Old Ones to defend the workings of the Great Plan.\nThey are even more single-minded than their kin, spending much of their lives standing guard until ordered otherwise and attended to by devoted skink acolytes. But when they do enter the field of battle, they are as terrifying as they are destructive, laying waste to their foes and leaving their scales caked with blood and gore. In battle, they wield double-headed picks carved from diamond and ancient bone that can punch holes through a war machine’s hull. Even more fearsome are a Warspawned’s vice-like jaws – almost supernaturally powerful, their bite can slice through solid steel, and o",
+      "flavour": "The Kroxigor Warspawned were created with a sole purpose: to kill the most fearsome enemies of the Seraphon. The gigantic war-picks they wield, when driven by their prodigious strength in mighty overhead swings, are able to pierce the thickest hide and armour.",
       "regimentOptions": "Kroxigor, Infantry",
-      "description": "Each model in this unit is armed with a Drakefang Warpick.\n• 1/3 models can replace their Drakefang Warpick with a Starfang Warpick."
+      "description": "Each model in this unit is armed with a Drakefang War-pick. 1/3 models can replace their Drakefang War-pick with a Starfang War-pick."
     },
     {
       "faction": "Seraphon",
       "name": "Lord Kroak",
-      "points": 410,
+      "points": 330,
       "size": 1,
       "kind": "",
       "category": "Hero",
       "profile": {
-        "move": "5\"",
-        "health": "18",
+        "move": "6\"",
+        "health": "12",
         "save": "4+",
         "control": "5",
-        "ward": "4+",
+        "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Lord-Kroak",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
           "SLANN",
           "FLY",
           "HERO",
+          "INFANTRY",
           "UNIQUE",
-          "WARD (4+)",
+          "WARD (5+)",
           "WARMASTER",
           "WIZARD (3)"
         ],
         "abilities": [
-          "Supreme Master of Order",
+          "Astral Meditations",
           "Dead for Innumerable Ages",
-          "Arcane Vassal",
-          "Celestial Deliverance"
+          "Supreme Master of Order",
+          "Might of The Old Ones"
         ],
         "abilityDetails": [
           {
-            "name": "Supreme Master of Order",
+            "name": "Astral Meditations",
             "timing": "Passive",
-            "effect": "Effect: Add 2 to casting rolls, and add 1 to unbinding rolls and banishment rolls for this unit. In addition, this unit can use an UNBIND ability if an enemy WIZARD anywhere on the battlefield uses a SPELL ability instead of an enemy WIZARD within 30\" of this unit, and when using the ‘Banish Manifestation’ ability, this unit can pick a manifestation anywhere on the battlefield instead of within 30\" of it.",
+            "effect": "Effect: While this unit is on the battlefield, you count as having witnessed 1 additional asterism for the purposes of friendly abilities.",
             "kind": "Ability",
             "type": "Special",
-            "phase": "Hero Phase"
+            "phase": "Start of Turn"
           },
           {
             "name": "Dead for Innumerable Ages",
-            "timing": "End of Any Turn",
-            "effect": "Effect: This unit must use this ability each turn while it is damaged. Roll 3D6 and add the number of damage points this unit has to the roll. On a 20+, this unit is destroyed. Otherwise, Heal (18) this unit.",
+            "timing": "Passive",
+            "effect": "Effect: The first time this unit would be destroyed, it is not destroyed and any remaining damage points inflicted on it have no effect. Then, Heal (12) this unit. For the rest of the battle:\n• This unit cannot use abilities other than SPELL, UNBIND and BANISH abilities.\n• Enemy units can ignore this unit’s combat range for the purposes of movement and charging.\n• Enemy units can ignore this unit for the purposes of setting up on the battlefield but cannot be set up on this unit.\nDesigner’s Note: The effects of this unit’s passive abilities would still apply. If this unit cannot be healed, this unit is destroyed instead.",
             "kind": "Ability",
             "type": "Special",
-            "phase": "End of Turn"
+            "phase": "Start of Turn"
           },
           {
-            "name": "Arcane Vassal",
-            "timing": "Once Per Turn, Any Hero Phase",
-            "effect": "Declare: Pick a friendly SKINK WIZARD wholly within 18\" of this unit to be the target.\nEffect: Measure the range and visibility of the next SPELL ability used by this unit this phase from the target instead of from this unit.\nThe target is treated as the caster for the purpose of other abilities or spell effects, such as ‘Unbind’ or ‘The Earth Trembles’.",
+            "name": "Supreme Master of Order",
+            "timing": "Passive",
+            "effect": "Effect: Add 2 to casting rolls for this unit. In addition, add 1 to casting rolls for other visible friendly SERAPHON WIZARDS while they are wholly within 12\" of this unit.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Hero Phase"
           },
           {
-            "name": "Celestial Deliverance",
+            "name": "Might of The Old Ones",
             "timing": "Your Hero Phase",
-            "effect": "Declare: This unit can cast this spell more than once per phase. Pick up to 3 different visible enemy units within 18\" of this unit to be the targets, then make a casting roll of 2D6.\nEffect: Inflict D3 mortal damage on each target.",
+            "effect": "Declare: Pick a visible friendly SERAPHON unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6.\nEffect: For each asterism you have witnessed, pick 1 of the following effects to apply until the start of your next turn.\nTerrifying Presence: Your opponent must spend an additional command point for enemy units to use a command while they are in combat with the target.\nSupreme Fortitude: The target has WARD (5+).\nRelentless Pursuit: Add 1 to",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Spell",
@@ -876,23 +1150,23 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Lord Kroak is the first of the slann, the guiding light of the Seraphon and the being chosen to oversee the completion of the Great Plan – the cosmic pattern ordained by the god-like Old Ones. Even the gods of Sigmar’s Pantheon are mere children to him, for Kroak was shaped by the Old Ones in the murky aeons of prehistory. Granted depthless wisdom and an unrivalled mastery of the aether, he has served his creators faithfully by defending reality against the malignant pull of Chaos at the cost of his physical form.\nThough his body is now little more than a withered husk slumped upon a palanquin, Kroak’s formidable spirit clings to his mummified remains and coordinates the cosmos-spanning wars of the Seraphon. When fate demands it,the First Spawned takes to the field of battle wielding the powers of creation to restore order. With but a thought, Lord Kroak can summon a hail of burning meteors from the skies or imbue his cold-blooded kin with the very power of the stars. Yet his most fearsome magics are e",
-      "regimentOptions": "0-1 %000013607Skink Starpriest%, %000013597Skink Starseer% or %000013626Favoured Spawning%, Any %000003074Seraphon%"
+      "flavour": "Despite his deathly state, Lord Kroak is the most powerful of all slann. The venerable Relic Priest appears unbidden when the Great Plan is most imperilled, laying waste to the foes of the Seraphon through an onslaught of arcane power.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074SERAPHON%"
     },
     {
       "faction": "Seraphon",
       "name": "Raptadon Chargers",
-      "points": 140,
+      "points": 120,
       "size": 5,
       "kind": "",
       "category": "Cavalry",
       "profile": {
         "move": "12\"",
-        "health": "3",
+        "health": "2",
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Raptadon-Chargers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -903,16 +1177,17 @@
           "STANDARD BEARER (1/5)"
         ],
         "abilities": [
-          "Cold-blooded Unity"
+          "Residual Shocks"
         ],
         "abilityDetails": [
           {
-            "name": "Cold-blooded Unity",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to hit rolls for this unit’s combat attacks if they target an enemy unit that was targeted by shooting attacks made by a friendly Raptadon Hunters unit in the same turn.",
+            "name": "Residual Shocks",
+            "timing": "Once Per Turn (Army), Reaction: You declared a %000009835FIGHT% ability for this unit",
+            "effect": "Effect: After that FIGHT ability has been resolved, pick an enemy unit that had any damage inflicted on it by that ability to be the target. Subtract 1 from hit rolls for the target’s combat attacks for the rest of the turn.",
             "kind": "Ability",
-            "type": "Offensive",
-            "phase": "Combat Phase"
+            "type": "Defensive",
+            "phase": "Combat Phase",
+            "reaction": true
           }
         ],
         "melee": [
@@ -920,14 +1195,14 @@
             "Tepok Lance",
             "3",
             "4+",
-            "4+",
+            "5+",
             "1",
             "1",
             "Charge (+1 Damage)"
           ],
           [
             "Raptadon’s Serrated Fangs",
-            "3",
+            "2",
             "4+",
             "3+",
             "1",
@@ -938,23 +1213,23 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Seen as glorious paladins of Tepok, the Raptadon Chargers are storied heroes amongst the skinks for they are bold enough to meet the enemy head on in a crashing onslaught of light and fury. Spawned under asterisms sacred to the wisest of Old Ones, these armour-clad riders have the honour of wielding relic weapons taken from temple vaults, such as lances that emit blinding bursts of radiance upon activation, incinerating flesh even as the diamond hard tip of the weapon rams through armour, flesh and bone.\nRaptadon Chargers typically fight in tandem with their Hunter peers in a one-two combination that few enemies have an answer to. First, the Raptadon Hunters surge forwards on the flanks of the foe’s position, raking them with pinpoint volleys of deadly missiles and causing chaos in their ranks. When the enemy staggers forth in a vain attempt to engage their persecutors, the Chargers emerge, racing to engage in a spearhead formation. They ride into battle at blistering speed, their lances spitting deadl",
+      "flavour": "The boldest Raptadon riders eschew ranged weaponry in favour of the Tepok Lance, a weapon that makes up for the meagre strength of its skink wielder with the lethal burst of energy it releases on impact. The swiftness of the Raptadons themselves allows these cavalry to run down isolated targets and retreat before the enemy can muster a response.",
       "regimentOptions": "Skink, Cavalry"
     },
     {
       "faction": "Seraphon",
       "name": "Raptadon Hunters",
-      "points": 120,
+      "points": 130,
       "size": 5,
       "kind": "",
       "category": "Cavalry",
       "profile": {
         "move": "12\"",
-        "health": "3",
+        "health": "2",
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Raptadon-Hunters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -970,23 +1245,23 @@
         "abilityDetails": [
           {
             "name": "Deadly Cohesion",
-            "timing": "Any Charge Phase",
-            "effect": "Declare: If this unit is not in combat, pick a friendly Raptadon Chargers unit that charged this turn and is within 12\" of this unit to be the target.\nEffect: This unit can use a SHOOT ability as if it were your shooting phase. It must target a visible enemy unit in combat with the target.",
+            "timing": "Once Per Turn (Army), Any Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that was targeted by all of this unit’s shooting attacks this phase. Then, pick a friendly Raptadon Chargers unit in combat with that enemy unit to be the target of this ability.\nEffect: The target can immediately use the ‘Retreat’ ability as if it were your movement phase and no mortal damage is inflicted on it when it does so. In addition, the target can still use CHARGE abilities this turn even though it used a RETREAT ability.",
             "kind": "Ability",
-            "type": "Shooting",
-            "phase": "Charge Phase"
+            "type": "Movement",
+            "phase": "Shooting Phase"
           }
         ],
         "ranged": [
           [
             "Starstone Atlatl",
             "12\"",
-            "2",
+            "3",
+            "3+",
             "4+",
-            "4+",
-            "2",
             "1",
-            ""
+            "1",
+            "Crit (2 Hits)"
           ]
         ],
         "melee": [
@@ -1001,7 +1276,7 @@
           ],
           [
             "Raptadon’s Serrated Fangs",
-            "3",
+            "2",
             "4+",
             "3+",
             "1",
@@ -1012,13 +1287,13 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "The creatures known as Raptadons are the favoured mounts of skink warriors and are said to be sacred creatures of Tepok, possessed of a devious intelligence at least the equal of their rider. Raptadons delight in out-thinking and outmanoeuvring their prey, striking fast and hard with their powerful, clawed hind legs and relying upon their lightning speed to evade retribution.\nRaptadon Hunters are the elite skirmish cavalry of the Seraphon starhosts who use the pace and agility of these remarkable creatures to full effect. Skink riders perch atop their back, hefting celestite-tipped javelins almost as tall as they are. These missiles are hurled using an atlatl sling, granting them extraordinary range and accuracy as well as the power to punch through armour with ease. Ravaged by these murderous volleys, the enemy might entertain thoughts of giving chase, but this would be a mistake. Raptadon Hunters are agile enough to turn and take flight in the blink of an eye, and those foolish enough to pursue them",
+      "flavour": "Raptadon Hunters are expert light cavalry. Their weapon of choice is the atlatl, a sling-like device that allows them to launch javelins with armour-piercing force. Their impressive agility allows them to stay out of combat and whittle down the foe at range, though the serrated fangs and wicked hind claws of their mounts should not be underestimated.",
       "regimentOptions": "Skink, Cavalry"
     },
     {
       "faction": "Seraphon",
       "name": "Realmshaper Engine",
-      "points": 0,
+      "points": 20,
       "size": 1,
       "kind": "",
       "category": "Terrain",
@@ -1026,31 +1301,31 @@
         "move": "-",
         "health": "15",
         "save": "4+",
-        "control": "0",
+        "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Realmshaper-Engine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
           "FACTION TERRAIN"
         ],
         "abilities": [
-          "Fierce Guardians",
-          "Power Unleashed"
+          "Sacred Edifice",
+          "Focused Realmshaping"
         ],
         "abilityDetails": [
           {
-            "name": "Fierce Guardians",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to hit rolls for combat attacks made by friendly SAURUS or KROXIGOR units that target an enemy unit while that enemy unit is within 9\" of this terrain feature.",
+            "name": "Sacred Edifice",
+            "timing": "Any Combat Phase",
+            "effect": "Declare: Pick each enemy unit within 9\" of this terrain feature to be the targets.\nEffect: For the rest of the turn, add 1 to hit rolls for combat attacks made by friendly SERAPHON units that target those enemy units.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
           },
           {
-            "name": "Power Unleashed",
+            "name": "Focused Realmshaping",
             "timing": "Your Hero Phase",
-            "effect": "Declare: If there are any friendly SERAPHON WIZARDS within 3\" of this terrain feature, pick another terrain feature within 24\" of this terrain feature, then pick up to 3 enemy units within 3\" of that terrain feature to be the targets.\nEffect: Roll a D3 for each target. On a 2+, inflict an amount of mortal damage on the target equal to the roll. If that terrain feature has a Health characteristic, inflict D3 mortal damage on it.",
+            "effect": "Declare: If there are any friendly SERAPHON WIZARDS within 3\" of this terrain feature, pick another terrain feature within 24\" of this terrain feature to be the target.\nEffect: Roll a dice. On a 3+, the target has the ‘Obscuring’ universal terrain ability for the rest of the battle.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Hero Phase"
@@ -1059,13 +1334,13 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Ancient terraforming machines of tremendous potency, the Realmshaper Engines are used by the Seraphon to change the environment to better suit their needs, transforming arid deserts or tundra wasteland into dense, sweltering jungles teeming with life. Teleported to the field by the portal-generators of temple-ships or dropped from the heavens on trails of fire, these massive ziggurats slam to earth with tremendous force and embed themselves in the realmcrust. They stir into action almost immediately, feeding off nearby ley lines and discharging thrumming arcs of primal power that violently alter the surrounding lands.\nRealmshaper Engines deployed by the Starborne hosts are charged with celestial energies absorbed from the heavens and have a particularly dramatic effect on their surroundings. When charged by a potent wielder of Azyrite magic such as a slann or skink priest, they shatter the earth and split the skies through the raw power of creation. The Realmshapers of the Coalesced Seraphon have often",
-      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Unstable"
+      "flavour": "Realmshaper Engines are structures used by the Seraphon to gradually transform the surrounding landscape into the steaming jungle that favours their physiology. On smaller scales, the Engines’ power can be harnessed to manipulate the terrain of a battlefield to the Seraphon’s advantage.",
+      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Impassable"
     },
     {
       "faction": "Seraphon",
       "name": "Ripperdactyl Chief",
-      "points": 110,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1075,7 +1350,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Ripperdactyl-Chief",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -1085,46 +1360,28 @@
           "HERO"
         ],
         "abilities": [
-          "Blot Toad",
-          "Ripperdactyl Assault",
+          "Scent of Blot Toad",
           "Toad Rage"
         ],
         "abilityDetails": [
           {
-            "name": "Blot Toad",
-            "timing": "Once Per Battle (Army), Deployment Phase",
-            "effect": "Declare: You receive 1 Blot Toad token for each Ripperdactyl Chief or Ripperdactyl Riders unit in your army, to a maximum of 3 tokens. Pick a number of enemy units equal to the number of Blot Toads you have to be the targets.\nEffect: Place a Blot Toad next to each target.",
+            "name": "Scent of Blot Toad",
+            "timing": "Once Per Battle (Army), Your Shooting Phase",
+            "effect": "Declare: Pick a visible enemy unit within 12\" of this unit to be the target.\nEffect: Give the target a Blot Toad token",
             "kind": "Ability",
             "type": "Special",
-            "phase": "Start of Turn"
-          },
-          {
-            "name": "Ripperdactyl Assault",
-            "timing": "Once Per Battle, Any Combat Phase",
-            "effect": "Effect: Add 1 to the Attacks characteristic of Moonstone Warspears used by friendly Ripperdactyl Riders units wholly within 12\" of this unit for the rest of the turn.",
-            "kind": "Ability",
-            "type": "Offensive",
-            "phase": "Combat Phase"
+            "phase": "Shooting Phase"
           },
           {
             "name": "Toad Rage",
             "timing": "Passive",
-            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s Ripperdactyl’s Tearing Jaws while it is in combat with any units that have a Blot Toad.",
+            "effect": "Effect: Add 1 to the Rend and Attacks characteristics of this unit’s Ripperdactyl’s Jaws and Talons that target enemy units that have a Blot Toad.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
           }
         ],
         "melee": [
-          [
-            "Ripperdactyl’s Tearing Jaws",
-            "3",
-            "4+",
-            "3+",
-            "1",
-            "1",
-            "Charge (+1 Damage), Companion"
-          ],
           [
             "Skyblade",
             "5",
@@ -1133,18 +1390,28 @@
             "1",
             "2",
             "Crit (Auto-wound)"
+          ],
+          [
+            "Ripperdactyl’s Jaws and Talons",
+            "3",
+            "4+",
+            "3+",
+            "1",
+            "1",
+            "Anti-CAVALRY (+1 Rend), Companion"
           ]
         ]
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Those rare, hot-tempered Skink Chiefs who revel in bloodshed and carnage bond themselves to a Ripperdactyl – winged menaces renowned for their cruel ferocity. These skinks have little interest in graceful aerial acrobatics – to them, the only thing that matters is the annihilation of those who dare blemish the territories of the Seraphon with their presence. They command ravaging sky-packs of Ripperdactyl Riders, scanning for prey on the ground below before commanding their mount to tuck their wings and dive in for the kill.\nWith snapping jaws and sickle-like talons, Ripperdactyls excel in the chaos of close combat, relying upon the shock of their sudden charge to take large prey by surprise. The Chief’s mount is always the eldest and most ferocious of its brood. While the Ripperdactyl rampages beneath them, they lash out with a skyblade, carving apart their foes in as bloody a manner as possible to inspire nearby riders to new heights of ferocity. This process is aided by the dropping of blot toads –",
-      "regimentOptions": "0-1 %000006744Monster%, 0-1 %000013624Beast%, Any %000013627Skink Cavalry%"
+      "flavour": "Skink Chiefs who ride Ripperdactyls are fearsome, battle-scarred warriors that share much in common with their ferocious mounts. Under their direction, a pack of Ripperdactyls can unleash a truly hideous storm of violence.",
+      "regimentOptions": "Any %000003081SKINK%, 0-1 %000013585Terrawings%",
+      "notes": "This HERO can join an eligible regiment as a Favoured Spawning."
     },
     {
       "faction": "Seraphon",
       "name": "Ripperdactyl Riders",
-      "points": 100,
+      "points": 110,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -1154,7 +1421,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Ripperdactyl-Riders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -1172,7 +1439,7 @@
           {
             "name": "Blot Toad",
             "timing": "Once Per Battle (Army), Deployment Phase",
-            "effect": "Declare: You receive 1 Blot Toad token for each Ripperdactyl Chief or Ripperdactyl Riders unit in your army, to a maximum of 3 tokens. Pick a number of enemy units equal to the number of Blot Toads you have to be the targets.\nEffect: Place a Blot Toad next to each target.",
+            "effect": "Declare: Pick an enemy unit to be the target.\nEffect: Give the target a Blot Toad token.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn"
@@ -1180,7 +1447,7 @@
           {
             "name": "Toad Rage",
             "timing": "Passive",
-            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s Ripperdactyl’s Tearing Jaws while it is in combat with any units that have a Blot Toad.",
+            "effect": "Effect: Add 1 to the Rend and Attacks characteristics of this unit’s Ripperdactyl’s Jaws and Talons that target enemy units that have a Blot Toad.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
@@ -1196,28 +1463,28 @@
         ],
         "melee": [
           [
-            "Ripperdactyl’s Tearing Jaws",
-            "3",
-            "4+",
-            "3+",
-            "1",
-            "1",
-            "Charge (+1 Damage), Companion"
-          ],
-          [
             "Moonstone Warspear",
             "2",
             "4+",
             "4+",
             "-",
             "1",
-            "Anti-CAVALRY (+1 Rend)"
+            "Charge (+1 Damage)"
+          ],
+          [
+            "Ripperdactyl’s Jaws and Talons",
+            "3",
+            "4+",
+            "3+",
+            "1",
+            "1",
+            "Anti-CAVALRY (+1 Rend), Companion"
           ]
         ]
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Few beasts of the jungle can match the hyper-aggressive savagery of the infamous Ripperdactyl. These winged predators are held in awe by skinks, for they appear to possess no sense of fear and will attack even the fiercest alpha beasts in a flurry of slashing talons and ripping beaks. Indeed, Ripperdactyls fight even when their bellies are full, and they seem to do so for the sheer joy of the kill.\nAny skink that approaches such a creature with the intention of taming it is risking a most unpleasant fate, as many end up ripped limb from limb. Yet those few that the Great Coatl has chosen for greatness are rewarded with a ferocious companion and join the ranks of the Ripperdactyl Riders to hunt and kill the enemies of the Seraphon from on high. These aggressive formations of aerial shock cavalry swoop down from above with a chorus of whoops and chirruping war cries, striking their prey with moonstone spears and vicious, snapping beaks. Before they meet the enemy claw to claw, Ripperdactyl Riders will se",
+      "flavour": "Ripperdactyls are bloodthirsty aerial predators that swarm larger creatures in flocks and tear into them in a gruesome feeding frenzy. They make ferocious mounts for those skinks who are bold enough to risk riding them into battle.",
       "regimentOptions": "Skink, Cavalry"
     },
     {
@@ -1233,7 +1500,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Ripperdactyl-Riders-2-models-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -1251,7 +1518,7 @@
           {
             "name": "Blot Toad",
             "timing": "Once Per Battle (Army), Deployment Phase",
-            "effect": "Declare: You receive 1 Blot Toad token for each Ripperdactyl Chief or Ripperdactyl Riders unit in your army, to a maximum of 3 tokens. Pick a number of enemy units equal to the number of Blot Toads you have to be the targets.\nEffect: Place a Blot Toad next to each target.",
+            "effect": "Declare: Pick an enemy unit to be the target.\nEffect: Give the target a Blot Toad token.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn"
@@ -1259,7 +1526,7 @@
           {
             "name": "Toad Rage",
             "timing": "Passive",
-            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s Ripperdactyl’s Tearing Jaws while it is in combat with any units that have a Blot Toad.",
+            "effect": "Effect: Add 1 to the Rend and Attacks characteristics of this unit’s Ripperdactyl’s Jaws and Talons that target enemy units that have a Blot Toad.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
@@ -1281,29 +1548,29 @@
             "4+",
             "-",
             "1",
-            "Anti-CAVALRY (+1 Rend)"
+            "Charge (+1 Damage)"
           ],
           [
-            "Ripperdactyl’s Tearing Jaws",
+            "Ripperdactyl’s Jaws and Talons",
             "3",
             "4+",
             "3+",
             "1",
             "1",
-            "Charge (+1 Damage), Companion"
+            "Anti-CAVALRY (+1 Rend), Companion"
           ]
         ]
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Few beasts of the jungle can match the hyper-aggressive savagery of the infamous Ripperdactyl. These winged predators are held in awe by skinks, for they appear to possess no sense of fear and will attack even the fiercest alpha beasts in a flurry of slashing talons and ripping beaks. Indeed, Ripperdactyls fight even when their bellies are full, and they seem to do so for the sheer joy of the kill.\nAny skink that approaches such a creature with the intention of taming it is risking a most unpleasant fate, as many end up ripped limb from limb. Yet those few that the Great Coatl has chosen for greatness are rewarded with a ferocious companion and join the ranks of the Ripperdactyl Riders to hunt and kill the enemies of the Seraphon from on high. These aggressive formations of aerial shock cavalry swoop down from above with a chorus of whoops and chirruping war cries, striking their prey with moonstone spears and vicious, snapping beaks. Before they meet the enemy claw to claw, Ripperdactyl Riders will se",
+      "flavour": "Ripperdactyls are bloodthirsty aerial predators that swarm larger creatures in flocks and tear into them in a gruesome feeding frenzy. They make ferocious mounts for those skinks who are bold enough to risk riding them into battle.",
       "regimentOptions": "Skink, Cavalry",
       "notes": "You can include 1 unit of this type for each Ripperdactyl Chief in your army. This unit cannot be reinforced."
     },
     {
       "faction": "Seraphon",
       "name": "Saurus Astrolith Bearer",
-      "points": 100,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1313,7 +1580,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Saurus-Astrolith-Bearer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -1322,32 +1589,32 @@
           "INFANTRY"
         ],
         "abilities": [
-          "Celestial Conduit",
-          "Revivifying Energies"
+          "Revivifying Energies",
+          "Cupped Hands of The Old Ones"
         ],
         "abilityDetails": [
           {
-            "name": "Celestial Conduit",
-            "timing": "Reaction: You declared a Spell ability for a friendly %000003097Seraphon Wizard% wholly within 12\" of this unit",
-            "effect": "Effect: If that spell is successfully cast, for the rest of the turn, add 3 to the control scores of friendly SERAPHON units while they are wholly within 12\" of this unit.",
-            "kind": "Ability",
-            "type": "Control",
-            "phase": "Hero Phase",
-            "reaction": true
-          },
-          {
             "name": "Revivifying Energies",
             "timing": "Passive",
-            "effect": "Effect: Friendly SERAPHON INFANTRY units have WARD (6+) while they are wholly within 12\" of this unit. If a unit already has WARD (6+), it has WARD (5+) instead.",
+            "effect": "Effect: Each time a friendly SERAPHON unit wholly within 12\" of this unit uses the ‘Rally’ command, you can make 3 additional rally rolls of D6.",
+            "kind": "Ability",
+            "type": "Rallying",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "Cupped Hands of The Old Ones",
+            "timing": "Once Per Turn (Army), Reaction: A %000010532visible% friendly SERAPHON unit wholly within 12\" of this unit was picked as the target of a non-CORE ability",
+            "effect": "Effect: Roll a dice. Add 1 to the roll for each asterism you have witnessed. On a 6+, that ability has no effect on that friendly unit.",
             "kind": "Ability",
             "type": "Defensive",
-            "phase": "Defensive reaction"
+            "phase": "Defensive reaction",
+            "reaction": true
           }
         ],
         "melee": [
           [
             "Celestite Warclub",
-            "4",
+            "5",
             "3+",
             "3+",
             "1",
@@ -1358,14 +1625,14 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Astroliths function as an aetheric nexus amidst the fury of battle. They channel celestial tides of magic in order to empower the spellcraft of nearby Seraphon mages or to ravage the enemy with scorching bolts of heavenly flame. These serpentine totems, lined with star-glyphs and enveloping a floating core of celestite, might once have had a purpose entirely different to that which they now serve. Even the wise slann do not fully comprehend the complexities of their fluctuating symbols which glow and crackle, seemingly at random, with sparking azure light.\nTo the saurus that wields the Astrolith, and to those Seraphon exposed to its glittering presence, this is proof that the Old Ones are watching from afar and realigning events in order to serve the Great Plan. The position of Astrolith Bearer is not one earned through glory; it is assigned to a few destined souls marked from the moment of their spawning. Clad in relic armour and wielding a celestite warclub, they must defend their Astrolith until dea",
-      "regimentOptions": "Any %000003077Saurus%",
+      "flavour": "Astroliths are not just the sacred battle standards of the Seraphon; they are powerful examples of Old One technology. These artefacts emit an aura that revivifies the Seraphon and can even have a disrupting effect on uncommon threats such as enemy spells. Only saurus singled out by divine portents are permitted to bear them in battle.",
+      "regimentOptions": "Any %000003077SAURUS%",
       "notes": "This HERO can join an eligible regiment as a Favoured Spawning."
     },
     {
       "faction": "Seraphon",
       "name": "Saurus Guard",
-      "points": 110,
+      "points": 120,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -1375,7 +1642,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Saurus-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -1392,7 +1659,7 @@
           {
             "name": "Selfless Protectors",
             "timing": "Passive",
-            "effect": "Effect: While any friendly SLANN units are within this unit’s combat range, both this unit and those SLANN units have WARD (5+).",
+            "effect": "Effect: While any friendly SERAPHON INFANTRY HEROES are within this unit’s combat range, both this unit and those SERAPHON INFANTRY HEROES have WARD (5+).",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Defensive reaction"
@@ -1412,12 +1679,12 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Utterly implacable and unyielding, the Saurus Guard are a protector caste of Seraphon warriors dedicated to the defence of their race’s most precious assets. It is their sacred duty to safeguard not only their constellation’s Starmaster but also its shrines, ziggurats and spawning chambers, ensuring that any foes who threaten these treasures meet a swift and brutal end. Saurus Guard are unusual in that they are not spawned in full cohorts. Instead, whenever a member of this elite company falls in battle, another warrior arises from the sacred pools to take their place.\nIt is said that the first of the Saurus Guard came into being without the ability to feel fear, for they were spawned by the Old Ones to be the perfect custodians of the Seraphon temples. It is certainly true that they will not flee in the face of any foe and will hurl their bodies in the path of anything that threatens their ward. When they tighten their formation to form a wall of diamond-hard scales and star-blessed shields, they beco",
+      "flavour": "Patient and obstinate, Saurus Guard will not allow any harm to befall the Seraphon’s masters while even one of their number draws breath. Each will fight to the very last in pursuit of this sacred duty, their heavy polearms hacking down the enemy with merciless efficiency.",
       "regimentOptions": "Saurus, Infantry"
     },
     {
       "faction": "Seraphon",
-      "name": "Saurus Oldblood",
+      "name": "Saurus Oldblood (deprecated)",
       "points": 80,
       "size": 1,
       "kind": "",
@@ -1474,22 +1741,23 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Oldbloods are veterans of a species bred solely for war, survivors of untold battles and the unrelenting annihilators of those who would defy their creator-gods. Taller and broader than their kin, their rough scales are criss-crossed with scars and old wounds, and they radiate a primal authority that all other Seraphon, save for the slann, intuitively defer to. Though not scholars of war, their instincts have been honed by centuries of killing; as a result, an Oldblood innately understands when to strike or when to roar for his warriors to close ranks and form an impenetrable wall of fangs and claws.\nLike all saurus, Oldbloods can speak, though their grasp of the Seraphon tongue is largely limited to military matters – ‘attack’, ‘defend’, ‘flank’ – as well as concepts such as ‘shelter’, ‘meat’ and ‘itchy’. They much prefer to conduct matters with their weapons and, accordingly, have access to a wealth of esoteric armaments held in the vaults of the Old Ones. Though they have no understanding as to how",
-      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074Seraphon%"
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074Seraphon%",
+      "deprecated": true
     },
     {
       "faction": "Seraphon",
       "name": "Saurus Oldblood on Carnosaur",
-      "points": 210,
+      "points": 300,
       "size": 1,
       "kind": "",
       "category": "Hero",
       "profile": {
         "move": "10\"",
-        "health": "14",
+        "health": "15",
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Saurus-Oldblood-on-Carnosaur",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -1499,96 +1767,137 @@
         ],
         "abilities": [
           "Battle Damaged",
-          "Spearhead of the Charge",
-          "Terror",
-          "Blood Frenzy"
+          "Bloodroar",
+          "Inspire Carnage",
+          "Crimson Frenzy"
         ],
         "abilityDetails": [
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Carnosaur’s Massive Jaws is 2.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Carnosaur’s Jaws and Claws is 4.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
           },
           {
-            "name": "Spearhead of the Charge",
+            "name": "Bloodroar",
             "timing": "Passive",
-            "effect": "Effect: If this unit charged this turn, add 1 to charge rolls for friendly SAURUS units while they are wholly within 18\" of this unit for the rest of the turn.",
-            "kind": "Ability",
-            "type": "Movement",
-            "phase": "Charge Phase"
-          },
-          {
-            "name": "Terror",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 2 from the control scores of enemy units while they are in combat with this unit.",
+            "effect": "Effect: If this unit charged this turn, subtract 5 from the control scores of enemy non-MONSTER units while they are in combat with this unit.",
             "kind": "Ability",
             "type": "Control",
             "phase": "End of Turn"
           },
           {
-            "name": "Blood Frenzy",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Effect: If this unit is in combat with any damaged enemy MONSTERS, roll a dice. On a 3+, this unit has STRIKE-FIRST for the rest of the turn.",
+            "name": "Inspire Carnage",
+            "timing": "Once Per Turn (Army), Reaction: You declared the ‘Fight’ ability for this unit",
+            "effect": "Effect: After that ability has been resolved, pick up to 3 other visible friendly SERAPHON units that are in combat and wholly within 12\" of this unit to be the targets.\nFor each target:\n• You can make a pile-in move.\n• Then, pick an enemy unit in combat with that target and roll a D3. On a 2+, inflict an amount of mortal damage on that enemy unit equal to the roll.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Rampage",
+            "phase": "Combat Phase",
+            "reaction": true
+          },
+          {
+            "name": "Crimson Frenzy",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Effect: For the rest of the turn, add 1 to hit rolls for attacks made with this unit’s Companion weapons while any enemy units have been destroyed this turn.",
+            "kind": "Ability",
+            "type": "Offensive",
             "phase": "Combat Phase"
           }
         ],
-        "ranged": [
-          [
-            "Sunbolt Gauntlet",
-            "12\"",
-            "D6",
-            "3+",
-            "3+",
-            "1",
-            "1",
-            "Shoot in Combat"
-          ]
-        ],
         "melee": [
-          [
-            "Carnosaur’s Massive Jaws",
-            "3",
-            "4+",
-            "2+",
-            "2",
-            "3",
-            "Companion · See battle damage rules"
-          ],
           [
             "Sunstone Spear",
             "5",
             "3+",
             "3+",
-            "1",
+            "2",
             "2",
             "Charge (+1 Damage)"
           ],
           [
-            "Carnosaur’s Clawed Forelimbs",
-            "4",
+            "Carnosaur’s Jaws and Claws",
+            "6",
             "4+",
             "2+",
-            "1",
+            "2",
             "3",
-            "Companion"
+            "Companion · See battle damage rules"
           ]
         ]
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Oldbloods are veterans of a species bred solely for war, survivors of untold battles and the unrelenting annihilators of those who would defy their creator-gods. Taller and broader than their kin, their rough scales are criss-crossed with scars and old wounds, and they radiate a primal authority that all other Seraphon, save for the slann, intuitively defer to. Though not scholars of war, their instincts have been honed by centuries of killing; as a result, an Oldblood innately understands when to strike or when to roar for his warriors to close ranks and form an impenetrable wall of fangs and claws.\nIn battle, Saurus Oldbloods are death incarnate. Wielding relic weapons taken from the vaults of the Old Ones and sat astride apex predators known as Carnosaurs, they plunge into enemy ranks, hacking and tearing in a terrifying display of primal power. To hear the blood-chilling roar of a Carnosaur is enough to fill the hardiest warriors with mindless fear – but perhaps the beast’s most infamous features a",
-      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074Seraphon%"
+      "flavour": "The mightiest Oldbloods ride Carnosaurs, alpha predators that stalk the dense jungles surrounding the temple-cities. The reverberating roars of these beasts can send even the bravest warrior fleeing, and the carnage they wreak once battle is joined is terrifying to behold.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074SERAPHON%"
+    },
+    {
+      "faction": "Seraphon",
+      "name": "Saurus Scar-Veteran",
+      "points": 110,
+      "size": 1,
+      "kind": "",
+      "category": "Hero",
+      "profile": {
+        "move": "5\"",
+        "health": "6",
+        "save": "4+",
+        "control": "2",
+        "url": "https://wahapedia.ru/aos4/factions/seraphon/Saurus-Scar-Veteran",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "ORDER",
+          "SAURUS",
+          "SERAPHON",
+          "HERO",
+          "INFANTRY"
+        ],
+        "abilities": [
+          "Wrath of the Seraphon",
+          "Enforcer of The Great Plan"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Wrath of the Seraphon",
+            "timing": "Passive",
+            "effect": "Effect: Each time you make an unmodified save roll of 6 for a combat attack that targets a friendly KROXIGOR or non-HERO SAURUS INFANTRY unit that is wholly within 12\" of and visible to this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "Enforcer of The Great Plan",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Effect: For the rest of the turn:\n• This unit’s Relic Celestite Weapon has Crit (2 Hits).\n• Add X to the Attacks characteristic of this unit’s Relic Celestite Weapon, where X is equal to the number of asterisms you have witnessed.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
+        ],
+        "melee": [
+          [
+            "Relic Celestite Weapon",
+            "5",
+            "3+",
+            "3+",
+            "1",
+            "2",
+            "Anti-MONSTER (+1 Rend)"
+          ]
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The Scar-Veterans are the lieutenants of the saurus, warriors who exemplify the ferocious qualities of their kind while possessing sufficient intelligence to direct other Seraphon in battle – usually through leading by bloody example.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003077SAURUS%",
+      "notes": "This HERO can join an eligible regiment as a Favoured Spawning."
     },
     {
       "faction": "Seraphon",
       "name": "Saurus Scar-Veteran on Aggradon",
-      "points": 140,
+      "points": 130,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1598,7 +1907,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Saurus-Scar-Veteran-on-Aggradon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -1607,40 +1916,42 @@
           "HERO"
         ],
         "abilities": [
-          "Primal Rage",
-          "Alpha Roar"
+          "Leaping Horror",
+          "Fury of the Pack"
         ],
         "abilityDetails": [
           {
-            "name": "Primal Rage",
-            "timing": "End of Any Turn",
-            "effect": "Effect: This unit must use this ability each turn.\nIf this unit used any FIGHT abilities this turn, place a rage token next to it, to a maximum of 3. If this unit did not use any FIGHT abilities this turn, remove all rage tokens it has.\nAdd 1 to the Attacks characteristic of this unit’s Companion weapons for each rage token it has until the end of the next turn.",
+            "name": "Leaping Horror",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: If this unit charged this turn, pick a visible enemy HERO within 12\" of it to be the target.\nEffect: Roll 2D6. This unit can move a distance up to the value of the roll. During that move, it can pass through models in enemy INFANTRY units but must end that move in combat with the target.",
             "kind": "Ability",
-            "type": "Offensive",
-            "phase": "End of Turn"
+            "type": "Movement",
+            "phase": "Combat Phase"
           },
           {
-            "name": "Alpha Roar",
-            "timing": "Once Per Battle (Army), Any Combat Phase.",
-            "effect": "Declare: Pick this unit and each friendly Aggradon Lancers unit wholly within 12\" of it to be the targets.\nEffect: Add 1 to the Attacks characteristic of the targets’ Companion weapons for the rest of the turn. In addition, place a rage token next to each target, to a maximum of 3 per unit.",
+            "name": "Fury of the Pack",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick a visible friendly Aggradon Lancers unit wholly within 12\" of this unit to be the target.\nEffect: For the rest of the turn, add 1 to the Attacks characteristic of the target’s Companion weapons for each model in the target unit that is slain. In addition, the target cannot use commands for the rest of the phase.\nDesigner’s Note: Models that have been slain and returned to the target unit do not count as being slain for the purposes of this ability.",
             "kind": "Ability",
             "type": "Offensive",
-            "phase": "Combat Phase"
+            "phase": "Combat Phase",
+            "pointsType": "Command",
+            "points": "1"
           }
         ],
         "melee": [
           [
-            "Celestite Spear or Club",
-            "4",
+            "Relic Celestite Weapon",
+            "5",
             "3+",
             "3+",
+            "1",
             "2",
-            "2",
-            "Charge (+1 Damage)"
+            "Anti-MONSTER (+1 Rend)"
           ],
           [
-            "Aggradon’s Rending Bites and Striking Talons",
-            "3",
+            "Aggradon’s Jaws and Talons",
+            "2",
             "4+",
             "3+",
             "2",
@@ -1651,23 +1962,24 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Scar-Veterans are champion saurus who have proved their status as the mightiest of their kind over centuries of warfare. The story of countless victories are told by the vicious scars that mark their scales. Though not yet approaching the vast experience of an Oldblood, they are still entrusted by the slann with positions of great authority on the battlefield. They lack any sense of ego or glory-hunger and desire only to serve the Old Ones in the only way they know how. As they hack down enemies by the score with celestite weapons, Scar Veterans inspire their warrior kin to acts of similar heroism, stoking their reptilian fury to new heights.\nWhile some Scar-Veterans do battle on foot, most prefer to harness the speed and killing power of a reptilian warbeast. The murderous creatures known as Aggradons are a common choice. These fleet-footed raptors can swiftly transport their master to the most precarious sections of a battlefield and there turn the tide by launching themselves into the fray in a whir",
-      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003077Saurus%"
+      "flavour": "Many Scar-Veterans choose to fight from the back of a ferocious Aggradon, the better to swiftly close with the foe. These saurus champions are adept at spurring the fury of their kin, and they excel as both warriors and strike leaders.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003077SAURUS%",
+      "notes": "This HERO can join an eligible regiment as a Favoured Spawning."
     },
     {
       "faction": "Seraphon",
       "name": "Saurus Scar-Veteran on Carnosaur",
-      "points": 190,
+      "points": 260,
       "size": 1,
       "kind": "",
       "category": "Hero",
       "profile": {
         "move": "10\"",
-        "health": "14",
+        "health": "15",
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Saurus-Scar-Veteran-on-Carnosaur",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -1677,46 +1989,37 @@
         ],
         "abilities": [
           "Battle Damaged",
-          "Maim and Tear",
-          "Terror"
+          "Devour",
+          "Enforcer of The Great Plan"
         ],
         "abilityDetails": [
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Carnosaur’s Massive Jaws is 2.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Carnosaur’s Jaws and Claws is 4.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
           },
           {
-            "name": "Maim and Tear",
-            "timing": "Once Per Turn (Army), End of Any Turn",
-            "effect": "Declare: Pick an enemy HERO in combat with this unit to be the target.\nEffect: Roll a number of dice equal to the number of damage points the target has. For each 5+, inflict 1 mortal damage on the target.",
+            "name": "Devour",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. If the target has 10 or more models, roll 3 dice instead.\nFor each roll that exceeds the target’s Health characteristic, 1 model in the target unit is slain.\nThen, Heal (X) this unit, where X is the number of models in the target unit that were slain.",
             "kind": "Ability",
-            "type": "Offensive",
+            "type": "Special",
             "keywords": "Rampage",
-            "phase": "End of Turn"
+            "phase": "Combat Phase"
           },
           {
-            "name": "Terror",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 2 from the control scores of enemy units while they are in combat with this unit.",
+            "name": "Enforcer of The Great Plan",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Effect: For the rest of the turn:\n• This unit’s Relic Celestite Weapon has Crit (2 Hits).\n• Add X to the Attacks characteristic of this unit’s Relic Celestite Weapon, where X is equal to the number of asterisms you have witnessed.",
             "kind": "Ability",
-            "type": "Control",
-            "phase": "End of Turn"
+            "type": "Offensive",
+            "phase": "Combat Phase"
           }
         ],
         "melee": [
-          [
-            "Carnosaur’s Massive Jaws",
-            "3",
-            "4+",
-            "2+",
-            "2",
-            "3",
-            "Companion · See battle damage rules"
-          ],
           [
             "Relic Celestite Weapon",
             "5",
@@ -1724,23 +2027,23 @@
             "3+",
             "1",
             "2",
-            ""
+            "Anti-MONSTER (+1 Rend)"
           ],
           [
-            "Carnosaur’s Clawed Forelimbs",
-            "4",
+            "Carnosaur’s Jaws and Claws",
+            "6",
             "4+",
             "2+",
-            "1",
+            "2",
             "3",
-            "Companion"
+            "Companion · See battle damage rules"
           ]
         ]
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Scar-Veterans are champion saurus who have proved their status as the mightiest of their kind over centuries of warfare. The story of countless victories are told by the vicious scars that mark their scales. Though not yet approaching the vast experience of an Oldblood, they are still entrusted by the slann with positions of great authority on the battlefield. They lack any sense of ego or glory-hunger and desire only to serve the Old Ones in the only way they know how. As they hack down enemies by the score with celestite weapons, Scar Veterans inspire their warrior kin to acts of similar heroism, stoking their reptilian fury to new heights.\nFor the most revered Scar-Veterans, only one war-mount will suffice: the mighty Carnosaur. Scar-Veterans typically select the youngest and most bloodthirsty of these monstrous predators, dominating them with sheer force their presence and keeping them in line with regular offerings of fresh meat. Thundering into battle atop their mounts, the Scar-Veteran scans th",
-      "regimentOptions": "0-1 %000013626Favoured Spawning%, 0-1 %000006744Monster%, Any %000003077Saurus%"
+      "flavour": "Scar-Veterans who have earned the right to ride a Carnosaur into battle are amongst the most ferocious of their ilk. Such is the combined power of saurus and warbeast that they are capable of collapsing the flank of an enemy army by themselves.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074SERAPHON%"
     },
     {
       "faction": "Seraphon",
@@ -1755,7 +2058,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Saurus-Warriors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -1772,7 +2075,7 @@
           {
             "name": "Ordered Cohorts",
             "timing": "Passive",
-            "effect": "Effect: Add 1 to save rolls for this unit while each model in this unit is contesting an objective you control.",
+            "effect": "Effect: Add 1 to save rolls for this unit while it has not charged in the same turn.",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Defensive reaction"
@@ -1792,7 +2095,7 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Saurus Warriors are creatures created for a singular purpose: to dominate the battlefield. Seven feet of rippling muscle, they possess a bite that can cleave through hardened metal and a tail that can shatter limbs with a single, sweeping blow. Their iron-hard scales negate the need for armour, save for the ceremonial plates inscribed with sigils of the Old Ones they wear about their flanks. In battle, they hurl themselves against their foes without hesitation – striking out with celestite weapons and sinking their fangs into exposed throats and bellies with the fervour of a hungry predator – until their hides are awash with gore.\nFor all their ferocity, Saurus Warriors are not beholden to their primal fury. Their bloody attacks mask a rigid cohesion imbued in them from the moment of their spawning. Each saurus cohort fights under the grizzled leadership of an Alpha, obeying their commands without question – even if that means sacrificing their own lives to achieve some greater purpose. Neither unthink",
+      "flavour": "Saurus Warriors are the brutal heart of the Seraphon armies. Bred solely for war, their cohorts advance across the battlefield in disciplined lockstep, unleashing their cold-blooded savagery only when battle is joined.",
       "regimentOptions": "Saurus, Infantry"
     },
     {
@@ -1808,7 +2111,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Scourge-of-Aqshy-Saurus-Scar-Veteran-on-Aggradon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -1873,13 +2176,13 @@
       "source": "Scourge of Aqshy - Seraphon",
       "canReinforce": false,
       "flavour": "Many of the ferocious reptiles known as Aggradons can be founds in the sweltering jungles of Golvaria. Scar-Veterans seek to dominate the fiercest of these beasts; the combination of bellicose saurus and alpha Aggradon makes for a truly fearsome adversary.",
-      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003077Saurus%",
-      "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
+      "regimentOptions": "Any %000003077SAURUS%",
+      "notes": "This Hero can join an eligible regiment as a Favoured Spawning.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
     },
     {
       "faction": "Seraphon",
       "name": "Scourge of Aqshy Slann Starmaster",
-      "points": 230,
+      "points": 210,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -1890,7 +2193,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Scourge-of-Aqshy-Slann-Starmaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -1951,7 +2254,7 @@
       "source": "Scourge of Aqshy - Seraphon",
       "canReinforce": false,
       "flavour": "Wielding celestial magics and suffused with power, the ancient Slann Starmasters are wizards beyond compare. Charged by the Old Ones with ensuring their Great Plan comes to pass, the slann look to the firmament above Aqshy in order to influence the tides of battle.",
-      "regimentOptions": "0-1 %000013607Skink Starpriest%, %000013597Skink Starseer% or %000013626Favoured Spawning%, Any %000003074Seraphon%",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074SERAPHON%",
       "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
     },
     {
@@ -1967,7 +2270,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Scourge-of-Ghyran-Saurus-Oldblood-on-Carnosaur",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -2065,46 +2368,29 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Skink-Oracle-on-Troglodon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
           "SKINK",
           "HERO",
           "MONSTER",
-          "WIZARD (1)"
+          "PRIEST (1)"
         ],
         "abilities": [
           "Battle Damaged",
+          "Troglodon Regeneration",
           "Noxious Roar",
-          "Terror",
-          "Troglodon Regeneration"
+          "Geomantic Divination"
         ],
         "abilityDetails": [
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Troglodon’s Jaws is 2.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Troglodon’s Jaws and Claws is 3.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
-          },
-          {
-            "name": "Noxious Roar",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick up to 3 enemy units in combat with this unit to be the targets.\nEffect: Roll a dice for each target. On a 3+, subtract 1 from hit rolls for the target’s attacks for the rest of the turn.",
-            "kind": "Ability",
-            "type": "Defensive",
-            "keywords": "Rampage",
-            "phase": "Combat Phase"
-          },
-          {
-            "name": "Terror",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 2 from the control scores of enemy units while they are in combat with this unit.",
-            "kind": "Ability",
-            "type": "Control",
-            "phase": "End of Turn"
           },
           {
             "name": "Troglodon Regeneration",
@@ -2113,6 +2399,23 @@
             "kind": "Ability",
             "type": "Defensive",
             "phase": "End of Turn"
+          },
+          {
+            "name": "Noxious Roar",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. Add 1 to the roll if that enemy unit has 10 or more models. On a 3+, for the rest of the turn, attacks made by this unit that target that enemy unit score critical hits on unmodified hit rolls of 5+.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "keywords": "Rampage",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "Geomantic Divination",
+            "timing": "Once Per Turn (Army), End of Any Turn",
+            "effect": "Effect: Give this unit 1 ritual point if it is within 6\" of the centre of the battlefield.",
+            "kind": "Ability",
+            "type": "Control",
+            "phase": "End of Turn"
           }
         ],
         "ranged": [
@@ -2120,7 +2423,7 @@
             "Troglodon’s Noxious Spittle",
             "15\"",
             "D6",
-            "3+",
+            "4+",
             "3+",
             "1",
             "2",
@@ -2138,19 +2441,10 @@
             ""
           ],
           [
-            "Troglodon’s Talons",
-            "2",
+            "Troglodon’s Jaws and Claws",
+            "4",
             "4+",
-            "3+",
-            "1",
-            "2",
-            "Companion"
-          ],
-          [
-            "Troglodon’s Jaws",
-            "3",
-            "4+",
-            "3+",
+            "2+",
             "1",
             "3",
             "Crit (Mortal), Companion · See battle damage rules"
@@ -2159,13 +2453,14 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Rare and strange Seraphon granted insight into the workings of the Great Plan, Skink Oracles are living vessels of the slann’s will. Bearing no name and existing outside the rigidly structured confines of Seraphon society, they are tasked with investigating disturbances in the realm-wide geomantic pattern of the Astromatrix and other troubling mysteries. To protect them on their blessed missions, Skink Oracles carry a divining rod that allows them to channel the might of their slann masters and to bond with one of the most vicious reptilians found aboard the Seraphon’s temple-ships.\nTroglodons are vile, blind predators that lurk within caves and deep swamps, using their keen scent and toxic spittle to bring down prey. They are infamous for their cruelty and aggression – not for nothing are they known as the Pale Death amongst the skinks. The pallid creatures have waxy, foul smelling hides that can knit together wounds at an astonishing rate; this, combined with their ferocious temperament, makes them e",
-      "regimentOptions": "0-1 %000006744Monster%, Any %000013624Beast%, Any %000006014Kroxigor%, Any %000013628non-Monster Skink%"
+      "flavour": "Conduits of celestial magic, the Oracles are blessed with a portion of the slann’s magical might. They are the only skinks capable of taming the foul Troglodons, directing the loathsome beasts to slake their hunger on the enemies of the Seraphon.",
+      "regimentOptions": "Any %000003074SERAPHON%",
+      "notes": "This HERO can join an eligible regiment as a Favoured Spawning."
     },
     {
       "faction": "Seraphon",
       "name": "Skink Starpriest",
-      "points": 90,
+      "points": 100,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2175,25 +2470,25 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Skink-Starpriest",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
           "SKINK",
           "HERO",
           "INFANTRY",
-          "WIZARD (1)"
+          "PRIEST (1)"
         ],
         "abilities": [
-          "Serpent Staff"
+          "Wings of Tepok"
         ],
         "abilityDetails": [
           {
-            "name": "Serpent Staff",
-            "timing": "Your Hero Phase",
-            "effect": "Declare: Pick a visible friendly SERAPHON unit wholly within 18\" of this unit to be the target.\nEffect: Roll a dice. On a 2+, the target’s melee weapons have Crit (Auto-wound) until the start of your next turn.",
+            "name": "Wings of Tepok",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "effect": "Declare: Pick a visible friendly SERAPHON unit wholly within 12\" of this unit to be the target.\nEffect: Roll a dice. On a 2+, until the start of your next turn, the target has FLY.",
             "kind": "Ability",
-            "type": "Offensive",
+            "type": "Movement",
             "phase": "Hero Phase"
           }
         ],
@@ -2211,14 +2506,14 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "At certain astrological conjunctions, a spawning pool will produce a single skink wreathed in arcane power and marked out for a great destiny. This creature is taken under the wing of their constellation’s senior Starseers, tutored in the astromantic arts and other esoteric disciplines. Starpriests fulfil many roles in Seraphon society; they are diplomats, engineers, prophets and adjutants. Often they are seen in the presence of a Starmaster, acting as living conduits of the slann’s mystical might. Yet Starpriests also possess potent magical abilities of their own, and when conflict rears its ugly head, they gladly bring this arcane fury to bear upon the enemies of the Great Plan.\nAny foe who imagines one of these diminutive creatures to be a helpless victim soon comes to regret their foolishness. Wearing a sacred feather headdress of Tepok and carrying a Serpent Staff imbued with raw celestite, a Skink Starpriest summons and wields magic with the skill of a master sorcerer. They can channel the war-go",
-      "regimentOptions": "0-1 %000006744Monster%, Any %000013624Beast%, Any %000006014Kroxigor%, Any %000013628non-Monster Skink%",
-      "notes": "This HERO can join Lord Kroak’s or a Slann Starmaster’s regiment."
+      "flavour": "Though warmbloods might interpret the powers of the Starpriests as magical ability, the skinks see themselves as merely humble vessels of the Old Ones. A prayer to Huanchi might see a group of Seraphon imbued with otherworldly swiftness, while beseeching Chotec for his favour may imbue their weapons with scorching solar radiance.",
+      "regimentOptions": "Any %000003074SERAPHON%",
+      "notes": "This HERO can join an eligible regiment as a Favoured Spawning."
     },
     {
       "faction": "Seraphon",
       "name": "Skink Starseer",
-      "points": 140,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2228,7 +2523,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Skink-Starseer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2236,39 +2531,39 @@
           "FLY",
           "HERO",
           "INFANTRY",
-          "WIZARD (2)"
+          "PRIEST (1)"
         ],
         "abilities": [
           "Scry the Stars",
-          "Celestial Doom"
+          "Astral Revelation"
         ],
         "abilityDetails": [
           {
             "name": "Scry the Stars",
-            "timing": "Once Per Battle (Army), Your Hero Phase",
-            "effect": "Effect: Roll a number of dice equal to the current battle round number. For each 3+, pick a friendly SERAPHON unit wholly within 18\" of this unit. That unit has WARD (5+) until the start of your next turn.",
+            "timing": "Once Per Battle (Army), Any Hero Phase",
+            "effect": "Declare: Pick up to X visible friendly SERAPHON units wholly within 12\" of this unit to be the targets, where X is equal to the number of asterisms you have witnessed.\nEffect: The targets have WARD (5+) until the start of your next turn.",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Hero Phase"
           },
           {
-            "name": "Celestial Doom",
+            "name": "Astral Revelation",
             "timing": "Your Hero Phase",
-            "effect": "Declare: Pick a visible enemy unit within 18\" to be the target, then make a casting roll of 2D6.\nEffect: Ward rolls cannot be made for the target for the rest of the turn.",
+            "effect": "Declare: Pick a visible enemy unit within 12\" of this unit to be the target, then make a chanting roll of D6.\nEffect: If the chanting roll was 6+, you can pick another eligible unit to be a second target. Add 1 to wound rolls for combat attacks that target those enemy units until the start of your next turn.",
             "kind": "Ability",
             "type": "Offensive",
-            "keywords": "Spell",
+            "keywords": "Prayer",
             "phase": "Hero Phase",
-            "pointsType": "Spell",
-            "points": "7"
+            "pointsType": "Prayer",
+            "points": "3"
           }
         ],
         "melee": [
           [
             "Astromancer’s Staff",
-            "2",
+            "3",
             "4+",
-            "3+",
+            "4+",
             "1",
             "D3",
             ""
@@ -2277,14 +2572,13 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "The highest-ranking skink priests are known as Starseers. They are renowned for their miraculous gifts of prophecy and foresight and for their deep connection to the workings of the heavens. Venerable creatures from a species not known for its longevity, the physically frail Starseers prefer to travel atop floating seats of power festooned with charms and astromantic tools – ancient devices that also act as powerful receptors for arcane energies.\nFrom their perch, a Starseer surveys the battlefield, channelling the magic of the stars and manipulating it to destroy their enemies or grant boons to their allies. They wield tools befitting of their station, such as orbs of pure star glass, which they use to scry the near-future and foresee those rare and potent moments when the stars align and the patterns of fate reveal themselves. This insight they gift to their own servants, granting them protection from incoming attacks. In the same fashion, a Starseer can harness their deep connection to Azyr to subtl",
-      "regimentOptions": "0-1 %000006744Monster%, Any %000013624Beast%, Any %000006014Kroxigor%, Any %000013628non-Monster Skink%",
-      "notes": "This HERO can join Lord Kroak’s or a Slann Starmaster’s regiment."
+      "flavour": "Among the Seraphon, the Starseers are the most powerful manipulators of reality after the slann. Foremost members of the skink priesthood, their power derives more from acts of faith in the Old Ones than the deep understanding of the workings of the cosmos possessed by their masters.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074SERAPHON%"
     },
     {
       "faction": "Seraphon",
       "name": "Skinks",
-      "points": 70,
+      "points": 80,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -2294,7 +2588,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Skinks",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2303,21 +2597,21 @@
           "INFANTRY"
         ],
         "abilities": [
-          "Swift and Nimble"
+          "Cunning Skirmishers"
         ],
         "abilityDetails": [
           {
-            "name": "Swift and Nimble",
-            "timing": "Passive",
-            "effect": "Effect: When this unit uses the ‘Redeploy’ command, when determining the distance this unit can move, you can roll 2 dice instead of 1 and pick either result.",
+            "name": "Cunning Skirmishers",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy non-MONSTER non-WAR MACHINE unit in combat with this unit to be the target.\nEffect: For the rest of the turn, while that enemy unit is in combat with this unit, that enemy unit must pick this unit as the target of pile-in moves.",
             "kind": "Ability",
-            "type": "Movement",
-            "phase": "Movement Phase"
+            "type": "Special",
+            "phase": "Combat Phase"
           }
         ],
         "ranged": [
           [
-            "Javelins and Boltspitters",
+            "Javelin or Boltspitter",
             "12\"",
             "2",
             "4+",
@@ -2329,8 +2623,8 @@
         ],
         "melee": [
           [
-            "Celestite Daggers and Moonstone Clubs",
-            "1",
+            "Moonstone Dagger or Club",
+            "2",
             "4+",
             "5+",
             "-",
@@ -2341,24 +2635,24 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Frailer than their saurus cousins, skinks make up for their lack of raw power with agility, cunning and a natural aptitude for skirmish combat. Few foes can keep pace with these fleet-footed reptiles as they strike and fade away, leaving their quarry riddled with poisonous blowpipe darts. Such tactics are a vital tool in the Seraphon way of war, pulling apart enemy formations so that the armoured wedge of the saurus can deal the killing blow. As confusion reigns amidst the maelstrom of battle, skinks circle back to strike at the flanks of their foe with ruthlessness at least equal to their larger kin, falling upon isolated troops with moonstone javelins, cudgels and daggers.\nBy far the most numerous of all Seraphon species, skinks are not born warriors. When they are not called upon to fight, they spend most of their time performing the tasks that keep the temple-cities and ships functioning – acting as administrators, technicians and artisans. Yet such is their devotion to the Old Ones that they will",
+      "flavour": "The smallest of the Seraphon, skinks are swift and clever warriors. Though physically frail, they are capable of covering ground with impressive speed, swarming as a scaly mass to unleash a storm of poison-tipped projectiles.",
       "regimentOptions": "Skink, Infantry"
     },
     {
       "faction": "Seraphon",
       "name": "Slann Starmaster",
-      "points": 260,
+      "points": 230,
       "size": 1,
       "kind": "",
       "category": "Hero",
       "profile": {
-        "move": "5\"",
+        "move": "6\"",
         "health": "9",
         "save": "5+",
         "control": "2",
-        "ward": "6+",
+        "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Slann-Starmaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2366,53 +2660,43 @@
           "FLY",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
+          "WARD (5+)",
           "WARMASTER",
           "WIZARD (3)"
         ],
         "abilities": [
-          "Masters of Order",
-          "Celestial Equilibrium",
-          "Arcane Vassal",
-          "Celestial Reinforcements"
+          "Priestly Attendants",
+          "Guided by the Stars",
+          "Will of the Slann"
         ],
         "abilityDetails": [
           {
-            "name": "Masters of Order",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to casting rolls for this unit. In addition, this unit can use an UNBIND ability if an enemy WIZARD anywhere on the battlefield uses a SPELL ability instead of an enemy WIZARD within 30\" of this unit, and when using the ‘Banish Manifestation’ ability, this unit can pick a manifestation anywhere on the battlefield instead of within 30\" of it.",
+            "name": "Priestly Attendants",
+            "timing": "Reaction: You declared a SPELL ability for this unit in your turn",
+            "effect": "Effect: Pick a visible friendly SERAPHON PRIEST within 12\" of this unit to be the target and remove any number of ritual points from it. For each ritual point you remove, add 1 to the casting roll for that SPELL ability.\nThis reaction can be used multiple times in the same phase but cannot be used more than once per SPELL ability.",
             "kind": "Ability",
-            "type": "Special",
-            "phase": "Hero Phase"
+            "type": "Rallying",
+            "phase": "Hero Phase",
+            "reaction": true
           },
           {
-            "name": "Celestial Equilibrium",
+            "name": "Guided by the Stars",
+            "timing": "Once Per Battle (Army), Start of Battle Round",
+            "effect": "Declare: You can only use this ability if you have witnessed 4 or more asterisms. Pick up to 3 friendly SERAPHON units that are not in combat to be the targets.\nEffect: Each target can use the ‘Normal Move’ ability as if it were your movement phase.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "Will of the Slann",
             "timing": "Your Hero Phase",
-            "effect": "Declare: Make a casting roll of 2D6.\nEffect: For the rest of the turn, add 1 to casting rolls made for other friendly SERAPHON WIZARDS while they are wholly within 12\" of this unit.",
+            "effect": "Declare: Make a casting roll of 2D6.\nEffect: Until the start of your next turn, while this unit is contesting an objective, other visible friendly SERAPHON units wholly within 9\" of this unit also count as contesting that objective.",
             "kind": "Ability",
             "type": "Special",
             "keywords": "Spell",
             "phase": "Hero Phase",
             "pointsType": "Spell",
             "points": "6"
-          },
-          {
-            "name": "Arcane Vassal",
-            "timing": "Once Per Turn, Any Hero Phase",
-            "effect": "Declare: Pick a friendly SKINK WIZARD wholly within 18\" of this unit to be the target.\nEffect: Measure the range and visibility of the next SPELL ability used by this unit this phase from the target instead of from this unit.\nThe target is treated as the caster for the purpose of other abilities or spell effects, such as ‘Unbind’ or ‘The Earth Trembles’.",
-            "kind": "Ability",
-            "type": "Special",
-            "phase": "Hero Phase"
-          },
-          {
-            "name": "Celestial Reinforcements",
-            "timing": "Once Per Turn (Army), Your Hero Phase",
-            "effect": "Declare: Pick a friendly SERAPHON unit that started the battle with 3 or more models and that has been destroyed to be the target.\nEffect: Set up a replacement unit with half the number of models from the target unit (rounding up) wholly within 12\" of this unit and more than 9\" from all enemy units.",
-            "kind": "Ability",
-            "type": "Rallying",
-            "phase": "Hero Phase",
-            "pointsType": "Command",
-            "points": "1"
           }
         ],
         "melee": [
@@ -2429,13 +2713,13 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Few beings in all existence can rival the arcane mastery of the slann. Surrounded by a nimbus of cosmic power and drifting forth atop a stone dais, these bloated, toad-like beings are the high priests of the Seraphon. Inspiring intense reverence and devotion amongst their cold-blooded kin, their physical frailty belies their true power – as any who have faced them upon the field of battle will attest. The slann’s sole reason for existence is to serve the will of the Old Ones, ensuring that none interfere with the workings of the Great Plan. Those who would threaten this cosmic pattern are destined for destruction.\nWith a slow blink of their eyes or gentle wave of a hand, a Starmaster channels the fearsome potency of cosmic magic. Enemies are reduced to atoms by arcs of scintillating lighting, while the Starmaster’s own warriors are translocated through space and time to emerge wherever they can inflict the most damage. So supreme is a slann’s magical expertise that their skink attendants become vessels",
-      "regimentOptions": "0-1 %000013607Skink Starpriest%, %000013597Skink Starseer% or %000013626Favoured Spawning%, Any %000003074Seraphon%"
+      "flavour": "Ancient beings created to serve the Old Ones, the slann are amongst the greatest wizards in all the realms. The powers of the heavens are theirs to command, and they wield the energies of the stars themselves to annihilate their enemies.",
+      "regimentOptions": "0-1 %000013626Favoured Spawning%, Any %000003074SERAPHON%"
     },
     {
       "faction": "Seraphon",
       "name": "Spawn of Chotec",
-      "points": 100,
+      "points": 130,
       "size": 1,
       "kind": "",
       "category": "Other",
@@ -2445,7 +2729,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Spawn-of-Chotec",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2454,63 +2738,53 @@
         ],
         "abilities": [
           "Sun Acolytes",
-          "Acid-fuelled Flame"
+          "Scorching Splash"
         ],
         "abilityDetails": [
           {
             "name": "Sun Acolytes",
             "timing": "Passive",
-            "effect": "Effect: This unit has a crew of 3 Sun Acolytes that are tokens.\nAdd 1 to this unit’s control score for each Sun Acolyte it has. If this unit has no Sun Acolytes, it has a maximum control score of 1 for the rest of the battle.\nEach time you make an unmodified save roll of 1 for this unit, remove 1 of its Sun Acolytes from the battlefield after the ATTACK ability has been resolved (the damage point is still inflicted).",
+            "effect": "Effect: This unit has a crew of 3 Sun Acolytes that are tokens. Add 1 to this unit’s control score for each Sun Acolyte it has. If this unit has no Sun Acolytes, it has a maximum control score of 1.\nEach time you make an unmodified save roll of 1 for this unit, remove 1 of its Sun Acolytes from the battlefield after the ATTACK ability has been resolved (the damage point is still inflicted).",
             "kind": "Ability",
             "type": "Control",
             "phase": "End of Turn"
           },
           {
-            "name": "Acid-fuelled Flame",
-            "timing": "Passive",
-            "effect": "Effect: Each time this unit uses a SHOOT ability, you must pick either its Glob of Flame Acid or its Stream of Fire ranged weapon.\nIn addition, after resolving shooting attacks made with this unit’s Glob of Flame Acid, if any damage points were allocated to an enemy unit by those attacks, subtract 1 from save rolls for that enemy unit for the rest of the turn.",
+            "name": "Scorching Splash",
+            "timing": "Once Per Turn (Army), Any Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that was targeted by all of this unit’s shooting attacks this phase to be the target.\nEffect: Roll a dice. Add 1 to the roll if the target has 5 or more models. On a 4+, the target has the SCORCHED keyword for the rest of the battle. Ignore positive modifiers to hit rolls and wound rolls for attacks made by SCORCHED enemy units, even if this unit has been destroyed.",
             "kind": "Ability",
-            "type": "Shooting",
+            "type": "Special",
             "phase": "Shooting Phase"
           }
         ],
         "ranged": [
           [
-            "Glob of Flame Acid",
-            "16\"",
-            "1",
+            "Glob of Flaming Acid",
+            "18\"",
+            "3",
             "4+",
             "2+",
             "2",
-            "D3+3",
+            "D3+2",
             "Companion"
-          ],
-          [
-            "Stream of Fire",
-            "10\"",
-            "5",
-            "2+",
-            "3+",
-            "1",
-            "1",
-            "Anti-INFANTRY (+1 Rend), Companion"
           ]
         ],
         "melee": [
           [
             "Fiery Maw",
-            "3",
-            "3+",
+            "4",
+            "4+",
             "3+",
             "2",
-            "3",
+            "D3",
             "Companion"
           ]
         ]
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Few creatures are as revered by the skinks as the Spawn of Chotec. These firespewing salamanders are born under the aspect of the sun god himself and seen as manifestations of the divine flames that infuse the Seraphon with vigour. But the Spawn are not alone in their fiery blessings. When the stars pulse with flaring wrath, the spawning pools of the skinks steam and boil, and from within emerge the Sun Acolytes, marked out as Chotec’s favoured by their frills and fins. These are the Spawn’s handlers, tasked with guiding their charges into battle and weaponising their inner fire to incinerate the servants of ruin and destruction. When a Spawn of Chotec reaches maturity, the Sun Acolytes install fragments of technology belonging to the Old Ones in its cranium – relics that allow them to join their minds with the beast in times of war and direct its killing power.\nGuided by the ruby-tinted light emitted by its handlers’ staffs, the salamander belches gobbets of acid at the enemy. These liquids ignite up",
+      "flavour": "Believed to be the children of the eponymous sun god, Spawn of Chotec are sail-finned predators capable of belching forth liquid flame over great distances. Enemies who survive this fiery burst soon find themselves horrifically digested alive by the caustic juices.",
       "regimentOptions": "Skink, Beast [1], [3]"
     },
     {
@@ -2526,7 +2800,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Stegadon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2534,23 +2808,32 @@
           "MONSTER"
         ],
         "abilities": [
-          "Unstoppable Stampede",
+          "Stegadon Charge",
+          "Lead the Stampede",
           "Battle Damaged"
         ],
         "abilityDetails": [
           {
-            "name": "Unstoppable Stampede",
-            "timing": "Once Per Turn (Army), Any Charge Phase",
-            "effect": "Declare: If this unit charged this phase, pick an enemy INFANTRY unit in combat with it to be the target.\nEffect: Inflict D3 mortal damage on the target. Then, this unit can move 2D6\". This unit can pass through models in the target unit but must end that move in combat.",
+            "name": "Stegadon Charge",
+            "timing": "Once Per Turn (Army), Your Charge Phase",
+            "effect": "Effect: For the rest of the turn, add 1 to the number of dice rolled when making charge rolls for this unit, to a maximum of 3.",
             "kind": "Ability",
-            "type": "Special",
+            "type": "Movement",
+            "phase": "Charge Phase"
+          },
+          {
+            "name": "Lead the Stampede",
+            "timing": "Once Per Turn (Army), Any Charge Phase",
+            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a D3 for each friendly unit within 1\" of the target that charged this turn. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "kind": "Ability",
+            "type": "Offensive",
             "keywords": "Rampage",
             "phase": "Charge Phase"
           },
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Stegadon’s Horns and Jaws is 4.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Stegadon’s Horns and Feet is 4.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
@@ -2558,27 +2841,17 @@
         ],
         "ranged": [
           [
-            "Skystreak Bow",
+            "Howdah Heavy Weaponry",
             "18\"",
             "3",
             "3+",
             "3+",
-            "1",
             "2",
-            "Anti-MONSTER (+1 Rend)"
+            "3",
+            ""
           ],
           [
-            "Sunfire Throwers",
-            "10\"",
-            "2D6",
-            "3+",
-            "3+",
-            "-",
-            "1",
-            "Crit (2 Hits), Anti-INFANTRY (+1 Rend)"
-          ],
-          [
-            "Handlers’ Meteoric Javelins",
+            "Skink Handlers’ Javelins",
             "12\"",
             "6",
             "4+",
@@ -2590,7 +2863,7 @@
         ],
         "melee": [
           [
-            "Stegadon’s Horns and Jaws",
+            "Stegadon’s Horns and Feet",
             "6",
             "4+",
             "2+",
@@ -2602,14 +2875,13 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "A charging Stegadon is a force of nature. Several dozen tonnes of armoured hide and stone-hard horns is enough to pulverise any obstacle – living or otherwise. Those enemies that the mighty beast does not stomp flat are spitted upon its massive horns or torn in two by its rending bite as the Stegadon’s unstoppable charge rampages on. Those foolish enough to attack such a creature from behind in an attempt to avoid its charge instead find their chests swiftly caved in by its lashing tail. One of these living wrecking balls is terrifying enough, but when several of them are unleashed together they can annihilate entire armies.\nFew things inspire a skink warrior more than seeing such tremendous violence unleashed – a true testament to the power of the Old Ones. It is considered a great honour to earn a place on the crew of a Stegadon, riding atop a howdah of gold and stone as the beast beneath charges headlong into battle. Those chosen for this duty are granted skystreak bows that hurl celestite-tipped bo",
-      "regimentOptions": "Skink, Monster",
-      "description": "This unit is armed with Handlers’ Meteoric Javelins and Stegadon’s Horns and Jaws, and 1 of the following options:\n• Skystreak Bow\n• Sunfire Throwers"
+      "flavour": "A charging Stegadon is nothing less than a living battering ram. Its skink riders operate heavy weaponry fixed to the howdah carried by the beast, while its crushing bulk and massive horns can smash aside even the most determined defenders.",
+      "regimentOptions": "Skink, Monster"
     },
     {
       "faction": "Seraphon",
       "name": "Stegadon Chief",
-      "points": 160,
+      "points": 230,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2619,7 +2891,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Stegadon-Chief",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2629,59 +2901,49 @@
         ],
         "abilities": [
           "Battle Damaged",
-          "Crushing Stomps",
-          "Skink Coordination"
+          "Call of Itzl",
+          "Thunderous Charge"
         ],
         "abilityDetails": [
           {
             "name": "Battle Damaged",
             "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Stegadon’s Horns and Jaws is 4.",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Stegadon’s Horns and Feet is 4.",
             "kind": "Ability",
             "type": "Damage",
             "phase": "Start of Turn"
           },
           {
-            "name": "Crushing Stomps",
+            "name": "Call of Itzl",
+            "timing": "Once Per Battle (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: For the rest of the phase, add 1 to hit rolls for attacks made with Companion weapons by friendly SKINK MONSTERS that target that enemy unit.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "Thunderous Charge",
             "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll. Add 2 to the amount of mortal damage inflicted, if any, if this unit charged this turn.",
+            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a D3. On a 2+:\n• Inflict an amount of mortal damage on the target equal to the roll.\n• If the target is a MONSTER, the target has STRIKE-LAST for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Rampage",
             "phase": "Combat Phase"
-          },
-          {
-            "name": "Skink Coordination",
-            "timing": "Passive",
-            "effect": "Effect: If a friendly non-MONSTER SKINK unit uses the ‘Redeploy’ command while it is wholly within 18\" of this unit, no command points are spent.",
-            "kind": "Ability",
-            "type": "Movement",
-            "phase": "Movement Phase"
           }
         ],
         "ranged": [
           [
-            "Skystreak Bow",
+            "Howdah Heavy Weaponry",
             "18\"",
             "3",
             "3+",
             "3+",
-            "1",
             "2",
-            "Anti-MONSTER (+1 Rend)"
+            "3",
+            ""
           ],
           [
-            "Sunfire Throwers",
-            "10\"",
-            "2D6",
-            "3+",
-            "3+",
-            "-",
-            "1",
-            "Crit (2 Hits), Anti-INFANTRY (+1 Rend)"
-          ],
-          [
-            "Handlers’ Meteoric Javelins",
+            "Skink Handlers’ Javelins",
             "12\"",
             "6",
             "4+",
@@ -2693,30 +2955,29 @@
         ],
         "melee": [
           [
-            "Stegadon’s Horns and Jaws",
+            "Chief’s Warspear",
+            "5",
+            "4+",
+            "4+",
+            "1",
+            "2",
+            "Crit (Auto-wound)"
+          ],
+          [
+            "Stegadon’s Horns and Feet",
             "6",
             "4+",
             "2+",
             "1",
             "2",
             "Charge (+1 Damage), Companion · See battle damage rules"
-          ],
-          [
-            "Meteoric Warspear",
-            "3",
-            "3+",
-            "3+",
-            "1",
-            "1",
-            ""
           ]
         ]
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "The most favoured and trusted Skink Chiefs are granted the honour of riding into battle atop a mighty Stegadon – one of the most formidable living war machines in the Seraphon arsenal. This is the perfect platform from which to lead their kin to victory. The ground trembles beneath the terrific weight of these heavily armoured monsters as they charge into the midst of the enemy, crushing and goring in a deadly rampage. Meanwhile, its Chief screeches commands to their nearby warriors and warbeast handlers, directing them to surround and annihilate their enemies. This display of sheer might is enough to bolster the morale of any skink who witnesses it, encouraging them to continue fighting even when facing the most nightmarish of foes.\nAccompanying the Chief is a crew of well-armed skinks equipped with various bows, javelins and spears. Their duty is to both protect their master and prevent any foes from reaching the Stegadon. Skystreak bows that hurl celestite-tipped bolts can be found atop many howdahs",
-      "regimentOptions": "0-1 %000006744Monster%, Any %000013624Beast%, Any %000006014Kroxigor%, Any %000013628non-Monster Skink%",
-      "description": "This unit is armed with a Meteoric Warspear, Handlers’ Meteoric Javelins, Stegadon’s Horns and Jaws, and 1 of the following options:\n• Skystreak Bow\n• Sunfire Throwers"
+      "flavour": "Skink Chiefs are the most courageous and physically capable of their kind. The most respected are carried to battle on a howdah borne by a Stegadon that is equally venerated by the skink masses, and which exhibits dominance over the other great warbeasts of the Seraphon host. Such majestic horned beasts are seen as favoured by Itzl.",
+      "regimentOptions": "Any %000003074SERAPHON%"
     },
     {
       "faction": "Seraphon",
@@ -2731,7 +2992,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Sunblood-Pack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -2741,8 +3002,8 @@
         ],
         "abilities": [
           "Starspawned",
-          "Scaled Protectors",
-          "Venomite Swarm"
+          "Venomites",
+          "Scaled Protectors"
         ],
         "abilityDetails": [
           {
@@ -2754,20 +3015,20 @@
             "phase": "Defensive reaction"
           },
           {
-            "name": "Scaled Protectors",
+            "name": "Venomites",
             "timing": "Passive",
-            "effect": "Effect: Ignore negative and positive modifiers to save rolls for this unit.",
+            "effect": "Effect: This unit’s Venomites are a token.\nSubtract 1 from hit rolls for combat attacks that target this unit while it has a Venomites token. If you make an unmodified save roll of 1 for this unit, remove this unit’s Venomites from the battlefield after the ATTACK ability has been resolved (the damage point is still inflicted).",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Defensive reaction"
           },
           {
-            "name": "Venomite Swarm",
-            "timing": "Once Per Turn(Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: If this unit’s Venomites token is on the battlefield, roll a D3. On a 1, remove this unit’s Venomites token from the battlefield. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "name": "Scaled Protectors",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "effect": "Effect: Ignore modifiers to save rolls (positive and negative) for this unit until the start of your next turn.",
             "kind": "Ability",
-            "type": "Offensive",
-            "phase": "Combat Phase"
+            "type": "Defensive",
+            "phase": "Hero Phase"
           }
         ],
         "melee": [
@@ -2778,21 +3039,20 @@
             "3+",
             "1",
             "2",
-            ""
+            "Anti-MONSTER (+1 Rend)"
           ]
         ]
       },
-      "source": "Seraphon - Sunblood Pack Warscroll",
+      "source": "",
       "canReinforce": false,
       "flavour": "The power of Azyr clings to the Sunbloods. Monstrously strong, these battle-scarred warriors are the martial champions of the saurus and the personification of the savage fury of the more warlike breeds of Seraphon. When accompanied by a pair of saurus bodyguards, they form a pack that acts as a formidable anchor in the Seraphon battleline.",
       "regimentOptions": "Any %000003074SERAPHON%",
-      "notes": "This HERO can join an eligible regiment as a Favoured Spawning. This unit cannot be reinforced.",
-      "description": "The models in this unit are 1 Sunblood and 2 Saurus Bodyguard. Each model is armed with Celestite Weapons. This unit’s Venomites are a token."
+      "notes": "This HERO can join an eligible regiment as a Favoured Spawning. This unit cannot be reinforced."
     },
     {
       "faction": "Seraphon",
       "name": "Terradon Chief",
-      "points": 100,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2802,7 +3062,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Terradon-Chief",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2812,37 +3072,29 @@
           "HERO"
         ],
         "abilities": [
-          "Attack from on High",
+          "Commander of the Skies",
           "Chief’s Deadly Cargo"
         ],
         "abilityDetails": [
           {
-            "name": "Attack from on High",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 1 from hit rolls for shooting attacks that target this unit.",
+            "name": "Commander of the Skies",
+            "timing": "Once Per Battle (Army), Your Movement Phase",
+            "effect": "Declare: Pick a friendly Terradon Riders or Ripperdactyl Riders unit on the battlefield to be the target.\nEffect: Remove the target from the battlefield and set it up wholly within 6\" of this unit and more than 9\" from all enemy units.",
             "kind": "Ability",
-            "type": "Defensive",
-            "phase": "Defensive reaction"
+            "type": "Movement",
+            "phase": "Movement Phase"
           },
           {
             "name": "Chief’s Deadly Cargo",
-            "timing": "Your Movement Phase",
-            "effect": "Declare: Pick an enemy unit that this unit passed across this phase to be the target.\nEffect: Roll a dice and add 2 to the roll if this unit is within the combat ranges of any friendly Terradon Riders units. On a 5+:\n• Inflict D3 mortal damage on the target.\n• If any damage points are allocated by this ability and the target does not have FLY, the target cannot use RUN abilities until the start of your next turn.",
+            "timing": "Once Per Phase (Army), Reaction: You declared a MOVE ability for this unit",
+            "effect": "Effect: After that ability has been resolved, pick an enemy unit this unit passed across as part of that ability to be the target.\nRoll a dice. Add 2 to the roll if this unit is within the combat range of any friendly Terradon Riders units. On a 5+:\n• Inflict D3 mortal damage on the target.\n• If any damage points are allocated by this ability this turn and the target does not have FLY, the target cannot use RUN abilities until the start of your next turn.",
             "kind": "Ability",
-            "type": "Special",
-            "phase": "Movement Phase"
+            "type": "Offensive",
+            "phase": "Start of Turn",
+            "reaction": true
           }
         ],
         "melee": [
-          [
-            "Terradon’s Razor-sharp Jaws",
-            "3",
-            "4+",
-            "3+",
-            "1",
-            "1",
-            "Companion"
-          ],
           [
             "Skyblade",
             "5",
@@ -2851,18 +3103,28 @@
             "1",
             "2",
             "Crit (Auto-wound)"
+          ],
+          [
+            "Terradon’s Beak",
+            "3",
+            "4+",
+            "3+",
+            "1",
+            "1",
+            "Companion"
           ]
         ]
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Airborne daredevils chosen by the sky-god known as the Great Coatl to dominate the skies, Terradon Chiefs ride their flying companions into battle with breathtaking boldness, scything through their foes and leaving blood and disorientation in their wake. These are amongst the largest and most martial of all skinks, marked out by their imposing bone war-masks and a skyblade of refined celestite that can carve through a Steam Tank’s hull. They are granted free rein to lead winged cohorts of fellow Terradon Riders into battle, carrying out swift and agile offensives beyond those of their more stolid and single-minded saurus kin.\nSkink Chiefs prize Terradons due to their remarkable speed, which allows them to reach any corner of the battlefield in the blink of an eye. Their favoured tactic is to urge the creatures high into the sky and then swoop down in a sheer, vertical dive, urging their beasts to release the orbs of meteoric rock they clutch in their talons. Often masked by the glare of Hysh, this air",
-      "regimentOptions": "0-1 %000006744Monster%, 0-1 %000013624Beast%, Any %000013627Skink Cavalry%"
+      "flavour": "Known to their kin as ‘Masters of the Skies’, Skink Chiefs mounted upon Terradons are cunning warriors. They are adept at remaining beyond enemy retribution, directing their aerial cohorts to unleash the boulders they bear at precisely the right moment.",
+      "regimentOptions": "Any %000003081SKINK%, 0-1 %000013585Terrawings%",
+      "notes": "This HERO can join an eligible regiment as a Favoured Spawning."
     },
     {
       "faction": "Seraphon",
       "name": "Terradon Riders",
-      "points": 90,
+      "points": 110,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -2872,7 +3134,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Terradon-Riders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2882,26 +3144,27 @@
           "FLY"
         ],
         "abilities": [
+          "Swooping Assault",
           "Deadly Cargo",
-          "Attack From on High",
           "Dispersed Formation"
         ],
         "abilityDetails": [
           {
-            "name": "Deadly Cargo",
-            "timing": "Your Movement Phase",
-            "effect": "Declare: Pick an enemy unit that this unit passed across this phase to be the target.\nEffect: Roll a dice for each model in this unit, and add 2 to each roll if this unit is within the combat ranges of any friendly Terradon Chief units. For each 5+:\n• Inflict 1 mortal damage on the target.\n• If any damage points are allocated by this ability and the target does not have FLY, the target cannot use RUN abilities until the start of your next turn.",
+            "name": "Swooping Assault",
+            "timing": "Once Per Turn (Army), End of Any Turn",
+            "effect": "Declare: Pick this unit and up to 1 friendly Terradon Chief to be the targets.\nEffect: Each target can use the ‘Retreat’ ability as if it were your movement phase without any mortal damage being inflicted on it. After the targets have moved, they must be within 3\" of each other.",
             "kind": "Ability",
-            "type": "Special",
-            "phase": "Movement Phase"
+            "type": "Movement",
+            "phase": "End of Turn"
           },
           {
-            "name": "Attack From on High",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 1 from hit rolls for shooting attacks that target this unit.",
+            "name": "Deadly Cargo",
+            "timing": "Once Per Phase (Army), Reaction: You declared a MOVE ability for this unit",
+            "effect": "Effect: After that ability has been resolved, pick an enemy unit this unit passed across as part of that ability to be the target.\nRoll 2 dice for each model in this unit. For each 5+, inflict 1 mortal damage on the target.",
             "kind": "Ability",
-            "type": "Defensive",
-            "phase": "Defensive reaction"
+            "type": "Offensive",
+            "phase": "Start of Turn",
+            "reaction": true
           },
           {
             "name": "Dispersed Formation",
@@ -2914,7 +3177,7 @@
         ],
         "ranged": [
           [
-            "Javelins and Bolas",
+            "Javelins or Sunleech Bolas",
             "10\"",
             "3",
             "4+",
@@ -2926,7 +3189,7 @@
         ],
         "melee": [
           [
-            "Terradon’s Razor-sharp Jaws",
+            "Terradon’s Beak",
             "3",
             "4+",
             "3+",
@@ -2938,7 +3201,7 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Terradon Riders are a force of lightning-swift, deadly aerial cavaliers who rely upon blistering speed and agility to defeat their enemies. In battle, they are often the first skink formations to do battle with the enemy. Urged on by their skink masters, the winged reptiles tuck their wings and dart past the despairing swipes of their quarry as their riders unleash a flurry of hurled javelins. Some even throw bolas strapped with naturally volatile sunleeches that burst upon impact, showering everything in the vicinity with liquid flame.\nIt is the Terradons themselves that carry the most devastating weapons, however. Clutched between their hind limbs they carry heavy spheres which they release from great heights. These orbs – chunks of meteoric rock enclosed in metal and marked with sigils of destruction – blaze through the skies like miniature comets, detonating in a burst of heavenly starlight. The force of this explosion shatters both sphere and stone, sending out a lethal hail of fragments that is e",
+      "flavour": "Few creatures can hope to match a Terradon for speed. The skinks who ride them are gifted aerial warriors, directing their mounts to swoop low over the enemy lines before releasing the meteoric rocks that the beasts clasp in their powerful hind claws.",
       "regimentOptions": "Skink, Cavalry"
     },
     {
@@ -2954,7 +3217,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Terradon-Riders-2-models-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -2965,25 +3228,26 @@
         ],
         "abilities": [
           "Deadly Cargo",
-          "Attack From on High",
+          "Swooping Assault",
           "Dispersed Formation"
         ],
         "abilityDetails": [
           {
             "name": "Deadly Cargo",
-            "timing": "Your Movement Phase",
-            "effect": "Declare: Pick an enemy unit that this unit passed across this phase to be the target.\nEffect: Roll a dice for each model in this unit, and add 2 to each roll if this unit is within the combat ranges of any friendly Terradon Chief units. For each 5+:\n• Inflict 1 mortal damage on the target.\n• If any damage points are allocated by this ability and the target does not have FLY, the target cannot use RUN abilities until the start of your next turn.",
+            "timing": "Once Per Phase (Army), Reaction: You declared a Move ability for this unit",
+            "effect": "Effect: After that ability has been resolved, pick an enemy unit this unit passed across as part of that ability to be the target.\nRoll 2 dice for each model in this unit. For each 5+, inflict 1 mortal damage on the target.",
             "kind": "Ability",
-            "type": "Special",
-            "phase": "Movement Phase"
+            "type": "Offensive",
+            "phase": "Start of Turn",
+            "reaction": true
           },
           {
-            "name": "Attack From on High",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 1 from hit rolls for shooting attacks that target this unit.",
+            "name": "Swooping Assault",
+            "timing": "Once Per Turn (Army), End of Any Turn",
+            "effect": "Declare: Pick this unit and up to 1 friendly Terradon Chief to be the targets.\nEffect: Each target can use the ‘Retreat’ ability as if it were your movement phase without any mortal damage being inflicted on it. After the targets have moved, they must be within 3\" of each other.",
             "kind": "Ability",
-            "type": "Defensive",
-            "phase": "Defensive reaction"
+            "type": "Movement",
+            "phase": "End of Turn"
           },
           {
             "name": "Dispersed Formation",
@@ -2996,7 +3260,7 @@
         ],
         "ranged": [
           [
-            "Javelins and Bolas",
+            "Javelins or Sunleech Bolas",
             "10\"",
             "3",
             "4+",
@@ -3008,7 +3272,7 @@
         ],
         "melee": [
           [
-            "Terradon’s Razor-sharp Jaws",
+            "Terradon’s Beak",
             "3",
             "4+",
             "3+",
@@ -3020,24 +3284,24 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "Terradon Riders are a force of lightning-swift, deadly aerial cavaliers who rely upon blistering speed and agility to defeat their enemies. In battle, they are often the first skink formations to do battle with the enemy. Urged on by their skink masters, the winged reptiles tuck their wings and dart past the despairing swipes of their quarry as their riders unleash a flurry of hurled javelins. Some even throw bolas strapped with naturally volatile sunleeches that burst upon impact, showering everything in the vicinity with liquid flame.\nIt is the Terradons themselves that carry the most devastating weapons, however. Clutched between their hind limbs they carry heavy spheres which they release from great heights. These orbs – chunks of meteoric rock enclosed in metal and marked with sigils of destruction – blaze through the skies like miniature comets, detonating in a burst of heavenly starlight. The force of this explosion shatters both sphere and stone, sending out a lethal hail of fragments that is e",
+      "flavour": "Few creatures can hope to match a Terradon for speed. The skinks who ride them are gifted aerial warriors, directing their mounts to swoop low over the enemy lines before releasing the meteoric rocks that the beasts clasp in their powerful hind claws.",
       "regimentOptions": "Skink, Cavalry",
       "notes": "You can include 1 unit of this type for each Terradon Chief in your army. This unit cannot be reinforced."
     },
     {
       "faction": "Seraphon",
       "name": "Terrawings",
-      "points": 70,
+      "points": 80,
       "size": 3,
       "kind": "",
       "category": "Other",
       "profile": {
         "move": "12\"",
         "health": "2",
-        "save": "5+",
+        "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/Terrawings",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SERAPHON",
@@ -3045,18 +3309,10 @@
           "FLY"
         ],
         "abilities": [
-          "Nerve-shredding Screeches",
-          "Beast"
+          "Beast",
+          "Circling Terrawings"
         ],
         "abilityDetails": [
-          {
-            "name": "Nerve-shredding Screeches",
-            "timing": "Your Shooting Phase",
-            "effect": "Declare: Pick an enemy unit within 10\" of this unit to be the target.\nEffect: Roll a D3. If the roll exceeds the target’s Control characteristic, the target cannot use commands for the rest of the turn.",
-            "kind": "Ability",
-            "type": "Special",
-            "phase": "Shooting Phase"
-          },
           {
             "name": "Beast",
             "timing": "Passive",
@@ -3064,11 +3320,19 @@
             "kind": "Ability",
             "type": "Control",
             "phase": "End of Turn"
+          },
+          {
+            "name": "Circling Terrawings",
+            "timing": "Passive",
+            "effect": "Effect: While this unit is wholly within the combat range of a friendly SERAPHON MONSTER, that MONSTER has WARD (5+). However, each time you make a successful ward roll for that MONSTER while any friendly Terrawing units are wholly within its combat range, allocate 1 damage point to 1 of those Terrawing units after the damage sequence for the MONSTER has been resolved (",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Defensive reaction"
           }
         ],
         "melee": [
           [
-            "Snapping Beaks",
+            "Snapping Beak",
             "3",
             "4+",
             "4+",
@@ -3080,7 +3344,7 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Small in stature but possessed of a reckless fury, Terrawings descend upon their enemies in a cacophony of nerve-shredding screeches, stabbing with their sharp beaks and raking their claws across throats and eyes. Smaller cousins of the skinks’ beloved Terradons, they share the same aggressive love of killing. They are trained by their masters to rush an enemy en masse, relying upon their natural agility to evade incoming attacks while their ear-blasting cries sow confusion and panic. Celestite collars containing fragments of technology belonging to the Old Ones allow skink handlers to direct the Terrawings’ fury to a point, though they are notoriously unruly beasts.\nTerrawings are particularly skilled at working as one to bring down dangerous foes – one of the creatures will dart in to seize an enemy’s sword arm or pull down their shield while others plunge their beaks into soft and vulnerable parts of their flesh. Before their victims can muster a response, a Terrawing pack flees into the sky, circl",
+      "flavour": "Smaller but no less vicious cousins of the Terradons, Terrawings are often found accompanying Hunters of Huanchi. Their natural aggression and ear-splitting shrieks can hold the attention of any foe, allowing the skinks to slip away.",
       "regimentOptions": "Beast"
     },
     {
@@ -3096,7 +3360,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/The-Jaws-of-Itzl",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",
@@ -3166,7 +3430,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/seraphon/The-Starblood-Stalkers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SAURUS",

@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "HS",
     "name": "Hedonites of Slaanesh",
@@ -359,7 +359,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Bladebringer-Herald-on-Exalted-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -402,7 +402,7 @@
             ""
           ],
           [
-            "Steeds’ Poisoned Tongues",
+            "Steed’s Poisoned Tongues",
             "8",
             "3+",
             "4+",
@@ -423,7 +423,7 @@
       "name": "Bladebringer, Herald on Hellflayer",
       "points": 140,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
       "profile": {
         "move": "10\"",
@@ -432,7 +432,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Bladebringer-Herald-on-Hellflayer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -503,7 +503,7 @@
           ]
         ]
       },
-      "source": "",
+      "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "Slaaneshi Heralds who wish to glut themselves on as much sensation as possible ride to war on Hellflayer chariots, great threshing contraptions that release an intoxicating scent distilled from the souls of those sliced apart by their axle blades.",
       "regimentOptions": "0-1 %000012493Slaaneshi Beguiler%, Any %000012496WAR MACHINE%"
@@ -513,7 +513,7 @@
       "name": "Bladebringer, Herald on Seeker Chariot",
       "points": 130,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
       "profile": {
         "move": "12\"",
@@ -522,7 +522,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Bladebringer-Herald-on-Seeker-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -575,10 +575,10 @@
           ]
         ]
       },
-      "source": "",
+      "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "Heralds of Slaanesh who value the thrill of speed above all else will take to battle mounted on a Seeker Chariot. These machines of war smash into the foe in a blur of whirring, slashing blades, mutilating all those who stand their ground.",
-      "regimentOptions": "Any %000012496WAR MACHINE%, 0-1 %000012493Slaaneshi Beguiler%"
+      "regimentOptions": "0-1 %000012493Slaaneshi Beguiler%, Any %000012496War Machine%"
     },
     {
       "faction": "Hedonites of Slaanesh",
@@ -593,7 +593,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Blissbarb-Archers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -665,7 +665,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Blissbarb-Seekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -738,7 +738,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Contorted-Epitome-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -792,7 +792,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Daemonettes",
-      "points": 100,
+      "points": 90,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -803,7 +803,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Daemonettes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -847,7 +847,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Dexcessa, the Talon of Slaanesh",
-      "points": 260,
+      "points": 240,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -858,7 +858,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Dexcessa-the-Talon-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -943,7 +943,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Dreadful-Visage",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -995,7 +995,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Exalted-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1056,7 +1056,7 @@
         "control": "-",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Fane-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1085,7 +1085,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Fiends",
-      "points": 150,
+      "points": 140,
       "size": 3,
       "kind": "",
       "category": "Other",
@@ -1096,7 +1096,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Fiends",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1156,7 +1156,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Glutos Orscollion, Lord of Gluttony",
-      "points": 460,
+      "points": 440,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1167,7 +1167,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Glutos-Orscollion-Lord-of-Gluttony",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1275,7 +1275,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Hellflayer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1299,7 +1299,7 @@
           {
             "name": "Soulscent",
             "timing": "Any Movement Phase",
-            "effect": "Declare: Pick up to 3 enemy units that this unit passed across this phase to be the targets.\nEffect: Roll a D3 for each target. On a 2+, inflict an amount of mortal damage on the target equal to the roll. If any models are slain by this ability, this unit has WARD (5+) for the rest of the turn.",
+            "effect": "Declare: Pick up to 3 enemy units that this unit passed across this phase to be the targets.\nEffect: Roll a D3 for each target. On a 2+, inflict an amount of mortal damage on the target equal to the roll. If any models are slain by this ability this turn, this unit has WARD (5+) for the rest of the turn.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Movement Phase"
@@ -1325,7 +1325,7 @@
             "Anti-INFANTRY (+1 Rend), Companion"
           ],
           [
-            "Steeds’ Poisoned Tongues",
+            "Steed’s Poisoned Tongues",
             "4",
             "3+",
             "4+",
@@ -1354,7 +1354,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Hellstriders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1418,7 +1418,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Infernal-Enrapturess-Herald-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1470,7 +1470,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Keeper of Secrets",
-      "points": 410,
+      "points": 400,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1481,7 +1481,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Keeper-of-Secrets",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1585,7 +1585,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Lord-of-Hubris",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1648,7 +1648,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Lord-of-Hysteria",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1710,7 +1710,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Lord-of-Pain",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1772,7 +1772,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Mesmerising-Mirror",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1812,7 +1812,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Myrmidesh-Painbringers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1872,7 +1872,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Scourge-of-Aqshy-Blissbarb-Seekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -1934,7 +1934,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Scourge of Aqshy Infernal Enrapturess, Herald of Slaanesh",
-      "points": 80,
+      "points": 60,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -1945,7 +1945,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Scourge-of-Aqshy-Infernal-Enrapturess-Herald-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2008,7 +2008,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Scourge-of-Ghyran-Slaangor-Fiendbloods",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -2051,7 +2051,7 @@
         ],
         "melee": [
           [
-            "Razor-sharp Claws and Gilded Weapons",
+            "Razor-sharp Pincers and Gilded Weapons",
             "4",
             "4+",
             "3+",
@@ -2080,7 +2080,7 @@
         "control": "4",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Scourge-of-Ghyran-Syll-Esske-the-Vengeful-Allegiance",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2167,7 +2167,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Seeker-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2229,7 +2229,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Seekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2293,7 +2293,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Shalaxi-Helbane",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2347,7 +2347,7 @@
             "effect": "Effect: If this unit is not in combat, it can immediately move up to 2D6\". It can pass through the combat ranges of enemy units but it must end that move within ½\" of that HERO. If it does so, this unit has charged, and that HERO’s CHARGE ability has no effect.",
             "kind": "Ability",
             "type": "Movement",
-            "keywords": "Core, Move, Charge Rampage",
+            "keywords": "Core, Move, Charge, Rampage",
             "phase": "Charge Phase",
             "reaction": true
           },
@@ -2399,7 +2399,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Shardspeaker-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -2455,7 +2455,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Sigvald, Prince of Slaanesh",
-      "points": 240,
+      "points": 230,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2466,7 +2466,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Sigvald-Prince-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -2531,7 +2531,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Slaangor Fiendbloods",
-      "points": 140,
+      "points": 130,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -2541,7 +2541,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Slaangor-Fiendbloods",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -2602,7 +2602,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Slickblade Seekers",
-      "points": 170,
+      "points": 160,
       "size": 5,
       "kind": "",
       "category": "Cavalry",
@@ -2612,7 +2612,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Slickblade-Seekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -2663,7 +2663,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Syll’Esske, the Vengeful Allegiance",
-      "points": 240,
+      "points": 220,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2674,7 +2674,7 @@
         "control": "4",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Syll-Esske-the-Vengeful-Allegiance",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2748,7 +2748,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Symbaresh Twinsouls",
-      "points": 120,
+      "points": 110,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -2758,7 +2758,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Symbaresh-Twinsouls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -2808,7 +2808,7 @@
     {
       "faction": "Hedonites of Slaanesh",
       "name": "Synessa, the Voice of Slaanesh",
-      "points": 220,
+      "points": 200,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2819,7 +2819,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Synessa-the-Voice-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2909,7 +2909,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/The-Dread-Pageant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",
@@ -2973,7 +2973,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/The-Masque",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3037,7 +3037,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/The-Thricefold-Discord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3101,7 +3101,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Thricefold-Discord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3160,7 +3160,7 @@
       "name": "Viceleader, Herald of Slaanesh",
       "points": 140,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
       "profile": {
         "move": "6\"",
@@ -3169,7 +3169,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Viceleader-Herald-of-Slaanesh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3215,7 +3215,7 @@
           ]
         ]
       },
-      "source": "",
+      "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "The Viceleader is a masterful artiste in the grand theatre of war. To look upon these surreal, quicksilver Heralds is to feel a yearning for forbidden arts and excesses that addles the mind. Woe betide those who acquiesce to their strange allure.",
       "regimentOptions": "Any %000002407DAEMON%",
@@ -3235,7 +3235,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/hedonites-of-slaanesh/Wheels-of-Excruciation",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HEDONITES OF SLAANESH",

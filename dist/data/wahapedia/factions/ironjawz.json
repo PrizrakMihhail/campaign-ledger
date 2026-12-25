@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "IJ",
     "name": "Ironjawz",
@@ -19,7 +19,7 @@
       },
       {
         "name": "IRONJAWZ WAAAGH!",
-        "timing": "‘Once Per Turn (Army), Your Charge Phase",
+        "timing": "Once Per Turn (Army), Your Charge Phase",
         "declare": "Pick a friendly IRONJAWZ HERO to be the target. You cannot pick the same HERO to be the target of this ability more than once per battle.",
         "effect": "For the rest of the turn, the following effects apply to friendly IRONJAWZ units while they are wholly within 18\" of the target:\n• Add 1 to charge rolls for those units.\n• Add 1 to the Attacks characteristic of those units’ melee weapons.",
         "unitLinks": []
@@ -415,7 +415,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Ardboy-Big-Boss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -475,7 +475,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Ardboyz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -524,9 +524,9 @@
         "move": "-",
         "health": "12",
         "save": "4+",
-        "control": "0",
+        "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Bossrokk-Tower",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -591,7 +591,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Brute-Ragerz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BRUTE",
           "DESTRUCTION",
@@ -650,7 +650,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Brutes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BRUTE",
           "DESTRUCTION",
@@ -711,7 +711,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Dakkbad-Grotkicker",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -732,7 +732,7 @@
           {
             "name": "Wun of Da Boyz",
             "timing": "Deployment Phase",
-            "effect": "Effect: Pick a friendly Brutes, Brute Ragerz or Weirdbrute Wrekkaz unit within this unit’s combat range to be the cronies.\nEffect: While the cronies are within this unit’s combat range,\n• This unit has WARD (5+).\n• Add 1 to hit rolls for the cronies’ attacks.",
+            "effect": "Declare: Pick a friendly Brutes, Brute Ragerz or Weirdbrute Wrekkaz unit within this unit’s combat range to be the cronies.\nEffect: While the cronies are within this unit’s combat range,\n• This unit has WARD (5+).\n• Add 1 to hit rolls for the cronies’ attacks.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn"
@@ -798,8 +798,8 @@
       "source": "Ironsunz",
       "canReinforce": false,
       "flavour": "Dakkbad Grotkicker is the notorious overboss of the Ironsunz warclan. An Ironjaw almost as kunnin’ as he is brutal, his rise from relative runtdom has left him determined to prove himself the toughest boss there is – and so he is rarely seen without a few mobs of the biggest, meanest orruks around in tow. Fighting from atop the vicious Maw-krusha Bossbiter, he has seen off many challenges to his authority, and his eyes remain set on greatness.",
-      "regimentOptions": "Any %000018955IRONSUNZ% units",
-      "notes": "Legends Warscroll"
+      "regimentOptions": "Any %000018955IRONSUNZ%",
+      "notes": "Legends Warscroll\nThis unit can only be included in an Ironsunz Army of Renown."
     },
     {
       "faction": "Ironjawz",
@@ -815,7 +815,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Foot-of-Gork",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -864,7 +864,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Gordrakk-the-Fist-of-Gork",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -968,7 +968,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Gore-gruntas",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1028,7 +1028,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Gork-Roara",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1079,7 +1079,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Ironskull-s-Boyz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1132,7 +1132,7 @@
         "control": "15",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Kragnos-the-End-of-Empires",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1242,7 +1242,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Maw-grunta-Gougers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1310,7 +1310,7 @@
     {
       "faction": "Ironjawz",
       "name": "Maw-grunta with Hakkin’ Krew",
-      "points": 250,
+      "points": 230,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -1320,7 +1320,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Maw-grunta-with-Hakkin-Krew",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1407,7 +1407,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Megaboss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1468,7 +1468,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Megaboss-on-Maw-Krusha",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1560,7 +1560,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Morgok-s-Krushas",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BRUTE",
           "DESTRUCTION",
@@ -1614,7 +1614,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Morkspit-Marsh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1663,7 +1663,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Scourge-of-Aqshy-Brutes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BRUTE",
           "DESTRUCTION",
@@ -1726,7 +1726,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Scourge-of-Aqshy-Megaboss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1786,7 +1786,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Scourge-of-Ghyran-Gore-gruntas",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1846,7 +1846,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Scourge-of-Ghyran-Weirdbrute-Wrekkaz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BRUTE",
           "DESTRUCTION",
@@ -1887,7 +1887,7 @@
     {
       "faction": "Ironjawz",
       "name": "Tuskboss on Maw-grunta",
-      "points": 270,
+      "points": 250,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1897,7 +1897,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Tuskboss-on-Maw-grunta",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -1922,7 +1922,7 @@
           {
             "name": "Head of the Stampede",
             "timing": "Once Per Turn (Army), Any Charge Phase",
-            "effect": "Declare: If this unit charged this phase, pick up to 3 friendly MAW-GRUNTA units wholly within 12\" of this unit that charged this turn to be the targets.\nEffect: Add 1 momentum point to each target.",
+            "effect": "Declare: If this unit charged this phase, pick up to 3 friendly MAW-GRUNTA units wholly within 12\" of this unit that charged this turn to be the targets.\nEffect: Each target gains 1 momentum point.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Rampage",
@@ -1995,7 +1995,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Warchanter",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -2048,7 +2048,7 @@
         "control": "1",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Weirdbrute-Wrekkaz",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BRUTE",
           "DESTRUCTION",
@@ -2099,7 +2099,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Weirdnob-Shaman",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",
@@ -2163,7 +2163,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ironjawz/Zoggrok-Anvilsmasha",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "IRONJAWZ",

@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "ST",
     "name": "Skaven",
@@ -347,7 +347,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Acolyte-Globadiers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -411,7 +411,7 @@
     {
       "faction": "Skaven",
       "name": "Arch-Warlock",
-      "points": 140,
+      "points": 130,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -421,7 +421,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Arch-Warlock",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -478,8 +478,8 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "At the head of every Skyre clan stands an Arch-Warlock. They are the masters of the various schools of lethal science practised by their clan, and they have personally overseen the creation of all manner of temperamental, but utterly deadly, techno-arcane superweapons. An Arch-Warlock's mind is a thing of whirring brass gears, constantly churning out new schematics of death.",
-      "regimentOptions": "0-1 %000010439Clanrats%, Any %000010703Skryre%",
+      "flavour": "At the head of every Skryre clan stands an Arch-Warlock. They are the masters of the various schools of lethal science practised by their clan, and they have personally overseen the creation of all manner of temperamental, but utterly deadly, techno-arcane superweapons. An Arch-Warlock's mind is a thing of whirring brass gears, constantly churning out new schematics of death.",
+      "regimentOptions": "0-1 %000010703Skryre% %000011554Skaven Overclaw%, 0-1 %000010439Clanrats%, Any %000010703Skryre%",
       "notes": "This HERO can join an eligible regiment as a Skaven Overclaw."
     },
     {
@@ -496,7 +496,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Bell-of-Doom",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -547,7 +547,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Brood-Terror",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MOULDER",
@@ -628,7 +628,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Clanrats",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -681,7 +681,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Clawlord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -743,7 +743,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Clawlord-on-Gnaw-beast",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -826,7 +826,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Deathmaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "ESHIN",
@@ -901,7 +901,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Deathmaster-Crixxit",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "ESHIN",
@@ -973,7 +973,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Doom-Flayers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -987,7 +987,7 @@
           {
             "name": "Whirling Doom",
             "timing": "Any Charge Phase",
-            "effect": "Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target.\nEffect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "effect": "Declare: If this unit charged this phase, pick an enemy unit within 1\" of this unit to be the target.\nEffect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Charge Phase"
@@ -1024,7 +1024,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Doomwheel",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -1086,9 +1086,9 @@
         "move": "-",
         "health": "6",
         "save": "4+",
-        "control": "0",
+        "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Gnawhole",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -1146,7 +1146,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Grey-Seer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MASTERCLAN",
@@ -1199,7 +1199,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Grey-Seer-on-Screaming-Bell",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MASTERCLAN",
@@ -1290,7 +1290,7 @@
     {
       "faction": "Skaven",
       "name": "Gutter Runners",
-      "points": 150,
+      "points": 140,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -1301,12 +1301,12 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Gutter-Runners-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "ESHIN",
           "SKAVEN",
-          "CHAMPION",
+          "CHAMPION (1/10)",
           "INFANTRY",
           "WARD (6+)"
         ],
@@ -1318,7 +1318,7 @@
           {
             "name": "Bomb Rats",
             "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: This unit’s Bomb Rats are tokens. If there are fewer than 2 friendly Bomb Rats next to enemy units, pick an enemy unit in combat with this unit that does not have a friendly Bomb Rat next to it to be the target.\nEffect: Place this unit’s Bomb Rat next to the target.",
+            "effect": "Declare: This unit’s Bomb Rats are tokens. If there are fewer than 2 friendly Bomb Rats next to enemy units, pick an enemy unit in combat with this unit that does not have a friendly Bomb Rat next to it to be the target. There is 1 Bomb Rat for every 10 models in this unit.\nEffect: Place 1 of this unit’s Bomb Rats next to the target.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Combat Phase"
@@ -1365,7 +1365,7 @@
     {
       "faction": "Skaven",
       "name": "Hell Pit Abomination",
-      "points": 200,
+      "points": 190,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -1375,7 +1375,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Hell-Pit-Abomination",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MOULDER",
@@ -1453,7 +1453,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Krittok-Foulblade",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -1488,7 +1488,7 @@
           {
             "name": "Foster Competition",
             "timing": "Passive",
-            "effect": "Effect: Add 1 to wound rolls for friendly Stormvermin units while they are wholly within 13\"of this unit.",
+            "effect": "Effect: Add 1 to wound rolls for friendly Stormvermin units while they are wholly within 13\" of this unit.",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Defensive reaction"
@@ -1537,7 +1537,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Lord-Skreech-Verminking",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1620,7 +1620,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Master-Moulder",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MOULDER",
@@ -1694,7 +1694,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Night-Runners",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "ESHIN",
@@ -1768,7 +1768,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Plague-Censer-Bearer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "PESTILENS",
@@ -1826,7 +1826,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Plague-Monks",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "PESTILENS",
@@ -1879,7 +1879,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Plague-Priest",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "PESTILENS",
@@ -1933,7 +1933,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Plague-Priest-on-Plague-Furnace",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "PESTILENS",
@@ -2031,7 +2031,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Plagueclaw",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "PESTILENS",
@@ -2083,7 +2083,7 @@
     {
       "faction": "Skaven",
       "name": "Plaguepack",
-      "points": 130,
+      "points": 120,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -2093,7 +2093,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Plaguepack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "PESTILENS",
@@ -2118,7 +2118,7 @@
           {
             "name": "Plague Rat",
             "timing": "Passive",
-            "effect": "Effect: This unit’s Plague rat is a token. If you make a unmodified chanting roll of 1 for this unit while its Plague rat is on the battlefield, you can remove its Plague rat from the battlefield and then re-roll that chanting roll.",
+            "effect": "Effect: This unit’s Plague rat is a token. If you make an unmodified chanting roll of 1 for this unit while its Plague rat is on the battlefield, you can remove its Plague rat from the battlefield and then re-roll that chanting roll.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Hero Phase"
@@ -2165,7 +2165,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Rat-Ogors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MOULDER",
@@ -2228,7 +2228,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Ratling-Guns",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -2292,7 +2292,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Ratling-Warpblaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -2365,7 +2365,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Scourge-of-Aqshy-Grey-Seer-on-Screaming-Bell",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MASTERCLAN",
@@ -2378,8 +2378,8 @@
         "abilities": [
           "Battle Damaged",
           "THE BELL TOLLS",
-          "Cracks Call",
-          "Peal of Doom"
+          "Pealing Portal",
+          "Echoes of the Vermindoom"
         ],
         "abilityDetails": [
           {
@@ -2399,7 +2399,7 @@
             "phase": "Start of Turn"
           },
           {
-            "name": "Cracks Call",
+            "name": "Pealing Portal",
             "timing": "Your Hero Phase",
             "effect": "Declare: Make a casting roll of 2D6.\nEffect: Until the start of your next turn, this unit counts as a friendly Gnawhole for the purposes of the ‘Gnawhole Ambush’, ‘Tunnels Through Reality’ and ‘The Endless Vermintide’ abilities.",
             "kind": "Ability",
@@ -2410,7 +2410,7 @@
             "points": "6"
           },
           {
-            "name": "Peal of Doom",
+            "name": "Echoes of the Vermindoom",
             "timing": "Once Per Turn (Army), End of Any Turn",
             "effect": "Declare: Pick up to 3 visible friendly SKAVEN units wholly within 13\" of this unit to be the targets.\nEffect: Heal (D3) each target.",
             "kind": "Ability",
@@ -2457,7 +2457,7 @@
     {
       "faction": "Skaven",
       "name": "Scourge of Aqshy Verminlord Corruptor",
-      "points": 290,
+      "points": 260,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -2468,7 +2468,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Scourge-of-Aqshy-Verminlord-Corruptor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2546,7 +2546,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Scourge-of-Ghyran-Brood-Terror",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MOULDER",
@@ -2629,7 +2629,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Scourge-of-Ghyran-Grey-Seer-on-Screaming-Bell",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MASTERCLAN",
@@ -2715,7 +2715,7 @@
       "source": "Scourge of Ghyran - Skaven",
       "canReinforce": false,
       "flavour": "Rattling through the Ghyranite jungle on ironbound wheels comes the hellish contraption known as a Screaming Bell, a Grey Seer riding atop it and shrieking praises to the Great Horned Rat. Each bone-jarring toll of the bell invigorates nearby Skaven, healing their wounds and hastening their scurrying advance.",
-      "regimentOptions": "0-1 %000011554Skaven Overclaw%, Any SKAVEN, 0-1 %000016281WEAPON TEAM SKRYRE%, 0-1 %000016280WAR MACHINE SKRYRE%",
+      "regimentOptions": "0-1 %000011554Skaven Overclaw%, Any SKAVEN",
       "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2025-26 battlepack."
     },
     {
@@ -2731,7 +2731,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Skabbik-s-Plaguepack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "PESTILENS",
@@ -2803,7 +2803,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Skittershank-s-Clawpack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "ESHIN",
@@ -2885,7 +2885,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Spiteclaw-s-Swarm",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -2945,7 +2945,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Stormfiends",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MOULDER",
@@ -3055,7 +3055,7 @@
     {
       "faction": "Skaven",
       "name": "Stormvermin",
-      "points": 110,
+      "points": 120,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -3065,7 +3065,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Stormvermin",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -3119,7 +3119,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Thanquol-on-Boneripper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "MASTERCLAN",
@@ -3236,7 +3236,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Verminlord-Corruptor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3290,7 +3290,7 @@
     {
       "faction": "Skaven",
       "name": "Verminlord Deceiver",
-      "points": 360,
+      "points": 340,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3301,7 +3301,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Verminlord-Deceiver",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3379,7 +3379,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Verminlord-Warbringer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3433,7 +3433,7 @@
     {
       "faction": "Skaven",
       "name": "Verminlord Warpseer",
-      "points": 300,
+      "points": 280,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3444,7 +3444,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Verminlord-Warpseer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3530,7 +3530,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Vermintide",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -3581,7 +3581,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Vizzik-Skour-Prophet-of-the-Horned-Rat",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3604,7 +3604,7 @@
           {
             "name": "The Death Frenzy",
             "timing": "Any Hero Phase",
-            "effect": "Declare: Pick a visible enemy unit within 13\"of this unit or a visible friendly SKAVEN INFANTRY unit within 13\" of this unit to be the target, then make a chanting roll of D6.\nEffect: If the target is an enemy unit, subtract 1 from the Attacks characteristic of the target’s melee weapons until the start of your next turn.\nIf the target is a friendly unit, it can use 2 FIGHT abilities this turn. After the first is used, however, the target has STRIKE-LAST for the rest of the turn.\nIf the chanting roll was 12+, you can pick 2 targets instead of 1.",
+            "effect": "Declare: Pick a visible enemy unit within 13\" of this unit or a visible friendly SKAVEN INFANTRY unit within 13\" of this unit to be the target, then make a chanting roll of D6.\nEffect: If the target is an enemy unit, subtract 1 from the Attacks characteristic of the target’s melee weapons until the start of your next turn.\nIf the target is a friendly unit, it can use 2 FIGHT abilities this turn. After the first is used, however, the target has STRIKE-LAST for the rest of the turn.\nIf the chanting roll was 12+, you can pick 2 targets instead of 1.",
             "kind": "Ability",
             "type": "Special",
             "keywords": "Prayer",
@@ -3677,7 +3677,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warlock-Bombardier",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -3741,7 +3741,7 @@
     {
       "faction": "Skaven",
       "name": "Warlock Engineer",
-      "points": 100,
+      "points": 90,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3751,7 +3751,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warlock-Engineer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -3815,7 +3815,7 @@
     {
       "faction": "Skaven",
       "name": "Warlock Galvaneer",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3825,7 +3825,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warlock-Galvaneer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -3864,7 +3864,7 @@
             "3+",
             "2",
             "D3",
-            "Anti-Cavalry (+1 Rend), Crit (2 Hits)"
+            "Anti-CAVALRY (+1 Rend), Crit (2 Hits)"
           ]
         ],
         "melee": [
@@ -3898,7 +3898,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warp-Lightning-Cannon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -3971,7 +3971,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warp-Lightning-Vortex",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -4018,7 +4018,7 @@
     {
       "faction": "Skaven",
       "name": "Warp-Grinder",
-      "points": 100,
+      "points": 90,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -4028,7 +4028,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warp-Grinder",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -4098,7 +4098,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warpfire-Throwers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -4162,7 +4162,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warplock-Jezzails",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -4225,7 +4225,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Warpvolt-Scourgers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -4289,7 +4289,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/skaven/Zikkit-s-Tunnelpack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "SKAVEN",
@@ -4372,7 +4372,7 @@
         ]
       },
       "source": "Legends Warscrolls",
-      "canReinforce": true,
+      "canReinforce": false,
       "flavour": "Zikkit Rockgnaw is one of the crazed Warlocks of the Clans Skryre and obsessed with undermining his enemies – in the most literal sense. He has developed an eclectic arsenal of apparatus for the purpose of digging beneath a battlefield and appearing when least expected, including rat-mounted bombs and his own portable warp-grinder. Perhaps the most deadly weapon in his Tunnelpack’s possession, though, is the miniaturised Doomwheel controlled, loosely speaking, by his apprentice, Rittak Verm.",
       "notes": "This unit cannot be reinforced",
       "description": "The models in Zikkit’s Tunnelpack are Zikkit Rockgnaw, Rittak Verm, Krittatok and Nitch Singe-snout.\n• Zikkit Rockgnaw is armed with a Warp Drill\n• Rittak Verm is armed with Tunnelling Gear\n• Each other model is armed with Skryre Bombs and Mangy Claws."

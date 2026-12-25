@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "KO",
     "name": "Kharadron Overlords",
@@ -56,9 +56,9 @@
         "battleTraits": [
           {
             "name": "TRANSPORT SKYFARERS",
-            "timing": "Reaction: You declared a non-CHARGE MOVE ability for a friendly SKYVESSEL",
+            "timing": "Your Movement Phase, Reaction: You declared a non-CHARGE MOVE ability for a friendly SKYVESSEL",
             "declare": "",
-            "effect": "Pick a number of units up to that SKYVESSEL’s Transport Capacity (see its warscroll) that are wholly within 6\" of it to be the targets. Units that have been transported this turn cannot be targets.\nRemove the targets from the battlefield. After the SKYVESSEL ends its move, you must set up each target unit on the battlefield, wholly within 6\" of that SKYVESSEL and not in combat. Those units have been transported. A unit cannot use CHARGE abilities if it was transported in the same turn.",
+            "effect": "Used By: The SKYVESSEL using that MOVE ability.\nPick a number of units up to that SKYVESSEL’s Transport Capacity (see its warscroll) that are wholly within 6\" of it to be the targets. Units that have been transported this turn cannot be targets.\nRemove the targets from the battlefield. After the SKYVESSEL ends its move, you must set up each target unit on the battlefield, wholly within 6\" of that SKYVESSEL and not in combat. Those units have been transported. A unit cannot use CHARGE abilities if it was transported in the same turn.",
             "unitLinks": []
           },
           {
@@ -149,10 +149,8 @@
             "name": "DUARDRAZHAL",
             "timing": "Passive",
             "declare": "",
-            "effect": "Friendly DUARDIN ASCENDANT units are unified while they are wholly within 12\" of at least 1 FYRESLAYERS, 1 KHARADRON OVERLORDS and 1 CITIES OF SIGMAR DUARDIN unit.",
-            "unitLinks": [
-              "https://wahapedia.ru/aos4/factions/khazalite-holds/Scourge-of-Ghyran-Auric-Runeson-on-Magmadroth"
-            ]
+            "effect": "Friendly DUARDIN ASCENDANT units are unified while they are wholly within 12\" of at least 1 KHAZALITE HOLDS, 1 KHARADRON OVERLORDS and 1 CITIES OF SIGMAR DUARDIN unit.",
+            "unitLinks": []
           },
           {
             "name": "'AS THE ANCESTORS INTENDED!'",
@@ -177,7 +175,7 @@
           },
           {
             "name": "'SETTLE EVERY GRUDGE! KHAZUK!'",
-            "timing": "Once Per Turn (Army), Any Comhat Phase",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
             "declare": "Pick a friendly unified DUARDIN ASCENDANT INFANTRY unit to be the target.",
             "effect": "Add 1 to the Attacks characteristic of the target’s melee weapons for the rest of the turn.",
             "unitLinks": []
@@ -312,7 +310,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Aether-Khemist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -386,7 +384,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Aetheric-Navigator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -460,7 +458,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Arkanaut-Admiral",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -523,7 +521,7 @@
     {
       "faction": "Kharadron Overlords",
       "name": "Arkanaut Company",
-      "points": 80,
+      "points": 90,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -533,7 +531,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Arkanaut-Company",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -606,7 +604,7 @@
     {
       "faction": "Kharadron Overlords",
       "name": "Arkanaut Frigate",
-      "points": 280,
+      "points": 290,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -616,7 +614,7 @@
         "save": "2+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Arkanaut-Frigate",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -655,7 +653,7 @@
             "effect": "Declare: This unit cannot use this ability if it is in combat or has used a RUN or RETREAT ability this turn. Pick a number of units up to its Transport Capacity that are wholly within 6\" of it, that are not in combat and that have not charged this turn to be the targets. Then, make a charge roll of 2D6.\nEffect: This unit can move a distance up to the value of the charge roll and must end the move within ½\" of a visible enemy unit. If it does so:\n• Remove the targets from the battlefield and set them up again wholly within this unit’s combat range. The targets ca",
             "kind": "Ability",
             "type": "Movement",
-            "keywords": "Core, Charge, Move",
+            "keywords": "Core, Move, Charge",
             "phase": "Charge Phase"
           },
           {
@@ -706,7 +704,7 @@
     {
       "faction": "Kharadron Overlords",
       "name": "Arkanaut Ironclad",
-      "points": 430,
+      "points": 440,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -716,7 +714,7 @@
         "save": "2+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Arkanaut-Ironclad",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -806,7 +804,7 @@
     {
       "faction": "Kharadron Overlords",
       "name": "Brokk Grungsson, Lord-Magnate of Barak-Nar",
-      "points": 260,
+      "points": 270,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -816,7 +814,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Brokk-Grungsson-Lord-Magnate-of-Barak-Nar",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -911,7 +909,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Codewright",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -976,7 +974,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Drekki-Flynt",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1059,7 +1057,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Endrinmaster-with-Dirigible-Suit",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1144,7 +1142,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Endrinmaster-with-Endrinharness",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1206,7 +1204,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Endrinriggers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1300,7 +1298,7 @@
         "save": "2+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Grundstok-Gunhauler",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1319,7 +1317,7 @@
           {
             "name": "Transport Capacity",
             "timing": "Passive",
-            "effect": "Effect: This unit can transport 1 friendly KHARADRON OVERLORDS INFANTRY unit with a model count of up to 5 (see Battle Traits).",
+            "effect": "Effect: This unit can transport up to 1 friendly KHARADRON OVERLORDS INFANTRY unit with a model count of up to 5 (see Battle Traits).",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn"
@@ -1390,7 +1388,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Grundstok-Thunderers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1476,7 +1474,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Null-Khemist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1551,7 +1549,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Scourge-of-Aqshy-Endrinriggers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1646,7 +1644,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Scourge-of-Aqshy-Null-Khemist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1705,7 +1703,7 @@
       "source": "Scourge of Aqshy - Kharadron Overlords",
       "canReinforce": false,
       "flavour": "Kept comfortably cool in the Aqshian climes by their hermetically sealed nullsuits, Null-Khemists dart through the skies in their haste to test out their newest inventions. Woe betide those who stand between them and their research.",
-      "regimentOptions": "0-1 %000002931Skyvessel%, 0-1 %000013217Guild Officer%, Any %000013216Infantry%",
+      "regimentOptions": "0-1 %000013217Guild Officer%, 0-1 %000002931Skyvessel%, Any %000013216Infantry%",
       "notes": "This HERO can join an eligible regiment as a Guild Officer.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
     },
     {
@@ -1721,7 +1719,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Scourge-of-Ghyran-Codewright",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1795,7 +1793,7 @@
         "save": "2+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Scourge-of-Ghyran-Grundstok-Gunhauler",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1877,7 +1875,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Skywardens",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -1971,7 +1969,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Thundrik-s-Profiteers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -2055,7 +2053,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Vongrim-Harpoon-Crew",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -2119,7 +2117,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Vongrim-Salvagers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DUARDIN",
           "KHARADRON OVERLORDS",
@@ -2183,7 +2181,7 @@
         "save": "3+",
         "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/kharadron-overlords/Zontari-Endrin-Dock",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KHARADRON OVERLORDS",
           "ORDER",

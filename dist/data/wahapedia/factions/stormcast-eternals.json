@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "SE",
     "name": "Stormcast Eternals",
@@ -173,7 +173,7 @@
             "name": "HALLOWED PRESENCE",
             "timing": "Passive",
             "declare": "",
-            "effect": "While friendly non-WARRIOR CHAMBER units are wholly within 12\" of any friendly RUINATION CHAMBER units, those friendly WARRIOR CHAMBER units have WARD (6+).",
+            "effect": "While friendly WARRIOR CHAMBER units are wholly within 12\" of any friendly RUINATION CHAMBER units, those friendly WARRIOR CHAMBER units have WARD (6+).",
             "unitLinks": []
           },
           {
@@ -203,7 +203,7 @@
         "name": "Vanguard Wing",
         "abilities": [
           {
-            "name": "PEERLESS MANOEUVERS",
+            "name": "PEERLESS MANOEUVRES",
             "timing": "Once Per Turn (Army), Your Movement Phase",
             "declare": "Pick a friendly VANGUARD CHAMBER unit that did not use a MOVE ability this turn and is not in combat.",
             "effect": "Roll a dice. On a 3+, remove that unit from the battlefield and set it up again anywhere on the battlefield more than 9\" from all enemy units.",
@@ -383,7 +383,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Aetherwings",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -443,7 +443,7 @@
         "save": "2+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Annihilators",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -503,7 +503,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Annihilators-with-Meteoric-Grandhammers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -563,7 +563,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Astreia-Solbright",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -647,7 +647,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Aventis-Firestrike-Magister-of-Hammerhal",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -733,7 +733,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Castigators",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -782,7 +782,7 @@
             "3+",
             "1",
             "1",
-            "Crit (2 Hits), Anti-Cavalry (+1 Rend)"
+            "Crit (2 Hits), Anti-CAVALRY (+1 Rend)"
           ]
         ],
         "melee": [
@@ -801,7 +801,7 @@
       "canReinforce": true,
       "flavour": "When beings born out of the aether rear their heads, it is the Castigators who put them down. Channelling celestial powers through their thunderhead greatbows, they provide covering fire to their kindred, projectiles detonating with blazing force.",
       "regimentOptions": "Sacrosanct Chamber, Infantry",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2025."
+      "notes": "This unit moved to Warhammer Legends on 1 June 2025."
     },
     {
       "faction": "Stormcast Eternals",
@@ -817,7 +817,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Celestant-Prime-Hammer-of-Sigmar",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -892,7 +892,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Celestar-Ballista",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -957,7 +957,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Celestian-Vortex",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -1004,7 +1004,7 @@
       "category": "Manifestation",
       "profile": {
         "move": "8\"",
-        "health": "*",
+        "health": "-",
         "save": "-",
         "banishment": "7+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dais-Arcanum",
@@ -1043,7 +1043,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Decimators",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -1105,7 +1105,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Domitan-s-Stormcoven",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -1182,7 +1182,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Concussors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1262,7 +1262,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Concussors-1-model-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1343,7 +1343,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Desolators",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1423,7 +1423,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Desolators-1-model-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1504,7 +1504,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Fulminators",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1584,7 +1584,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Fulminators-1-model-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1665,7 +1665,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Tempestors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1755,7 +1755,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Dracothian-Guard-Tempestors-1-model-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1836,7 +1836,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Drakesworn Templar",
-      "points": 390,
+      "points": 370,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1846,7 +1846,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Drakesworn-Templar",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -1920,7 +1920,7 @@
             "Companion · See battle damage rules"
           ],
           [
-            "Templar Weapons",
+            "Templar Weapon",
             "5",
             "3+",
             "3+",
@@ -1949,7 +1949,7 @@
         "ward": "6+",
         "banishment": "6",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Everblaze-Comet",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -1997,7 +1997,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Evocators",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2058,7 +2058,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Evocators-on-Celestial-Dracolines",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2129,7 +2129,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Gardus-Steel-Soul",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2176,7 +2176,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Lord-Celestant Gardus is revered by many mortals as a warrior-saint, and since his second Reforging, a halo of gleaming light has surrounded him. His warriors believe this to be the purity of their Lord‑Celestant’s spirit made manifest, and they would follow him into the mouth of ruin itself if he so required.",
-      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph-hounds%, Any %000012110Warrior Chamber%",
+      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph‑hounds%, Any %000012110Warrior Chamber%",
       "notes": "This HERO can join an eligible regiment as a Stormcast Exemplar"
     },
     {
@@ -2192,7 +2192,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Gavriel-Sureheart",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2254,7 +2254,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Gryph-hounds",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2314,7 +2314,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Hamilcar-Bear-Eater",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2361,8 +2361,8 @@
       "source": "Astral Templars",
       "canReinforce": false,
       "flavour": "Tales of Hamilcar’s prowess and charmed fortune are told across the realms - often by himself. Even for an Astral Templar he is a roaring, bellowing champion, eyes alight with both bellicose joy and a cunning that few would guess at. Wherever there is a great victory to be won, one can be sure that the Bear-Eater will not be far away.",
-      "regimentOptions": "Any %000018831ASTRAL TEMPLARS% units",
-      "notes": "Legends Warscroll"
+      "regimentOptions": "Any %000018831ASTRAL TEMPLARS%",
+      "notes": "Legends Warscroll\nThis unit can only be included in an Astral Templars Army of Renown."
     },
     {
       "faction": "Stormcast Eternals",
@@ -2377,7 +2377,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Ionus-Cryptborn-Warden-of-Lost-Souls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -2493,7 +2493,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Iridan-the-Witness",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -2561,7 +2561,7 @@
         ]
       },
       "source": "",
-      "canReinforce": true,
+      "canReinforce": false,
       "flavour": "Iridan the Witness is determined to preserve the memory of the Ruination chambers’ warriors as they once were, before the nightmare of the flaw and the slow degradation of their souls. Through the power of remembrance and the shattering power of their martial might, the Witness will fight for those who have sacrificed everything in the name of the God-King. Accompanying them on this sombre journey is the mighty Morrgryph Ariax, a deadly beast who bears the favour of the Bleak Raven.",
       "regimentOptions": "Any %000002039Stormcast Eternals%, 0-1 %000012108Stormcast Exemplar%"
     },
@@ -2578,7 +2578,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Judicators-with-Boltstorm-Crossbows",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2652,7 +2652,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Judicators-with-Skybolt-Bows",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2727,7 +2727,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Karazai-the-Scarred",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2820,7 +2820,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Arcanum",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -2873,7 +2873,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Azyros",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -2916,7 +2916,7 @@
         ],
         "melee": [
           [
-            "Star-blessed Weapons",
+            "Star-blessed Weapon",
             "5",
             "3+",
             "3+",
@@ -2935,7 +2935,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Knight-Draconis",
-      "points": 200,
+      "points": 180,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2945,7 +2945,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Draconis",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -3038,7 +3038,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Heraldor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3099,7 +3099,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Incantor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3147,7 +3147,7 @@
       "source": "Battletome Supplement: Stormcast Eternals",
       "canReinforce": false,
       "flavour": "The Knight-Incantors are veteran mages of the Sacrosanct chambers. With their powerful voices, they summon furious tempests and howling gales to unleash against the foe, wielding potent artefacts to nullify enemy sorceries.",
-      "regimentOptions": "0-1 %000012010Gryph-hounds%, Any %000012112Sacrosanct Chamber Infantry%",
+      "regimentOptions": "0-1 %000012010Gryph‑hounds%, Any %000012112Sacrosanct Chamber Infantry%",
       "notes": "This HERO can join an eligible regiment as a Stormcast Exemplar."
     },
     {
@@ -3163,7 +3163,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Judicator-with-Gryph-Hounds",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3236,7 +3236,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Questor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3297,7 +3297,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Knight-Relictor",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3307,7 +3307,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Relictor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3323,7 +3323,7 @@
           {
             "name": "Relic Censer",
             "timing": "Your Shooting Phase",
-            "effect": "Declare: Pick an enemy unit within 12\" of this unit to be the target.\nEffect: Roll a dice. On a 2+, subtract 1 from ward rolls made by the target for the rest of the turn.",
+            "effect": "Declare: Pick an enemy unit within 12\" of this unit to be the target.\nEffect: Roll a dice. On a 2+, subtract 1 from ward rolls made for the target for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Shooting Phase"
@@ -3360,7 +3360,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Venator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3435,7 +3435,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Vexillor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3487,7 +3487,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Knight-Zephyros",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3544,7 +3544,7 @@
       "source": "Battletome Supplement: Stormcast Eternals",
       "canReinforce": false,
       "flavour": "A Knight-Zephyros serves as one of Sigmar’s assassins. Once a target is marked, they employ their god-wrought blessings to travel the winds aetheric and run down their prey, eventually overcoming them in a flurry of lightning-swift violence.",
-      "regimentOptions": "0-1 %000012010Gryph-hounds%, Any %000012114Vanguard Chamber%",
+      "regimentOptions": "0-1 %000012010Gryph‑hounds%, Any %000012114Vanguard Chamber%",
       "notes": "This HERO can join an eligible regiment as a Stormcast Exemplar\nThis unit will move to Warhammer Legends on 1 June 2025."
     },
     {
@@ -3560,7 +3560,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Krondys-Son-of-Dracothion",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3666,7 +3666,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Liberators",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3728,7 +3728,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lorai-Child-of-the-Abyss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "IDONETH DEEPKIN",
           "ORDER",
@@ -3795,7 +3795,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Aquilor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3877,7 +3877,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Arcanum",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -3939,7 +3939,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Arcanum-on-Celestial-Dracoline",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4010,7 +4010,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Arcanum-on-Gryph-charger",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4081,7 +4081,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Arcanum-on-Tauralon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4116,7 +4116,7 @@
           {
             "name": "Starlight Mantle",
             "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Declare: If this unit is in combat, pick each visible friendly STORMCAST ETERNALS unit within its combat range to be the targets.\nEffect: For the rest of the turn, the targets have WARD (5+) and this unit has STRIKE-LAST.",
+            "effect": "Declare: If this unit is in combat, pick each visible friendly STORMCAST ETERNALS unit within its combat range to be the targets.\nEffect: For the rest of the turn, the targets have WARD (5+) and this unit has STRIKE-LAST.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Rampage",
@@ -4163,7 +4163,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Castellant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4242,7 +4242,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Celestant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4279,7 +4279,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Lord-Celestants are all cunning tacticians, ferocious fighters and formidably effective leaders. To the people of the realms, they are the avenging hand of the heavens walking amongst them; to their warriors, they are lieges who shoulder the unimaginable burden of choosing where their kin shall endure another death.",
-      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph-hounds%, Any %000012110Warrior Chamber%",
+      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph‑hounds%, Any %000012110Warrior Chamber%",
       "notes": "This HERO can join an eligible regiment as a Stormcast Exemplar."
     },
     {
@@ -4295,7 +4295,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Celestant-on-Dracoth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -4367,7 +4367,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Lord-Celestant on Stardrake",
-      "points": 490,
+      "points": 460,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -4377,7 +4377,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Celestant-on-Stardrake",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -4468,7 +4468,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Lord-Commander Bastian Carthalos",
-      "points": 190,
+      "points": 180,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -4479,7 +4479,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Commander-Bastian-Carthalos",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4561,7 +4561,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Exorcist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4623,7 +4623,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Imperatant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4668,7 +4668,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "While the other commanders claim authority over a singular chamber, the Lord-Imperatants are charged with marshalling the combined forces of the Stormhosts. To them, the chambers of the host are as shield and sword, each echelon and conclave a tool to be wielded as necessary.",
-      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph-hounds%, Any %000012110Warrior Chamber%",
+      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph‑hounds%, Any %000012110Warrior Chamber%",
       "notes": "This HERO can join an eligible regiment as a Stormcast Exemplar"
     },
     {
@@ -4684,7 +4684,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Ordinator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4736,7 +4736,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Relictor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -4773,7 +4773,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The high priests of the God-King’s legions, Lord‑Relictors call upon the fulminating energies of Azyr to annihilate the foe or energise their flagging brethren. As battle rages, these grim champions ward the souls of their kin and use their strange powers to guide them safely back to the Realm of Heavens.",
-      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph-hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%"
+      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph‑hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%"
     },
     {
       "faction": "Stormcast Eternals",
@@ -4788,7 +4788,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Terminos",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -4844,7 +4844,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "A Lord-Terminos's axe culls their enemies in great measure, but so too does it take the heads of fellow Stormcasts. These grim figures do not seek out the afflicted like merciless angels of death, however: these damaged souls come forth willingly, knowing that their time in the Mortal Realms has come to its inevitable end.",
-      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph-hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%",
+      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph‑hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%",
       "notes": "This HERO can join an eligible regiment as a Stormcast Exemplar"
     },
     {
@@ -4860,7 +4860,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Veritant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -4925,7 +4925,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Lord-Veritants are chosen from those whose hatred of Chaos eclipses all else. They have the uncanny ability to detect the merest sliver of corruption: a skill that has seen many reassigned to the Ruination chambers, where their assistance in monitoring warriors after exposure to the most hellish environment has proved invaluable.",
-      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph-hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%",
+      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph‑hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%",
       "notes": "This HERO can join an eligible regiment as a Stormcast Exemplar."
     },
     {
@@ -4941,7 +4941,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Vigilant-on-Gryph-Stalker",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -4996,7 +4996,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Lord-Vigilants are the commanders and wardens of the Ruination chambers, who sequester their soul-stricken warriors away until the hour of the direst need. Much like their kin, their sense of self has begun to decay, but grim means allow them to maintain enough lucidity to command their brethren in battle.",
-      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph-hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%"
+      "regimentOptions": "0-1 %000012108Stormcast Exemplar%, 0-1 %000012010Gryph‑hounds%, Any %000012107Ruination Chamber%, Any %000012110Warrior Chamber%"
     },
     {
       "faction": "Stormcast Eternals",
@@ -5011,7 +5011,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Lord-Vigilant-on-Morrgryph",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -5092,7 +5092,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Neave-Blacktalon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5127,7 +5127,7 @@
           {
             "name": "Windrider",
             "timing": "Your Combat Phase",
-            "effect": "Declare: If this unit is in combat or charged this turn, this unit can make a pile-in move. Then, if this unit is in combat, you must pick 1 or more enemy units to be the target(s) of this unit’s attacks.\nEffect: Resolve combat attacks against the target unit(s). Then, roll a dice. On a 3+, remove this unit from the battlefield and set it up again on the battlefield more than 3\" from all enemy units and wholly within the combat range of a friendly THE BLACKTALONS unit that is not in combat.",
+            "effect": "Declare: If this unit is in combat or charged this turn, this unit can make a pile-in move. Then, if this unit is in combat, you must pick 1 or more enemy units to be the target(s) of this unit’s attacks.\nEffect: Resolve combat attacks against the target unit(s). Then, roll a dice. On a 3+, remove this unit from the battlefield and set it up again on the battlefield more than 3\" from all enemy units and wholly within the combat range of another friendly THE BLACKTALONS unit that is not in combat.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Core, Attack, Fight",
@@ -5176,7 +5176,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Neave-s-Companions",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5259,7 +5259,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Praetors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5309,7 +5309,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Prosecutors",
-      "points": 150,
+      "points": 140,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -5319,7 +5319,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Prosecutors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -5402,7 +5402,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Protectors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5464,7 +5464,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Questor-Soulsworn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5525,7 +5525,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Reclusians",
-      "points": 140,
+      "points": 130,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -5535,7 +5535,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Reclusians",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -5596,7 +5596,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Retributors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5659,7 +5659,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Scourge-of-Aqshy-Iridan-the-Witness",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -5740,13 +5740,13 @@
       "source": "Scourge of Aqshy - Stormcast Eternals",
       "canReinforce": false,
       "flavour": "Able to endure the horrors of the Gnaw for far longer than their brethren, Iridan the Witness leads the Stormcasts of the Ruination chambers into battle with the resurgent Skaven in the easternmost Great Parch. Champion of the death god Morrda, they ride atop the Morrgryph Ariax and seek to reawaken their companions’ memories of past glories.",
-      "regimentOptions": "Any %000002039STORMCAST ETERNALS%, 0-1 %000012108Stormcast Exemplar%",
+      "regimentOptions": "Any %000002039Stormcast Eternals%, 0-1 %000012108Stormcast Exemplar%",
       "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
     },
     {
       "faction": "Stormcast Eternals",
       "name": "Scourge of Aqshy Stormstrike Palladors",
-      "points": 210,
+      "points": 200,
       "size": 3,
       "kind": "Scourge of Aqshy",
       "category": "Cavalry",
@@ -5756,7 +5756,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Scourge-of-Aqshy-Stormstrike-Palladors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5828,7 +5828,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Scourge-of-Ghyran-Iridan-the-Witness",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -5878,7 +5878,7 @@
           {
             "name": "On Wings of Death",
             "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Effect: Roll a dice. On a 3+:\n• You can remove this unit from the battlefield and set it up again on the battlefield within 1\" of the target.\n• If the target charged this turn, subtract 1 from hit rolls for the target’s attacks for the rest of the turn.",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+:\n• You can remove this unit from the battlefield and set it up again on the battlefield within 1\" of the target.\n• If the target charged this turn, subtract 1 from hit rolls for the target’s attacks for the rest of the turn.",
             "kind": "Ability",
             "type": "Special",
             "keywords": "Rampage",
@@ -5925,7 +5925,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Sequitors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -5987,7 +5987,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Steelheart-s-Champions",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6039,7 +6039,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Stormcoven",
-      "points": 210,
+      "points": 200,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -6049,7 +6049,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Stormcoven",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6114,7 +6114,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Stormdrake Guard",
-      "points": 290,
+      "points": 280,
       "size": 2,
       "kind": "",
       "category": "Monster",
@@ -6124,7 +6124,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Stormdrake-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -6216,7 +6216,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Stormdrake Guard (1 model)",
-      "points": 150,
+      "points": 140,
       "size": 1,
       "kind": "",
       "category": "Monster",
@@ -6226,7 +6226,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Stormdrake-Guard-1-model-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "EXTREMIS CHAMBER",
           "ORDER",
@@ -6319,7 +6319,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Stormreach Portal",
-      "points": 20,
+      "points": 0,
       "size": 1,
       "kind": "",
       "category": "Terrain",
@@ -6327,9 +6327,9 @@
         "move": "-",
         "health": "12",
         "save": "4+",
-        "control": "0",
+        "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Stormreach-Portal",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6367,7 +6367,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Stormsire-s-Cursebreakers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6419,7 +6419,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Stormstrike Chariot",
-      "points": 110,
+      "points": 100,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -6429,7 +6429,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Stormstrike-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6519,7 +6519,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Stormstrike-Palladors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6580,7 +6580,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/The-Emberwatch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6654,7 +6654,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/The-Farstriders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6718,7 +6718,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Tornus the Redeemed",
-      "points": 140,
+      "points": 130,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -6728,7 +6728,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Tornus-the-Redeemed",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "RUINATION CHAMBER",
@@ -6795,7 +6795,7 @@
         ]
       },
       "source": "",
-      "canReinforce": true,
+      "canReinforce": false,
       "flavour": "Tornus the Redeemed is living proof that even the most tainted souls are not beyond salvation. A former devotee of the Plague God, he now serves Sigmar with an unshakeable faith. Reforged as a Knight-Azyros, he has dedicated himself to providing some degree of succour to the troubled warriors of the Ruination chambers.",
       "regimentOptions": "0-1 %000012108Stormcast Exemplar%, Any %000002039Stormcast Eternals%"
     },
@@ -6812,7 +6812,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vandus-Hammerhand",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6895,7 +6895,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vanguard-Hunters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -6976,7 +6976,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vanguard-Palladors-with-Shock-Handaxes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7058,7 +7058,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vanguard-Palladors-with-Starstrike-Javelins",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7150,7 +7150,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vanguard-Raptors-with-Hurricane-Crossbows",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7222,7 +7222,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vanguard-Raptors-with-Longstrike-Crossbows",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7294,7 +7294,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vanquishers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7347,7 +7347,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vigilors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7410,7 +7410,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Vindictors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7462,7 +7462,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Xandire-s-Truthseekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
@@ -7535,7 +7535,7 @@
     {
       "faction": "Stormcast Eternals",
       "name": "Yndrasta, the Celestial Spear",
-      "points": 270,
+      "points": 260,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -7546,7 +7546,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/stormcast-eternals/Yndrasta-the-Celestial-Spear",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "STORMCAST ETERNALS",
