@@ -1,12 +1,12 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "SY",
     "name": "Sylvaneth",
     "slug": "sylvaneth",
     "url": "https://wahapedia.ru/aos4/factions/sylvaneth",
-    "count": 31
+    "count": 32
   },
   "rules": {
     "battleTraits": [
@@ -254,7 +254,7 @@
           {
             "name": "WALK THE HIDDEN PATHS",
             "timing": "Once Per Turn (Army), End of Your Turn",
-            "declare": "Pick a friendly SYLVANETH unit within 12\" of a friendly Awakened Wyldwood to be the target.",
+            "declare": "Pick a friendly SYLVANETH unit wholly within 12\" of a friendly Awakened Wyldwood to be the target.",
             "effect": "Remove the target from the battlefield and set it up again wholly within 12\" of another friendly Awakened Wyldwood and more than 9\" from all enemies.",
             "unitLinks": [
               "https://wahapedia.ru/aos4/factions/sylvaneth/Awakened-Wyldwood"
@@ -400,7 +400,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Alarielle the Everqueen",
-      "points": 620,
+      "points": 660,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -411,7 +411,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Alarielle-the-Everqueen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -538,7 +538,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Arch-Revenant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
@@ -585,13 +585,69 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Arch-Revenants soar high over the battlefield, borne upon the wings of a companion zephyrspite. Swooping down to strike where the foe is most vulnerable, their majestic glaives weave a dance of death before they take flight once more, seeking out the next target to feel their wrath.",
-      "regimentOptions": "Any %000021848SYLVANETH% non-%000021848MONSTER%",
+      "regimentOptions": "Any %000021848non-MONSTER SYLVANETH%",
       "notes": "This HERO can join an eligible regiment as a Forest Sentinel."
     },
     {
       "faction": "Sylvaneth",
+      "name": "Awakened Wyldwood",
+      "points": 0,
+      "size": 1,
+      "kind": "",
+      "category": "Terrain",
+      "profile": {
+        "move": "-",
+        "health": "8",
+        "save": "4+",
+        "control": "-",
+        "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Awakened-Wyldwood",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "ORDER",
+          "SYLVANETH",
+          "FACTION TERRAIN"
+        ],
+        "abilities": [
+          "Budding Forests",
+          "Ever Growing",
+          "Vengeful Forest Spirits"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Budding Forests",
+            "timing": "Passive",
+            "effect": "Effect: When this terrain feature is set up, give it a friendly overgrown token.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "Ever Growing",
+            "timing": "Once Per Battle Round, Start of Battle Round",
+            "effect": "Declare: Pick the closest terrain feature to this terrain feature that does not have a friendly overgrown token to be the target.\nEffect: If the target is not controlled by your opponent, give the target a friendly overgrown token.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "Vengeful Forest Spirits",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick each enemy unit within 3\" of this terrain feature to be the targets.\nEffect: Roll a D3 for each target. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "When the wyldwoods of the Sylvaneth stir, enemies of the natural order must be on their guard. The spirits that dwell within these ancient groves are roused to terrible fury by intrusions into their domain, and they will take every chance to prey upon those foolish enough to stray beneath their shadowed boughs.",
+      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Unstable, Obscuring\nDesigner’s Note: For rules purposes, an Awakened Wyldwood is a single tree miniature with a crescent-shaped base."
+    },
+    {
+      "faction": "Sylvaneth",
       "name": "Belthanos, First Thorn of Kurnoth",
-      "points": 290,
+      "points": 300,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -601,7 +657,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Belthanos-First-Thorn-of-Kurnoth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KURNOTHI",
           "ORDER",
@@ -691,7 +747,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Branchwych",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -743,7 +799,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Dryads",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -782,7 +838,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Drycha Hamadreth",
-      "points": 250,
+      "points": 260,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -792,7 +848,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Drycha-Hamadreth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "FOREST ELDER",
           "ORDER",
@@ -879,7 +935,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Gladewyrm",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -939,7 +995,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Gossamid-Archers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
@@ -1003,7 +1059,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Grove Guardian",
-      "points": 200,
+      "points": 190,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1013,7 +1069,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Grove-Guardian",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "FOREST ELDER",
           "ORDER",
@@ -1038,7 +1094,7 @@
           {
             "name": "Regenesis",
             "timing": "Your Hero Phase",
-            "effect": "Declare: Declare: Pick a friendly SYLVANETH unit that is wholly within the creeping overgrowth or that is visible to and wholly within 12\" of this unit to be the target, then make a chanting roll of D6.\nEffect: If the chanting roll was 6+, you can pick another eligible unit to be a second target. If a target is a non-HERO REVENANT INFANTRY or Dryads unit, return up to D3 models to the target unit. Othe",
+            "effect": "Declare: Pick a friendly SYLVANETH unit that is wholly within the creeping overgrowth or that is visible to and wholly within 12\" of this unit to be the target, then make a chanting roll of D6.\nEffect: If the chanting roll was 6+, you can pick another eligible unit to be a second target. If a target is a non-HERO REVENANT INFANTRY or Dryads unit, return up to D3 models to the target unit. Otherwise,",
             "kind": "Ability",
             "type": "Special",
             "keywords": "Prayer",
@@ -1069,14 +1125,14 @@
         ]
       },
       "source": "",
-      "canReinforce": true,
+      "canReinforce": false,
       "flavour": "Grove Guardians are the keepers of the sacred soulpod groves, fey wardens whose powers of rejuvenation can grant new life to fallen Sylvaneth. In battle, they slay their foes with deft strikes of their sickles or leaf-bladed shears whilst regenerating the life energy of harvested lamentiri within the amniotic pods of their genesis trees.",
       "regimentOptions": "Any %000001426SYLVANETH%"
     },
     {
       "faction": "Sylvaneth",
       "name": "Kurnoth Hunters with Greatbows",
-      "points": 190,
+      "points": 170,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -1086,7 +1142,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Kurnoth-Hunters-with-Greatbows",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KURNOTHI",
           "ORDER",
@@ -1157,7 +1213,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Kurnoth-Hunters-with-Greatscythes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KURNOTHI",
           "ORDER",
@@ -1206,7 +1262,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Kurnoth Hunters with Greatswords",
-      "points": 220,
+      "points": 210,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -1216,7 +1272,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Kurnoth-Hunters-with-Greatswords",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KURNOTHI",
           "ORDER",
@@ -1275,7 +1331,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Kurnoth-s-Heralds",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KURNOTHI",
           "ORDER",
@@ -1329,7 +1385,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Revenant Seekers",
-      "points": 180,
+      "points": 170,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -1339,7 +1395,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Revenant-Seekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
@@ -1400,7 +1456,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Scourge of Aqshy Kurnoth Hunters with Greatswords",
-      "points": 220,
+      "points": 210,
       "size": 3,
       "kind": "Scourge of Aqshy",
       "category": "Infantry",
@@ -1410,7 +1466,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Scourge-of-Aqshy-Kurnoth-Hunters-with-Greatswords",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KURNOTHI",
           "ORDER",
@@ -1461,7 +1517,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Scourge of Aqshy Treelord Ancient",
-      "points": 290,
+      "points": 260,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -1471,7 +1527,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Scourge-of-Aqshy-Treelord-Ancient",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "FOREST ELDER",
           "ORDER",
@@ -1566,7 +1622,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Scourge-of-Ghyran-Drycha-Hamadreth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -1642,7 +1698,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Scourge-of-Ghyran-Revenant-Seekers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -1676,7 +1732,7 @@
         ],
         "melee": [
           [
-            "Scourge Sickle",
+            "Scourge Sickles",
             "3",
             "3+",
             "4+",
@@ -1713,7 +1769,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Skaeth-s-Wild-Hunt",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "KURNOTHI",
           "ORDER",
@@ -1788,7 +1844,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Spirit-of-Durthu",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "FOREST ELDER",
           "ORDER",
@@ -1799,7 +1855,7 @@
         "abilities": [
           "Battle Damaged",
           "Guardian of the Glades",
-          "Titanic Duel"
+          "Groundshaker"
         ],
         "abilityDetails": [
           {
@@ -1820,7 +1876,7 @@
             "reaction": true
           },
           {
-            "name": "Titanic Duel",
+            "name": "Groundshaker",
             "timing": "Once Per Turn (Army), Any Combat Phase",
             "effect": "Declare: Pick an enemy non-FLY INFANTRY or CAVALRY unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, the target has STRIKE-LAST for the rest of the turn.",
             "kind": "Ability",
@@ -1870,7 +1926,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Spite-Revenants",
-      "points": 100,
+      "points": 110,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -1880,7 +1936,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Spite-Revenants",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
@@ -1920,7 +1976,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Spiterider Lancers",
-      "points": 230,
+      "points": 220,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -1930,7 +1986,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Spiterider-Lancers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
@@ -2002,7 +2058,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Spiteswarm-Hive",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -2054,7 +2110,7 @@
     {
       "faction": "Sylvaneth",
       "name": "The Lady of Vines",
-      "points": 280,
+      "points": 260,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2065,7 +2121,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/The-Lady-of-Vines",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "FOREST ELDER",
           "ORDER",
@@ -2153,12 +2209,12 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/The-Twistweald",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
           "SYLVANETH",
-          "CHAMPION",
+          "CHAMPION (1/8)",
           "INFANTRY"
         ],
         "abilities": [
@@ -2235,7 +2291,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Tree-Revenants",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
@@ -2287,7 +2343,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Treelord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "FOREST ELDER",
           "ORDER",
@@ -2376,7 +2432,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Treelord-Ancient",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "FOREST ELDER",
           "ORDER",
@@ -2387,7 +2443,7 @@
         ],
         "abilities": [
           "Battle Damaged",
-          "Awakening Slumbering Spirits",
+          "Awaken Slumbering Spirits",
           "Eldest of Elders"
         ],
         "abilityDetails": [
@@ -2400,7 +2456,7 @@
             "phase": "Start of Turn"
           },
           {
-            "name": "Awakening Slumbering Spirits",
+            "name": "Awaken Slumbering Spirits",
             "timing": "Once Per Turn (Army), Your Movement Phase",
             "effect": "Declare: Pick a visible terrain feature that has a friendly overgrown token and is within 12\" of this unit. Then, pick a friendly non-UNIQUE KURNOTHI or Treelord unit that has been destroyed to be the target.\nEffect: Set up a replacement unit with 1 model from the target unit wholly within 6\" of that terrain feature and more than 9\" from all enemy units. Then, remove the friendly overgrown token from that terrain feature. If the",
             "kind": "Ability",
@@ -2469,7 +2525,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Vengeful-Skullroot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",
@@ -2510,7 +2566,7 @@
     {
       "faction": "Sylvaneth",
       "name": "Warsong Revenant",
-      "points": 190,
+      "points": 210,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2521,7 +2577,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Warsong-Revenant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "REVENANT",
@@ -2585,7 +2641,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/sylvaneth/Ylthari-s-Guardians",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ORDER",
           "SYLVANETH",

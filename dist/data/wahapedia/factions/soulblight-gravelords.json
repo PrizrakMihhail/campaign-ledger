@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "SG",
     "name": "Soulblight Gravelords",
@@ -206,9 +206,9 @@
         "abilities": [
           {
             "name": "HORROR UNENDING",
-            "timing": "Passive",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
             "declare": "",
-            "effect": "You can pick 1 additional target when using the ‘Deathly Invocation’ ability.",
+            "effect": "For the rest of the turn, each time a friendly unit is picked to be the target of the ‘Deathly Invocation’ ability, return a slain model to that unit (in addition to any returned by that ability). If that unit has a Health characteristic of 1, return D3 slain models to it instead.",
             "unitLinks": []
           }
         ]
@@ -244,7 +244,7 @@
             "name": "TIDE OF BONES AND BLADES",
             "timing": "Passive",
             "declare": "",
-            "effect": "Add 1 to the Rend characteristic of melee weapons used by friendly DEATHRATTLE units that charged in the same turn for attacks that target a unit that has fewer models than the attacking unit.",
+            "effect": "Attacks made by friendly DEATHRATTLE units that charged in the same turn score critical hits on unmodified hit rolls of 5+ if those attacks target an enemy unit in combat with another friendly DEATHRATTLE unit that charged in the same turn.",
             "unitLinks": []
           }
         ]
@@ -256,7 +256,7 @@
             "name": "WARDENS OF THE WOLF",
             "timing": "Passive",
             "declare": "",
-            "effect": "Each time 1 or more slain models are returned to a friendly SOULBLIGHT GRAVELORDS INFANTRY or BEASTS unit wholly within 12\" of a friendly Belladamma Volga, Radukar the Wolf, Radukar the Beast, Ivya Volga, Lady Annika, Kritza, Torgillius the Chamberlain, Gorslav the Gravekeeper or Watch Captain Halgrim, add 1 to the number of slain models returned to that unit.",
+            "effect": "Each time 1 or more slain models are returned to a friendly SOULBLIGHT GRAVELORDS INFANTRY or BEAST unit wholly within 12\" of a friendly Belladamma Volga, Radukar the Wolf, Radukar the Beast, Ivya Volga, Lady Annika, Kritza, Torgillius the Chamberlain, Gorslav the Gravekeeper or Watch Captain Halgrim, add 1 to the number of slain models returned to that unit.",
             "unitLinks": [
               "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Belladamma-Volga-First-of-the-Vyrkos",
               "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Radukar-the-Wolf",
@@ -275,7 +275,7 @@
         "name": "Cryptmasters",
         "abilities": [
           {
-            "name": "UNHOLY SITE",
+            "name": "UNHALLOWED SITE",
             "timing": "Once Per Turn (Army), Your Hero Phase",
             "declare": "Pick a friendly Cursed Sepulchre to be the target.",
             "effect": "The target has WARD (4+) until the start of your next turn.",
@@ -357,7 +357,7 @@
               "name": "SUMMON SANGUINE SWARM",
               "timing": "Your Hero Phase",
               "declare": "If there is not a friendly Sanguine Swarm on the battlefield, pick a friendly SOULBLIGHT GRAVELORDS WIZARD to cast this spell, then make a casting roll of 2D6.",
-              "effect": "Set up a Sanguine Swarm wholly within 12\" of and visible to the caster and more than 9\" from all enemy units. A Sanguine Swarm spell has 2 parts that must be set up within 9\" of each other.",
+              "effect": "Set up a Sanguine Swarm wholly within 12\" of and visible to the caster and more than 9\" from all enemy units. A Sanguine Swarm endless spell has 2 parts that must be set up within 9\" of each other.",
               "value": "6",
               "unitLinks": [
                 "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Sanguine-Swarm"
@@ -391,7 +391,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Askurgan Trueblades",
-      "points": 150,
+      "points": 160,
       "size": 8,
       "kind": "",
       "category": "Infantry",
@@ -402,7 +402,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Askurgan-Trueblades",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -418,10 +418,10 @@
         "abilityDetails": [
           {
             "name": "Gut-wrenching Howl",
-            "timing": "Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit’s Curseblood to be the target.\nEffect: Roll a dice. On a 4+, the target has STRIKE-LAST for the rest of the turn.",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. Add 1 to the roll for each Curseblood in this unit. On a 4+, the target has STRIKE-LAST for the rest of the turn.",
             "kind": "Ability",
-            "type": "Defensive",
+            "type": "Special",
             "phase": "Combat Phase"
           },
           {
@@ -473,7 +473,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Barrow-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -528,7 +528,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Barrow-Knights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -590,7 +590,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Belladamma Volga, First of the Vyrkos",
-      "points": 200,
+      "points": 180,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -601,7 +601,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Belladamma-Volga-First-of-the-Vyrkos",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -686,7 +686,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Blades-of-the-Hollow-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -771,7 +771,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Blood Knights",
-      "points": 210,
+      "points": 190,
       "size": 5,
       "kind": "",
       "category": "Cavalry",
@@ -782,7 +782,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Blood-Knights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -853,7 +853,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Bloodseeker-Palanquin",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -880,7 +880,7 @@
           {
             "name": "A Promising Concoction",
             "timing": "Once Per Battle (Army), Your Combat Phase",
-            "effect": "Declare: Pick up to 3 friendly VAMPIRE units wholly within 12\" of this unit to be the targets.\nEffect: Add 1 to the Attacks characteristic of the targets’ melee weapons for the rest of the turn.",
+            "effect": "Declare: Pick up to 3 visible friendly VAMPIRE units wholly within 12\" of this unit to be the targets.\nEffect: Add 1 to the Attacks characteristic of the targets’ melee weapons for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
@@ -911,7 +911,7 @@
       "canReinforce": false,
       "flavour": "From atop macabre conveyances known as Bloodseeker Palanquins, the Sanguinarchs refine the art of blood-blending. In battle, they violently exsanguinate worthy champions, using their ichor in crimson concoctions to invigorate their vampiric kin.",
       "regimentOptions": "Any %000004657SOULBLIGHT GRAVELORDS%",
-      "notes": "This unit will move to Warhammer Legends on 1 June 2026."
+      "notes": "This unit moved to Warhammer Legends on 1 June 2026."
     },
     {
       "faction": "Soulblight Gravelords",
@@ -927,7 +927,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Cado-Ezechiar-The-Hollow-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -995,7 +995,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Corpse-Cart",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -1044,7 +1044,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Coven Throne",
-      "points": 210,
+      "points": 190,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1055,7 +1055,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Coven-Throne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -1143,10 +1143,10 @@
         "move": "-",
         "health": "8",
         "save": "4+",
-        "control": "0",
+        "control": "-",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Cursed-Sepulchre",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -1195,7 +1195,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Deadwalker-Zombies",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -1246,7 +1246,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Deathrattle-Skeletons",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -1299,7 +1299,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Dire-Wolves",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -1349,7 +1349,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Fell Bats",
-      "points": 90,
+      "points": 100,
       "size": 3,
       "kind": "",
       "category": "Other",
@@ -1360,7 +1360,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Fell-Bats",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -1421,7 +1421,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Gorslav-the-Gravekeeper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -1439,7 +1439,7 @@
           {
             "name": "Keeper of the Corpse-gardens",
             "timing": "Passive",
-            "effect": "Effect: While this unit is within the combat range of a friendly Deadwalker Zombies unit:\n• This unit has WARD (4+).\n• Each time you make a successful ward roll for this unit, allocate 1 damage point to a friendly Deadwalker Zombies unit within this unit’s combat range after the damage sequence for this unit has been resolved (ward rolls cannot be made for those damage points).",
+            "effect": "Effect: While this unit is within the combat range of a friendly Deadwalker Zombies unit:\n• This unit has WARD (4+).\n• Each time you make a successful ward roll for this unit, inflict 1 mortal damage on a friendly Deadwalker Zombies unit within this unit’s combat range after the damage sequence for this unit has been resolved (ward rolls cannot be made for those damage points).",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Defensive reaction"
@@ -1469,7 +1469,7 @@
       "canReinforce": false,
       "flavour": "The macabre creature known as Gorslav the Gravekeeper lorded over the many cemeteries and mausoleums of Ulfenkarn. In battle, he leads hordes of shambling Deadwalkers that hurl themselves at the foe, infused with a rabid determination.",
       "regimentOptions": "Any %000004739DEADWALKERS%",
-      "notes": "This HERO can join an eligible regiment as a Vyrkos Retainer.\nThis unit will move to Warhammer Legends on 1 June 2026."
+      "notes": "This HERO can join an eligible regiment as a Vyrkos Retainer.\nThis unit moved to Warhammer Legends on 1 June 2026."
     },
     {
       "faction": "Soulblight Gravelords",
@@ -1485,7 +1485,7 @@
         "ward": "6+",
         "banishment": "8",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Hand-of-Nagash",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -1535,7 +1535,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Ivya Volga, The Outcast",
-      "points": 100,
+      "points": 90,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1546,7 +1546,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Ivya-Volga-The-Outcast",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -1635,7 +1635,7 @@
         "control": "3",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Kosargi-Nightguard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -1687,7 +1687,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Kritza-the-Rat-Prince",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -1751,7 +1751,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Lady-Annika-the-Thirsting-Blade",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -1825,7 +1825,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Lauka-Vai-Mother-of-Nightmares",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -1896,7 +1896,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Not for nothing is Lauka Vai known as the Mother of Nightmares, for she is the matron of the bestial and maligned Avengorii dynasty. Though she refuses to give in to the vile urges that thunder in her cursed blood, Vai is swift to respond to threats or insults with overwhelming violence. Foes are ripped to shreds by her talons and her dancing rapier, their gory remains tossed to the menagerie of twisted horrors that serves as her court.",
-      "regimentOptions": "Any %000004657SOULBLIGHT GRAVELORDS%, 0-1 %000013868Deathrattle Overseer%"
+      "regimentOptions": "0-1 %000013868Deathrattle Overseer%, Any %000004657Soulblight Gravelords%"
     },
     {
       "faction": "Soulblight Gravelords",
@@ -1912,7 +1912,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Mannfred-von-Carstein-Mortarch-of-Night",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2008,7 +2008,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Mortis Engine",
-      "points": 210,
+      "points": 190,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2019,7 +2019,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Mortis-Engine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2100,7 +2100,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Nagash-Supreme-Lord-of-the-Undead",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2205,7 +2205,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Necromancer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2253,13 +2253,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "At first glance, one might number a Necromancer amongst the dead. Their faces are sallow and their limbs wizened, but a vestige of life still glints in their eyes – though it is all but smothered by morbid arcana. Even as they are corrupted by these energies, a Necromancer wields them to bolster the legions of Nagash and place enervating curses on the foe, sapping them of vitality with the hunger of the Shyish Nadir.",
-      "regimentOptions": "Any %000004657SOULBLIGHT GRAVELORDS%, 0-1 %000013868Deathrattle Overseer%",
+      "regimentOptions": "0-1 %000013868Deathrattle Overseer%, Any %000004657Soulblight Gravelords%",
       "notes": "This Hero can join the regiment of Mannfred von Carstein, Mortarch of Night, Nagash, Supreme Lord of the Undead, or Neferata, Mortarch of Blood."
     },
     {
       "faction": "Soulblight Gravelords",
       "name": "Neferata, Mortarch of Blood",
-      "points": 450,
+      "points": 430,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2270,7 +2270,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Neferata-Mortarch-of-Blood",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2302,7 +2302,7 @@
           {
             "name": "The Adevore",
             "timing": "Once Per Turn (Army), End of Any Turn",
-            "effect": "Declare: Pick an enemy HERO that was allocated any damage points inflicted by this unit’s Akmet-har this turn to be the target.\nEffect: Roll a dice. On a 5+, the target is automatically destroyed.",
+            "effect": "Declare: Pick an enemy HERO that had any damage points inflicted on it by this unit’s Akmet-har this turn to be the target.\nEffect: Roll a dice. On a 5+, the target is automatically destroyed.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Rampage",
@@ -2322,7 +2322,7 @@
           {
             "name": "The Mortarch of Blood",
             "timing": "Deployment Phase",
-            "effect": "Declare: Pick up to 3 friendly DEATHRATTLE INFANTRY or DEADWALKERS INFANTRY units to be the targets.\nEffect: Each target can use the ‘Normal Move’ ability as if it were your movement phase.",
+            "effect": "Declare: Pick up to 3 friendly DEATHRATTLE INFANTRY or DEADWALKERS INFANTRY units to be the targets.\nEffect: Each target can immediately use the ‘Normal Move’ ability as if it were your movement phase.",
             "kind": "Ability",
             "type": "Movement",
             "phase": "Start of Turn"
@@ -2385,7 +2385,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Prince-Vhordrai",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2415,7 +2415,7 @@
           {
             "name": "Saint of Slaughter",
             "timing": "End of Any Turn",
-            "effect": "Declare: Pick a friendly non-MONSTER VAMPIRE unit that destroyed a unit this turn using a FIGHT ability and is wholly within 12\" of this unit to be the target.\nEffect: Pick 1 of the following effects to apply for the rest of the battle:\n• Add 2\" to the target’s Move characteristic.\n• Add 1 to the Attacks characteristic of the target’s melee weapons.\n• Add 1 to the Damage characteristic of the target’s melee weapons.\nMore than 1 effect can apply to a unit at the same time; however, each effect can only be applied to a unit once.",
+            "effect": "Declare: Pick a friendly non-MONSTER VAMPIRE unit that destroyed a unit this turn using a FIGHT ability and is wholly within 12\" of this unit to be the target.\nEffect: Pick 1 of the following effects to apply for the rest of the battle:\n• Add 2\" to the target’s Move characteristic.\n• Add 1 to the Attacks characteristic of the target’s melee weapons.\n• Add 1 to the Damage characteristic of the target’s melee weapons.\nMore than 1 effect can apply to a unit at the same time; however, each effect can only be applied to each unit once.",
             "kind": "Ability",
             "type": "Special",
             "phase": "End of Turn"
@@ -2486,12 +2486,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The most feared vampire cavalier in existence is the legendary Prince Vhordrai, castellan – and prisoner – of the Crimson Keep. When released from his cursed fortress to wage war against the living, Vhordrai rides forth atop the undead Draconith known as Shordemaire. This ancient beast spews gouts of pestilential breath that melt flesh and armour, before swooping in low so that its master can drive his Bloodlance through the ribs of any foes still standing.",
-      "regimentOptions": "Any %000004657SOULBLIGHT GRAVELORDS%, 0-1 %000013868Deathrattle Overseer%"
+      "regimentOptions": "0-1 %000013868Deathrattle Overseer%, Any %000004657Soulblight Gravelords%"
     },
     {
       "faction": "Soulblight Gravelords",
       "name": "Radukar the Beast",
-      "points": 250,
+      "points": 240,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2502,7 +2502,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Radukar-the-Beast",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2589,7 +2589,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Radukar-the-Wolf",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2657,7 +2657,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Revenant-Draconith",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2759,7 +2759,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Sanguine-Swarm",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2809,7 +2809,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Scourge of Aqshy Revenant Draconith",
-      "points": 290,
+      "points": 270,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Monster",
@@ -2820,7 +2820,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Scourge-of-Aqshy-Revenant-Draconith",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2913,7 +2913,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Scourge-of-Aqshy-Vengorian-Lord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -2996,7 +2996,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Scourge-of-Ghyran-Corpse-Cart",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -3057,7 +3057,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Scourge-of-Ghyran-Sekhar-Fang-of-Nulahmia",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3135,7 +3135,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Sekhar, Fang of Nulahmia",
-      "points": 160,
+      "points": 140,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3146,7 +3146,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Sekhar-Fang-of-Nulahmia",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3158,13 +3158,13 @@
           "WIZARD (2)"
         ],
         "abilities": [
-          "The Time-Swallowers Maw",
+          "The Time-Swallower’s Maw",
           "Serpentine Agility",
           "Death’s Construction"
         ],
         "abilityDetails": [
           {
-            "name": "The Time-Swallowers Maw",
+            "name": "The Time-Swallower’s Maw",
             "timing": "Once Per Battle, Any Combat Phase",
             "effect": "Declare: Pick each enemy unit in combat with this unit to be the targets.\nEffect: This unit cannot use the ‘Serpentine Agility’ ability for the rest of the battle. Roll 2D6 for each target. If the roll exceeds the target’s Move characteristic, inflict an amount of mortal damage on the target equal to the difference between the roll and its Move characteristic.",
             "kind": "Ability",
@@ -3231,7 +3231,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Terrorgheist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3323,7 +3323,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/The-Crimson-Court",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3379,7 +3379,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/The-Exiled-Dead",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",
@@ -3443,7 +3443,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/The-Sepulchral-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -3498,7 +3498,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/The-Sons-of-Velmorn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -3553,7 +3553,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Torgillius-the-Chamberlain",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3616,7 +3616,7 @@
       "canReinforce": false,
       "flavour": "This dark magician earned himself a place in Radukar’s court thanks to his mastery of grave-sand and its uses. When called into battle, Torgillius can unleash devastating sorcery that leaves any survivors drained of all strength.",
       "regimentOptions": "Any %000004657SOULBLIGHT GRAVELORDS%",
-      "notes": "This HERO can join an eligible regiment as a Vyrkos Retainer.\nThis unit will move to Warhammer Legends on 1 June 2026."
+      "notes": "This HERO can join an eligible regiment as a Vyrkos Retainer.\nThis unit moved to Warhammer Legends on 1 June 2026."
     },
     {
       "faction": "Soulblight Gravelords",
@@ -3632,7 +3632,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Unholy-Reliquary",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3661,7 +3661,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Vampire Lord",
-      "points": 140,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3672,7 +3672,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Vampire-Lord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3715,7 +3715,7 @@
     {
       "faction": "Soulblight Gravelords",
       "name": "Vampire Lord on Nightmare Steed",
-      "points": 170,
+      "points": 150,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -3726,7 +3726,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Vampire-Lord-on-Nightmare-Steed",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3799,7 +3799,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Vampire-Lord-on-Zombie-Dragon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3904,7 +3904,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Vargheists",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -3958,7 +3958,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Vargskyr",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -4028,7 +4028,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Vengorian-Lord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -4095,7 +4095,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Twisted by the power of unbound arcana, Vengorian Lords embody the nightmarish true nature of the Soulblight vampires. Unable to bear the sight of their own reflection, they wield magics of rust and corrosion, revelling in their own self-loathing. Those who rouse a Vengorian’s dark appetite are torn to pieces in a frenzied fit of hunger, their blood gulped down and their bones left crushed and scattered across the ground.",
-      "regimentOptions": "Any %000004657SOULBLIGHT GRAVELORDS%, 0-1 %000013868Deathrattle Overseer%"
+      "regimentOptions": "0-1 %000013868Deathrattle Overseer%, Any %000004657Soulblight Gravelords%"
     },
     {
       "faction": "Soulblight Gravelords",
@@ -4111,7 +4111,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Vyrkos-Blood-born",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "SOULBLIGHT GRAVELORDS",
@@ -4172,7 +4172,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Watch-Captain-Halgrim",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -4237,7 +4237,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Wight-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -4301,7 +4301,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Wight-King-on-Skeleton-Steed",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -4373,7 +4373,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Wight-Lord-on-Skeletal-Steed",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "DEATHRATTLE",
@@ -4446,7 +4446,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/soulblight-gravelords/Zondara-s-Gravebreakers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEADWALKERS",
           "DEATH",

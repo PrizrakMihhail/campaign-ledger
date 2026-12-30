@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "BoC",
     "name": "Beasts of Chaos",
@@ -186,7 +186,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Beastlord",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -232,7 +232,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "In the merciless society of the Beasts of Chaos, only the mightiest rise to power. These are the Beastlords, hulking killers who command through intimidation and brutality and delight in sinking their man-ripper axes into the skulls of their foes.",
-      "regimentOptions": "0-1 %000013865Herd Alpha%. Any %000002678Beasts of Chaos%",
+      "regimentOptions": "0-1 %000013865Herd Alpha%, Any %000002678Beasts of Chaos%",
       "notes": "This HERO can join an eligible regiment as a Herd Alpha.\nThis unit will move to Warhammer Legends on 1 June 2025."
     },
     {
@@ -248,7 +248,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Beasts-of-Chaos-Chaos-Spawn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -298,7 +298,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Bestigors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -324,7 +324,7 @@
           {
             "name": "Despoilers",
             "timing": "Reaction: Opponent declared the ‘All-out Defence’ command for a unit within 6\" of this unit",
-            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s Despoiler Axes for the rest of the turn.",
+            "effect": "Effect: This unit’s attacks score critical hits on unmodified hit rolls of 5+ for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase",
@@ -362,7 +362,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Bullgors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -425,7 +425,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Centigors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -500,7 +500,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Chaos-Gargant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -590,7 +590,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Chaos-Warhounds",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -650,7 +650,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Chimera",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -723,7 +723,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Cockatrice",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -783,7 +783,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Cygor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -866,7 +866,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Doomblast-Dirgehorn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -914,7 +914,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Doombull",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -968,7 +968,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Doombulls are the strongest and most ferocious of their kind, swollen with muscle and as broad as they are tall. They feast upon only the worthiest foes, sating their bloodgreed with the gore of champions and heroes.",
-      "regimentOptions": "0-1 %000013865Herd Alpha%. Any %000002678Beasts of Chaos%",
+      "regimentOptions": "0-1 %000013865Herd Alpha%, Any %000002678Beasts of Chaos%",
       "notes": "This HERO can join an eligible regiment as a Herd Alpha.\nThis unit will move to Warhammer Legends on 1 June 2025."
     },
     {
@@ -984,7 +984,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Dragon-Ogor-Shaggoth",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -1044,7 +1044,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Dragon Ogor Shaggoths are ancient and powerful beings imbued with the coruscating power of the storm. When they go to war, the mountains themselves tremble and foes are hewn apart by the score.",
-      "regimentOptions": "0-1 %000013865Herd Alpha%. Any %000002678Beasts of Chaos%",
+      "regimentOptions": "0-1 %000013865Herd Alpha%, Any %000002678Beasts of Chaos%",
       "notes": "This unit will move to Warhammer Legends on 1 June 2025."
     },
     {
@@ -1060,7 +1060,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Dragon-Ogors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -1120,7 +1120,7 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Ghorgon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -1190,7 +1190,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Gors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -1244,7 +1244,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Grashrak-s-Despoilers-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -1318,7 +1318,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Great-Bray-Shaman",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -1369,9 +1369,9 @@
         "move": "-",
         "health": "14",
         "save": "4+",
-        "control": "0",
+        "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Herdstone",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -1409,7 +1409,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Jabberslythe",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -1474,7 +1474,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Ravening-Direflock",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -1534,7 +1534,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Razorgor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",
@@ -1593,7 +1593,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Tuskgor-Chariots",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -1653,7 +1653,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Ungor-Raiders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -1719,7 +1719,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Ungors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "BRAYHERD",
@@ -1774,7 +1774,7 @@
         "ward": "6+",
         "banishment": "8",
         "url": "https://wahapedia.ru/aos4/factions/beasts-of-chaos/Wildfire-Taurus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "BEASTS OF CHAOS",
           "CHAOS",

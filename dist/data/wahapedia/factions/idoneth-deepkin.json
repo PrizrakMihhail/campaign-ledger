@@ -1,20 +1,20 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "ID",
     "name": "Idoneth Deepkin",
     "slug": "idoneth-deepkin",
     "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin",
-    "count": 26
+    "count": 27
   },
   "rules": {
     "battleTraits": [
       {
         "name": "TWIN TIDES",
-        "timing": "Once Per Turn(Army), Reaction: You declared an ATTACK ability for a friendly AKHELIAN unit",
+        "timing": "Once Per Turn (Army), Any Shooting Phase or Any Combat Phase, Reaction: You declared an ATTACK ability for a friendly AKHELIAN unit",
         "declare": "",
-        "effect": "Used By: The friendly AKHELIAN unit using that ATTACK ability.\nPick a visible friendly NAMARTI unit that has not used an ATTACK ability this phase to be the target.\n• If this unit used a SHOOT ability, immediately after the Shoot ability used by this unit has been resolved, the target can be picked to use a SHOOT ability as if it were your shooting phase.\n• If this unit used a FIGHT ability, immediately after the FIGHT ability used by this unit has been resolved, the target can be picked to use a FIGHT ability. If the target does so, for the rest of the phase, add 1 to the Attacks characteristic of its weapons but all of its attacks must target enemy units that had any damage points allocated to it this phase by this unit’s attacks.",
+        "effect": "Used By: The friendly AKHELIAN unit using that ATTACK ability.\nImmediately after that ATTACK ability has been resolved, pick a visible friendly NAMARTI unit wholly within 12\" of that AKHELIAN unit that has not used an ATTACK ability this phase to be the target.\n• If this unit used a SHOOT ability, the target can be picked to use a SHOOT ability as if it were your shooting phase.\n• If this unit used a FIGHT ability, the target can be picked to use a FIGHT ability.\nIf the target does so, for the rest of the phase, add 1 to the Attacks characteristic of its weapons but all of its attacks must target enemy units that were targeted by that AKHELIAN unit’s attacks this phase.",
         "unitLinks": []
       },
       {
@@ -130,7 +130,7 @@
             "unitLinks": []
           },
           {
-            "name": "WRATH OF THE MATHLANN",
+            "name": "WRATH OF MATHLANN",
             "timing": "Once Per Turn (Army), Any Combat Phase",
             "declare": "Pick a friendly CHORRILEUM EIDOLON unit that has not used any RAMPAGE abilities this turn to use this ability.",
             "effect": "That unit can use 2 FIGHT abilities this phase. After the first is used, however, that unit has STRIKE-LAST for the rest of the turn. The unit using this ability cannot use any other RAMPAGE abilities for the rest of the turn.",
@@ -289,7 +289,7 @@
         "ward": "6+",
         "banishment": "6",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Abyssal-Tendril",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "IDONETH DEEPKIN",
           "ORDER",
@@ -339,7 +339,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Akhelian Allopex",
-      "points": 160,
+      "points": 150,
       "size": 1,
       "kind": "",
       "category": "Cavalry",
@@ -349,7 +349,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Akhelian-Allopex",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -431,7 +431,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Akhelian Ishlaen Guard",
-      "points": 170,
+      "points": 160,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -441,7 +441,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Akhelian-Ishlaen-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -469,7 +469,7 @@
           {
             "name": "Biovoltaic Barrier",
             "timing": "Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, subtract 1 from the Attacks characteristic of the target unit’s weapons for the rest of the turn.",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, subtract 1 from the Attacks characteristic of the target’s weapons for the rest of the turn.",
             "kind": "Ability",
             "type": "Defensive",
             "phase": "Combat Phase"
@@ -513,7 +513,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Akhelian-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -585,7 +585,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Akhelian-Leviadon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -667,7 +667,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Akhelian Morrsarr Guard",
-      "points": 160,
+      "points": 150,
       "size": 3,
       "kind": "",
       "category": "Cavalry",
@@ -677,7 +677,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Akhelian-Morrsarr-Guard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -740,7 +740,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Akhelian-Thrallmaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -803,7 +803,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Cyreni-s-Razors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -865,7 +865,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Eidolon of Mathlann, Aspect of the Sea",
-      "points": 310,
+      "points": 290,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -876,7 +876,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Eidolon-of-Mathlann-Aspect-of-the-Sea",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "EIDOLON",
@@ -892,7 +892,7 @@
           "Dormant Energies",
           "Tsunami of Terror",
           "Vengeful Waves",
-          "Tranquillity of the Abyss"
+          "Tranquility of the Abyss"
         ],
         "abilityDetails": [
           {
@@ -924,7 +924,7 @@
             "phase": "Charge Phase"
           },
           {
-            "name": "Tranquillity of the Abyss",
+            "name": "Tranquility of the Abyss",
             "timing": "Passive",
             "effect": "Effect: Ignore negative modifiers to the control scores of friendly IDONETH DEEPKIN units while they are wholly within 12\" of this unit.",
             "kind": "Ability",
@@ -964,7 +964,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Eidolon of Mathlann, Aspect of the Storm",
-      "points": 280,
+      "points": 260,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -975,7 +975,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Eidolon-of-Mathlann-Aspect-of-the-Storm",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "EIDOLON",
@@ -1048,7 +1048,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Elathain-s-Soulraid",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -1113,6 +1113,63 @@
     },
     {
       "faction": "Idoneth Deepkin",
+      "name": "Gloomtide Shipwreck",
+      "points": 0,
+      "size": 2,
+      "kind": "",
+      "category": "Terrain",
+      "profile": {
+        "move": "-",
+        "health": "7",
+        "save": "4+",
+        "control": "-",
+        "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Gloomtide-Shipwreck",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "IDONETH DEEPKIN",
+          "ORDER",
+          "FACTION TERRAIN"
+        ],
+        "abilities": [
+          "Rise From The Depths",
+          "Guardians of the Deep",
+          "Phantasmal Ruin"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Rise From The Depths",
+            "timing": "Deployment Phase",
+            "effect": "Declare: This ability must be used instead of the ‘Deploy Faction Terrain’ ability.\nEffect: Set up this faction terrain either as 1 terrain feature consisting of 2 scenery pieces (that must be set up within 3\" of each other) or as 2 separate terrain features. Set up each terrain feature wholly within friendly territory and more than 3\" from all objectives and other terrain features. After you have done so, it has been deployed.\nIf this faction terrain is set up as 1 terrain feature consisting of 2 scenery pieces, it has a Health characteristic of 14 instead of 7.",
+            "kind": "Ability",
+            "type": "Special",
+            "keywords": "Deploy Terrain",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "Guardians of the Deep",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to save rolls for friendly IDONETH DEEPKIN INFANTRY and CAVALRY units while they are wholly within 6\" of this terrain feature.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "Phantasmal Ruin",
+            "timing": "Passive",
+            "effect": "Effect: Models can pass through this terrain feature but cannot be set up on or end moves on any part of this terrain feature.\nEach time an enemy unit ends a move that passed through or across this terrain feature, roll a D3. On a 2+, inflict an amount of mortal damage on that unit equal to the roll.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "A Gloomtide Shipwreck is a supernatural manifestation in the ethersea, a barnacle-encrusted ruin swarming with vicious deep-sea creatures that provides nearby Idoneth with cover from which to launch their attacks.",
+      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Obscuring"
+    },
+    {
+      "faction": "Idoneth Deepkin",
       "name": "Ikon of the Sea",
       "points": 110,
       "size": 1,
@@ -1124,7 +1181,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Ikon-of-the-Sea",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -1176,7 +1233,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Ikon of the Storm",
-      "points": 130,
+      "points": 140,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1186,7 +1243,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Ikon-of-the-Storm",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -1203,7 +1260,7 @@
           {
             "name": "Whirlpool’s Fury",
             "timing": "Passive",
-            "effect": "Effect: Enemy units cannot use RETREAT abilities while they are in combat with this unit.\nFriendly units that use a RETREAT ability while they are wholly within 12\" of this unit can still use SHOOT and/or CHARGE abilities later in the turn.\nNo mortal damage is inicted on friendly IDONETH DEEPKIN units by RETREAT abilities while they are wholly within 12\" of this unit.",
+            "effect": "Effect: Enemy units cannot use RETREAT abilities while they are in combat with this unit.\nFriendly units that use a RETREAT ability while they are wholly within 12\" of this unit can still use SHOOT and/or CHARGE abilities later in the turn.\nNo mortal damage is inflicted on friendly IDONETH DEEPKIN units by RETREAT abilities while they are wholly within 12\" of this unit.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn"
@@ -1249,7 +1306,7 @@
         "ward": "6+",
         "banishment": "9",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Incarnate-of-the-Deep",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "IDONETH DEEPKIN",
           "ORDER",
@@ -1319,7 +1376,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Isharann-Soulrender",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1390,7 +1447,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Isharann-Soulscryer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1435,7 +1492,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Isharann Tidecaster",
-      "points": 100,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1445,7 +1502,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Isharann-Tidecaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1499,7 +1556,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Lotann-Warden-of-the-Soul-Ledgers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1565,7 +1622,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Mathaela, Oracle of the Abyss",
-      "points": 150,
+      "points": 180,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1576,7 +1633,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Mathaela-Oracle-of-the-Abyss",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1655,7 +1712,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Namarti Reavers",
-      "points": 110,
+      "points": 130,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -1665,7 +1722,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Namarti-Reavers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1728,7 +1785,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Namarti-Thralls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1770,7 +1827,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Scourge of Aqshy Isharann Tidecaster",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -1780,7 +1837,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Scourge-of-Aqshy-Isharann-Tidecaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1824,7 +1881,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Scourge of Aqshy Namarti Reavers",
-      "points": 100,
+      "points": 130,
       "size": 10,
       "kind": "Scourge of Aqshy",
       "category": "Infantry",
@@ -1834,7 +1891,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Scourge-of-Aqshy-Namarti-Reavers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -1898,7 +1955,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Scourge-of-Ghyran-Akhelian-Thrallmaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",
@@ -1960,7 +2017,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Scourge-of-Ghyran-Namarti-Thralls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "IDONETH DEEPKIN",
@@ -2003,7 +2060,7 @@
     {
       "faction": "Idoneth Deepkin",
       "name": "Volturnos, High King of the Deep",
-      "points": 190,
+      "points": 170,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2013,7 +2070,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin/Volturnos-High-King-of-the-Deep",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "AKHELIAN",

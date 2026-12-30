@@ -1,13 +1,12 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
-    "id": "bundled:khazalite-holds",
+    "id": "KH",
     "name": "Khazalite Holds",
     "slug": "khazalite-holds",
     "url": "https://wahapedia.ru/aos4/factions/khazalite-holds",
-    "count": 38,
-    "warscrollSource": "bundled catalogue"
+    "count": 41
   },
   "rules": {
     "battleTraits": [
@@ -79,6 +78,47 @@
     ],
     "armiesOfRenown": [
       {
+        "id": "the-duardin-ascendant",
+        "name": "The Duardin Ascendant",
+        "battleTraits": [
+          {
+            "name": "DUARDRAZHAL",
+            "timing": "Passive",
+            "declare": "",
+            "effect": "Friendly DUARDIN ASCENDANT units are unified while they are wholly within 12\" of at least 1 KHAZALITE HOLDS, 1 KHARADRON OVERLORDS and 1 CITIES OF SIGMAR DUARDIN unit.",
+            "unitLinks": []
+          },
+          {
+            "name": "'AS THE ANCESTORS INTENDED!'",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "declare": "Pick a friendly unified DUARDIN ASCENDANT PRIEST to be the target.",
+            "effect": "Add 1 to chanting rolls for the target for the rest of the turn.",
+            "unitLinks": []
+          },
+          {
+            "name": "'PAH! NOW THIS IS A SHOT...'",
+            "timing": "Once Per Turn (Army), Your Shooting Phase",
+            "declare": "Pick a friendly unified DUARDIN ASCENDANT INFANTRY unit to be the target.",
+            "effect": "Add 1 to the Attacks characteristic of the target’s ranged weapons for the rest of the turn .",
+            "unitLinks": []
+          },
+          {
+            "name": "'AS ONE, KINFOLK!'",
+            "timing": "Once Per Turn (Army), Your Charge Phase",
+            "declare": "Pick up to 3 friendly unified DUARDIN ASCENDANT INFANTRY units to be the targets.",
+            "effect": "For the rest of the turn, add 1 to the number of dice rolled when making charge rolls for the targets, to a maximum of 3.",
+            "unitLinks": []
+          },
+          {
+            "name": "'SETTLE EVERY GRUDGE! KHAZUK!'",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "declare": "Pick a friendly unified DUARDIN ASCENDANT INFANTRY unit to be the target.",
+            "effect": "Add 1 to the Attacks characteristic of the target’s melee weapons for the rest of the turn.",
+            "unitLinks": []
+          }
+        ]
+      },
+      {
         "id": "lofnir-drothkeepers",
         "name": "Lofnir Drothkeepers",
         "battleTraits": [
@@ -98,7 +138,7 @@
           },
           {
             "name": "SKILLED DROTHWRANGLERS",
-            "timing": "Reaction: You declared a non-CHARGE MOVE ability for a friendly MAGMADROTH",
+            "timing": "Passive",
             "declare": "",
             "effect": "The timing of friendly Auric Runeson on Magmadroth units’ ‘Packdroth’ ability is ‘Reaction: You declared a non-CHARGE MOVE ability for this unit’ instead of ‘Once Per Turn (Army), Reaction: You declared a MOVE ability for this unit in your movement phase’.",
             "unitLinks": [
@@ -567,28 +607,53 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Flamekeeper",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Flamekeeper",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "MASTERFLAME RUNE",
           "FIRE-FUELLED ANGER",
           "RELIGHT THE FIRE"
+        ],
+        "abilityDetails": [
+          {
+            "name": "MASTERFLAME RUNE",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "effect": "Declare: Pick a visible friendly GRIMMDRON INFANTRY unit wholly within 12\" of this unit to be the target. Then, make a Masterflame rune roll by rolling a dice.\nEffect: On a 1, or if the roll is equal to or less than the number of friendly KHAZALITE HOLDS units that have been destroyed during the battle, pick 1 of the following effects to apply until the start of your next turn:\nGrimnir’s Grit: The target has WARD (5+",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "FIRE-FUELLED ANGER",
+            "timing": "Passive",
+            "effect": "Effect: Subtract 2 from Masterflame rune rolls for this unit while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "RELIGHT THE FIRE",
+            "timing": "Passive",
+            "effect": "Effect: If this unit is destroyed, before removing it from play, give each visible friendly GRIMMDRON unit within 6\" of it 1 grudge mark.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          }
         ],
         "melee": [
           [
@@ -600,28 +665,13 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "MASTERFLAME RUNE",
-            "timing": "Once Per Turn (Army), Your Hero Phase",
-            "effect": "Declare: Pick a visible friendly GRIMMDRON INFANTRY unit wholly within 12\" of this unit to be the target. Then, make a Masterflame rune roll by rolling a dice.\nEffect: On a 1, or if the roll is equal to or less than the number of friendly KHAZALITE HOLDS units that have been destroyed during the battle, pick 1 of the following effects to apply until the start of your next turn:\nGrimnir’s Grit: The target has WARD (5+).\nGrimnir’s Resolve: You can re-roll charge rolls for the target.\nGrimnir’s Vengeance: Add 1 to the Damage characteristic of the target’s melee weapons.",
-            "kind": "Ability"
-          },
-          {
-            "name": "FIRE-FUELLED ANGER",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 2 from Masterflame rune rolls for this unit while it has any grudge marks.",
-            "kind": "Ability"
-          },
-          {
-            "name": "RELIGHT THE FIRE",
-            "timing": "Passive",
-            "effect": "Effect: If this unit is destroyed, before removing it from play, give each visible friendly GRIMMDRON unit within 6\" of it 1 grudge mark.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The Auric Flamekeepers of the Grimmdron have much in common with the priests of Gazul, for their duty concerns the safeguarding the spirits of slain duardin as they pass into the underworlds. This commonly involves overseeing cremation rites, though also they have a more warlike duty. In battle, they will draw upon the power within the runes of slain kin, channelling it through the Masterflame rune each of them bears to bolster the Fyreslayers.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
@@ -630,27 +680,44 @@
       "size": 5,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "2",
         "save": "6+",
         "control": "1",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Hearthguard",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Hearthguard",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "GRIMMDRON"
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "WARD (6+)"
         ],
         "abilities": [
           "MOLTEN ROCKBOLTS",
           "FOCUSED IRE"
+        ],
+        "abilityDetails": [
+          {
+            "name": "MOLTEN ROCKBOLTS",
+            "timing": "Once Per Turn (Army), Any Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Subtract 1 from hit rolls for the target’s attacks until the start of your next turn.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Shooting Phase"
+          },
+          {
+            "name": "FOCUSED IRE",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to hit rolls for this unit’s shooting attacks while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Shooting",
+            "phase": "Shooting Phase"
+          }
         ],
         "ranged": [
           [
@@ -674,22 +741,11 @@
             "1",
             "Crit (2 Hits)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "MOLTEN ROCKBOLTS",
-            "timing": "Once Per Turn (Army), Any Shooting Phase",
-            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Subtract 1 from hit rolls for the target’s attacks until the start of your next turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "FOCUSED IRE",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to hit rolls for this unit’s shooting attacks while it has any grudge marks.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "Though the Grimmdron favour close combat, where their faith and fury can be best expressed, they are still duardin and thus exhibit the mastery of engineering common to their kind. In battle, this manifests in the form of the magmapike, an ornate firearm that shoots heavy bursts of magma that agonise and hinder as they solidify, should they not slay the target outright. As befits their intricate workmanship and relative scarcity, these weapons are wielded only by the most capable Fyreslayers."
     },
     {
       "faction": "Khazalite Holds",
@@ -698,27 +754,44 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Runefather",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Runefather",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "COMMANDING PRESENCE",
           "ROYAL RETINUE"
+        ],
+        "abilityDetails": [
+          {
+            "name": "COMMANDING PRESENCE",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has any grudge marks, the royal retinue has WARD (4+) while it is wholly within 6\" of this unit.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "ROYAL RETINUE",
+            "timing": "Once Per Battle (Army), Deployment Phase",
+            "effect": "Declare: Pick a friendly non-HERO GRIMMDRON INFANTRY unit within this unit’s combat range to be the royal retinue.\nEffect: For the rest of the battle, while the royal retinue is wholly within 6\" of and visible to this unit:\n• Add 1 to hit rolls for the royal retinue’s attacks.\n• This unit has WARD (4+).",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          }
         ],
         "melee": [
           [
@@ -730,22 +803,13 @@
             "3",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "COMMANDING PRESENCE",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has any grudge marks, the royal retinue has WARD (4+) while it is wholly within 6\" of this unit.",
-            "kind": "Ability"
-          },
-          {
-            "name": "ROYAL RETINUE",
-            "timing": "Once Per Battle (Army), Deployment Phase",
-            "effect": "Declare: Pick a friendly non-HERO GRIMMDRON INFANTRY unit within this unit’s combat range to be the royal retinue.\nEffect: For the rest of the battle, while the royal retinue is wholly within 6\" of and visible to this unit:\n• Add 1 to hit rolls for the royal retinue’s attacks.\n• This unit has WARD (4+).",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "While many leaders of the Grimmdron ride to battle on Magmadroths as befits their status, there are those traditionalists who insist on going to battle on foot, as did Grimnir himself. Though they ask for no protection, their followers will rally around them in battle to safeguard them from dishonourable attempts on their life.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
@@ -754,29 +818,63 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "10\"",
         "health": "14",
         "save": "4+",
         "control": "5",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Runefather-on-Magmadroth",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Runefather-on-Magmadroth",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "MONSTER",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "BATTLE DAMAGED",
           "VOLCANIC BLOOD",
           "RAGING INFERNO",
           "WARRIOR-KINGS"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BATTLE DAMAGED",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Maw, Claws and Horns is 4.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "VOLCANIC BLOOD",
+            "timing": "Passive",
+            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "RAGING INFERNO",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, subtract 1 from save rolls for the target for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "keywords": "Rampage",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "WARRIOR-KINGS",
+            "timing": "Once Per Battle (Army), Your Combat Phase",
+            "effect": "Effect: For the rest of the turn, add 1 to the Attacks characteristic of melee weapons used by friendly GRIMMDRON units while they are wholly within 12\" of this unit.\nIf this unit has any grudge marks, for the rest of the turn, add 1 to the Attacks characteristic of melee weapons used by the following visible friendly units while they are wholly within 12\" of this unit instead:\n• GRIMMDRON units\n• KROMDRON INFANTRY units",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
         ],
         "ranged": [
           [
@@ -809,64 +907,60 @@
             "3",
             "Companion · See battle damage rules"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BATTLE DAMAGED",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Maw, Claws and Horns is 4.",
-            "kind": "Ability"
-          },
-          {
-            "name": "VOLCANIC BLOOD",
-            "timing": "Passive",
-            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
-            "kind": "Ability"
-          },
-          {
-            "name": "RAGING INFERNO",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, subtract 1 from save rolls for the target for the rest of the turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "WARRIOR-KINGS",
-            "timing": "Once Per Battle (Army), Your Combat Phase",
-            "effect": "Effect: For the rest of the turn, add 1 to the Attacks characteristic of melee weapons used by friendly GRIMMDRON units while they are wholly within 12\" of this unit.\nIf this unit has any grudge marks, for the rest of the turn, add 1 to the Attacks characteristic of melee weapons used by the following visible friendly units while they are wholly within 12\" of this unit instead:\n• GRIMMDRON units\n• KROMDRON INFANTRY units",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Leaders of the Grimmdron, the Auric Runefathers and Magmaqueens are true heirs of Grimnir, warrior-rulers responsible for the fate of their people. Though their numbers have been much reduced in the Hour of Ruin, seeing many of them join the remnants of their lodges with the karaks, they are still revered as some of the mightiest fighters in the realms. If anything, tragedy has made them even more ferocious, for thoughts of vengeance now drive every swing of their massive latchkey grandaxes.",
+      "regimentOptions": "0-1 %000026519Grimnir’s Chosen%, 0-1 %000026518Vulcatrix’s Chosen%, Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
       "name": "Auric Runemaster",
       "points": 160,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Runemaster",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Runemaster",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "HERO",
-          "PRIEST (1)",
-          "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "GRIMMDRON"
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "HERO",
+          "INFANTRY",
+          "PRIEST (1)",
+          "WARD (6+)"
         ],
         "abilities": [
           "HIGH PRIEST OF THE ZHARRGRIM",
           "MASTER OF THE RUNES"
+        ],
+        "abilityDetails": [
+          {
+            "name": "HIGH PRIEST OF THE ZHARRGRIM",
+            "timing": "Passive",
+            "effect": "Effect: Each time a prayer chanted by this unit is answered, after that ability has been resolved, roll a dice. On a 5+, give this unit 1 grudge mark.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "MASTER OF THE RUNES",
+            "timing": "Your Hero Phase",
+            "effect": "Effect: Remove 1 grudge mark from this unit. If you do so, for the rest of the turn, add 1 to save rolls for friendly GRIMMDRON INFANTRY units while they are wholly within 12\" of and visible to this unit.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Hero Phase"
+          }
         ],
         "melee": [
           [
@@ -878,22 +972,13 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "HIGH PRIEST OF THE ZHARRGRIM",
-            "timing": "Passive",
-            "effect": "Effect: Each time a prayer chanted by this unit is answered, after that ability has been resolved, roll a dice. On a 5+, give this unit 1 grudge mark.",
-            "kind": "Ability"
-          },
-          {
-            "name": "MASTER OF THE RUNES",
-            "timing": "Your Hero Phase",
-            "effect": "Effect: Remove 1 grudge mark from this unit. If you do so, for the rest of the turn, add 1 to save rolls for friendly GRIMMDRON INFANTRY units while they are wholly within 12\" of and visible to this unit.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "Venerable and wise in the ways of war, Auric Runemasters offer expert guidance to their lodge-masters and are a steadying presence on the battlefield. Such is their knowledge of ur-gold runes, they can instil vigour and wrath in their fellow Grimmdron.",
+      "regimentOptions": "Any %000026316Grimmdron%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen. This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Khazalite Holds",
@@ -902,28 +987,45 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Runesmiter",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Runesmiter",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "HERO",
-          "PRIEST (1)",
-          "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "GRIMMDRON"
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "HERO",
+          "INFANTRY",
+          "PRIEST (1)",
+          "WARD (6+)"
         ],
         "abilities": [
           "MAGMIC PASSAGE",
           "RIGHTEOUS WRATH"
+        ],
+        "abilityDetails": [
+          {
+            "name": "MAGMIC PASSAGE",
+            "timing": "Once Per Turn (Army), Your Movement Phase",
+            "effect": "Declare: Pick a visible friendly GRIMMDRON INFANTRY unit wholly within 12\" of this unit to be the target.\nEffect: Roll a dice. On a 3+, add 2\" to the target’s Move characteristic until the start of your next turn.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase"
+          },
+          {
+            "name": "RIGHTEOUS WRATH",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to chanting rolls for this unit while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          }
         ],
         "melee": [
           [
@@ -935,22 +1037,13 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "MAGMIC PASSAGE",
-            "timing": "Once Per Turn (Army), Your Movement Phase",
-            "effect": "Declare: Pick a visible friendly GRIMMDRON INFANTRY unit wholly within 12\" of this unit to be the target.\nEffect: Roll a dice. On a 3+, add 2\" to the target’s Move characteristic until the start of your next turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "RIGHTEOUS WRATH",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to chanting rolls for this unit while it has any grudge marks.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "It is the role of the Runesmiters to awaken the runes embedded in the flesh of each Fyreslayer through booming war-songs and partaking in battle themselves. Like Kromdron smiths, they also possess a connection with stone, though this manifests as the ability to manipulate the rock by rendering it molten, allowing them to rapidly create smooth passage through craggy terrain.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
@@ -959,30 +1052,64 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "10\"",
         "health": "14",
         "save": "4+",
         "control": "5",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Runesmiter-on-Magmadroth",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Runesmiter-on-Magmadroth",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "MONSTER",
           "PRIEST (1)",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "BATTLE DAMAGED",
           "LASHING TAIL",
           "RUNIC EMPOWERMENT",
           "VOLCANIC BLOOD"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BATTLE DAMAGED",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Maw, Claws and Horns is 4.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "LASHING TAIL",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll 2D6. If the roll is equal to or less than the number of models in the target unit, inflict D3+3 mortal damage on the target.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "keywords": "Rampage",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "RUNIC EMPOWERMENT",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "effect": "Declare: Pick a visible friendly GRIMMDRON unit wholly within 12\" of this unit to be the target. If this unit has any grudge marks, pick a visible friendly KHAZALITE HOLDS unit wholly within 12\" of this unit to be the target instead.\nEffect: Roll a dice. On a 3+, add 1 to wound rolls for the target’s combat attacks for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "VOLCANIC BLOOD",
+            "timing": "Passive",
+            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
         ],
         "ranged": [
           [
@@ -1015,34 +1142,13 @@
             "3",
             "Companion · See battle damage rules"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BATTLE DAMAGED",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Maw, Claws and Horns is 4.",
-            "kind": "Ability"
-          },
-          {
-            "name": "LASHING TAIL",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll 2D6. If the roll is equal to or less than the number of models in the target unit, inflict D3+3 mortal damage on the target.",
-            "kind": "Ability"
-          },
-          {
-            "name": "RUNIC EMPOWERMENT",
-            "timing": "Once Per Turn (Army), Your Hero Phase",
-            "effect": "Declare: Pick a visible friendly GRIMMDRON unit wholly within 12\" of this unit to be the target. If this unit has any grudge marks, pick a visible friendly KHAZALITE HOLDS unit wholly within 12\" of this unit to be the target instead.\nEffect: Roll a dice. On a 3+, add 1 to wound rolls for the target’s combat attacks for the rest of the turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "VOLCANIC BLOOD",
-            "timing": "Passive",
-            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The prayers of an Auric Runesmiter are a war cry and their blessings are blazing coronas of flame. In the thick of the fighting, their rumbling chants fill nearby Grimmdron with vigour and righteous fury. Such fervour causes their ur-gold runes to blaze, filling their bearers with the fell-handed power of the duardin war god.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
@@ -1051,27 +1157,45 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Runeson",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Runeson",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "DAUNTLESS ASSAULT",
           "FEARLESS CHARGE"
+        ],
+        "abilityDetails": [
+          {
+            "name": "DAUNTLESS ASSAULT",
+            "timing": "Reaction: You declared a %000026526FIGHT ability% for this unit or a %000026484HERO GRIMMDRON INFANTRY% unit within 3\" of this unit",
+            "effect": "Effect: If you declared a FIGHT ability for this unit, pick a friendly non-HERO GRIMMDRON INFANTRY unit that has not used a FIGHT ability this turn, is within this unit’s combat range and is visible to this unit to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved. If it is picked to do so, add 1 to hit rolls for the target’s attacks for the rest of the turn.\nIf you declared a FIGHT ability for a friendly non-HERO GRIMMDRON INFANTRY unit, if this unit has not used a FIGHT ability this turn",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase",
+            "reaction": true
+          },
+          {
+            "name": "FEARLESS CHARGE",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to charge rolls for visible friendly KHAZALITE HOLDS INFANTRY units while they are wholly within 12\" of this unit. While this unit has any grudge marks, add 2 to charge rolls for visible friendly KHAZALITE HOLDS INFANTRY units while they are wholly within 12\" of this unit instead.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Charge Phase"
+          }
         ],
         "melee": [
           [
@@ -1083,22 +1207,13 @@
             "2",
             "Anti-MONSTER (+1 Rend)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "DAUNTLESS ASSAULT",
-            "timing": "Reaction: You declared a FIGHT ability for this unit or a non-HERO GRIMMDRON INFANTRY unit within 3\" of this unit",
-            "effect": "Effect: If you declared a FIGHT ability for this unit, pick a friendly non-HERO GRIMMDRON INFANTRY unit that has not used a FIGHT ability this turn, is within this unit’s combat range and is visible to this unit to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved. If it is picked to do so, add 1 to hit rolls for the target’s attacks for the rest of the turn.\nIf you declared a FIGHT ability for a friendly non-HERO GRIMMDRON INFANTRY unit, if this unit has not used a FIGHT ability this turn, it can be picked to use a FIGHT ability immediately after the FIGHT ability used by the friendly non-HERO GRIMMDRON INFANTRY unit has been resolved. If it is picked to do so, add 1 to hit rolls for this unit’s attacks for the rest of the turn.\nDesigner’s Note: This ability lets another friendly unit fight immediately after this unit or lets this unit fight immediately after that other friendly unit. Add 1 to hit rolls for whichever of those two units fights after the first.",
-            "kind": "Ability"
-          },
-          {
-            "name": "FEARLESS CHARGE",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to charge rolls for visible friendly KHAZALITE HOLDS INFANTRY units while they are wholly within 12\" of this unit. While this unit has any grudge marks, add 2 to charge rolls for visible friendly KHAZALITE HOLDS INFANTRY units while they are wholly within 12\" of this unit instead.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Auric Runesons enjoy royal status authority, yet they are not burdened by the weighty mantle of rulership. Such freedom encourages bold actions that often transgress into recklessness, for if a Runeson is to prove themselves worthy of inheriting their lodge’s crown, they must perform the most audacious acts in battle in full view of those whom they would rule.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
@@ -1107,29 +1222,64 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "10\"",
         "health": "14",
         "save": "4+",
         "control": "5",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Auric-Runeson-on-Magmadroth",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Auric-Runeson-on-Magmadroth",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "MONSTER",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "BATTLE DAMAGED",
           "VOLCANIC BLOOD",
           "CALAMITOUS CRASH",
           "PACKDROTH"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BATTLE DAMAGED",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Maw, Claws and Horns is 4.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "VOLCANIC BLOOD",
+            "timing": "Passive",
+            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "CALAMITOUS CRASH",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, roll a dice for each model in the target unit. For each 5+, inflict 1 mortal damage on that unit.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "keywords": "Rampage",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "PACKDROTH",
+            "timing": "Once Per Turn (Army), Reaction: You declared a MOVE ability for this unit in your movement phase",
+            "effect": "Effect: Pick a visible friendly GRIMMDRON INFANTRY unit that is wholly within 6\" of this unit, is not in combat and has not been set up this turn to be the target. Remove the target from the battlefield. After this unit ends its move, you must set up the target wholly within 6\" of this unit and not in combat. Unless this unit has any grudge marks, the target cannot use CHARGE abilities for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase",
+            "reaction": true
+          }
         ],
         "ranged": [
           [
@@ -1162,63 +1312,59 @@
             "2",
             "Anti-MONSTER (+1 Rend)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BATTLE DAMAGED",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Maw, Claws and Horns is 4.",
-            "kind": "Ability"
-          },
-          {
-            "name": "VOLCANIC BLOOD",
-            "timing": "Passive",
-            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
-            "kind": "Ability"
-          },
-          {
-            "name": "CALAMITOUS CRASH",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, roll a dice for each model in the target unit. For each 5+, inflict 1 mortal damage on that unit.",
-            "kind": "Ability"
-          },
-          {
-            "name": "PACKDROTH",
-            "timing": "Once Per Turn (Army), Reaction: You declared a MOVE ability for this unit in your movement phase",
-            "effect": "Effect: Pick a visible friendly GRIMMDRON INFANTRY unit that is wholly within 6\" of this unit, is not in combat and has not been set up this turn to be the target. Remove the target from the battlefield. After this unit ends its move, you must set up the target wholly within 6\" of this unit and not in combat. Unless this unit has any grudge marks, the target cannot use CHARGE abilities for the rest of the turn.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The fury of youth blazes in the blood of the Auric Runesons. Fyreslayer tradition maintains that when a Runefather perishes, the most capable of his offspring will inherit rulership of the lodge. An Auric Runeson must prove their worth constantly if they wish to outshine their many siblings. This ruthless hunger for glory leads them to recklessly seek out the part of the battlefield where the fighting is thickest.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
       "name": "Battlesmith",
       "points": 110,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "5",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Battlesmith",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Battlesmith",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "BARD OF THE LODGE",
           "ICON OF GRIMNIR"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BARD OF THE LODGE",
+            "timing": "Passive",
+            "effect": "Effect: Each time a friendly GRIMMDRON unit wholly within 12\" of this unit uses the ‘Rally’ command, you can make 3 additional rally rolls of D6.",
+            "kind": "Ability",
+            "type": "Rallying",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "ICON OF GRIMNIR",
+            "timing": "Passive",
+            "effect": "Effect:\n• Ignore negative modifiers to the control scores of visible friendly GRIMMDRON units while they are wholly within 12\" of this unit.\n• While this unit has any grudge marks, add 3 to the control scores of visible friendly GRIMMDRON units while they are wholly within 12\" of this unit.",
+            "kind": "Ability",
+            "type": "Control",
+            "phase": "End of Turn"
+          }
         ],
         "melee": [
           [
@@ -1230,22 +1376,13 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BARD OF THE LODGE",
-            "timing": "Passive",
-            "effect": "Effect: Each time a friendly GRIMMDRON unit wholly within 12\" of this unit uses the ‘Rally’ command, you can make 3 additional rally rolls of D6.",
-            "kind": "Ability"
-          },
-          {
-            "name": "ICON OF GRIMNIR",
-            "timing": "Passive",
-            "effect": "Effect:\n• Ignore negative modifiers to the control scores of visible friendly GRIMMDRON units while they are wholly within 12\" of this unit.\n• While this unit has any grudge marks, add 3 to the control scores of visible friendly GRIMMDRON units while they are wholly within 12\" of this unit.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "With furious bravery, the Battlesmiths keep their sacred icons aloft, rallying their warrior kin with the image of their grim-faced god. As they fight, the Battlesmiths recite the histories of the lodge, inspiring nearby Fyreslayers.",
+      "regimentOptions": "Any %000026316GRIMMDRON%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen. This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Khazalite Holds",
@@ -1254,27 +1391,44 @@
       "size": 10,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "1",
         "save": "4+",
         "control": "1",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Clangunners-with-Thrundok-Rifles",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Clangunners-with-Thrundok-Rifles",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "MUSICIAN (1/10)",
-          "STANDARD BEARER (1/10)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "KROMDRON"
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "MUSICIAN (1/10)",
+          "STANDARD BEARER (1/10)"
         ],
         "abilities": [
           "THRUNDOK HAIL",
           "SETTLED WITH A BULLET"
+        ],
+        "abilityDetails": [
+          {
+            "name": "THRUNDOK HAIL",
+            "timing": "Once Per Turn (Army), Any Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. Add 1 to the roll if the target is CAVALRY or has FLY. Add 2 to the roll instead if the target is a MONSTER. On a 4+, halve the target’s Move characteristic until the start of your next turn.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Shooting Phase"
+          },
+          {
+            "name": "SETTLED WITH A BULLET",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to wound rolls for this unit’s shooting attacks while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Shooting",
+            "phase": "Shooting Phase"
+          }
         ],
         "ranged": [
           [
@@ -1298,22 +1452,11 @@
             "1",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "THRUNDOK HAIL",
-            "timing": "Once Per Turn (Army), Any Shooting Phase",
-            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. Add 1 to the roll if the target is CAVALRY or has FLY. Add 2 to the roll instead if the target is a MONSTER. On a 4+, halve the target’s Move characteristic until the start of your next turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "SETTLED WITH A BULLET",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to wound rolls for this unit’s shooting attacks while it has any grudge marks.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "It is said that before battle, a Thrundok Clangunner will painstakingly inscribe every one of their stone-tipped bullets with runes to enhance the potency of their rifle or else send a ‘message’ to their foes. There is no disputing the effectiveness of these firearms or their wielders, who can decimate enemy units with their long-ranged salvoes."
     },
     {
       "faction": "Khazalite Holds",
@@ -1322,27 +1465,44 @@
       "size": 10,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "1",
         "save": "4+",
         "control": "1",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Clangunners-with-Thrundrin-Shotcannons",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Clangunners-with-Thrundrin-Shotcannons",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "MUSICIAN (1/10)",
-          "STANDARD BEARER (1/10)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "KROMDRON"
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "MUSICIAN (1/10)",
+          "STANDARD BEARER (1/10)"
         ],
         "abilities": [
           "BLASTED AND DAZED",
           "GRIM RETALIATION"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BLASTED AND DAZED",
+            "timing": "Once Per Turn (Army), Any Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. Add 1 to the roll if the target does not have FLY. On a 4+, until the start of your next turn, subtract 1 from the number of dice rolled when making charge rolls for the target, to a minimum of 1.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Shooting Phase"
+          },
+          {
+            "name": "GRIM RETALIATION",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s ranged weapons while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Shooting",
+            "phase": "Shooting Phase"
+          }
         ],
         "ranged": [
           [
@@ -1366,22 +1526,11 @@
             "1",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BLASTED AND DAZED",
-            "timing": "Once Per Turn (Army), Any Shooting Phase",
-            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. Add 1 to the roll if the target does not have FLY. On a 4+, until the start of your next turn, subtract 1 from the number of dice rolled when making charge rolls for the target, to a minimum of 1.",
-            "kind": "Ability"
-          },
-          {
-            "name": "GRIM RETALIATION",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s ranged weapons while it has any grudge marks.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "There are Clangunners who are particularly steely of nerve and prefer to dispatch their foes eye to eye. These duardin wield the Thrundrin Shotcannon in battle. It is an unsubtle weapon, favoured for clearing dilapidated halls or narrow defiles. A thunderous blast announces a lethal burst of ammunition that shreds flesh and light armour, making it the perfect tool for whittling down enemy hordes."
     },
     {
       "faction": "Khazalite Holds",
@@ -1390,27 +1539,44 @@
       "size": 10,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "1",
         "save": "3+",
         "control": "1",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Clanshields",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Clanshields",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "MUSICIAN (1/10)",
-          "STANDARD BEARER (1/10)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "KROMDRON"
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "MUSICIAN (1/10)",
+          "STANDARD BEARER (1/10)"
         ],
         "abilities": [
           "TOUGH AS STONE",
           "REMEMBER THEIR NAMES"
+        ],
+        "abilityDetails": [
+          {
+            "name": "TOUGH AS STONE",
+            "timing": "Passive",
+            "effect": "Effect: Subtract 1 from the Rend characteristic of weapons used for combat attacks that target this unit while every model in this unit is within 3\" of an objective you control.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "REMEMBER THEIR NAMES",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to wound rolls for this unit’s attacks while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
         ],
         "melee": [
           [
@@ -1422,51 +1588,57 @@
             "1",
             "Anti-INFANTRY (+1 Rend)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "TOUGH AS STONE",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 1 from the Rend characteristic of weapons used for combat attacks that target this unit while every model in this unit is within 3\" of an objective you control.",
-            "kind": "Ability"
-          },
-          {
-            "name": "REMEMBER THEIR NAMES",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to wound rolls for this unit’s attacks while it has any grudge marks.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "The doughty Kromdron warriors of the karaks are the Clanshields. Proud and honourable, every clan sees it as their duty to fight for their hold – even though they might be miners, metalsmiths or brewers by trade. Armed with axe or hammer, clad in stout armour, they are hardy infantry who invoke the names of their ancestors to bring them strength in battle."
     },
     {
       "faction": "Khazalite Holds",
       "name": "Doomseeker",
       "points": 100,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Doomseeker",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Doomseeker",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "OATHBOUND",
           "RUNIC POWER"
+        ],
+        "abilityDetails": [
+          {
+            "name": "OATHBOUND",
+            "timing": "Once Per Battle (Army), Deployment Phase",
+            "effect": "Declare: Pick an enemy unit to be this unit’s quarry. You can pick a unit that has been deployed in reserve.\nEffect: Add 1 to hit rolls and wound rolls for this unit’s attacks that target its quarry.\nIf this unit is destroyed while it is in combat with its quarry, give 1 grudge mark to each friendly GRIMMDRON unit within 12\" of this unit’s quarry immediately after the ability that destroyed this unit has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "RUNIC POWER",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to the Damage characteristic of this unit’s melee weapons while this unit has 1 damage point.\nAdd 2 to the Damage characteristic of this unit’s melee weapons instead while this unit has 2 or more damage points.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
         ],
         "melee": [
           [
@@ -1478,22 +1650,13 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "OATHBOUND",
-            "timing": "Once Per Battle (Army), Deployment Phase",
-            "effect": "Declare: Pick an enemy unit to be this unit’s quarry. You can pick a unit that has been deployed in reserve.\nEffect: Add 1 to hit rolls and wound rolls for this unit’s attacks that target its quarry.\nIf this unit is destroyed while it is in combat with its quarry, give 1 grudge mark to each friendly GRIMMDRON unit within 12\" of this unit’s quarry immediately after the ability that destroyed this unit has been resolved.",
-            "kind": "Ability"
-          },
-          {
-            "name": "RUNIC POWER",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to the Damage characteristic of this unit’s melee weapons while this unit has 1 damage point.\nAdd 2 to the Damage characteristic of this unit’s melee weapons instead while this unit has 2 or more damage points.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "It is said of the Doomseeker that their axe scorches the air with every swing, that they spit glowing cinders with every war cry, and that the wrath of the forge burns in their glare. This is no dishonourable mercenary but a religious crusader whose word is their bond.",
+      "regimentOptions": "Any %000026316GRIMMDRON%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen. This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Khazalite Holds",
@@ -1502,23 +1665,40 @@
       "size": 3,
       "kind": "",
       "category": "War Machine",
-      "page": 15,
       "profile": {
         "move": "6\"",
         "health": "5",
         "save": "3+",
         "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Gholems-of-Gazul",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Gholems-of-Gazul",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "WAR MACHINE",
-          "ORDER",
+          "GHOLEM",
           "KHAZALITE HOLDS",
-          "GHOLEM"
+          "ORDER",
+          "WAR MACHINE"
         ],
         "abilities": [
           "RUNES OF GAZUL",
           "ARMOUR-CRUSHING SWINGS"
+        ],
+        "abilityDetails": [
+          {
+            "name": "RUNES OF GAZUL",
+            "timing": "Passive",
+            "effect": "Effect: Subtract 1 from ward rolls for damage points inflicted by this unit’s combat attacks.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "ARMOUR-CRUSHING SWINGS",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Your opponent can pick whether the target will attempt to sidestep or not. If they do, subtract 1 from hit rolls for the target’s attacks for the rest of the turn.\nThen, roll a dice. Subtract 1 from the roll if the target attempted to sidestep. If the roll equals or exceeds the target’s Save characteristic, subtract 1 from save rolls for the target for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Combat Phase"
+          }
         ],
         "melee": [
           [
@@ -1530,22 +1710,11 @@
             "3",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "RUNES OF GAZUL",
-            "timing": "Passive",
-            "effect": "Effect: Subtract 1 from ward rolls for damage points inflicted by this unit’s combat attacks.",
-            "kind": "Ability"
-          },
-          {
-            "name": "ARMOUR-CRUSHING SWINGS",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Your opponent can pick whether the target will attempt to sidestep or not. If they do, subtract 1 from hit rolls for the target’s attacks for the rest of the turn.\nThen, roll a dice. Subtract 1 from the roll if the target attempted to sidestep. If the roll equals or exceeds the target’s Save characteristic, subtract 1 from save rolls for the target for the rest of the turn.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "These solemn stone creations are fashioned to honour Gazul, the Ancestor God of the underworlds. They are harboured in the tombs of duardin holds and kept in eerie silence until wakened to fight by dour laments. As grim as their namesake, the Gholems of Gazul wield great hammers with stoic purpose, crushing foes with metronomic blows. Even arcane defence provides scant protection, for the runes upon their stone flesh prove the undoing of the enemy’s wards."
     },
     {
       "faction": "Khazalite Holds",
@@ -1554,24 +1723,41 @@
       "size": 3,
       "kind": "",
       "category": "War Machine",
-      "page": 15,
       "profile": {
         "move": "6\"",
         "health": "5",
         "save": "3+",
         "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Gholems-of-Valaya",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Gholems-of-Valaya",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "WAR MACHINE",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "GHOLEM",
-          "VALAYAN"
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "VALAYAN",
+          "WAR MACHINE"
         ],
         "abilities": [
           "ICONS OF VALAYA",
           "SHIELD STRIKE"
+        ],
+        "abilityDetails": [
+          {
+            "name": "ICONS OF VALAYA",
+            "timing": "Passive",
+            "effect": "Effect: If this unit is destroyed, before removing it from play, give each visible friendly non-GHOLEM VALAYAN unit 1 grudge mark.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "SHIELD STRIKE",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a dice. On a 3+, the target has STRIKE-LAST for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Combat Phase"
+          }
         ],
         "melee": [
           [
@@ -1583,22 +1769,11 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "ICONS OF VALAYA",
-            "timing": "Passive",
-            "effect": "Effect: If this unit is destroyed, before removing it from play, give each visible friendly non-GHOLEM VALAYAN unit 1 grudge mark.",
-            "kind": "Ability"
-          },
-          {
-            "name": "SHIELD STRIKE",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a dice. On a 3+, the target has STRIKE-LAST for the rest of the turn.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "Swinging their great axes, the Gholems of Valaya are a match for any foe on the field of battle. Carved into the image of the warrior goddess, they are treated with utmost reverence by her followers. Often mistaken for statues of Valaya, they stand sentinel in places of duardin communion, such as their thronghalls or blazing hearths. They are roused for battle by resounding clan remembrances and songs of valiant deeds."
     },
     {
       "faction": "Khazalite Holds",
@@ -1607,28 +1782,53 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "8",
         "save": "5+",
         "control": "2",
         "ward": "3+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Gotrek-Gurnisson",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Gotrek-Gurnisson",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "UNIQUE",
+          "DUARDIN",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (3+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN"
+          "UNIQUE",
+          "WARD (3+)"
         ],
         "abilities": [
           "INDIFFERENT AND PRAGMATIC",
           "TOO STUBBORN TO DIE",
           "A GLORIOUS DOOM"
+        ],
+        "abilityDetails": [
+          {
+            "name": "INDIFFERENT AND PRAGMATIC",
+            "timing": "Passive",
+            "effect": "Effect: This unit cannot have grudge marks and cannot be affected by ANCESTRAL VOW abilities.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "TOO STUBBORN TO DIE",
+            "timing": "Passive",
+            "effect": "Effect: The first time this unit would be destroyed, before removing it from play, roll a dice. On a 3+, this unit is not destroyed and any remaining damage points inflicted on it have no effect. Then, Heal (D3) this unit.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          },
+          {
+            "name": "A GLORIOUS DOOM",
+            "timing": "Passive",
+            "effect": "Effect: While this unit is in combat with any enemy HEROES or MONSTERS:\n• It can only pick those enemy units to be the targets of its combat attacks.\n• Add 2 to the Attacks characteristic of this unit’s melee weapons for each enemy HERO or MONSTER unit in combat with it.\nDesigner’s Note: A unit with both the HERO and MONSTER keywords only adds 2 to the Attacks characteristic of this unit’s melee weapons.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
         ],
         "melee": [
           [
@@ -1640,28 +1840,12 @@
             "3",
             "Crit (Mortal)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "INDIFFERENT AND PRAGMATIC",
-            "timing": "Passive",
-            "effect": "Effect: This unit cannot have grudge marks and cannot be affected by ANCESTRAL VOW abilities.",
-            "kind": "Ability"
-          },
-          {
-            "name": "TOO STUBBORN TO DIE",
-            "timing": "Passive",
-            "effect": "Effect: The first time this unit would be destroyed, before removing it from play, roll a dice. On a 3+, this unit is not destroyed and any remaining damage points inflicted on it have no effect. Then, Heal (D3) this unit.",
-            "kind": "Ability"
-          },
-          {
-            "name": "A GLORIOUS DOOM",
-            "timing": "Passive",
-            "effect": "Effect: While this unit is in combat with any enemy HEROES or MONSTERS:\n• It can only pick those enemy units to be the targets of its combat attacks.\n• Add 2 to the Attacks characteristic of this unit’s melee weapons for each enemy HERO or MONSTER unit in combat with it.\nDesigner’s Note: A unit with both the HERO and MONSTER keywords only adds 2 to the Attacks characteristic of this unit’s melee weapons.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The legendary Slayer Gotrek Gurnisson is a mighty warrior. He has slain countless monsters and horrors, his only desire an honourable death against the deadliest foe – though this remains unfulfilled. Although he has been taken in by the Grimmdron, Gotrek is a duardin who hails from an elder age, an anachronism amongst his kin. Having witnessed the destruction of his former world, he is unmoved by suffering, as cold as the axe he wields in battle.",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
@@ -1670,28 +1854,53 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Grimhold-Exile",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Grimhold-Exile",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "WRATHFUL WANDERER",
           "ALONE BUT NEVER OUTNUMBERED",
           "RELENTLESS WRATH"
+        ],
+        "abilityDetails": [
+          {
+            "name": "WRATHFUL WANDERER",
+            "timing": "Once Per Battle (Army), Deployment Phase",
+            "effect": "Effect: Remove this unit from the battlefield, then set it up again on the battlefield wholly within 6\" of a battlefield edge and more than 9\" from all enemy units.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "ALONE BUT NEVER OUTNUMBERED",
+            "timing": "Passive",
+            "effect": "Effect: This unit has STRIKE-FIRST while there are no other friendly units within 6\" of it.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "RELENTLESS WRATH",
+            "timing": "Once Per Turn (Army), Enemy Movement Phase",
+            "effect": "Effect: If this unit has any grudge marks and is not in combat, it can move D6\". It can move through the combat ranges of enemy units but cannot end that move in combat and cannot end that move any further from the closest enemy unit.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase"
+          }
         ],
         "melee": [
           [
@@ -1703,57 +1912,59 @@
             "2",
             "Charge (+1 Damage)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "WRATHFUL WANDERER",
-            "timing": "Once Per Battle (Army), Deployment Phase",
-            "effect": "Effect: Remove this unit from the battlefield, then set it up again on the battlefield wholly within 6\" of a battlefield edge and more than 9\" from all enemy units.",
-            "kind": "Ability"
-          },
-          {
-            "name": "ALONE BUT NEVER OUTNUMBERED",
-            "timing": "Passive",
-            "effect": "Effect: This unit has STRIKE-FIRST while there are no other friendly units within 6\" of it.",
-            "kind": "Ability"
-          },
-          {
-            "name": "RELENTLESS WRATH",
-            "timing": "Once Per Turn (Army), Enemy Movement Phase",
-            "effect": "Effect: If this unit has any grudge marks and is not in combat, it can move D6\". It can move through the combat ranges of enemy units but cannot end that move in combat and cannot end that move any further from the closest enemy unit.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The Grimhold Exiles are well familiar with loss, being lone survivors of fallen magmaholds even before the Hour of Ruin arrived. Tragically, many of their Grimmdron kin can now comprehend the depths of their fury. In these dire times, the Grimhold Exiles have become akin to folk heroes, wanderers who are compelled ever to seek out the Grimmdron’s foes and smite them in the name of vengeance for the fallen.",
+      "regimentOptions": "Any %000026316GRIMMDRON%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
     },
     {
       "faction": "Khazalite Holds",
       "name": "Grimwrath Berzerker",
       "points": 110,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Grimwrath-Berzerker",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Grimwrath-Berzerker",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "GRIMWRATH OATHS",
           "BATTLE-FURY"
+        ],
+        "abilityDetails": [
+          {
+            "name": "GRIMWRATH OATHS",
+            "timing": "Once Per Turn (Army), End of Any Turn",
+            "effect": "Effect: If a friendly GRIMMDRON unit was within 6\" of and visible to this unit when it was destroyed this turn, you can give this unit 1 grudge mark.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "End of Turn"
+          },
+          {
+            "name": "BATTLE-FURY",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Effect: If this unit has any grudge marks and is in combat, you can remove 1 grudge mark from this unit. If you do so, this unit can use 2 FIGHT abilities this phase. After the first is used, however, this unit has STRIKE-LAST for the rest of the phase.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          }
         ],
         "melee": [
           [
@@ -1765,22 +1976,13 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "GRIMWRATH OATHS",
-            "timing": "Once Per Turn (Army), End of Any Turn",
-            "effect": "Effect: If a friendly GRIMMDRON unit was within 6\" of and visible to this unit when it was destroyed this turn, you can give this unit 1 grudge mark.",
-            "kind": "Ability"
-          },
-          {
-            "name": "BATTLE-FURY",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Effect: If this unit has any grudge marks and is in combat, you can remove 1 grudge mark from this unit. If you do so, this unit can use 2 FIGHT abilities this phase. After the first is used, however, this unit has STRIKE-LAST for the rest of the phase.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "The power of Grimnir burns strongest in the hearts of the Grimwrath Berzerkers. Covered in glowing runes of ur-gold, they are avatars of destruction and endurance, hurling themselves through battle in a living storm of blood and flame.",
+      "regimentOptions": "Any %000026316GRIMMDRON%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen. This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Khazalite Holds",
@@ -1789,27 +1991,44 @@
       "size": 5,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "2",
         "save": "6+",
         "control": "1",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Hearthguard-Berzerkers",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Hearthguard-Berzerkers",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "GRIMMDRON"
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "WARD (6+)"
         ],
         "abilities": [
           "FURY OF GRIMNIR",
           "DUTY UNTO DEATH"
+        ],
+        "abilityDetails": [
+          {
+            "name": "FURY OF GRIMNIR",
+            "timing": "Once Per Turn (Army), Enemy Movement Phase",
+            "effect": "Effect: If this unit has any grudge marks and is not in combat, it can move D6\". It can move through the combat ranges of enemy units but cannot end that move in combat and cannot end that move any further from the closest enemy unit.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase"
+          },
+          {
+            "name": "DUTY UNTO DEATH",
+            "timing": "Passive",
+            "effect": "Effect: While any friendly GRIMMDRON INFANTRY HEROES are wholly within this unit’s combat range, both this unit and those friendly units have WARD (5+).",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          }
         ],
         "melee": [
           [
@@ -1821,22 +2040,11 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "FURY OF GRIMNIR",
-            "timing": "Once Per Turn (Army), Enemy Movement Phase",
-            "effect": "Effect: If this unit has any grudge marks and is not in combat, it can move D6\". It can move through the combat ranges of enemy units but cannot end that move in combat and cannot end that move any further from the closest enemy unit.",
-            "kind": "Ability"
-          },
-          {
-            "name": "DUTY UNTO DEATH",
-            "timing": "Passive",
-            "effect": "Effect: While any friendly GRIMMDRON INFANTRY HEROES are wholly within this unit’s combat range, both this unit and those friendly units have WARD (5+).",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "There was a time when the Hearthguard Berzerkers counted themselves amongst the few elite of the lodge’s fighting forces. It is a grim irony that, after the widespread fall of many magmaholds, only the toughest Grimmdron remained. Veteranship amongst the lodges has become the norm rather than the exception; they are a seam of glittering gems left by the aftermath of unimaginable pressures, and their foes would do well to fear their skill and grit."
     },
     {
       "faction": "Khazalite Holds",
@@ -1845,23 +2053,22 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "10\"",
         "health": "16",
         "save": "3+",
         "control": "5",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#High-Kyng-Valankrom",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/High-Kyng-Valankrom",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "WARMASTER",
-          "UNIQUE",
-          "HERO",
-          "WAR MACHINE",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "KROMDRON"
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
+          "HERO",
+          "UNIQUE",
+          "WAR MACHINE",
+          "WARMASTER"
         ],
         "abilities": [
           "BATTLE DAMAGED",
@@ -1869,6 +2076,49 @@
           "HIGH KYNG’S WAR COUNCIL",
           "STIRRING THE HIGH KYNG’S IRE",
           "TIDE OF STONE"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BATTLE DAMAGED",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Karak War Council’s Armoury is 4.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "DEFEND THE HIGH THRONE!",
+            "timing": "Start of Any Turn",
+            "effect": "Declare: Pick another visible friendly KHAZALITE HOLDS unit wholly within 12\" of this unit to be the target. For each grudge mark this unit has, you can pick another eligible unit to be an additional target.\nEffect: For the rest of the turn, the following effects apply to the targets while they are wholly within 6\" of this unit. Add 3\" to this range for each grudge mark this unit has.\n• The target’s melee weapons have Anti-charge (+1 Rend).\n• If the target has no grudge marks, it counts as having 1 grudge mark.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "HIGH KYNG’S WAR COUNCIL",
+            "timing": "Your Hero Phase",
+            "effect": "Effect: Pick 1 of the following effects to apply until the start of your next turn:\nStonesmith’s Disruption: The stonesmith causes the ground under a group of enemies to tremble violently, disrupting their cohesion.\nPick a visible enemy unit within 12\" of this unit to be the target. The target has a maximum control score of 1.\nGrudgebearer’s Denunciation: The exhortations of the grudgebearer instil in the duardin a relentless drive to enact vengeance on the foe.\nWhile they are wholly within 12\" of this unit, visible friendly KHAZALITE HOLDS units can use CHARGE abilities even if they used a RETREAT abil",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "STIRRING THE HIGH KYNG’S IRE",
+            "timing": "Start of Battle Round",
+            "effect": "Declare: Pick a visible enemy HERO within 18\" of this unit that has not been picked to be the target of this ability this battle to be the target.\nEffect: Your opponent must decide whether the target will accept the accusation or reject the accusation.\nIf they accept the accusation, for the rest of the battle round, add 1 to hit rolls for combat attacks made by friendly KHAZALITE HOLDS units that target that enemy unit.\nIf they reject the accusation, the target cannot use commands for the rest of the battle round.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "TIDE OF STONE",
+            "timing": "Once Per Turn (Army), Any Movement Phase",
+            "effect": "Effect: This unit can move D6\" or, if it is your movement phase, it can move 2D6\". It can pass through other models and the combat ranges of enemy units, but it cannot end that move in combat. Then, pick an enemy unit that this unit passed across during that move to be the target and roll a dice. On a 3+, inflict an amount of mortal damage on the target equal to the roll.",
+            "kind": "Ability",
+            "type": "Special",
+            "keywords": "Core, Move",
+            "phase": "Movement Phase"
+          }
         ],
         "ranged": [
           [
@@ -1901,40 +2151,12 @@
             "2",
             "See battle damage rules"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BATTLE DAMAGED",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Karak War Council’s Armoury is 4.",
-            "kind": "Ability"
-          },
-          {
-            "name": "DEFEND THE HIGH THRONE!",
-            "timing": "Start of Any Turn",
-            "effect": "Declare: Pick another visible friendly KHAZALITE HOLDS unit wholly within 12\" of this unit to be the target. For each grudge mark this unit has, you can pick another eligible unit to be an additional target.\nEffect: For the rest of the turn, the following effects apply to the targets while they are wholly within 6\" of this unit. Add 3\" to this range for each grudge mark this unit has.\n• The target’s melee weapons have Anti-charge (+1 Rend).\n• If the target has no grudge marks, it counts as having 1 grudge mark.",
-            "kind": "Ability"
-          },
-          {
-            "name": "HIGH KYNG’S WAR COUNCIL",
-            "timing": "Your Hero Phase",
-            "effect": "Effect: Pick 1 of the following effects to apply until the start of your next turn:\nStonesmith’s Disruption: The stonesmith causes the ground under a group of enemies to tremble violently, disrupting their cohesion.\nPick a visible enemy unit within 12\" of this unit to be the target. The target has a maximum control score of 1.\nGrudgebearer’s Denunciation: The exhortations of the grudgebearer instil in the duardin a relentless drive to enact vengeance on the foe.\nWhile they are wholly within 12\" of this unit, visible friendly KHAZALITE HOLDS units can use CHARGE abilities even if they used a RETREAT ability in the same turn. In addition, no mortal damage is inflicted on those friendly units by RETREAT abilities.\nHoldseeker’s Guidance: The holdseeker reveals magically resonant areas of the battlefield to aid the efforts of those working the runes.\nAdd 1 to casting rolls, chanting rolls and banishment rolls for friendly KHAZALITE HOLDS units while they are wholly within 12\" of this unit.",
-            "kind": "Ability"
-          },
-          {
-            "name": "STIRRING THE HIGH KYNG’S IRE",
-            "timing": "Start of Battle Round",
-            "effect": "Declare: Pick a visible enemy HERO within 18\" of this unit that has not been picked to be the target of this ability this battle to be the target.\nEffect: Your opponent must decide whether the target will accept the accusation or reject the accusation.\nIf they accept the accusation, for the rest of the battle round, add 1 to hit rolls for combat attacks made by friendly KHAZALITE HOLDS units that target that enemy unit.\nIf they reject the accusation, the target cannot use commands for the rest of the battle round.",
-            "kind": "Ability"
-          },
-          {
-            "name": "TIDE OF STONE",
-            "timing": "Once Per Turn (Army), Any Movement Phase",
-            "effect": "Effect: This unit can move D6\" or, if it is your movement phase, it can move 2D6\". It can pass through other models and the combat ranges of enemy units, but it cannot end that move in combat. Then, pick an enemy unit that this unit passed across during that move to be the target and roll a dice. On a 3+, inflict an amount of mortal damage on the target equal to the roll.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Hardy as granite and uncompromising as a mountain summit is the liege-lord of the Khazalite Holds. High Kyng Valankrom was crowned by Grungni himself to lead the duardin into a prosperous new era. He is well suited to the task, his deeds of valour and shrewd judgement known throughout the karaks. Riding atop his War Throne and wielding the rune hammer Bharadreng, he is an inspiring presence to all duardin, not just his fellow Kromdron. Valankrom desires nothing less than the unification of duardin-kind and the restoration of the Khazalid Empire, and he has vowed that nothing will stop him seeing the task done.",
+      "regimentOptions": "0-1 %000026519Grimnir’s Chosen%, 0-1 %000026518Vulcatrix’s Chosen%, Any %000026517Kromdron Noble%, Any %000026315KHAZALITE HOLDS%"
     },
     {
       "faction": "Khazalite Holds",
@@ -1943,27 +2165,52 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "3+",
         "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Hjulda-Drakkblud",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Hjulda-Drakkblud",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "UNIQUE",
+          "DUARDIN",
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "KROMDRON"
+          "UNIQUE"
         ],
         "abilities": [
           "BOOK OF FALLEN HOLDS",
           "TALISMAN OF THE LOST KARAK",
           "LAST OF HER CLAN"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BOOK OF FALLEN HOLDS",
+            "timing": "Once Per Battle (Army), Start of First Battle Round",
+            "effect": "Declare: You must use this ability. Pick an enemy unit to be grudged. You can pick an enemy unit in reserve.\nEffect: For the rest of the battle:\n• While the grudged enemy unit is within 12\" of and visible to this unit, you can re-roll charge rolls for friendly KHAZALITE HOLDS units while they are wholly within 12\" of this unit.\n• While there is no grudged enemy unit on the battlefield, add 3 to the control scores of friendly KHAZALITE HOLDS units while they are wholly within 12\" of this unit.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "TALISMAN OF THE LOST KARAK",
+            "timing": "Passive",
+            "effect": "Effect: While this unit is in combat, add 1 to hit rolls for combat attacks made by friendly non-HERO KHAZALITE HOLDS INFANTRY units while they are within 3\" of and visible to this unit.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "LAST OF HER CLAN",
+            "timing": "Your Hero Phase",
+            "effect": "Declare: Pick this unit and up to 2 other visible friendly non-HERO KHAZALITE HOLDS units wholly within 12\" of this unit to be the targets.\nEffect: If this unit has any grudge marks, apply this effect automatically. Otherwise, roll a dice for each target. On a 3+, until the start of your next turn, ignore the first damage point that would be allocated to that target in each phase.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Hero Phase"
+          }
         ],
         "melee": [
           [
@@ -1975,28 +2222,63 @@
             "2",
             "Crit (Mortal)"
           ]
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Well known is the lament of Hjulda Drakkblud. She is the last of her clan, taken in by the Iron Karak and risen up through her deeds to be one of its most respected nobles. Desire burns within her to one day find her lost hold; venturing forth to reclaim the fallen karaks, she is ever hopeful that the next one she liberates will be her former home. Her tale and her determination are an inspiration to other duardin, as is her undeniable skill with an axe.",
+      "regimentOptions": "0-1 %000026519Grimnir’s Chosen%, Any %000026517Kromdron Noble%, Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as a Kromdron Noble."
+    },
+    {
+      "faction": "Khazalite Holds",
+      "name": "Magmic Battleforge",
+      "points": 20,
+      "size": 1,
+      "kind": "Legends",
+      "category": "Terrain",
+      "profile": {
+        "move": "-",
+        "health": "8",
+        "save": "3+",
+        "control": "-",
+        "ward": "6+",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Magmic-Battleforge",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "FACTION TERRAIN",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "SPENDING THE FORGE",
+          "MOLTEN BLESSING"
         ],
         "abilityDetails": [
           {
-            "name": "BOOK OF FALLEN HOLDS",
-            "timing": "Once Per Battle (Army), Start of First Battle Round",
-            "effect": "Declare: You must use this ability. Pick an enemy unit to be grudged. You can pick an enemy unit in reserve.\nEffect: For the rest of the battle:\n• While the grudged enemy unit is within 12\" of and visible to this unit, you can re-roll charge rolls for friendly KHAZALITE HOLDS units while they are wholly within 12\" of this unit.\n• While there is no grudged enemy unit on the battlefield, add 3 to the control scores of friendly KHAZALITE HOLDS units while they are wholly within 12\" of this unit.",
-            "kind": "Ability"
+            "name": "SPENDING THE FORGE",
+            "timing": "Once Per Battle (Army), Your Hero Phase",
+            "effect": "Declare: Pick a friendly GRIMMDRON PRIEST within this terrain feature’s combat range to expend the power of the forge.\nEffect: Heal (D3) each friendly GRIMMDRON unit on the battlefield. Once this ability has been used, this terrain feature cannot use the ‘Molten Blessing’ ability for the rest of the battle.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Hero Phase"
           },
           {
-            "name": "TALISMAN OF THE LOST KARAK",
-            "timing": "Passive",
-            "effect": "Effect: While this unit is in combat, add 1 to hit rolls for combat attacks made by friendly non-HERO KHAZALITE HOLDS INFANTRY units while they are within 3\" of and visible to this unit.",
-            "kind": "Ability"
-          },
-          {
-            "name": "LAST OF HER CLAN",
-            "timing": "Your Hero Phase",
-            "effect": "Declare: Pick this unit and up to 2 other visible friendly non-HERO KHAZALITE HOLDS units wholly within 12\" of this unit to be the targets.\nEffect: If this unit has any grudge marks, apply this effect automatically. Otherwise, roll a dice for each target. On a 3+, until the start of your next turn, ignore the first damage point that would be allocated to that target in each phase.",
-            "kind": "Ability"
+            "name": "MOLTEN BLESSING",
+            "timing": "Start of Any Turn",
+            "effect": "Declare: Pick a friendly GRIMMDRON PRIEST within this terrain feature’s combat range to be the target.\nEffect: For the rest of the turn:\n• Add 1 to chanting rolls for the target.\n• The target can use the ‘Unbind’ ability as if it had WIZARD (1).",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
           }
         ]
-      }
+      },
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "Formed in moments from molten blood of the land, the Magmic Battleforge is a manifestation of Grimnir’s fury fused with the white-hot fires of Vulcatrix. This mystic furnace can be summoned to a battlefield, where its elemental heat can ignite urgold runes and stoke the powers of the Zharrgrim.",
+      "notes": "This terrain feature will move to Warhammer Legends on 1 June 2027.",
+      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Impassable, Obscuring\nNotes: This terrain feature will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Khazalite Holds",
@@ -2009,28 +2291,30 @@
         "move": "8\"",
         "health": "10",
         "save": "5+",
-        "banishment": "7+",
         "ward": "6+",
+        "banishment": "7+",
         "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Molten-Infernoth",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "MANIFESTATION",
-          "INVOCATION",
-          "FLY",
-          "WARD (6+)",
+          "KHAZALITE HOLDS",
           "ORDER",
-          "KHAZALITE HOLDS"
+          "FLY",
+          "INVOCATION",
+          "MANIFESTATION",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "FLAMESCARRED"
         ],
         "abilityDetails": [
           {
             "name": "FLAMESCARRED",
             "timing": "End of Any Turn",
-            "declare": "Pick an enemy unit that had any damage points allocated to it this turn by this MANIFESTATION’S attacks to be the target. If the unit that summoned this MANIFESTATION has any grudge marks, you can pick another eligible unit to be a second target.",
-            "effect": "Subtract 1 from wound rolls for each target’s combat attacks until the end of your next turn.",
-            "unitLinks": []
+            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this MANIFESTATION’S attacks to be the target. If the unit that summoned this MANIFESTATION has any grudge marks, you can pick another eligible unit to be a second target.\nEffect: Subtract 1 from wound rolls for each target’s combat attacks until the end of your next turn.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "End of Turn"
           }
-        ],
-        "abilities": [
-          "FLAMESCARRED"
         ],
         "ranged": [
           [
@@ -2056,7 +2340,9 @@
           ]
         ]
       },
-      "canReinforce": false
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "An elemental manifestation that personifies the blazing wrath of Vulcatrix, a Molten Infernoth can be drawn to battle by the summons of a Zharrgrim priest. Bursting out of the realm’s crust, the ferocious entity lumbers across the battlefield, blasting the enemy with raging torrents of lava."
     },
     {
       "faction": "Khazalite Holds",
@@ -2065,23 +2351,40 @@
       "size": 1,
       "kind": "",
       "category": "War Machine",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "6",
         "save": "3+",
         "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Oathkeeper-Cannon",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Oathkeeper-Cannon",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "WAR MACHINE",
-          "ORDER",
           "KHAZALITE HOLDS",
-          "KROMDRON"
+          "KROMDRON",
+          "ORDER",
+          "WAR MACHINE"
         ],
         "abilities": [
           "ARTILLERIST’S REVENGE",
           "OATHKEEPER APPRENTICE RUNESTRIKER"
+        ],
+        "abilityDetails": [
+          {
+            "name": "ARTILLERIST’S REVENGE",
+            "timing": "Passive",
+            "effect": "Effect: This unit’s ranged weapons have Crit (2 Hits) while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Shooting",
+            "phase": "Shooting Phase"
+          },
+          {
+            "name": "OATHKEEPER APPRENTICE RUNESTRIKER",
+            "timing": "Once Per Turn (Army), Your Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. On a 3+, pick 1 of the following effects:\nRune of Sundering: Until the start of your next turn, subtract 1 from the Rend characteristic of the target’s melee weapons.\nRune of Burning: For the rest of the turn, combat attacks that target that enemy unit score critical hits on unmodified hit rolls of 5+.\nRune of Shock: The target has STRIKE-LAST until the start of your next turn.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Shooting Phase"
+          }
         ],
         "ranged": [
           [
@@ -2105,22 +2408,11 @@
             "1",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "ARTILLERIST’S REVENGE",
-            "timing": "Passive",
-            "effect": "Effect: This unit’s ranged weapons have Crit (2 Hits) while it has any grudge marks.",
-            "kind": "Ability"
-          },
-          {
-            "name": "OATHKEEPER APPRENTICE RUNESTRIKER",
-            "timing": "Once Per Turn (Army), Your Shooting Phase",
-            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. On a 3+, pick 1 of the following effects:\nRune of Sundering: Until the start of your next turn, subtract 1 from the Rend characteristic of the target’s melee weapons.\nRune of Burning: For the rest of the turn, combat attacks that target that enemy unit score critical hits on unmodified hit rolls of 5+.\nRune of Shock: The target has STRIKE-LAST until the start of your next turn.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The Kromdron are expert forgesmiths who have learnt to combine duardin engineering with esoteric runecraft. One of the finest expressions of this union is the Oathkeeper Cannon. Fashioned for precision and long range, it is a deadly war machine and one of the most ubiquitous amongst the war throngs. It is fired through the act of a striking a rune whose effect is transferred to its shot, either sundering, scorching or heavily disorienting its target in addition to causing heavy damage. Some refer to it as the ‘Hand of Grungni’, for when it tears through the enemy ranks, it is as if the Ancestor God himself has smote them with his hammer."
     },
     {
       "faction": "Khazalite Holds",
@@ -2129,29 +2421,54 @@
       "size": 2,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "5+",
         "control": "2",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Ormyr-and-Ashtongue",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Ormyr-and-Ashtongue",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "UNIQUE",
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "INFANTRY",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "UNIQUE",
+          "WARD (6+)"
         ],
         "abilities": [
           "VULCATRIX’S FURY",
           "DROTHMASTER AT HEART",
           "SMOKE AND ASH"
+        ],
+        "abilityDetails": [
+          {
+            "name": "VULCATRIX’S FURY",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has any grudge marks, add 1 to the Attacks characteristic of Companion weapons used by visible friendly KHAZALITE HOLDS units while they are wholly within 12\" of this unit.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "DROTHMASTER AT HEART",
+            "timing": "Your Hero Phase",
+            "effect": "Declare: Pick a visible friendly Vulkyn Flameseekers or GRIMMDRON MONSTER unit wholly within 12\" of this unit to be the target.\nEffect: Pick 1 of the following effects:\n• If you picked a friendly Vulkyn Flameseekers unit to be the target, until the start of your next turn, ignore negative modifiers to hit rolls and wound rolls for the target’s combat attacks and ignore negative modifiers to the target’s control score.\n• If you picked a friendly GRIMMDRON MONSTER unit to be the target, add 1 to hit rolls for attacks",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "SMOKE AND ASH",
+            "timing": "Your Shooting Phase",
+            "effect": "Declare: If this unit contains Ashtongue, pick a visible enemy unit within 9\" of this unit to be the target.\nEffect: Roll a dice. On a 3+, until the start of your next turn, units (friendly and enemy), terrain features and MANIFESTATIONS are not visible to the target while they are more than 6\" from it.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Shooting Phase"
+          }
         ],
         "melee": [
           [
@@ -2172,28 +2489,14 @@
             "2",
             "Crit (Mortal), Companion"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "VULCATRIX’S FURY",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has any grudge marks, add 1 to the Attacks characteristic of Companion weapons used by visible friendly KHAZALITE HOLDS units while they are wholly within 12\" of this unit.",
-            "kind": "Ability"
-          },
-          {
-            "name": "DROTHMASTER AT HEART",
-            "timing": "Your Hero Phase",
-            "effect": "Declare: Pick a visible friendly Vulkyn Flameseekers or GRIMMDRON MONSTER unit wholly within 12\" of this unit to be the target.\nEffect: Pick 1 of the following effects:\n• If you picked a friendly Vulkyn Flameseekers unit to be the target, until the start of your next turn, ignore negative modifiers to hit rolls and wound rolls for the target’s combat attacks and ignore negative modifiers to the target’s control score.\n• If you picked a friendly GRIMMDRON MONSTER unit to be the target, add 1 to hit rolls for attacks made with the target’s Companion weapons until the start of your next turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "SMOKE AND ASH",
-            "timing": "Your Shooting Phase",
-            "effect": "Declare: If this unit contains Ashtongue, pick a visible enemy unit within 9\" of this unit to be the target.\nEffect: Roll a dice. On a 3+, until the start of your next turn, units (friendly and enemy), terrain features and MANIFESTATIONS are not visible to the target while they are more than 6\" from it.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Itinerant wanderer, Ormyr is a Grimmdron beastmaster of some renown. Wearing a mantle of drothscales and wielding a double-bladed axe and punchblade fashioned from his saurian kills, he is also resourceful. Accompanied by his Kyndledroth, Ashtongue, the nomadic Fyreslayer will often appear on the eve of battle ready to lend his fyresteel to the duardin cause.",
+      "regimentOptions": "0-1 %000026519Grimnir’s Chosen%, Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen.",
+      "description": "• Ormyr is armed with Ormyr’s Double-bladed Axe and Punchblade.\n• Ashtongue is armed with Ashtongue’s Maw and Claws."
     },
     {
       "faction": "Khazalite Holds",
@@ -2202,26 +2505,44 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "4+",
         "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Runewright",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Runewright",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "HERO",
-          "WIZARD (1)",
-          "INFANTRY",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "KROMDRON"
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
+          "HERO",
+          "INFANTRY",
+          "WIZARD (1)"
         ],
         "abilities": [
           "GRUDGEMENT OF THE FORGE",
           "RHYTHMIC HAMMERING"
+        ],
+        "abilityDetails": [
+          {
+            "name": "GRUDGEMENT OF THE FORGE",
+            "timing": "Passive",
+            "effect": "Effect: Add 1 to unbinding rolls, banishment rolls and rhythmic hammering rolls for this unit while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "RHYTHMIC HAMMERING",
+            "timing": "Reaction: You declared a SPELL ability from the ‘%000026524Reverberations of the Runes%’ or the ‘%000026525Resonance of the Runes%’ for this unit",
+            "effect": "Effect: If the casting roll for that spell equals or exceeds its casting value, make a rhythmic hammering roll of 2D6.\nIf a rhythmic hammering roll is lower than that spell’s casting value, the spell fails and its effect is not resolved.\nIf a rhythmic hammering roll equals or exceeds that spell’s casting value, increase the range of that spell by 3\". You can keep making rhythmic hammering rolls for that spell until you roll lower than its casting value. The effects of this ability are cumulative.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase",
+            "reaction": true
+          }
         ],
         "melee": [
           [
@@ -2233,22 +2554,13 @@
             "2",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "GRUDGEMENT OF THE FORGE",
-            "timing": "Passive",
-            "effect": "Effect: Add 1 to unbinding rolls, banishment rolls and rhythmic hammering rolls for this unit while it has any grudge marks.",
-            "kind": "Ability"
-          },
-          {
-            "name": "RHYTHMIC HAMMERING",
-            "timing": "Reaction: You declared a SPELL ability from the ‘Reverberations of the Runes’ or the ‘Resonance of the Runes’ for this unit",
-            "effect": "Effect: If the casting roll for that spell equals or exceeds its casting value, make a rhythmic hammering roll of 2D6.\nIf a rhythmic hammering roll is lower than that spell’s casting value, the spell fails and its effect is not resolved.\nIf a rhythmic hammering roll equals or exceeds that spell’s casting value, increase the range of that spell by 3\". You can keep making rhythmic hammering rolls for that spell until you roll lower than its casting value. The effects of this ability are cumulative.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Masters of arcane forging, Runewrights are the magic users of the war throng. With practised and well-honed techniques, they are able to harness the power that resides in the deep earth and contain it inside runes. When struck with a precise cadence, the resonant magic within the runes is unleashed.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as a Kromdron Noble."
     },
     {
       "faction": "Khazalite Holds",
@@ -2261,30 +2573,34 @@
         "move": "-",
         "health": "8",
         "save": "3+",
-        "banishment": "7+",
         "ward": "6+",
+        "banishment": "7+",
         "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Runic-Fyrewall",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "MANIFESTATION",
-          "INVOCATION",
-          "WARD (6+)",
+          "KHAZALITE HOLDS",
           "ORDER",
-          "KHAZALITE HOLDS"
+          "INVOCATION",
+          "MANIFESTATION",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "ROARING RUNE-FIRE"
         ],
         "abilityDetails": [
           {
             "name": "ROARING RUNE-FIRE",
             "timing": "Enemy Movement Phase",
-            "declare": "Pick up to 3 enemy units within 6\" of this MANIFESTATION to be the targets.",
-            "effect": "Roll a dice for each target. If the unit that summoned this MANIFESTATION has any grudge marks, you can add or subtract 1 from the roll.\n• On a 1‑3, subtract 3 from the target’s control score for the rest of the turn.\n• On a 4‑6, inflict 2 mortal damage on the target.",
-            "unitLinks": []
+            "effect": "Declare: Pick up to 3 enemy units within 6\" of this MANIFESTATION to be the targets.\nEffect: Roll a dice for each target. If the unit that summoned this MANIFESTATION has any grudge marks, you can add or subtract 1 from the roll.\n• On a 1‑3, subtract 3 from the target’s control score for the rest of the turn.\n• On a 4‑6, inflict 2 mortal damage on the target.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Movement Phase"
           }
-        ],
-        "abilities": [
-          "ROARING RUNE-FIRE"
         ]
       },
-      "canReinforce": false
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "At the command of a Zharrgrim priest, a Runic Fyrewall can be raised from the fiery chasms far beneath their soot-stained feet. Glinting with runes, this scintillating barrier of gold and flame bars the enemy’s path and protects the flanks of the Fyreslayers’ fyrds as they press ever forward."
     },
     {
       "faction": "Khazalite Holds",
@@ -2293,29 +2609,63 @@
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "10\"",
         "health": "14",
         "save": "4+",
         "control": "5",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Scourge-of-Aqshy-Auric-Runeson-on-Magmadroth",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Scourge-of-Aqshy-Auric-Runeson-on-Magmadroth",
+        "retrieved": "2026-12-20",
         "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
           "HERO",
           "MONSTER",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
+          "WARD (6+)"
         ],
         "abilities": [
           "BATTLE DAMAGED",
           "VOLCANIC BLOOD",
           "SEEING RED",
           "FIRE, BLOOD AND VENGEANCE"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BATTLE DAMAGED",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Claws and Horns is 4.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "VOLCANIC BLOOD",
+            "timing": "Passive",
+            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "SEEING RED",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Effect: Spend 1 rage dice. If your opponent’s fury level is lower than yours, they must increase their fury level by 1, to a maximum of 7. Then, pick 1 of the following effects:\nChannelled Ire: Add 1 to the Attacks characteristic of this unit’s Companion melee weapons for the rest of the turn.\nCathartic Release: Roll a number of dice equal to your fury level. For each 4+, Heal (1) this unit.\nShield of Anger: This unit has WARD (5+) for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Special",
+            "keywords": "Rampage",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "FIRE, BLOOD AND VENGEANCE",
+            "timing": "Deployment Phase",
+            "effect": "Declare: Pick a friendly Auric Runefather on Magmadroth on the battlefield to be the target.\nEffect: Add 1 to the Damage characteristic of this unit’s melee weapons, including Companion weapons, while the target is in combat, damaged or destroyed.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Start of Turn"
+          }
         ],
         "ranged": [
           [
@@ -2357,34 +2707,13 @@
             "2",
             "Anti-MONSTER (+1 Rend)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BATTLE DAMAGED",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Claws and Horns is 4.",
-            "kind": "Ability"
-          },
-          {
-            "name": "VOLCANIC BLOOD",
-            "timing": "Passive",
-            "effect": "Effect: Each time you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
-            "kind": "Ability"
-          },
-          {
-            "name": "SEEING RED",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Effect: Spend 1 rage dice. If your opponent’s fury level is lower than yours, they must increase their fury level by 1, to a maximum of 7. Then, pick 1 of the following effects:\nChannelled Ire: Add 1 to the Attacks characteristic of this unit’s Companion melee weapons for the rest of the turn.\nCathartic Release: Roll a number of dice equal to your fury level. For each 4+, Heal (1) this unit.\nShield of Anger: This unit has WARD (5+) for the rest of the turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "FIRE, BLOOD AND VENGEANCE",
-            "timing": "Deployment Phase",
-            "effect": "Declare: Pick a friendly Auric Runefather on Magmadroth on the battlefield to be the target.\nEffect: Add 1 to the Damage characteristic of this unit’s melee weapons, including Companion weapons, while the target is in combat, damaged or destroyed.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "Scourge of Aqshy - Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "Heirs to the throne of their lodge, Auric Runesons are fearless duardin warriors who hunger for glory. Many of them are borne to battle by flame- spewing Magmadroths, giant reptiles that are quite at home among Aqshy’s volcanic peaks and lava plains.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
     },
     {
       "faction": "Khazalite Holds",
@@ -2393,26 +2722,35 @@
       "size": 9,
       "kind": "Scourge of Aqshy",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "2",
         "save": "5+",
         "control": "1",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Scourge-of-Aqshy-Vulkyn-Flameseekers",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Scourge-of-Aqshy-Vulkyn-Flameseekers",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION (1/9)",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
+          "DUARDIN",
           "GRIMMDRON",
-          "DUARDIN"
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "CHAMPION (1/9)",
+          "INFANTRY",
+          "WARD (6+)"
         ],
         "abilities": [
           "FIERY DISPOSITION"
+        ],
+        "abilityDetails": [
+          {
+            "name": "FIERY DISPOSITION",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "effect": "Effect: Spend 1 rage dice. If your opponent’s fury level is lower than yours, they must increase their fury level by 1, to a maximum of 7. Then, pick 1 of the following effects to apply until the start of your next turn, where X is equal to your fury level.\nVigour of the Ur-Salamander: Add X\" to this unit’s Move characteristic.\nFiery Determination: Add X to this unit’s control score.\nKyndlewrath: Add X to the Attacks characteristic of this unit’s Emberteeth.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          }
         ],
         "melee": [
           [
@@ -2433,16 +2771,126 @@
             "2",
             "Crit (Mortal), Companion"
           ]
+        ]
+      },
+      "source": "Scourge of Aqshy - Khazalite Holds",
+      "canReinforce": true,
+      "flavour": "Vulkyn Flameseekers are beast-taming Fyreslayers who seek out Magmadroth eggs with pertinacity. It is no surprise that their quest has brought the duardin to the Realm of Fire, for the spawn of Vulcatrix are well suited to its magmatic environments.",
+      "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack.",
+      "description": "Each model in this unit is armed with Vulkyn Weapons.\n• 1/9 models is a Kyndledroth and must replace their weapons with Emberteeth.\n• The champion is a Vulkyn Runefather and cannot replace their weapons."
+    },
+    {
+      "faction": "Khazalite Holds",
+      "name": "Scourge of Ghyran Auric Runeson on Magmadroth",
+      "points": 340,
+      "size": 1,
+      "kind": "Scourge of Ghyran",
+      "category": "Hero",
+      "profile": {
+        "move": "10\"",
+        "health": "14",
+        "save": "4+",
+        "control": "5",
+        "ward": "6+",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Scourge-of-Ghyran-Auric-Runeson-on-Magmadroth",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "DUARDIN",
+          "ORDER",
+          "FYRESLAYERS",
+          "HERO",
+          "MAGMADROTH",
+          "MONSTER",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "BATTLE DAMAGED",
+          "FIRE, BLOOD AND VENGEANCE",
+          "VOLCANIC BLOOD",
+          "CALAMITOUS CRASH"
         ],
         "abilityDetails": [
           {
-            "name": "FIERY DISPOSITION",
-            "timing": "Once Per Turn (Army), Your Hero Phase",
-            "effect": "Effect: Spend 1 rage dice. If your opponent’s fury level is lower than yours, they must increase their fury level by 1, to a maximum of 7. Then, pick 1 of the following effects to apply until the start of your next turn, where X is equal to your fury level.\nVigour of the Ur-Salamander: Add X\" to this unit’s Move characteristic.\nFiery Determination: Add X to this unit’s control score.\nKyndlewrath: Add X to the Attacks characteristic of this unit’s Emberteeth.",
-            "kind": "Ability"
+            "name": "BATTLE DAMAGED",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth’s Claws and Horns is 4.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "FIRE, BLOOD AND VENGEANCE",
+            "timing": "Once Per Battle, Deployment Phase",
+            "effect": "Declare: Pick a friendly Auric Runefather on Magmadroth on the battlefield to be the target.\nEffect: Add 1 to the Damage characteristic of this unit’s melee weapons, including Companion weapons, while the target is in combat, damaged or destroyed.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "VOLCANIC BLOOD",
+            "timing": "Passive",
+            "effect": "Effect: If you make an unmodified save roll of 1 for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "CALAMITOUS CRASH",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, roll a dice for each model in the target unit. For each 5+, inflict 1 mortal damage on the target.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "keywords": "Rampage",
+            "phase": "Combat Phase"
           }
+        ],
+        "ranged": [
+          [
+            "Roaring Fyrestream",
+            "10\"",
+            "4",
+            "3+",
+            "3+",
+            "1",
+            "D3",
+            "Anti-INFANTRY (+1 Rend), Companion"
+          ]
+        ],
+        "melee": [
+          [
+            "Magmadroth’s Claws and Horns",
+            "6",
+            "4+",
+            "2+",
+            "1",
+            "2",
+            "Companion · See battle damage rules"
+          ],
+          [
+            "Ancestral Weapons",
+            "5",
+            "3+",
+            "3+",
+            "1",
+            "2",
+            "Anti-MONSTER (+1 Rend)"
+          ],
+          [
+            "Magmadroth’s Blazing Maw",
+            "2",
+            "4+",
+            "2+",
+            "2",
+            "3",
+            "Companion"
+          ]
         ]
-      }
+      },
+      "source": "Scourge of Ghyran - Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "The sweltering jungles of Ghyran often suit the desires of lava-blooded Magmadroths, and these gigantic reptiles provide Auric Runesons with a devastating weapon with which to prove their battle-courage. Rearing up on their hind legs, they come crashing down, unleashing a fiery burst that splits the land and sends foes reeling.",
+      "regimentOptions": "0-1 %000026519Grimnir’s Chosen%, Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2025-26 battlepack."
     },
     {
       "faction": "Khazalite Holds",
@@ -2451,23 +2899,40 @@
       "size": 1,
       "kind": "",
       "category": "War Machine",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "6",
         "save": "3+",
         "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Stonebreaker-Mortar",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Stonebreaker-Mortar",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "WAR MACHINE",
-          "ORDER",
           "KHAZALITE HOLDS",
-          "KROMDRON"
+          "KROMDRON",
+          "ORDER",
+          "WAR MACHINE"
         ],
         "abilities": [
           "ARTILLERIST’S REVENGE",
           "STONEBREAKER APPRENTICE RUNESTRIKER"
+        ],
+        "abilityDetails": [
+          {
+            "name": "ARTILLERIST’S REVENGE",
+            "timing": "Passive",
+            "effect": "Effect: This unit’s ranged weapons have Crit (2 Hits) while it has any grudge marks.",
+            "kind": "Ability",
+            "type": "Shooting",
+            "phase": "Shooting Phase"
+          },
+          {
+            "name": "STONEBREAKER APPRENTICE RUNESTRIKER",
+            "timing": "Once Per Turn (Army), Your Shooting Phase",
+            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. On a 3+, pick 1 of the following effects:\nRune of Detonation: Roll a D3 for each enemy unit within 3\" of the target. On a 2+, inflict an amount of mortal damage on that enemy unit equal to the roll.\nRune of Thunder: Until the start of your next turn, the target has a maximum control score of 1.\nRune of Earthshaking: The target cannot use RUN abilities until the start of your next turn.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Shooting Phase"
+          }
         ],
         "ranged": [
           [
@@ -2491,22 +2956,85 @@
             "1",
             ""
           ]
+        ]
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The Stonebreaker Mortar is one of the most fearsome weapons in the duardin arsenal. Like other war machines of the Kromdron, it functions through engineering alloyed with runecraft. A thunderous roar echoes across the battlefield whenever it is fired, shaking the very earth around it. This pales against the devastation wrought when its mighty shell detonates. Bodies are thrown skyward by the blast, the centre of a rumbling shockwave. Those caught in its radius find their ears ringing and senses addled, an effect enhanced by the runes struck to fire the Stonebreaker."
+    },
+    {
+      "faction": "Khazalite Holds",
+      "name": "The Chosen Axes",
+      "points": 120,
+      "size": 4,
+      "kind": "Legends",
+      "category": "Infantry",
+      "profile": {
+        "move": "4\"",
+        "health": "3",
+        "save": "5+",
+        "control": "1",
+        "ward": "6+",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/The-Chosen-Axes",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "UNIQUE",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "Berserk Fury",
+          "Fjul’s Retinue"
         ],
         "abilityDetails": [
           {
-            "name": "ARTILLERIST’S REVENGE",
+            "name": "Berserk Fury",
             "timing": "Passive",
-            "effect": "Effect: This unit’s ranged weapons have Crit (2 Hits) while it has any grudge marks.",
-            "kind": "Ability"
+            "effect": "Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
           },
           {
-            "name": "STONEBREAKER APPRENTICE RUNESTRIKER",
-            "timing": "Once Per Turn (Army), Your Shooting Phase",
-            "effect": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target.\nEffect: Roll a dice. On a 3+, pick 1 of the following effects:\nRune of Detonation: Roll a D3 for each enemy unit within 3\" of the target. On a 2+, inflict an amount of mortal damage on that enemy unit equal to the roll.\nRune of Thunder: Until the start of your next turn, the target has a maximum control score of 1.\nRune of Earthshaking: The target cannot use RUN abilities until the start of your next turn.",
-            "kind": "Ability"
+            "name": "Fjul’s Retinue",
+            "timing": "Passive",
+            "effect": "Effect: While this unit’s Fjul-Grimnir is on the battlefield, ignore the first damage point that would be allocated to this unit each phase.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
           }
+        ],
+        "melee": [
+          [
+            "Fyresteel Weapons",
+            "2",
+            "4+",
+            "3+",
+            "1",
+            "1",
+            ""
+          ],
+          [
+            "Latchkey Grandaxe",
+            "4",
+            "3+",
+            "3+",
+            "2",
+            "3",
+            ""
+          ]
         ]
-      }
+      },
+      "source": "Legends Warscrolls",
+      "canReinforce": false,
+      "flavour": "The deeds of Fjul-Grimnir are spoken of by generations of Vostarg warriors. For them, he is the epitome of that which the Sons of Grimnir should aspire to, a fearless warrior who has sacrificed his body and soul in pursuit of honour and ur-gold. The Chosen Axes are the hand-picked champions of the mighty Runefather Fjul-Grimnir. Bellowing oaths and trailing sparks, these dauntless warriors launch themselves into battle alongside their beloved leader, smashing aside all in their path.",
+      "notes": "This unit cannot be reinforced.",
+      "description": "The models in this unit are:\n• Fjul-Grimnir (champion, armed with a Latchkey Grandaxe)\n• Tefk Flamebearer (armed with Fyresteel Weapons)\n• Vol Orrukbane (armed with Fyresteel Weapons)\n• Mad Maegrim (armed with Fyresteel Weapons)"
     },
     {
       "faction": "Khazalite Holds",
@@ -2515,25 +3043,43 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "4\"",
         "health": "5",
         "save": "3+",
         "control": "2",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Thrynn",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Thrynn",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "HERO",
-          "INFANTRY",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "KROMDRON"
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
+          "HERO",
+          "INFANTRY"
         ],
         "abilities": [
           "STEADFAST RETRIBUTION",
           "FIGHT SHOULDER TO SHOULDER"
+        ],
+        "abilityDetails": [
+          {
+            "name": "STEADFAST RETRIBUTION",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s melee weapons, to a maximum of +3, for each other visible friendly unit wholly within 6\" of this unit that has any grudge marks.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "FIGHT SHOULDER TO SHOULDER",
+            "timing": "Once Per Turn (Army), Reaction: You declared a %000026526FIGHT ability% for this unit or a %000026485HERO KROMDRON INFANTRY% unit within 3\" of and %000010532visible% to this unit",
+            "effect": "Effect: If you declared a FIGHT ability for this unit, pick a friendly non-HERO KROMDRON INFANTRY unit that has not used a FIGHT ability this turn, is within this unit’s combat range and is visible to this unit to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved. If it is picked to do so, add 1 to hit rolls for the target’s attacks for the rest of the turn.\nIf you declared a FIGHT ability for a friendly non-HERO KROMDRON INFANTRY unit, if this unit has not used a FIGHT ability this turn, it can be picked to use a FIGHT",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase",
+            "reaction": true
+          }
         ],
         "melee": [
           [
@@ -2545,22 +3091,13 @@
             "2",
             "Crit (Mortal)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "STEADFAST RETRIBUTION",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s melee weapons, to a maximum of +3, for each other visible friendly unit wholly within 6\" of this unit that has any grudge marks.",
-            "kind": "Ability"
-          },
-          {
-            "name": "FIGHT SHOULDER TO SHOULDER",
-            "timing": "Once Per Turn (Army), Reaction: You declared a FIGHT ability for this unit or a non-HERO KROMDRON INFANTRY unit within 3\" of and visible to this unit",
-            "effect": "Effect: If you declared a FIGHT ability for this unit, pick a friendly non-HERO KROMDRON INFANTRY unit that has not used a FIGHT ability this turn, is within this unit’s combat range and is visible to this unit to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved. If it is picked to do so, add 1 to hit rolls for the target’s attacks for the rest of the turn.\nIf you declared a FIGHT ability for a friendly non-HERO KROMDRON INFANTRY unit, if this unit has not used a FIGHT ability this turn, it can be picked to use a FIGHT ability immediately after the FIGHT ability used by the friendly non-HERO KROMDRON INFANTRY unit has been resolved. If it is picked to do so, add 1 to hit rolls for this unit’s attacks for the rest of the turn.\nDesigner’s Note: This ability lets another friendly unit fight immediately after this unit or lets this unit fight immediately after that other friendly unit. Add 1 to hit rolls for whichever of those two units fights after the first.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "The lords of the karaks are the Thrynns. Chosen by their fellow nobles, these warriors are responsible for several clans and will often lead a war throng into battle. Armed and armoured with the finest runic artefacts of the hold, they are stalwart in the face of their foes and are proud to fight alongside their fellow duardin.",
+      "regimentOptions": "Any %000026315KHAZALITE HOLDS%",
+      "notes": "This HERO can join an eligible regiment as a Kromdron Noble."
     },
     {
       "faction": "Khazalite Holds",
@@ -2569,21 +3106,20 @@
       "size": 1,
       "kind": "",
       "category": "Hero",
-      "page": 14,
       "profile": {
         "move": "10\"",
         "health": "16",
         "save": "3+",
         "control": "5",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Thrynn-On-War-Throne",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Thrynn-on-War-Throne",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "HERO",
-          "WAR MACHINE",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "KROMDRON"
+          "KHAZALITE HOLDS",
+          "KROMDRON",
+          "ORDER",
+          "HERO",
+          "WAR MACHINE"
         ],
         "abilities": [
           "BATTLE DAMAGED",
@@ -2591,6 +3127,49 @@
           "KARAK WAR COUNCIL",
           "FORGE A PATH",
           "TECTONIC IMPACT"
+        ],
+        "abilityDetails": [
+          {
+            "name": "BATTLE DAMAGED",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of Karak War Council’s Armoury is 4.",
+            "kind": "Ability",
+            "type": "Damage",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "DEFEND THE THRONE!",
+            "timing": "Once Per Turn (Army), Start of Any Turn",
+            "effect": "Declare: Pick another visible friendly KHAZALITE HOLDS unit wholly within 12\" of this unit to be a target. For each grudge mark this unit has, you can pick another eligible unit to be an additional target.\nEffect: For the rest of the turn, the targets’ melee weapons have Anti-charge (+1 Rend) while they are wholly within 6\" of this unit. Add 3\" to this range for each grudge mark this unit has.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Start of Turn"
+          },
+          {
+            "name": "KARAK WAR COUNCIL",
+            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "effect": "Effect: Pick 1 of the following effects to apply until the start of your next turn:\nStonesmith’s Passage: The Stonesmith shifts rock and earth to aid the manoeuvres of nearby duardin.\nAdd 2\" to the Move characteristic of visible friendly KHAZALITE HOLDS INFANTRY units while they are wholly within 12\" of this unit. In addition, no mortal damage is inflicted on those friendly units by RETREAT abilities.\nGrudgebearer’s Accusation: The grudgebearer singles out an enemy champion to be the target of the duardin’s vengeance.\nPick a visible enemy HERO within 18\" of this unit to be th",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Hero Phase"
+          },
+          {
+            "name": "FORGE A PATH",
+            "timing": "Once Per Turn (Army), Reaction: You declared a MOVE ability for this unit in your movement phase",
+            "effect": "Effect: Pick a visible friendly KROMDRON INFANTRY unit that is wholly within 6\" of this unit, is not in combat and has not been set up this turn to be the target.\nRemove the target from the battlefield. After this unit ends its move, you must set up the target wholly within 6\" of this unit and more than 9\" from all enemy units.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Movement Phase",
+            "reaction": true
+          },
+          {
+            "name": "TECTONIC IMPACT",
+            "timing": "Once Per Turn (Army), Any Charge Phase",
+            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a dice. On a 3+, inflict an amount of mortal damage on the target equal to the roll.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Charge Phase"
+          }
         ],
         "ranged": [
           [
@@ -2623,40 +3202,12 @@
             "2",
             "See battle damage rules"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "BATTLE DAMAGED",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of Karak War Council’s Armoury is 4.",
-            "kind": "Ability"
-          },
-          {
-            "name": "DEFEND THE THRONE!",
-            "timing": "Once Per Turn (Army), Start of Any Turn",
-            "effect": "Declare: Pick another visible friendly KHAZALITE HOLDS unit wholly within 12\" of this unit to be a target. For each grudge mark this unit has, you can pick another eligible unit to be an additional target.\nEffect: For the rest of the turn, the targets’ melee weapons have Anti-charge (+1 Rend) while they are wholly within 6\" of this unit. Add 3\" to this range for each grudge mark this unit has.",
-            "kind": "Ability"
-          },
-          {
-            "name": "KARAK WAR COUNCIL",
-            "timing": "Once Per Turn (Army), Your Hero Phase",
-            "effect": "Effect: Pick 1 of the following effects to apply until the start of your next turn:\nStonesmith’s Passage: The Stonesmith shifts rock and earth to aid the manoeuvres of nearby duardin.\nAdd 2\" to the Move characteristic of visible friendly KHAZALITE HOLDS INFANTRY units while they are wholly within 12\" of this unit. In addition, no mortal damage is inflicted on those friendly units by RETREAT abilities.\nGrudgebearer’s Accusation: The grudgebearer singles out an enemy champion to be the target of the duardin’s vengeance.\nPick a visible enemy HERO within 18\" of this unit to be the target. Friendly KHAZALITE HOLDS INFANTRY units can ignore the effects of the ‘Guarded Hero’ ability on the target when picking targets for their shooting attacks.\nHoldseeker’s Protection: Awakening the runes on their staff, the holdseeker imbues nearby duardin with an aura that repels the attacks of the foe.\nPick a visible friendly KHAZALITE HOLDS unit wholly within 12\" of this unit to be the target. Roll a dice. On a 3+, other than the Companion weapon ability, weapon abilities for attacks that target that friendly unit have no effect.",
-            "kind": "Ability"
-          },
-          {
-            "name": "FORGE A PATH",
-            "timing": "Once Per Turn (Army), Reaction: You declared a MOVE ability for this unit in your movement phase",
-            "effect": "Effect: Pick a visible friendly KROMDRON INFANTRY unit that is wholly within 6\" of this unit, is not in combat and has not been set up this turn to be the target.\nRemove the target from the battlefield. After this unit ends its move, you must set up the target wholly within 6\" of this unit and more than 9\" from all enemy units.",
-            "kind": "Ability"
-          },
-          {
-            "name": "TECTONIC IMPACT",
-            "timing": "Once Per Turn (Army), Any Charge Phase",
-            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a dice. On a 3+, inflict an amount of mortal damage on the target equal to the roll.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": false,
+      "flavour": "Particularly vaunted Thrynns, Kromdron nobles who by age or deed are held in highest regard, are afforded the honour of riding into battle upon a War Throne. They are a Kyng or Kvyn’s most trusted vassals and responsible for many prestigious clans of great lineage. In some respects, they are akin to their royal lords, though they do not actually rule the karak. A Kyng or Kvyn might have several such nobles in their service, and each will possess their own War Throne to acknowledge their primacy. Armed with runic artefacts from the hold’s finest armoury and joined by their own council of advisors, they are formidable commanders.",
+      "regimentOptions": "0-1 %000026519Grimnir’s Chosen%, Any %000026517Kromdron Noble%, Any %000026315KHAZALITE HOLDS%"
     },
     {
       "faction": "Khazalite Holds",
@@ -2665,28 +3216,45 @@
       "size": 5,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "1",
         "save": "3+",
         "control": "1",
         "ward": "4+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Valayan-Guardians-with-Rune-Axe-and-Shields",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Valayan-Guardians-with-Rune-Axes-and-Shields",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "WARD (4+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
+          "KHAZALITE HOLDS",
           "KROMDRON",
-          "VALAYAN"
+          "ORDER",
+          "VALAYAN",
+          "CHAMPION",
+          "INFANTRY",
+          "WARD (4+)"
         ],
         "abilities": [
           "SHIELD MAIDENS",
           "PROTECTION OF VALAYA"
+        ],
+        "abilityDetails": [
+          {
+            "name": "SHIELD MAIDENS",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy unit that charged this turn and is in combat with this unit to be the target.\nEffect: Roll a dice for each enemy model in combat with this unit. For each 4+, inflict 1 mortal damage on the target.",
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "PROTECTION OF VALAYA",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has any grudge marks, visible friendly KHAZALITE HOLDS INFANTRY and non-GHOLEM WAR MACHINE units have WARD (5+) while they are wholly within 6\" of this unit.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Defensive reaction"
+          }
         ],
         "melee": [
           [
@@ -2698,25 +3266,11 @@
             "1",
             ""
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "SHIELD MAIDENS",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy unit that charged this turn and is in combat with this unit to be the target.\nEffect: Roll a dice for each enemy model in combat with this unit. For each 4+, inflict 1 mortal damage on the target.",
-            "kind": "Ability"
-          },
-          {
-            "name": "PROTECTION OF VALAYA",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has any grudge marks, visible friendly KHAZALITE HOLDS INFANTRY and non-GHOLEM WAR MACHINE units have WARD (5+) while they are wholly within 6\" of this unit.",
-            "kind": "Ability"
-          }
         ]
       },
-      "aliases": [
-        "Valayan Guardians with Rune Axe and Shields"
-      ]
+      "source": "",
+      "canReinforce": true,
+      "flavour": "The sisterhood who honour Valaya are proficient in the use of many weapons. One of the most favoured in their arsenal is the rune axe and shield. For some, the latter is a symbol of the goddess and represents her as the Defender, a role the Guardians emulate. They have perfected the art of warding off blows with their shields, but they also use them to aggressively wrongfoot the enemy before attacking with their rune-sharp blades."
     },
     {
       "faction": "Khazalite Holds",
@@ -2725,27 +3279,37 @@
       "size": 5,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "1",
         "save": "4+",
         "control": "1",
         "ward": "4+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Valayan-Guardians-with-Runic-Halberds",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Valayan-Guardians-with-Runic-Halberds",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "WARD (4+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
+          "KHAZALITE HOLDS",
           "KROMDRON",
-          "VALAYAN"
+          "ORDER",
+          "VALAYAN",
+          "CHAMPION",
+          "INFANTRY",
+          "WARD (4+)"
         ],
         "abilities": [
           "WARRIORS OF THE HEARTH"
+        ],
+        "abilityDetails": [
+          {
+            "name": "WARRIORS OF THE HEARTH",
+            "timing": "Once Per Turn (Army), Your Charge Phase",
+            "effect": "Declare: If this unit is not in combat and has not used a RUN or RETREAT ability this turn, make a charge roll of 2D6. While this unit has any grudge marks, you can re-roll that charge roll.\nEffect: This unit can move a distance up to the value of the charge roll. It can move through the combat ranges of enemy units, pass across enemy models and must end that move within ½\" of a visible enemy unit. If it does so, it has charged. Then, if this unit charged this turn, pick an enemy unit it passed across this turn. Inflict D3 mortal damage on that enemy unit.",
+            "kind": "Ability",
+            "type": "Special",
+            "keywords": "Core, Move, Charge",
+            "phase": "Charge Phase"
+          }
         ],
         "melee": [
           [
@@ -2757,95 +3321,49 @@
             "2",
             "Crit (2 Hits)"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "WARRIORS OF THE HEARTH",
-            "timing": "Once Per Turn (Army), Your Charge Phase",
-            "effect": "Declare: If this unit is not in combat and has not used a RUN or RETREAT ability this turn, make a charge roll of 2D6. While this unit has any grudge marks, you can re-roll that charge roll.\nEffect: This unit can move a distance up to the value of the charge roll. It can move through the combat ranges of enemy units, pass across enemy models and must end that move within ½\" of a visible enemy unit. If it does so, it has charged. Then, if this unit charged this turn, pick an enemy unit it passed across this turn. Inflict D3 mortal damage on that enemy unit.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "Protectors of hearth and hold, the Valayan Guardians are amongst the finest and bravest warriors of the karak. Clad in gromril armour, they can withstand attacks that would fell other duardin, and their devotion to their goddess only enhances their fortitude in battle. When wielding runic halberds, these warrior maidens are able to shear through heavy armour or take down any monstrous foe that threatens them or their kin."
     },
     {
       "faction": "Khazalite Holds",
       "name": "Vulkite Berzerkers with Bladed Slingshields",
       "points": 150,
       "size": 10,
-      "kind": "",
+      "kind": "Legends",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "2",
         "save": "5+",
         "control": "1",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Vulkite-Berzerkers-with-Bladed-Slingshields",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Vulkite-Berzerkers-with-Bladed-Slingshields",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "MUSICIAN (1/10)",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "GRIMMDRON"
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "MUSICIAN (1/10)",
+          "WARD (6+)"
         ],
         "abilities": [
           "BERSERK FURY"
-        ],
-        "melee": [
-          [
-            "Fyresteel Weapons",
-            "2",
-            "4+",
-            "3+",
-            "1",
-            "1",
-            ""
-          ]
         ],
         "abilityDetails": [
           {
             "name": "BERSERK FURY",
             "timing": "Passive",
             "effect": "Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. If this unit has any grudge marks, add 1 to the roll. On a 6+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
-            "kind": "Ability"
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
           }
-        ]
-      }
-    },
-    {
-      "faction": "Khazalite Holds",
-      "name": "Vulkite Berzerkers with Fyresteel Weapons",
-      "points": 130,
-      "size": 10,
-      "kind": "",
-      "category": "Infantry",
-      "page": 15,
-      "profile": {
-        "move": "4\"",
-        "health": "2",
-        "save": "6+",
-        "control": "1",
-        "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Vulkite-Berzerkers-with-Fyresteel-Weapons",
-        "retrieved": "2026-11-19",
-        "keywords": [
-          "INFANTRY",
-          "CHAMPION",
-          "MUSICIAN (1/10)",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
-          "DUARDIN",
-          "GRIMMDRON"
-        ],
-        "abilities": [
-          "WHIRLWIND OF DESTRUCTION"
         ],
         "melee": [
           [
@@ -2857,16 +3375,67 @@
             "1",
             ""
           ]
+        ]
+      },
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": true,
+      "flavour": "Many Vulkite Berzerkers favour the versatile slingshield. This bladed weapon can be used to block incoming blows or more aggressively in tandem with a fyresteel axe. Coupled with their refusal to yield in battle, Vulkite Berzerkers are fearsome opponents for any foe.",
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
+    },
+    {
+      "faction": "Khazalite Holds",
+      "name": "Vulkite Berzerkers with Fyresteel Weapons",
+      "points": 130,
+      "size": 10,
+      "kind": "Legends",
+      "category": "Infantry",
+      "profile": {
+        "move": "4\"",
+        "health": "2",
+        "save": "6+",
+        "control": "1",
+        "ward": "6+",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Vulkite-Berzerkers-with-Fyresteel-Weapons",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "DUARDIN",
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "CHAMPION",
+          "INFANTRY",
+          "MUSICIAN (1/10)",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "WHIRLWIND OF DESTRUCTION"
         ],
         "abilityDetails": [
           {
             "name": "WHIRLWIND OF DESTRUCTION",
             "timing": "Passive",
             "effect": "Effect: Add 1 to the Attacks characteristic of this unit’s melee weapons while this unit has any grudge marks.",
-            "kind": "Ability"
+            "kind": "Ability",
+            "type": "Offensive",
+            "phase": "Combat Phase"
           }
+        ],
+        "melee": [
+          [
+            "Fyresteel Weapons",
+            "2",
+            "4+",
+            "3+",
+            "1",
+            "1",
+            ""
+          ]
         ]
-      }
+      },
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": true,
+      "flavour": "Skilled and fearless Vulkite Berzerkers wielding twin fyresteel axes make up the core ranks of Fyreslayer fyrds. As their ur-gold runes blaze, they become ever more ferocious, the power and fiery rage of Grimnir coursing through their bodies.",
+      "notes": "This unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Khazalite Holds",
@@ -2875,27 +3444,44 @@
       "size": 9,
       "kind": "",
       "category": "Infantry",
-      "page": 15,
       "profile": {
         "move": "4\"",
         "health": "2",
         "save": "5+",
         "control": "1",
         "ward": "6+",
-        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/warscrolls.html#Vulkyn-Flameseekers",
-        "retrieved": "2026-11-19",
+        "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Vulkyn-Flameseekers",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "INFANTRY",
-          "CHAMPION (1/9)",
-          "WARD (6+)",
-          "ORDER",
-          "KHAZALITE HOLDS",
           "DUARDIN",
-          "GRIMMDRON"
+          "GRIMMDRON",
+          "KHAZALITE HOLDS",
+          "ORDER",
+          "CHAMPION (1/9)",
+          "INFANTRY",
+          "WARD (6+)"
         ],
         "abilities": [
           "DROTHMASTERS",
           "BLUNT THEIR HORNS AND FANGS!"
+        ],
+        "abilityDetails": [
+          {
+            "name": "DROTHMASTERS",
+            "timing": "Once Per Turn (Army), Any Combat Phase",
+            "effect": "Declare: Pick an enemy MONSTER in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, subtract 2 from the Damage characteristic of the target’s COMPANION melee weapons for the rest of the turn.",
+            "kind": "Ability",
+            "type": "Defensive",
+            "phase": "Combat Phase"
+          },
+          {
+            "name": "BLUNT THEIR HORNS AND FANGS!",
+            "timing": "Passive",
+            "effect": "Effect: While this unit has any grudge marks:\n• Subtract 2 from the Attacks characteristic of Companion melee weapons used by enemy MONSTERS while they are in combat with this unit.\n• Enemy MONSTERS cannot use RAMPAGE abilities while they are in combat with this unit.",
+            "kind": "Ability",
+            "type": "Special",
+            "phase": "Start of Turn"
+          }
         ],
         "melee": [
           [
@@ -2916,22 +3502,12 @@
             "2",
             "Crit (Mortal), Companion"
           ]
-        ],
-        "abilityDetails": [
-          {
-            "name": "DROTHMASTERS",
-            "timing": "Once Per Turn (Army), Any Combat Phase",
-            "effect": "Declare: Pick an enemy MONSTER in combat with this unit to be the target.\nEffect: Roll a dice. On a 3+, subtract 2 from the Damage characteristic of the target’s COMPANION melee weapons for the rest of the turn.",
-            "kind": "Ability"
-          },
-          {
-            "name": "BLUNT THEIR HORNS AND FANGS!",
-            "timing": "Passive",
-            "effect": "Effect: While this unit has any grudge marks:\n• Subtract 2 from the Attacks characteristic of Companion melee weapons used by enemy MONSTERS while they are in combat with this unit.\n• Enemy MONSTERS cannot use RAMPAGE abilities while they are in combat with this unit.",
-            "kind": "Ability"
-          }
         ]
-      }
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "Regarded with wariness by other Grimmdron are the Vulkyn Flameseekers. They have the air of the zealot about them, and their faith involves veneration of not only the duardin battle god but also the one who laid him low: the godbeast Vulcatrix. None can deny their war-skill, however, and their kinship with droths has forged them into expert beast-hunters whose talents are invaluable in battle.",
+      "description": "Each model in this unit is armed with Vulkyn Weapons.\n• 1/9 models is a Kyndledroth and must replace their weapons with Kyndledroth’s Fangs.\n• The champion is a Vulkyn Runefather and cannot replace their weapons."
     },
     {
       "faction": "Khazalite Holds",
@@ -2944,27 +3520,29 @@
         "move": "-",
         "health": "5",
         "save": "6+",
-        "banishment": "7+",
         "ward": "6+",
+        "banishment": "7+",
         "url": "https://wahapedia.ru/aos4/factions/khazalite-holds/Zharrgron-Flame-spitter",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "MANIFESTATION",
-          "INVOCATION",
-          "WARD (6+)",
+          "KHAZALITE HOLDS",
           "ORDER",
-          "KHAZALITE HOLDS"
+          "INVOCATION",
+          "MANIFESTATION",
+          "WARD (6+)"
+        ],
+        "abilities": [
+          "MAGMA BLAST"
         ],
         "abilityDetails": [
           {
             "name": "MAGMA BLAST",
             "timing": "Passive",
-            "declare": "",
-            "effect": "Add 1 to hit rolls for this MANIFESTATION’S shooting attacks while the unit that summoned this MANIFESTATION has any grudge marks.",
-            "unitLinks": []
+            "effect": "Effect: Add 1 to hit rolls for this MANIFESTATION’S shooting attacks while the unit that summoned this MANIFESTATION has any grudge marks.",
+            "kind": "Ability",
+            "type": "Shooting",
+            "phase": "Shooting Phase"
           }
-        ],
-        "abilities": [
-          "MAGMA BLAST"
         ],
         "ranged": [
           [
@@ -2979,7 +3557,9 @@
           ]
         ]
       },
-      "canReinforce": false
+      "source": "Battletome Supplement: Khazalite Holds",
+      "canReinforce": false,
+      "flavour": "By concentrating their magmic powers, a Zharrgrim priest can summon forth fiery heat from the bowels of the realm. With a rumble and a crack, an angry geyser opens up in the earth, bombarding the foe with molten death."
     }
   ]
 }

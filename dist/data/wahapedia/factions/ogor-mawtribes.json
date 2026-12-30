@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "OM",
     "name": "Ogor Mawtribes",
@@ -293,7 +293,7 @@
           {
             "name": "GRUB’S UP, MATEYS!",
             "timing": "Once Per Turn (Army), End of Any Turn",
-            "declare": "Pick each friendly OGOR MAWTRIBES unit that has used the ‘Eat ’Em Alive’ ability this battle to be the targets.",
+            "declare": "Pick each friendly OGOR MAWTRIBES unit that has used the ‘Eat ’Em Alive’ ability this turn to be the targets.",
             "effect": "Heal (D3) each target.",
             "unitLinks": []
           }
@@ -408,7 +408,7 @@
         "save": "5+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Bloodpelt-Hunter",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -483,7 +483,7 @@
         "control": "3",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Butcher",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -531,13 +531,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Gulping God speaks through the blood-smeared shamans known as Butchers. Channelling the gastromantic magic of their deity, these swollen brutes can cause the very earth to come alive and munch upon their foes.",
-      "regimentOptions": "0-1 %000016068Scourge of Ghyran Gnoblar Scraplauncher%, 0-1 %000025085Maw Nomad%, Any %000025090INFANTRY%",
+      "regimentOptions": "0-1 %000025085Maw Nomad%, Any %000025090INFANTRY%",
       "notes": "This HERO can join an eligible regiment as a Maw Nomad."
     },
     {
       "faction": "Ogor Mawtribes",
       "name": "Cleavers",
-      "points": 220,
+      "points": 210,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -548,7 +548,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Cleavers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -559,11 +559,11 @@
           "WARD (6+)"
         ],
         "abilities": [
-          "A Taste for the Arcane"
+          "Arcane Appetite"
         ],
         "abilityDetails": [
           {
-            "name": "A Taste for the Arcane",
+            "name": "Arcane Appetite",
             "timing": "Any Combat Phase",
             "effect": "Effect: If a friendly or enemy WIZARD or PRIEST is within 6\" of this unit, roll a dice. On a 3+, pick 1 of the following effects to apply for the rest of the turn:\n• This unit’s melee weapons have Crit (2 Hits).\n• If this unit’s melee weapons already have Crit (2 Hits), they have Crit (Mortal).",
             "kind": "Ability",
@@ -600,7 +600,7 @@
         "save": "5+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Firebelly",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -650,13 +650,13 @@
       "source": "Battletome Supplement: Ogor Mawtribes",
       "canReinforce": false,
       "flavour": "Wandering shamans who worship Gorkamorka as the Sun-eater, Firebellies gobble up the spiciest and deadliest ingredients to stoke the flames within their gut. Should a foe stray too close, they will be incinerated by a gout of fiery breath.",
-      "regimentOptions": "Any %000022683Gnoblars%, Any %000002168GUTBUSTERS%, 0-1 %000016068Scourge of Ghyran Gnoblar Scraplauncher%, 0-1 %000024977Gnoblar Scraplauncher%",
+      "regimentOptions": "0-1 %000024977Gnoblar Scraplauncher%, Any %000002168Gutbusters%, Any %000024951Gnoblars%",
       "notes": "This HERO can join an eligible regiment as a Maw Nomad.\nThis unit will move to Warhammer Legends on 1 June 2027."
     },
     {
       "faction": "Ogor Mawtribes",
       "name": "Frost Sabres",
-      "points": 70,
+      "points": 80,
       "size": 2,
       "kind": "Legends",
       "category": "Other",
@@ -666,7 +666,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Frost-Sabres",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -724,7 +724,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Frostlord on Stonehorn",
-      "points": 340,
+      "points": 320,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -734,7 +734,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Frostlord-on-Stonehorn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -808,12 +808,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "A Frostlord and their Stonehorn are an unstoppable force. The warlord’s booming voice directs the raiders while the bodies of foes are broken and ground to a bloody paste by the horns and hooves of their granite-boned steed.",
-      "regimentOptions": "Any %000002211OGOR MAWTRIBES%, 0-1 %000025085Maw Nomad%"
+      "regimentOptions": "0-1 %000025085Maw Nomad%, Any %000002211Ogor Mawtribes%"
     },
     {
       "faction": "Ogor Mawtribes",
       "name": "Frostlord on Thundertusk",
-      "points": 280,
+      "points": 260,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -823,7 +823,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Frostlord-on-Thundertusk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -900,12 +900,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "A Frostlord who rides to battle on a Thundertusk is a blizzard-cloaked warlord, a true herald of the Everwinter. The permanent aura of cold emanating from their mount has chilled the ogor’s very soul, leaving them a pitiless master of the frozen wastes.",
-      "regimentOptions": "Any %000002211OGOR MAWTRIBES%, 0-1 %000025085Maw Nomad%"
+      "regimentOptions": "0-1 %000025085Maw Nomad%, Any %000002211Ogor Mawtribes%"
     },
     {
       "faction": "Ogor Mawtribes",
       "name": "Gluttons",
-      "points": 210,
+      "points": 220,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -915,7 +915,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Gluttons",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -967,7 +967,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Gnoblar-Scraplauncher",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -1027,7 +1027,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Gnoblars",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -1088,7 +1088,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Gorger Mawpack",
-      "points": 240,
+      "points": 250,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -1099,7 +1099,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Gorger-Mawpack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -1118,7 +1118,7 @@
           {
             "name": "Troglodytic Lurkers",
             "timing": "Deployment Phase",
-            "effect": "Declare: Pick this unit if it has not been deployed.\nEffect: Set up this unit in reserve lurking on the fringes. It has now been deployed.",
+            "effect": "Declare: Pick this unit if it has not been deployed.\nEffect: Set up this unit in reserve lurking on the fringes. It has been deployed.",
             "kind": "Ability",
             "type": "Special",
             "keywords": "Deploy",
@@ -1135,7 +1135,7 @@
         ],
         "melee": [
           [
-            "Clubs, Claws and Jaws",
+            "Club, Claws and Jaws",
             "5",
             "4+",
             "2+",
@@ -1163,10 +1163,9 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Gorlok-Blackpowder",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
-          "OGOR",
           "OGOR MAWTRIBES",
           "HERO",
           "INFANTRY",
@@ -1221,6 +1220,7 @@
       "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "The Ogor Maneater Gorlok Blackpowder made his reputation roaming the Penumbral Sea and plundering ships wherever he went, ever accompanied by a retinue of hangers-on. While the Maneater seeks out worthy adversaries to add to his boasting-tally, his crew loot everything they can get their hands, claws or beak on.",
+      "regimentOptions": "None",
       "notes": "This HERO can join an eligible regiment as a Maw Nomad."
     },
     {
@@ -1236,7 +1236,7 @@
         "save": "5+",
         "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Great-Mawpot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -1293,7 +1293,7 @@
         "save": "4+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Grell-Firefist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -1368,7 +1368,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Gutseers",
-      "points": 200,
+      "points": 190,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -1379,7 +1379,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Gutseers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -1440,10 +1440,9 @@
         "save": "5+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Hrothgorn-Mantrapper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
-          "OGOR",
           "OGOR MAWTRIBES",
           "BEASTCLAW",
           "HERO",
@@ -1517,12 +1516,13 @@
       "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "Hrothgorn is a particularly foul-tempered and cruel Icebrow Hunter with a keen nose for fresh meat. He favours snaring his prey with a crossbow-launched mantrap that shatters bones with its iron jaws. Hrothgorn tolerates the constant jabbering and bickering of his Gnoblar companions only because they are useful for carrying weapons, setting traps and carrying out whatever tasks the Icebrow Hunter considers beneath him.",
+      "regimentOptions": "None",
       "notes": "This HERO can join an eligible regiment as a Maw Nomad."
     },
     {
       "faction": "Ogor Mawtribes",
       "name": "Hunters with Sabrefangs",
-      "points": 170,
+      "points": 180,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -1532,7 +1532,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Hunters-with-Sabrefangs",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -1614,7 +1614,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Huskard-on-Stonehorn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -1697,7 +1697,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Huskard on Thundertusk",
-      "points": 280,
+      "points": 260,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1707,7 +1707,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Huskard-on-Thundertusk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -1810,7 +1810,7 @@
         "save": "5+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Icebrow-Hunter",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -1827,7 +1827,7 @@
           {
             "name": "Masters of Ambush",
             "timing": "Deployment Phase",
-            "effect": "Declare: Pick this unit and up to 2 friendly Frost Sabres units if those units have not been deployed.\nEffect: Set up those units in reserve outflanking the prey. They have now been deployed.",
+            "effect": "Declare: Pick this unit and up to 2 friendly Frost Sabres units in this unit’s regiment if none of those units have been deployed.\nEffect: Set up those units in reserve outflanking the prey. They have now been deployed.",
             "kind": "Ability",
             "type": "Special",
             "keywords": "Deploy",
@@ -1885,7 +1885,7 @@
         "save": "6+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Icefall-Yhetees",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -1935,7 +1935,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Ironblaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -1997,7 +1997,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Ironguts",
-      "points": 200,
+      "points": 190,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -2007,7 +2007,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Ironguts",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -2068,7 +2068,7 @@
         "control": "15",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Kragnos-the-End-of-Empires",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -2162,7 +2162,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "A roaring, trampling god of earthquakes and wanton destruction, Kragnos is known as the End of Empires. In his gnarled hands, the Dread Mace can shatter the walls of cities even as the shield Tuskbreaker keeps him all but inviolate.",
-      "regimentOptions": "Any %000002211OGOR MAWTRIBES%, 0-1 %000025085Maw Nomad%"
+      "regimentOptions": "0-1 %000025085Maw Nomad%, Any %000002211Ogor Mawtribes%"
     },
     {
       "faction": "Ogor Mawtribes",
@@ -2177,7 +2177,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Leadbelchers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -2250,7 +2250,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Maneaters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -2314,7 +2314,7 @@
         "save": "5+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Mantrapper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -2387,7 +2387,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Maulbeast Cavalry",
-      "points": 280,
+      "points": 270,
       "size": 2,
       "kind": "",
       "category": "Cavalry",
@@ -2397,7 +2397,7 @@
         "save": "3+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Maulbeast-Cavalry",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -2456,7 +2456,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Maulbeast Raiders",
-      "points": 210,
+      "points": 190,
       "size": 2,
       "kind": "",
       "category": "Cavalry",
@@ -2466,7 +2466,7 @@
         "save": "4+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Maulbeast-Raiders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -2539,7 +2539,7 @@
         "control": "-",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Mawpit",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -2555,7 +2555,7 @@
           {
             "name": "Feed the Maw",
             "timing": "Your Hero Phase",
-            "effect": "Declare: If this terrain feature does not have a Head Butcher, pick a friendly Butcher within 3\" of it and not in combat to be the target.\nEffect: Place the target on this terrain feature. The target is now a Head Butcher (see ’Hungry Sinkhole’).\nIf this terrain feature is demolished, before removing it from the battlefield, inflict D3 mortal damage on the Head Butcher. Then, set up the Head Butcher on the battlefield wholly within 3\" of this terrain feature and not in combat. That unit is no longer a Head Butcher. If it is not possible to set up the Head Butcher, it is slain.",
+            "effect": "Declare: If this terrain feature does not have a Head Butcher, pick a friendly Butcher within 3\" of it and not in combat to be the target.\nEffect: Place the target on this terrain feature. The target is now a Head Butcher (see ’Hungry Sinkhole’).\nIf this terrain feature is demolished, before removing it from the battlefield, inflict D3 mortal damage on the Head Butcher. Then, set up the Head Butcher on the battlefield wholly within 3\" of this terrain feature and not in combat. That unit is no longer a Head Butcher. If it is not possible to set up the Head Butcher, it is slain. All a",
             "kind": "Ability",
             "type": "Movement",
             "phase": "Hero Phase"
@@ -2597,7 +2597,7 @@
     {
       "faction": "Ogor Mawtribes",
       "name": "Morga The Mighty, Overtyrant",
-      "points": 420,
+      "points": 400,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2607,7 +2607,7 @@
         "save": "3+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Morga-The-Mighty-Overtyrant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -2709,7 +2709,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Mournfang-Pack",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -2773,7 +2773,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Redd-the-Maw-High-Slaughtermaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -2870,12 +2870,12 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Scourge-of-Aqshy-Frostlord-on-Thundertusk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
-          "BEASTCLAW RAIDERS",
           "DESTRUCTION",
           "OGOR",
           "OGOR MAWTRIBES",
+          "BEASTCLAW",
           "HERO",
           "MONSTER"
         ],
@@ -2964,7 +2964,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Scourge-of-Aqshy-Huskard-on-Thundertusk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -3073,7 +3073,7 @@
       "canReinforce": false,
       "flavour": "Said to have been chosen by the Everwinter itself, a Huskard Torr always rides a Thundertusk, possessing a natural affinity with the icewreathed beast. As they journey across the Great Parch, the pair channel the magical blizzard to see the realm’s elemental fury quenched.",
       "regimentOptions": "Any %000002211Ogor Mawtribes%",
-      "notes": "This HERO can join an eligible regiment as a Voice of the Everwinter. This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack.",
+      "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack.",
       "description": "This unit is armed with an Ice Blast, Punches and Kicks, Thundertusk’s Colossal Tusks, and 1 of the following options:\n• Chaintrap\n• Harpoon Launcher\n• Blood Vulture"
     },
     {
@@ -3089,7 +3089,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Scourge-of-Ghyran-Gnoblar-Scraplauncher",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR MAWTRIBES",
@@ -3151,7 +3151,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Scourge-of-Ghyran-Ironblaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -3225,7 +3225,7 @@
         "control": "3",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Slaughtermaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -3289,7 +3289,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Stonehorn-Beastriders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -3379,7 +3379,7 @@
         "save": "4+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Thundertusk-Beastriders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "OGOR",
@@ -3480,7 +3480,7 @@
         "save": "4+",
         "control": "3",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Tyrant",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -3504,7 +3504,7 @@
           },
           {
             "name": "Brawlerguts",
-            "timing": "Reaction: You delcared a %000010870FIGHT ability% for this unit",
+            "timing": "Reaction: You declared a %000010870FIGHT ability% for this unit",
             "effect": "Effect: Pick a visible friendly non-HERO OGOR MAWTRIBES INFANTRY unit that has not used a FIGHT ability this turn and is within this unit’s combat range to be the target. The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by this unit has been resolved. If it is picked to do so, add 1 to hit rolls for the target’s combat attacks for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
@@ -3543,7 +3543,7 @@
         "save": "3+",
         "control": "10",
         "url": "https://wahapedia.ru/aos4/factions/ogor-mawtribes/Tyrant-on-Glutthorn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DESTRUCTION",
           "GUTBUSTERS",
@@ -3609,7 +3609,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Tyrants who really want to impress with size and status require a suitable mount, and few are seen as more suitable than the glutthorns. Bulky and bad-tempered, these beasts shake the earth with every step, snorting in simple annoyance at suffering apparently grievous wounds, while the Tyrant crushes skulls and bellows for tardy underlings to start pulling their weight.",
-      "regimentOptions": "Any %000002211OGOR MAWTRIBES%, 0-1 %000025085Maw Nomad%"
+      "regimentOptions": "0-1 %000025085Maw Nomad%, Any %000002211Ogor Mawtribes%"
     }
   ]
 }

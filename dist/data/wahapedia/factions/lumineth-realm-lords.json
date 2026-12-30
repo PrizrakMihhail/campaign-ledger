@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "LRL",
     "name": "Lumineth Realm-lords",
@@ -40,7 +40,7 @@
             "unitLinks": []
           },
           {
-            "name": "ENTREAT SPIRITS",
+            "name": "ENTREAT SPIRIT",
             "timing": "Once Per Turn (Army), Your Movement Phase",
             "declare": "You can use this ability if you have 3 or more runes in your library. Pick a friendly non-UNIQUE MONSTER unit that has been destroyed to be the target.",
             "effect": "Remove any 3 runes from your library. Then, set up a replacement unit identical to the target wholly within 6\" of a terrain feature and more than 9\" from all enemy units. Allocate 6 damage points to the replacement unit (ward rolls cannot be made for those damage points).",
@@ -312,7 +312,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Alarith-Spirit-of-the-Mountain",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "LUMINETH REALM‑LORDS",
           "ORDER",
@@ -392,7 +392,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Alarith-Stoneguard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -444,7 +444,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Alarith-Stonemage",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -500,7 +500,7 @@
     {
       "faction": "Lumineth Realm-lords",
       "name": "Archmage Teclis and Celennar, Spirit of Hysh",
-      "points": 640,
+      "points": 610,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -511,7 +511,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Archmage-Teclis-and-Celennar-Spirit-of-Hysh",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -617,7 +617,7 @@
     {
       "faction": "Lumineth Realm-lords",
       "name": "Avalenor, The Stoneheart King",
-      "points": 390,
+      "points": 370,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -627,7 +627,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Avalenor-The-Stoneheart-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "LUMINETH REALM‑LORDS",
           "ORDER",
@@ -704,7 +704,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Avalenor is the eldest and wisest of all Hysh's mountain spirits. He alone chose to stand with the aelves of his own accord. Since then, his twin Firestealer Hammers have never rested in the defence of Hysh and its sibling realms - nor shall they while a single servant of the Dark Gods draws breath.",
-      "regimentOptions": "0-1 %000020694Alarith Stonemage%, 0-1 %000011773Lumineth Paragon%, Any %000003346Vanari%, Any %000003352Alarith%"
+      "regimentOptions": "0-1 %000020694Alarith Stonemage% or 0-1 %000024355Scourge of Aqshy Alarith Stonemage%, 0-1 %000011773Lumineth Paragon%, Any %000003346Vanari%, Any %000003352Alarith%"
     },
     {
       "faction": "Lumineth Realm-lords",
@@ -720,7 +720,7 @@
         "control": "4",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Ellania-and-Ellathor-Eclipsian-Warsages",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -742,7 +742,7 @@
           {
             "name": "Equal Prodigies",
             "timing": "Your Hero Phase",
-            "effect": "Declare: Pick whether Ellania will take the lead or Ellathor will take the lead.\nEffect: If Ellania takes the lead, until the start of your next turn, add 1 to this unit’s power level and it has WARD (4+).\nIf Ellathor takes the lead, until the start of your next turn, add the current battle round number to the Damage characteristic of Altairi.",
+            "effect": "Declare: Pick whether Ellania leads or Ellathor leads.\nEffect: If Ellania leads, until the start of your next turn, add 1 to this unit’s power level and it has WARD (4+).\nIf Ellathor leads, until the start of your next turn, add the current battle round number to the Damage characteristic of Altairi.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Hero Phase"
@@ -819,7 +819,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Hurakan-Spirit-of-the-Wind",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "HURAKAN",
           "LUMINETH REALM‑LORDS",
@@ -902,7 +902,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Hurakan-Windchargers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "HURAKAN",
@@ -975,7 +975,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Hurakan-Windmage",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "HURAKAN",
@@ -994,7 +994,7 @@
           {
             "name": "Windleap",
             "timing": "Once Per Battle (Army), Your Movement Phase",
-            "effect": "Declare: Pick up to 3 friendly HURAKAN unit wholly within 12\" of this unit to be the targets.\nEffect: For the rest of the turn, each target can use a RUN ability and still use SHOOT and/or CHARGE abilities later in the turn.",
+            "effect": "Declare: Pick up to 3 visible friendly HURAKAN units wholly within 12\" of this unit to be the targets.\nEffect: For the rest of the turn, each target can use a RUN ability and still use SHOOT and/or CHARGE abilities later in the turn.",
             "kind": "Ability",
             "type": "Movement",
             "phase": "Movement Phase"
@@ -1055,7 +1055,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Hyshian-Twinstones",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "LUMINETH REALM‑LORDS",
           "ORDER",
@@ -1115,7 +1115,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Lyrior-Uthralle-Warden-of-Ymetrica",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1199,7 +1199,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Myari-s-Purifiers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1279,7 +1279,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Rune-of-Petrification",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "LUMINETH REALM‑LORDS",
           "ORDER",
@@ -1319,7 +1319,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Sanctum-of-Amyntok",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "LUMINETH REALM‑LORDS",
           "ORDER",
@@ -1367,7 +1367,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scinari-Calligrave",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1422,7 +1422,7 @@
         "save": "6+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scinari-Cathallar",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1476,7 +1476,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scinari-Enlightener",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1555,7 +1555,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scinari-Loreseeker",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1620,7 +1620,7 @@
     {
       "faction": "Lumineth Realm-lords",
       "name": "Scourge of Aqshy Alarith Stonemage",
-      "points": 140,
+      "points": 130,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -1630,7 +1630,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scourge-of-Aqshy-Alarith-Stonemage",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1681,12 +1681,12 @@
       "canReinforce": false,
       "flavour": "Many are the Alarith Stonemages who journeyed to the Adamantine Chain to commune with the mountain spirits that dwell there. Having achieved true oneness with the earthbound aelementors, they are masters of geomantic and lithomantic magics.",
       "regimentOptions": "0-1 %000020696Ydrilan Riverblades%, Any %000020685Vanari Auralan Wardens%, Any %000003352ALARITH%",
-      "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
+      "notes": "This HERO can join the regiment of Avalenor, the Stoneheart King. This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
     },
     {
       "faction": "Lumineth Realm-lords",
       "name": "Scourge of Aqshy Scinari Loreseeker",
-      "points": 140,
+      "points": 120,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -1696,7 +1696,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scourge-of-Aqshy-Scinari-Loreseeker",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1756,7 +1756,7 @@
       "canReinforce": false,
       "flavour": "Their search for recondite knowledge and lost relics has brought the Scinari Loreseekers to the Great Parch. The warsages are quick to recover and conceal dangerous artefacts, preventing them from falling into the wrong hands – that is, any hands other than theirs.",
       "regimentOptions": "0-1 %000020696Ydrilan Riverblades%, Any %000020685Vanari Auralan Wardens%, Any %000020716Vanari Bladelords%",
-      "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
+      "notes": "This HERO can join an eligible regiment as a Lumineth Paragon. This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
     },
     {
       "faction": "Lumineth Realm-lords",
@@ -1772,7 +1772,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scourge-of-Ghyran-The-Light-of-Eltharion",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1798,7 +1798,7 @@
           {
             "name": "Eternal Light",
             "timing": "Passive",
-            "effect": "Effect: If this unit is destroyed and if a friendly LUMINETH REALMLORDS WIZARD successfully casts a SUMMON spell, instead of resolving the effect of that SUMMON spell, you can set up a replacement unit for this unit more than 9\" from all enemy units and wholly within 12\" of the unit that used that SUMMON spell. This ability is still in effect even if this unit is not on the battlefield.",
+            "effect": "Effect: If this unit is destroyed and if a friendly LUMINETH REALM-LORDS WIZARD successfully casts a SUMMON spell, instead of resolving the effect of that SUMMON spell, you can set up a replacement unit for this unit more than 9\" from all enemy units and wholly within 12\" of the unit that used that SUMMON spell. This ability is still in effect even if this unit is not on the battlefield.",
             "kind": "Ability",
             "type": "Rallying",
             "phase": "Hero Phase"
@@ -1856,7 +1856,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Scourge-of-Ghyran-Vanari-Bannerblade",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -1910,7 +1910,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Sevireth-Lord-of-the-Seventh-Wind",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "HURAKAN",
           "LUMINETH REALM‑LORDS",
@@ -1996,7 +1996,7 @@
         "save": "3+",
         "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Shrine-Luminor",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "LUMINETH REALM‑LORDS",
           "ORDER",
@@ -2064,7 +2064,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/The-Light-of-Eltharion",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2150,7 +2150,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Thyrielle-s-Zephyrites-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "HURAKAN",
@@ -2244,7 +2244,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Auralan-Sentinels",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2307,7 +2307,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Auralan-Wardens",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2358,7 +2358,7 @@
         "save": "4+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Bannerblade",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2401,7 +2401,7 @@
     {
       "faction": "Lumineth Realm-lords",
       "name": "Vanari Bladelords",
-      "points": 140,
+      "points": 130,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -2411,7 +2411,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Bladelords",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2461,7 +2461,7 @@
     {
       "faction": "Lumineth Realm-lords",
       "name": "Vanari Dawnriders",
-      "points": 200,
+      "points": 190,
       "size": 5,
       "kind": "",
       "category": "Cavalry",
@@ -2471,7 +2471,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Dawnriders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2505,7 +2505,7 @@
             "Charge (+1 Damage), Crit (Mortal)"
           ],
           [
-            "Stallions’ Dashing Hooves",
+            "Stallion’s Hooves",
             "2",
             "5+",
             "3+",
@@ -2532,7 +2532,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Lord-Regent",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2584,7 +2584,7 @@
     {
       "faction": "Lumineth Realm-lords",
       "name": "Vanari Lord Regent on Lightcourser",
-      "points": 130,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2594,7 +2594,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Lord-Regent-on-Lightcourser",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
@@ -2665,7 +2665,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Vanari-Starshard-Ballista",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "LUMINETH REALM‑LORDS",
           "ORDER",
@@ -2735,13 +2735,13 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/lumineth-realm-lords/Ydrilan-Riverblades",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "LUMINETH REALM‑LORDS",
           "ORDER",
           "YDRILAN",
-          "CHAMPION",
+          "CHAMPION (1/10)",
           "INFANTRY"
         ],
         "abilities": [

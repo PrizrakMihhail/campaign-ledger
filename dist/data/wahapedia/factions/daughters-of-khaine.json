@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "DoK",
     "name": "Daughters of Khaine",
@@ -411,7 +411,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Avatar-of-Khaine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -471,7 +471,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Bladewind",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -512,7 +512,7 @@
     {
       "faction": "Daughters of Khaine",
       "name": "Blood Hags",
-      "points": 150,
+      "points": 140,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -523,7 +523,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Blood-Hags",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -598,7 +598,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Blood-Sisters",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -649,7 +649,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Blood-Stalkers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -713,7 +713,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Bloodwrack-Medusa",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -776,7 +776,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Bloodwrack-Shrine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -797,7 +797,7 @@
             "effect": "Declare: If there are fewer friendly Avatars of Khaine on the battlefield than there are friendly Bloodwrack Shrines on the battlefield, make a casting roll of 2D6.\nEffect: Set up an Avatar of Khaine wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units.",
             "kind": "Ability",
             "type": "Special",
-            "keywords": "Summon, Spell",
+            "keywords": "Spell, Summon",
             "phase": "Hero Phase",
             "pointsType": "Spell",
             "points": "6"
@@ -864,7 +864,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Bloodwrack-Viper",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -924,7 +924,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Doomfire-Warlocks",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -999,7 +999,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Gryselle-s-Arenai",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1054,7 +1054,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Hag-Queen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1110,7 +1110,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Hag-Queen-on-Cauldron-of-Blood",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1183,7 +1183,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Heart-of-Fury",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -1223,7 +1223,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/High-Gladiatrix",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1238,12 +1238,12 @@
         "abilityDetails": [
           {
             "name": "Paragon of Slaughter",
-            "timing": "Once Per Turn (Army), Your Hero Phase",
+            "timing": "Once Per Turn (Army), Your Combat Phase",
             "effect": "Declare: Pick a visible friendly DAUGHTERS OF KHAINE INFANTRY unit wholly within 12\" of this unit to be the target.\nEffect: If this unit is in combat, add 1 to the Rend characteristic of the target’s melee weapons for the rest of the turn.\nIf this unit is not in combat, roll a dice. On a 3+, add 1 to the Rend characteristic of the target’s melee weapons for the rest of the turn.",
             "kind": "Ability",
             "type": "Offensive",
             "keywords": "Exalted",
-            "phase": "Hero Phase"
+            "phase": "Combat Phase"
           }
         ],
         "melee": [
@@ -1278,7 +1278,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Khainite-Shadowstalkers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1331,7 +1331,7 @@
     {
       "faction": "Daughters of Khaine",
       "name": "Khinerai Heartrenders",
-      "points": 100,
+      "points": 110,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -1342,7 +1342,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Khinerai-Heartrenders",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -1396,7 +1396,7 @@
     {
       "faction": "Daughters of Khaine",
       "name": "Khinerai Lifetakers",
-      "points": 110,
+      "points": 120,
       "size": 5,
       "kind": "",
       "category": "Infantry",
@@ -1407,7 +1407,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Khinerai-Lifetakers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -1460,7 +1460,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Knives-of-the-Crone",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1526,7 +1526,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Krethusa-the-Croneseer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1594,7 +1594,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Maleneth-Witchblade",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1679,7 +1679,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Melusai-Ironscale",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -1733,7 +1733,7 @@
         "control": "2",
         "ward": "4+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Morathi-Khaine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1810,7 +1810,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Morgwaeth-s-Blade-coven",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1886,7 +1886,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Scourge-of-Aqshy-Khainite-Shadowstalkers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -1940,7 +1940,7 @@
     {
       "faction": "Daughters of Khaine",
       "name": "Scourge of Aqshy Melusai Ironscale",
-      "points": 150,
+      "points": 170,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -1951,7 +1951,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Scourge-of-Aqshy-Melusai-Ironscale",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -1975,7 +1975,7 @@
         ],
         "melee": [
           [
-            "Keldrisaíth",
+            "Keldrisaith",
             "6",
             "3+",
             "4+",
@@ -2005,7 +2005,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Scourge-of-Ghyran-Bloodwrack-Shrine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "MELUSAI",
@@ -2054,7 +2054,7 @@
         ],
         "melee": [
           [
-            "Medusa’s Spear and Shrinekeeper’s Goadstaves",
+            "Medusa’s Spear and Shrinekeepers’ Goadstaves",
             "8",
             "3+",
             "4+",
@@ -2084,7 +2084,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Scourge-of-Ghyran-Krethusa-the-Croneseer",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -2164,7 +2164,7 @@
         "control": "-",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Shrine-of-Dark-Tribute",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -2202,7 +2202,7 @@
     {
       "faction": "Daughters of Khaine",
       "name": "Sisters of Slaughter",
-      "points": 110,
+      "points": 100,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -2213,7 +2213,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Sisters-of-Slaughter",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -2267,7 +2267,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Slaughter-Queen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -2323,7 +2323,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Slaughter-Queen-on-Cauldron-of-Blood",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -2396,7 +2396,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/The-Shadeborn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",
@@ -2472,7 +2472,7 @@
         "control": "10",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/The-Shadow-Queen",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DAUGHTERS OF KHAINE",
           "ORDER",
@@ -2547,12 +2547,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The Shadow Queen is Morathi-Khaine’s dark reflection, the accumulation of all her hatred and bitterness given monstrous form. This serpentine monster delights in snatching up foes in her lashing coils and crushing them to death.",
+      "regimentOptions": "None",
       "notes": "This unit can only be taken in Morathi‐Khaine’s regiment."
     },
     {
       "faction": "Daughters of Khaine",
       "name": "Witch Aelves",
-      "points": 120,
+      "points": 110,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -2563,7 +2564,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/daughters-of-khaine/Witch-Aelves",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AELF",
           "DAUGHTERS OF KHAINE",

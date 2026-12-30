@@ -1,12 +1,12 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "HoH",
     "name": "Helsmiths of Hashut",
     "slug": "helsmiths-of-hashut",
     "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut",
-    "count": 21
+    "count": 22
   },
   "rules": {
     "battleTraits": [
@@ -254,7 +254,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Anointed-Sentinels",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -314,7 +314,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Ashen-Elder",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -376,7 +376,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Bull-Centaurs",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -435,7 +435,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Daemonsmith",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -500,7 +500,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Daemonsmith-on-Infernal-Taurus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -603,7 +603,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Deathshrieker-Rocket-Battery",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HELSMITHS OF HASHUT",
@@ -673,7 +673,7 @@
         "save": "2+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Dominator-Engine-with-Bane-Maces",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AUTOMATON",
           "CHAOS",
@@ -731,7 +731,7 @@
         "save": "2+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Dominator-Engine-with-Immolation-Cannons",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "AUTOMATON",
           "CHAOS",
@@ -790,7 +790,59 @@
     },
     {
       "faction": "Helsmiths of Hashut",
-      "name": "Hobgrotz Vandalz",
+      "name": "Hobgrot Vandalz",
+      "points": 80,
+      "size": 10,
+      "kind": "",
+      "category": "Infantry",
+      "profile": {
+        "move": "5\"",
+        "health": "1",
+        "save": "5+",
+        "control": "1",
+        "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Hobgrot-Vandalz",
+        "retrieved": "2026-12-20",
+        "keywords": [
+          "CHAOS",
+          "HELSMITHS OF HASHUT",
+          "HOBGROT",
+          "CHAMPION",
+          "INFANTRY",
+          "MUSICIAN (1/10)",
+          "STANDARD BEARER (1/10)"
+        ],
+        "abilities": [
+          "Disposable Lackeys"
+        ],
+        "abilityDetails": [
+          {
+            "name": "Disposable Lackeys",
+            "timing": "Deployment Phase",
+            "effect": "Effect: This unit can immediately use the ‘Normal Move’ ability as if it were your movement phase.",
+            "kind": "Ability",
+            "type": "Movement",
+            "phase": "Start of Turn"
+          }
+        ],
+        "melee": [
+          [
+            "Scavenged Weapons",
+            "2",
+            "4+",
+            "5+",
+            "-",
+            "1",
+            ""
+          ]
+        ]
+      },
+      "source": "",
+      "canReinforce": true,
+      "flavour": "Cruel and sneaky, it is no wonder that many hobgrots are found serving the Helsmiths of Hashut. Carrying cast-off weapons pilfered from the factory floors, most eventually meet a grisly end. They are herded before the advancing duardin, used to fatally absorb an enemy’s opening salvoes and vanguard strikes. Still, hobgrots are not incapable warriors – especially if they can mob up against an unsuspecting ‘mark'."
+    },
+    {
+      "faction": "Helsmiths of Hashut",
+      "name": "Hobgrotz Vandalz (deprecated)",
       "points": 70,
       "size": 10,
       "kind": "",
@@ -838,7 +890,8 @@
       },
       "source": "",
       "canReinforce": true,
-      "flavour": "Cruel and sneaky, it is no wonder that many hobgrots are found serving the Helsmiths of Hashut. Carrying cast-off weapons pilfered from the factory floors, most eventually meet a grisly end. They are herded before the advancing duardin, used to fatally absorb an enemy’s opening salvoes and vanguard strikes. Still, hobgrots are not incapable warriors – especially if they can mob up against an unsuspecting ‘mark'."
+      "flavour": "Cruel and sneaky, it is no wonder that many hobgrots are found serving the Helsmiths of Hashut. Carrying cast-off weapons pilfered from the factory floors, most eventually meet a grisly end. They are herded before the advancing duardin, used to fatally absorb an enemy’s opening salvoes and vanguard strikes. Still, hobgrots are not incapable warriors – especially if they can mob up against an unsuspecting ‘mark'.",
+      "deprecated": true
     },
     {
       "faction": "Helsmiths of Hashut",
@@ -853,7 +906,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Infernal-Cohort-with-Hashutite-Blades",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -923,7 +976,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Infernal-Cohort-with-Hashutite-Spears",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -993,7 +1046,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Infernal-Razers-with-Blunderbusses",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1064,7 +1117,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Infernal-Razers-with-Flamehurlers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1135,7 +1188,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Scourge-of-Aqshy-Anointed-Sentinels",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1195,7 +1248,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Scourge-of-Aqshy-Daemonsmith-on-Infernal-Taurus",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1299,7 +1352,7 @@
         "save": "3+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Scourge-of-Ghyran-Infernal-Cohort-with-Hashutite-Blades",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1370,7 +1423,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Scourge-of-Ghyran-War-Despot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1413,7 +1466,7 @@
         ]
       },
       "source": "Scourge of Ghyran - Helsmiths of Hashut",
-      "canReinforce": true,
+      "canReinforce": false,
       "flavour": "The lords of a ziggurat’s royal clans are also its commanders in times of war. Swollen by dark power and clad in imposing armour, they see their thrall hosts as extensions of their own conquering ambition. Underlings are driven on relentlessly, expected to triumph or perish, while a Despot’s rivals fall beneath their blades – weapons acquired at a terrible price and empowered by the most dangerous daemonic essences.",
       "regimentOptions": "Any %000017804Helsmiths of Hashut%",
       "notes": "This HERO can join an eligible regiment as a Hashutite Commander.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2025-26 battlepack."
@@ -1431,7 +1484,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/The-Blood-of-the-Bull",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1489,7 +1542,7 @@
       },
       "source": "Legends Warscrolls",
       "canReinforce": false,
-      "flavour": "The Blood of the Bull are regarded as exemplars of merciless cruelty, even by the standards of Hashut’s tyrannical kin. Zuldrakka the Hateful intends to see the sacred tree of Syr Edris burn. Her bodyguard Morudok is oathsworn to risk his life for hers, and the banner bearer Imnidrin extols the virtues of her unforgiving mistress with fiery oratory. The f lamehurler-wielding Tokkor delights in spreading infernal fires, whilst the devious hobgrot Grisk serves as a scout and assassin.",
+      "flavour": "The Blood of the Bull are regarded as exemplars of merciless cruelty, even by the standards of Hashut’s tyrannical kin. Zuldrakka the Hateful intends to see the sacred tree of Syr Edris burn. Her bodyguard Morudok is oathsworn to risk his life for hers, and the banner bearer Imnidrin extols the virtues of her unforgiving mistress with fiery oratory. The flamehurler-wielding Tokkor delights in spreading infernal fires, whilst the devious hobgrot Grisk serves as a scout and assassin.",
       "notes": "This unit cannot be reinforced.",
       "description": "The models in this unit are:\n• Zuldrakka the Hateful (champion, armed with Daemonflame Weapons)\n• Imnidrin (standard bearer, armed with Daemonflame Weapons)\n• Morudok (armed with Daemonflame Weapons)\n• Tokkor the Immolator (armed with Master-crafted Flamehurler and Blades and Fists)\n• Grisk Back-stabba (armed with Blades and Fists)"
     },
@@ -1506,7 +1559,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Tormentor-Bombard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "HELSMITHS OF HASHUT",
@@ -1575,7 +1628,7 @@
         "save": "3+",
         "control": "5",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/Urak-Taar-the-First-Daemonsmith",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",
@@ -1692,7 +1745,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut/War-Despot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DUARDIN",

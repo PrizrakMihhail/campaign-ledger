@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "FE",
     "name": "Flesh-eater Courts",
@@ -394,7 +394,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Abhorrant-Archregent",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -421,7 +421,7 @@
           {
             "name": "Countless Servants",
             "timing": "Once Per Turn (Army), Your Hero Phase",
-            "effect": "Declare: Pick a friendly SERFS or KNIGHTS unit wholly within 12\" of this unit to be the target.\nEffect: Roll a dice. On a 3+:\n• If the target is a SERFS unit, you can return up to 3 slain models to that unit.\n• If the target is a KNIGHTS unit, you can return 1 slain model to that unit.",
+            "effect": "Declare: Pick a friendly SERFS or KNIGHTS unit wholly within 12\" of this unit to be the target.\nEffect:\n• If the target is a SERFS unit, you can return up to 3 slain models to that unit.\n• If the target is a KNIGHTS unit, you can return 1 slain model to that unit.",
             "kind": "Ability",
             "type": "Rallying",
             "phase": "Hero Phase"
@@ -442,13 +442,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "An Abhorrant Archregent rules over an entire empire of crazed cannibals. These vampires, amongst the oldest and most formidable of Ushoran’s brood, are unliving beacons of madness, commanding the devotion of innumerable ghouls.",
-      "regimentOptions": "Any %000001638FLESH-EATER COURTS%, 0-1 %000017609Royal Attendant%",
+      "regimentOptions": "0-1 %000017609Royal Attendant%, Any %000001638Flesh-eater Courts%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Abhorrant Cardinal",
-      "points": 130,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -459,7 +459,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Abhorrant-Cardinal",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -507,13 +507,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Abhorrant Cardinals seek to spread the glory of Ushoran across every land. Having drunk from the Carrion King’s chalice, they have gained a measure of unwitting control over the delusion, using bloody rites to stoke their flock’s rabid fury.",
-      "regimentOptions": "0-1 %000017609Royal Attendant%, 0-1 %000001639KNIGHTS%, Any %000001643SERFS%, 0-1 %000017587BEAST%",
+      "regimentOptions": "0-1 %000017609Royal Attendant%, 0-1 %000017587Beast%, 0-1 %000001639Knights%, Any %000001643Serfs%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Abhorrant Ghoul King",
-      "points": 100,
+      "points": 90,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -524,7 +524,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Abhorrant-Ghoul-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -573,13 +573,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "From ruling their subjects to serving as part of a sprawling, monstrous royal family, abhorrant vampires possess great power amongst the ghoulish courts. Many display a warped honour, hunting enemy champions to tear apart in single combat.",
-      "regimentOptions": "Any %000001638FLESH-EATER COURTS%, 0-1 %000017609Royal Attendant%",
+      "regimentOptions": "0-1 %000017609Royal Attendant%, Any %000001638Flesh-eater Courts%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Abhorrant Ghoul King on Royal Terrorgheist",
-      "points": 400,
+      "points": 390,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -590,7 +590,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Abhorrant-Ghoul-King-on-Royal-Terrorgheist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -688,12 +688,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "To an abhorrant vampire, their Terrorgheist steed appears as a glorious, white‑feathered lord of the sky. The reality is that these bat-like goliaths are ferocious and foul – traits that they share with their cannibal masters as they descend upon their prey.",
-      "regimentOptions": "Any %000001638FLESH-EATER COURTS%, 0-1 %000017609Royal Attendant%"
+      "regimentOptions": "0-1 %000017609Royal Attendant%, Any %000001638Flesh-eater Courts%"
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Abhorrant Ghoul King on Royal Zombie Dragon",
-      "points": 400,
+      "points": 390,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -704,7 +704,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Abhorrant-Ghoul-King-on-Royal-Zombie-Dragon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -733,7 +733,7 @@
           {
             "name": "For The Kingdom!",
             "timing": "Passive",
-            "effect": "Effect: While you believe this DELUSION, add 1 to charge rolls for friendly KNIGHTS units and friendly FLEASH-EATER COURTS MONSTERS while they are wholly within 12\" of any friendly FLEASH-EATER COURTS HEROES.\nAdd 2 to charge rolls for friendly KNIGHTS units and friendly",
+            "effect": "Effect: While you believe this DELUSION, add 1 to charge rolls for friendly KNIGHTS units and friendly FLESH-EATER COURTS MONSTERS while they are wholly within 12\" of any friendly FLESH-EATER COURTS HEROES.\nAdd 2 to charge rolls for friendly KNIGHTS units and friendly FL",
             "kind": "Ability",
             "type": "Movement",
             "keywords": "Delusion",
@@ -802,12 +802,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "To fly a noble drake into battle is the desire of many an abhorrant liege. Though these corpse-beasts are, in truth, rotting and pestilent, there is a certain morbid majesty to them that serves to stoke the hunger of their fellow undead beasts.",
-      "regimentOptions": "Any %000001638FLESH-EATER COURTS%, 0-1 %000017609Royal Attendant%"
+      "regimentOptions": "0-1 %000017609Royal Attendant%, Any %000001638Flesh-eater Courts%"
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Abhorrant Gorewarden",
-      "points": 140,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -818,7 +818,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Abhorrant-Gorewarden",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -877,7 +877,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Gorewardens bear the keys to the kingdom and oversee the protection of their liege’s borderlands. Clad in what they perceive to be great finery, they lead flights of bloodthirsty predators to savage unwary intruders.",
-      "regimentOptions": "0-1 %000017609Royal Attendant%, 0-1 %000001643SERFS%, Any %000001639KNIGHTS%, 0-1 %000017587BEAST%",
+      "regimentOptions": "0-1 %000017609Royal Attendant%, 0-1 %000017587Beast%, 0-1 %000001643Serfs%, Any %000001639Knights%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
@@ -894,7 +894,7 @@
         "ward": "6+",
         "banishment": "8",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Cadaverous-Barricade",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -934,7 +934,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Chalice-of-Ushoran",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -963,7 +963,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Charnel Throne",
-      "points": 10,
+      "points": 0,
       "size": 1,
       "kind": "",
       "category": "Terrain",
@@ -973,7 +973,7 @@
         "save": "4+",
         "control": "-",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Charnel-Throne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1039,7 +1039,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Corpsemare-Stampede",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1081,7 +1081,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Crypt Flayers",
-      "points": 140,
+      "points": 120,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -1092,7 +1092,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Flayers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1157,7 +1157,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Flayers-2-models-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1223,7 +1223,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Ghast-Courtier",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1262,7 +1262,7 @@
       "canReinforce": false,
       "flavour": "Amongst the lowliest of an abhorrant’s courtiers, Crypt Ghasts are nevertheless vicious and cunning creatures. They rally behind them great throngs of snarling cannibals, leading them into battle with howls of murderous fury.",
       "regimentOptions": "Any %000001643SERFS%",
-      "notes": "This HERO can join an eligible regiment as a Flesh-eater Noble."
+      "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
       "faction": "Flesh-eater Courts",
@@ -1278,7 +1278,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Ghouls",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1319,7 +1319,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Crypt Haunter Courtier",
-      "points": 120,
+      "points": 100,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1330,7 +1330,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Haunter-Courtier",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1377,13 +1377,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Masters of a kingdom’s knightly echelons, Crypt Haunters are amongst the most physically powerful of an abhorrant’s courtiers. They lead their misbegotten kin in bone-crunching charges and revel in tearing foes limb from bloody limb.",
-      "regimentOptions": "0-1 %000001643SERFS%, Any %000017478Crypt Horrors%, Any %000017494Crypt Horrors (2 models)%, 0-1 %000017587BEAST%",
+      "regimentOptions": "0-1 %000017587Beast%, 0-1 %000001643Serfs%, Any %000017478Crypt Horrors%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Crypt Horrors",
-      "points": 150,
+      "points": 140,
       "size": 3,
       "kind": "",
       "category": "Infantry",
@@ -1394,7 +1394,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Horrors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1446,7 +1446,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Horrors-2-models-",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1488,7 +1488,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Crypt Infernal Courtier",
-      "points": 140,
+      "points": 120,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1499,7 +1499,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Crypt-Infernal-Courtier",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1558,7 +1558,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Crypt Infernals are terrors of the skies and often lead the bodyguard of an abhorrant monarch. Blessed with leathery wings, they soar upon thermals and keep watch for the enemy - upon sighting them, they let loose a sonic bombardment that blasts the mind.",
-      "regimentOptions": "Any %000017486Crypt Flayers (2 models)%, 0-1 %000001643SERFS%, Any %000017493Crypt Flayers%, 0-1 %000017587BEAST%",
+      "regimentOptions": "0-1 %000017587Beast%, 0-1 %000001643Serfs%, Any %000017493Crypt Flayers%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
@@ -1575,7 +1575,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Cryptguard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1627,7 +1627,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Grand Justice Gormayne",
-      "points": 110,
+      "points": 100,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1638,7 +1638,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Grand-Justice-Gormayne",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -1686,13 +1686,13 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Grand Justice Gormayne ensures that the Carrion Kings insane laws are followed and those who transgress are punished. A cunning orator, he spurs his ghoulish jury' into a frothing rage, condemning foes to be bloodily torn apart.",
-      "regimentOptions": "0-1 %000001639KNIGHTS%, 0-1 %000017587BEAST%, Any %000001643SERFS%",
+      "regimentOptions": "0-1 %000017587Beast%, 0-1 %000001639Knights%, Any %000001643Serfs%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "High Falconer Felgryn",
-      "points": 120,
+      "points": 110,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1703,7 +1703,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/High-Falconer-Felgryn",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -1789,7 +1789,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Marrowscroll-Herald",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1814,7 +1814,7 @@
           {
             "name": "Infected",
             "timing": "Reaction: Opponent declared a command, SPELL ability or PRAYER ability for an INFECTED unit",
-            "effect": "Effect: Roll a dice. On a 5+:\n• If they declared a command, that command has no effect, it still counts as having been used and the command points spent to use the command are still lost.\n• If they declared a SPELL or PRAYER ability, that spell or prayer fails.\nThis reaction can be used more than once per phase but only once per command, SPELL ability or PRAYER ability.",
+            "effect": "Effect: Roll a dice. On a 5+:\n• If they declared a command, that command has no effect, it still counts as having been used and the command points spent to use the command are still lost.\n• If they declared a SPELL or PRAYER ability, that spell or prayer fails.\nThis reaction can be used more than once per phase but only once per command, SPELL ability or PRAYER ability.\nThis unit can use this ability even if it has been destroyed.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn",
@@ -1836,7 +1836,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Marrowscroll Heralds are senior delegates of the court, sent to deliver entreaties to the other nations of the realms. In doing so, they spread the curse of Ushoran far and wide, leaving desolation and madness in their wake.",
-      "regimentOptions": "Any %000001643SERFS%, 0-1 %000017587BEAST%",
+      "regimentOptions": "0-1 %000017587Beast%, Any %000001643Serfs%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
@@ -1853,7 +1853,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Morbheg-Knights",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -1917,7 +1917,7 @@
         "control": "10",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Nagash-Supreme-Lord-of-the-Undead",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2015,12 +2015,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "All living beings dread the name of Nagash, the God of Undeath. Cruel and tyrannical, the overlord of Shyish intends to conquer the Mortal Realms and transform them into a lifeless Necrotopia, in which not a speck of dust moves unless it is by his will.",
-      "regimentOptions": "Any %000001638FLESH-EATER COURTS%, 0-1 %000017609Royal Attendant%"
+      "regimentOptions": "0-1 %000017609Royal Attendant%, Any %000001638Flesh-eater Courts%"
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Royal Beastflayers",
-      "points": 120,
+      "points": 110,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -2031,7 +2031,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Royal-Beastflayers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2047,7 +2047,7 @@
           {
             "name": "Hunter’s Instincts",
             "timing": "Passive",
-            "effect": "Effect: Enemy MONSTERS cannot use RAMPAGE abilities while they are in combat with this unit.\nIn addition, subtract 1 from the Damage characteristic of melee weapons used by enemy MONSTERS and BEAST units while they are in combat with this unit.",
+            "effect": "Effect: Enemy MONSTERS cannot use RAMPAGE abilities while they are in combat with this unit.\nIn addition, subtract 1 from the Damage characteristic of melee weapons used by enemy MONSTERS and BEASTS while they are in combat with this unit.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Start of Turn"
@@ -2072,7 +2072,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Royal Decapitator",
-      "points": 100,
+      "points": 80,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2083,7 +2083,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Royal-Decapitator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2131,7 +2131,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Viewed with unease even by fellow ghouls, the Royal Decapitators care only for the dealing of death. Dragging huge, tarnished axes behind them, they serve their lieges as gibbering executioners and delight in taking worthy heads.",
-      "regimentOptions": "Any %000001643SERFS%, 0-1 %000017587BEAST%",
+      "regimentOptions": "0-1 %000017587Beast%, Any %000001643Serfs%",
       "notes": "This HERO can join an eligible regiment as a Royal Attendant."
     },
     {
@@ -2148,7 +2148,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Royal-Terrorgheist",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2239,7 +2239,7 @@
         "control": "5",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Royal-Zombie-Dragon",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2319,7 +2319,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Scourge of Aqshy Royal Decapitator",
-      "points": 100,
+      "points": 90,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Hero",
@@ -2330,7 +2330,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Scourge-of-Aqshy-Royal-Decapitator",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2382,7 +2382,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Scourge of Aqshy Varghulf Courtier",
-      "points": 110,
+      "points": 90,
       "size": 1,
       "kind": "Scourge of Aqshy",
       "category": "Other",
@@ -2393,7 +2393,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Scourge-of-Aqshy-Varghulf-Courtier",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2462,7 +2462,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Scourge-of-Ghyran-Abhorrant-Ghoul-King",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -2473,12 +2473,12 @@
           "WIZARD (1)"
         ],
         "abilities": [
-          "The Kings Court",
+          "The King’s Court",
           "Long Live the King"
         ],
         "abilityDetails": [
           {
-            "name": "The Kings Court",
+            "name": "The King’s Court",
             "timing": "Passive",
             "effect": "Effect: Add 1 to the Attacks characteristic of melee weapons used by other friendly non-MONSTER FLESH-EATER COURTS HEROES while they are wholly within 12\" of this unit. In addition, add 1 to the Attacks characteristic of this unit’s melee weapons for each other friendly NON-MONSTER FLESH-EATER COURTS HERO wholly within 12\" of this unit, to a maximum of +3.",
             "kind": "Ability",
@@ -2488,7 +2488,7 @@
           {
             "name": "Long Live the King",
             "timing": "Passive",
-            "effect": "Effect: If this unit would be destroyed, before removing it from play, friendly non-UNIQUE FLESH-EATER COURTS units wholly within 12\" of this unit become enraged until the start of your next turn. Melee weapons used by friendly enraged units have Crit (Auto-wound) and score critical hits on unmodied hit rolls of 5+, even if this unit has been destroyed.",
+            "effect": "Effect: If this unit would be destroyed, before removing it from play, friendly non-UNIQUE FLESH-EATER COURTS units wholly within 12\" of this unit become enraged until the start of your next turn. Melee weapons used by friendly enraged units have Crit (Auto-wound) and score critical hits on unmodified hit rolls of 5+, even if this unit has been destroyed.",
             "kind": "Ability",
             "type": "Offensive",
             "phase": "Combat Phase"
@@ -2526,7 +2526,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Scourge-of-Ghyran-Abhorrant-Gorewarden",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -2591,7 +2591,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/The-Grymwatch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2655,7 +2655,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/The-Skinnerkin",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",
@@ -2708,7 +2708,7 @@
     {
       "faction": "Flesh-eater Courts",
       "name": "Ushoran, Mortarch of Delusion",
-      "points": 450,
+      "points": 430,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -2719,7 +2719,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Ushoran-Mortarch-of-Delusion",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ABHORRANT",
           "DEATH",
@@ -2809,12 +2809,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "An ancient and monstrous lord amongst vampires, Ushoran is one of the most dreaded of Nagash’s Mortarch servants. He is a font of cursed madness, escalating the mania of his ghoul servants even as he annihilates foes with talon and gore-splattered sceptre.",
-      "regimentOptions": "Any %000001638FLESH-EATER COURTS%, Any %000017609Royal Attendant%"
+      "regimentOptions": "Any %000017609Royal Attendant%, Any %000001638Flesh-eater Courts%"
     },
     {
       "faction": "Flesh-eater Courts",
       "name": "Varghulf Courtier",
-      "points": 100,
+      "points": 80,
       "size": 1,
       "kind": "",
       "category": "Other",
@@ -2825,7 +2825,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/flesh-eater-courts/Varghulf-Courtier",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "DEATH",
           "FLESH-EATER COURTS",

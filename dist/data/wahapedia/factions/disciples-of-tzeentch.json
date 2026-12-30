@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "DoT",
     "name": "Disciples of Tzeentch",
@@ -265,7 +265,7 @@
               "name": "WYRDFLAME HAZE",
               "timing": "Your Hero Phase",
               "declare": "Pick a friendly DISCIPLES OF TZEENTCH WIZARD to cast this spell, then make a casting roll of 2D6.",
-              "effect": "Until the start of your next turn, friendly DISCIPLES OF TEENTCH units are not visible to enemy units more than 12\" from them while those friendly units are wholly within 12\" of a friendly DISCIPLES OF TZEENTCH unit that was set up in the same turn.",
+              "effect": "Until the start of your next turn, friendly DISCIPLES OF TZEENTCH units are not visible to enemy units more than 12\" from them while those friendly units are wholly within 12\" of a friendly DISCIPLES OF TZEENTCH unit that was set up in the same turn.",
               "value": "6",
               "unitLinks": []
             },
@@ -385,7 +385,7 @@
         "control": "-",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Argent-Shard",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DISCIPLES OF TZEENTCH",
@@ -423,7 +423,7 @@
     {
       "faction": "Disciples of Tzeentch",
       "name": "Blue Horrors and Brimstone Horrors",
-      "points": 120,
+      "points": 130,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -434,7 +434,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Blue-Horrors-and-Brimstone-Horrors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -496,7 +496,7 @@
     {
       "faction": "Disciples of Tzeentch",
       "name": "Burning Chariot of Tzeentch",
-      "points": 130,
+      "points": 140,
       "size": 1,
       "kind": "",
       "category": "War Machine",
@@ -507,7 +507,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Burning-Chariot-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -523,7 +523,7 @@
           {
             "name": "Fiery Death From Above",
             "timing": "Once Per Turn (Army), Any Charge Phase",
-            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Effect: Roll a D3. On a 1, gain 1 fate point. On a 2+:\n• Inflict an amount of mortal damage on the target equal to the roll.\n• This unit can immediately use a RETREAT ability as if it were your movement phase. No mortal damage is inflicted on this unit by that RETREAT ability.",
+            "effect": "Declare: If this unit charged this turn, pick a visible enemy unit within 1\" of it to be the target.\nEffect: Roll a D3. On a 1, gain 1 fate point. On a 2+:\n• Inflict an amount of mortal damage on the target equal to the roll.\n• This unit can immediately use a RETREAT ability as if it were your movement phase. No mortal damage is inflicted on this unit by that RETREAT ability.",
             "kind": "Ability",
             "type": "Special",
             "phase": "Charge Phase"
@@ -580,7 +580,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Burning-Sigil-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DISCIPLES OF TZEENTCH",
@@ -620,7 +620,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Changecaster-Herald-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -673,7 +673,7 @@
     {
       "faction": "Disciples of Tzeentch",
       "name": "Chaos Spawn of Tzeentch",
-      "points": 60,
+      "points": 70,
       "size": 1,
       "kind": "",
       "category": "Other",
@@ -683,7 +683,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Chaos-Spawn-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DISCIPLES OF TZEENTCH",
@@ -750,7 +750,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Curseling-Eye-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -828,7 +828,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Daemonic-Simulacrum",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DISCIPLES OF TZEENTCH",
@@ -880,7 +880,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Ephilim-s-Pandaemonium",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -957,7 +957,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Exalted-Flamer-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1029,7 +1029,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Eyes-of-the-Nine",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -1093,7 +1093,7 @@
     {
       "faction": "Disciples of Tzeentch",
       "name": "Fatemaster",
-      "points": 150,
+      "points": 170,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1103,7 +1103,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Fatemaster",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -1167,7 +1167,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Fatemaster-on-Disc-of-Tzeentch-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -1240,7 +1240,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Fateskimmer-Herald-of-Tzeentch-on-Burning-Chariot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1313,7 +1313,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Flamers-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1387,7 +1387,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Fluxmaster-Herald-of-Tzeentch-on-Disc",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1464,7 +1464,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Gaunt-Summoner",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1483,7 +1483,7 @@
           {
             "name": "Masters of the Silver Towers",
             "timing": "Passive",
-            "effect": "Effect: Enemy units cannot end a charge move within 1/2\" of a friendly Argent Shard that is wholly within 12\" of this unit and was set up on the battlefield in the same turn.",
+            "effect": "Effect: Any number of friendly Argent Shards can use the ‘Sorcerous Duplication’ ability in the same phase.",
             "kind": "Ability",
             "type": "Movement",
             "phase": "Charge Phase"
@@ -1499,7 +1499,7 @@
           {
             "name": "Leaden Limbs",
             "timing": "Your Hero Phase",
-            "effect": "Declare: Pick a visible enemy unit within 18\" of this unit to be the target, then make a casting roll of 2D6.\nEffect: Effect: Until the start of your next turn:\n• Halve the target’s Move characteristic.\n• The effects of the ‘FLY’ ability do not apply to the target.",
+            "effect": "Declare: Pick a visible enemy unit within 18\" of this unit to be the target, then make a casting roll of 2D6.\nEffect: Until the start of your next turn:\n• Halve the target’s Move characteristic.\n• The effects of the ‘FLY’ ability do not apply to the target.",
             "kind": "Ability",
             "type": "Movement",
             "keywords": "Spell",
@@ -1551,7 +1551,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Gaunt-Summoner-on-Disc-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1571,7 +1571,7 @@
           {
             "name": "Masters of the Silver Towers",
             "timing": "Passive",
-            "effect": "Effect: Enemy units cannot end a charge move within 1/2\" of a friendly Argent Shard that is wholly within 12\" of this unit and was set up on the battlefield in the same turn.",
+            "effect": "Effect: Any number of friendly Argent Shards can use the ‘Sorcerous Duplication’ ability in the same phase.",
             "kind": "Ability",
             "type": "Movement",
             "phase": "Charge Phase"
@@ -1647,7 +1647,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Jade-Obelisk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -1716,7 +1716,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Kairic-Acolytes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -1757,7 +1757,7 @@
     {
       "faction": "Disciples of Tzeentch",
       "name": "Kairos Fateweaver",
-      "points": 400,
+      "points": 380,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1768,7 +1768,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Kairos-Fateweaver",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1857,12 +1857,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Kairos Fateweaver can see the past and the future, and he uses this ability to twist destiny to suit his own malevolent purposes. The twin‑headed terror is a master of magic known as the Oracle of Tzeentch – wherever he goes, change is sure to follow.",
-      "regimentOptions": "0-1 %000012341Tzeentchian Deceiver%, Any %000006191DISCIPLES OF TZEENTCH%, 0-1 %000012342Arcanite Cabalist%"
+      "regimentOptions": "0-1 %000012341Tzeentchian Deceiver%, 0-1 %000012342Arcanite Cabalist%, Any %000006191Disciples of Tzeentch%"
     },
     {
       "faction": "Disciples of Tzeentch",
       "name": "Lord of Change",
-      "points": 380,
+      "points": 390,
       "size": 1,
       "kind": "",
       "category": "Hero",
@@ -1873,7 +1873,7 @@
         "control": "5",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Lord-of-Change",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -1956,7 +1956,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "The greatest of Tzeentch’s daemons, the Lords of Change shimmer with raw magic. With a flick of their claws, they can hurl foes into the nightmarish Realm of Chaos, blast enemies with wyrdfire or drive them insane with illusions and reality-warping spells.",
-      "regimentOptions": "0-1 %000012341Tzeentchian Deceiver%, Any %000006191DISCIPLES OF TZEENTCH%, 0-1 %000012342Arcanite Cabalist%"
+      "regimentOptions": "0-1 %000012341Tzeentchian Deceiver%, 0-1 %000012342Arcanite Cabalist%, Any %000006191Disciples of Tzeentch%"
     },
     {
       "faction": "Disciples of Tzeentch",
@@ -1971,7 +1971,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Magister",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2049,7 +2049,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Magister-on-Disc-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2119,7 +2119,7 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Magisters are powerful sorcerers in service to Tzeentch. Filled with eldritch energies as they ride their Disc of Tzeentch, they unleash a magical onslaught to annihilate the foe, channelling the surging energies of change in order to redouble their own warriors’ attacks.",
-      "regimentOptions": "Any %000007461ARCANITE%, 0-1 %000012342Arcanite Cabalist%"
+      "regimentOptions": "0-1 %000012342Arcanite Cabalist%, Any %000007461Arcanite%"
     },
     {
       "faction": "Disciples of Tzeentch",
@@ -2135,7 +2135,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Ogroid-Thaumaturge",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2146,12 +2146,12 @@
           "WIZARD (1)"
         ],
         "abilities": [
-          "Thaumaturge Hunger",
+          "Thaumaturgic Hunger",
           "Arcane Absorption"
         ],
         "abilityDetails": [
           {
-            "name": "Thaumaturge Hunger",
+            "name": "Thaumaturgic Hunger",
             "timing": "Reaction: Opponent declared a SPELL ability for a unit within 30\" of this unit",
             "effect": "Effect: This unit can move 6\". It can move into combat and must end that move closer to the caster. If this unit was in combat at the start of the move, it must end that move in combat.",
             "kind": "Ability",
@@ -2202,7 +2202,7 @@
     {
       "faction": "Disciples of Tzeentch",
       "name": "Pink Horrors",
-      "points": 170,
+      "points": 160,
       "size": 10,
       "kind": "",
       "category": "Infantry",
@@ -2213,7 +2213,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Pink-Horrors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2270,7 +2270,7 @@
       "name": "Pyrofane Fusil-Major on Ogor Warhulk",
       "points": 180,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "Hero",
       "profile": {
         "move": "5\"",
@@ -2278,7 +2278,7 @@
         "save": "3+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Pyrofane-Fusil-Major-on-Ogor-Warhulk",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2336,17 +2336,17 @@
         ]
       },
       "source": "Pyrofane Cult",
-      "canReinforce": true,
+      "canReinforce": false,
       "flavour": "It is uncommon but far from unheard of for senior officers in Sigmar’s mortal armies to turn their cloak. Fusil-Majors bearing the flesh-scorched brand of the Pyrofane Cult have been sighted overseeing uprisings in burning cities, their dull-witted Ogor Warhulks quite happy to commit acts of violent betrayal in exchange for piles of roasted meat.",
-      "regimentOptions": "0-1 %000019015Pyrozealot%, Any %000018990PYROFANE%",
-      "notes": "This HERO can join an eligible regiment as a Pyrozealot."
+      "regimentOptions": "Any %000018990Pyrofane%",
+      "notes": "Legends Warscroll\nThis unit can only be included in a Pyrofane Cult Army of Renown. This HERO can join an eligible regiment as a Tzeentchian Deceiver."
     },
     {
       "faction": "Disciples of Tzeentch",
       "name": "Pyrofane Fusiliers",
       "points": 120,
       "size": 10,
-      "kind": "",
+      "kind": "Legends",
       "category": "Infantry",
       "profile": {
         "move": "5\"",
@@ -2354,7 +2354,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Pyrofane-Fusiliers",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2434,14 +2434,15 @@
       "source": "Pyrofane Cult",
       "canReinforce": true,
       "flavour": "Many of the God-King’s hard-fighting Fusiliers fall victim to the lure of the Pyrofane Cult, developing a grim obsession with blazing fingerbite powder and the thunderous flash of a well-aimed volley. Tutored by Pyrofane agents, these traitorous soldiers carve infernal runes into their ammunition that cause each round to explode in a deadly flame-burst upon impact.",
-      "regimentOptions": "Daemon, Infantry"
+      "regimentOptions": "Infantry",
+      "notes": "Legends Warscroll\nThis unit can only be included in a Pyrofane Cult Army of Renown."
     },
     {
       "faction": "Disciples of Tzeentch",
       "name": "Pyrofane Great Cannon",
       "points": 130,
       "size": 1,
-      "kind": "",
+      "kind": "Legends",
       "category": "War Machine",
       "profile": {
         "move": "3\"",
@@ -2449,7 +2450,7 @@
         "save": "4+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Pyrofane-Great-Cannon-1",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2518,14 +2519,15 @@
       "source": "Pyrofane Cult",
       "canReinforce": false,
       "flavour": "The Great Cannons of the Ironweld are some of the most prized and devastating artillery pieces available to Sigmar’s mortal armies. They are highly sought after by Pyrofane Cultists, who pack the weapons’ great barrels with sorcerous fire-crystals and use them to spread indiscriminate fire and devastation across the battlefield.",
-      "regimentOptions": "Daemon, Infantry"
+      "regimentOptions": "War Machine",
+      "notes": "Legends Warscroll\nThis unit can only be included in a Pyrofane Cult Army of Renown."
     },
     {
       "faction": "Disciples of Tzeentch",
       "name": "Pyrofane Steelhelms",
       "points": 100,
       "size": 10,
-      "kind": "",
+      "kind": "Legends",
       "category": "Infantry",
       "profile": {
         "move": "5\"",
@@ -2533,7 +2535,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Pyrofane-Steelhelms",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2572,7 +2574,8 @@
       "source": "Pyrofane Cult",
       "canReinforce": true,
       "flavour": "Steelhelms are the long-suffering and unsung heroes of the Sigmarite cause. Considering the brutal reality of their day-to-day existence, it is hardly surprising that many of these grizzled foot-sloggers are tempted by the brimstone promises of Pyrofane agents, offering them a means to rise up and immolate those who have oppressed them.",
-      "regimentOptions": "Daemon, Infantry",
+      "regimentOptions": "Infantry",
+      "notes": "Legends Warscroll\nThis unit can only be included in a Pyrofane Cult Army of Renown.",
       "description": "This unit's musician and standard bearer are the same model."
     },
     {
@@ -2589,7 +2592,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Scourge-of-Aqshy-Ogroid-Thaumaturge",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2666,7 +2669,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Scourge-of-Aqshy-Screamers-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2727,7 +2730,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Scourge-of-Ghyran-Kairic-Acolytes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2787,7 +2790,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Scourge-of-Ghyran-Ogroid-Thaumaturge",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -2863,7 +2866,7 @@
         "control": "1",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Screamers-of-Tzeentch",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2925,7 +2928,7 @@
         "control": "2",
         "ward": "6+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/The-Blue-Scribes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -2987,7 +2990,7 @@
       "source": "Legends Warscrolls",
       "canReinforce": false,
       "flavour": "Tzeentch created two daemons, P’tarix and Xirat’p, for the sole purpose of learning every spell in existence. The Blue Scribes, as they are known, ride their Disc of Tzeentch through the realms seeking every fragment of arcana.",
-      "regimentOptions": "Any %000007449DAEMON%, 0-1 %000012341Tzeentchian Deceiver%"
+      "regimentOptions": "0-1 %000012341Tzeentchian Deceiver%, Any %000007449Daemon%"
     },
     {
       "faction": "Disciples of Tzeentch",
@@ -3003,7 +3006,7 @@
         "control": "2",
         "ward": "5+",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/The-Changeling",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DAEMON",
@@ -3080,7 +3083,7 @@
         "ward": "6+",
         "banishment": "7",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Tome-of-Eyes",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "CHAOS",
           "DISCIPLES OF TZEENTCH",
@@ -3130,7 +3133,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Tzaangor-Enlightened",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -3192,7 +3195,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Tzaangor-Enlightened-on-Foot",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -3244,7 +3247,7 @@
         "save": "5+",
         "control": "2",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Tzaangor-Shaman",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -3317,7 +3320,7 @@
         "save": "4+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Tzaangor-Skyfires",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",
@@ -3399,7 +3402,7 @@
         "save": "5+",
         "control": "1",
         "url": "https://wahapedia.ru/aos4/factions/disciples-of-tzeentch/Tzaangors",
-        "retrieved": "2026-10-22",
+        "retrieved": "2026-12-20",
         "keywords": [
           "ARCANITE",
           "CHAOS",

@@ -1,12 +1,13 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "faction": {
     "id": "FY",
     "name": "Fyreslayers",
     "slug": "fyreslayers",
     "url": "https://wahapedia.ru/aos4/factions/fyreslayers",
-    "count": 27
+    "count": 27,
+    "deprecated": true
   },
   "rules": {
     "battleTraits": [
@@ -321,7 +322,7 @@
   "entries": [
     {
       "faction": "Fyreslayers",
-      "name": "Auric Flamekeeper",
+      "name": "Auric Flamekeeper (deprecated)",
       "points": 80,
       "size": 1,
       "kind": "",
@@ -371,11 +372,12 @@
       "canReinforce": false,
       "flavour": "To the martial society of the Fyreslayers, death in battle is considered an honour – and often a certainty. It is for this reason that the solemn Auric Flamekeepers walk amongst their brethren, committing bodies to the flames and retrieving ur-gold runes from their flesh. In this way, the fallen might one day return to fight alongside Grimnir in the Doomgron – the final battle against darkness and malice. Despite their funerary obligations, like any other Fyreslayer, the Flamekeepers are formidable warriors. They take to battle in the most dire of circumstances, where their kin seek to emulate Grimnir’s last stand against his nemesis Vulcatrix.\nEach Flamekeeper carries a Masterflame Rune, a simmering ember of the First Fire that erupted in the wake of Grimnir’s shattering. Whenever a Fyreslayer warrior falls in proximity to this artefact, the blazing power within them is drawn forth; the ur-gold hammered into their body glows with a blinding light as their flesh and spirit is returned to the flames. A",
       "regimentOptions": "Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen"
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Hearthguard",
+      "name": "Auric Hearthguard (deprecated)",
       "points": 120,
       "size": 5,
       "kind": "",
@@ -436,11 +438,12 @@
       "source": "",
       "canReinforce": true,
       "flavour": "The warriors of the Auric Hearthguard are renowned for their steadfast bravery – holding ground no matter how dire the circumstances and facing even certain doom without abandoning their duty. They are tasked with guarding the forge-temple of their magmahold where ur-gold is stored and runes are forged. The absolute importance of this sacred site leads the Zharrgrim priesthood to handpick its guardians from the hold’s ranks, chosen for their implacability as much as their martial prowess. Small groups of them will often fight as bodyguards to the Zharrgrim priests, allowing their wards to safely retrieve more ur-gold deposits.\nOf course, warriors of the Auric Hearthguard are as fiery and belligerent as any of their kin. However, they channel their battle-fury not into wild swings and reckless charges but into focusing the flaming devastation of their favoured weapon: the magmapike. These ornate hand-cannons spew a ceaseless barrage of superheated lava at their target, each blazing missile capable of me",
-      "regimentOptions": "Duardin, Infantry"
+      "regimentOptions": "Duardin, Infantry",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Runefather",
+      "name": "Auric Runefather (deprecated)",
       "points": 130,
       "size": 1,
       "kind": "",
@@ -499,11 +502,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Glorious lodge leaders and warriors both, the Auric Runefathers take to battle with the fury of Grimnir burning in their very veins. So fearsome are these grizzled and venerable kings that enemies have been known to flee rather than trade blows with a Runefather’s greataxe. Each one carries a mountain of responsibility upon their broad shoulders, ensuring their lodge receives a steady flow of ur-gold through which it can release the essence of their dead god. A Runefather’s rule is measured by foes they have defeated and ur gold gathered during their reign. Many of the riches and artefacts they accrue are sealed in vaults to which they alone bear the key.\nAs a leader that has proven themselves the most worthy Runeson of their many siblings and who has won glory a hundred times over, Runefathers are formidable warlords, their battle-lust tempered with experience. The lordly presence of a Runefather, surrounded by the bravest and most capable warriors of the lodge, inspires the warbands of the fyrd to fi",
-      "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, Any %000001150Fyreslayers%"
+      "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, Any %000001150Fyreslayers%",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Runefather on Magmadroth",
+      "name": "Auric Runefather on Magmadroth (deprecated)",
       "points": 320,
       "size": 1,
       "kind": "",
@@ -613,11 +617,12 @@
       "canReinforce": false,
       "flavour": "Glorious lodge leaders and warriors both, the Auric Runefathers take to battle with the fury of Grimnir burning in their very veins. So fearsome are these grizzled and venerable kings that enemies have been known to flee rather than trade blows with a Runefather’s greataxe. Each one carries a mountain of responsibility upon their broad shoulders, ensuring their lodge receives a steady flow of ur-gold through which it can release the essence of their dead god. A Runefather’s rule is measured by foes they have defeated and ur gold gathered during their reign. Many of the riches and artefacts they accrue are sealed in vaults to which they alone bear the key.\nParticularly storied Runefathers sometimes ride to battle on the backs of fire-breathing Magmadroths. These great salamanders are the descendants of Vulcatrix, the beast that died in battle with Grimnir centuries before. It is said only those who possess exceptional will and prowess can tame these creatures. Those that ride to war atop a Magmadroth co",
       "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, 0-1 %000013863Vulcatrix’s Chosen%, Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen."
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Runemaster",
+      "name": "Auric Runemaster (deprecated)",
       "points": 160,
       "size": 1,
       "kind": "",
@@ -678,11 +683,12 @@
       "canReinforce": false,
       "flavour": "Auric Runemasters are revered high priests of a lodge’s Zharrgrim. It is they who craft the ur-gold runes that are hammered into Fyreslayer flesh, granting the bearer a sliver of the power of Grimnir. Auric Runemasters are attuned to their deity like no other and their ability to detect deposits of ur-gold is unmatched.\nUnlike a Runesmiter, a Runemaster has tempered their fiery nature and draws upon their connection to Grimnir’s divine power to offer invaluable counsel to their Runefather. Not even the most rash of lodge leaders would make decisions on matters of ur-gold or war without first consulting their Runemaster. The role of spiritual advisor, however, does not mean that a Runemaster is a peaceful individual. Rather, they are able to think with a rational head while channelling emotions into manifestations of blazing magmic energy.\nEach Runemaster carries a brazier-staff lit by the flames of his magmahold’s master forge. By slamming the base of their staff upon the ground, the battlefield",
       "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen"
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Runesmiter",
+      "name": "Auric Runesmiter (deprecated)",
       "points": 110,
       "size": 1,
       "kind": "",
@@ -743,11 +749,12 @@
       "canReinforce": false,
       "flavour": "The prayers of an Auric Runesmiter are a war cry and their blessings are blazing coronas of flame. Within the thick of the fighting, their chants become burning energy made manifest, for battle is the domain of their ancestral god Grimnir. These members of the Zharrgrim priesthood are responsible for accruing ur-gold, and will take to the fore of battle to deliver their sermons to the warriors fighting to retrieve it. With shouted tales of ancestral heroics, their own battle-joy swells until divine energy sparks out from them in waves. Any warriors around the Runesmiters are inspired by their rumbling chants, filling them with vigour and righteous fury. This causes their ur-gold runes to blaze and sparkle as Grimnir’s essence responds in kind, filling their bearers with fell-handed power.\nThe Runesmiters have a deep knowledge of metal and rock thanks to their affinity with their holy fires. As a result, many have developed other, more elemental powers. They can control magmic forces, summon cinderstorm",
       "regimentOptions": "Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen"
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Runesmiter on Magmadroth",
+      "name": "Auric Runesmiter on Magmadroth (deprecated)",
       "points": 280,
       "size": 1,
       "kind": "",
@@ -857,11 +864,12 @@
       "canReinforce": false,
       "flavour": "The prayers of an Auric Runesmiter are a war cry and their blessings are blazing coronas of flame. Within the thick of the fighting, their chants become burning energy made manifest, for battle is the domain of their ancestral god Grimnir. These members of the Zharrgrim priesthood are responsible for accruing ur-gold, and will take to the fore of battle to deliver their sermons to the warriors fighting to retrieve it. With shouted tales of ancestral heroics, their own battle-joy swells until divine energy sparks out from them in waves. Any warriors around the Runesmiters are inspired by their rumbling chants, filling them with vigour and righteous fury. This causes their ur-gold runes to blaze and sparkle as Grimnir’s essence responds in kind, filling their bearers with fell-handed power.\nThe most powerful Runesmiters of the Zarrgrim Priesthood will ride to battle upon the backs of Magmadroths. These great salamanders are the descendants of Vulcatrix, the beast that died in battle with Grimnir centurie",
       "regimentOptions": "Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen"
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Runeson",
+      "name": "Auric Runeson (deprecated)",
       "points": 90,
       "size": 1,
       "kind": "",
@@ -921,11 +929,12 @@
       "canReinforce": false,
       "flavour": "The fury of youth blazes in the blood of the Auric Runesons. Fyreslayer tradition maintains that when a Runefather perishes, the most capable of his offspring will inherit rulership of the lodge. An Auric Runeson must prove their worth constantly if they wish to outshine their many siblings. This ruthless hunger for glory leads them to recklessly seek out the part of the battlefield where the fighting is thickest – and their eagerness for the most challenging fights often leads them to plunge into danger with a fearlessness remarkable even for Fyreslayers.\nSeeking to forge their own legend, many Auric Runesons will strike out alone with a band of their closest followers. On their travels they will earn great bounties of ur-gold and hunt down the most ferocious monsters to slay, often returning to their Runefather with severed heads or stripped hides to display as trophies. Each is trained from youth with the artefact weapons of their ancestors, making each a powerhouse in their own right that will only",
       "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Auric Runeson on Magmadroth",
+      "name": "Auric Runeson on Magmadroth (deprecated)",
       "points": 240,
       "size": 1,
       "kind": "",
@@ -1034,11 +1043,12 @@
       "canReinforce": false,
       "flavour": "The fury of youth blazes in the blood of the Auric Runesons. Fyreslayer tradition maintains that when a Runefather perishes, the most capable of his offspring will inherit rulership of the lodge. An Auric Runeson must prove their worth constantly if they wish to outshine their many siblings. This ruthless hunger for glory leads them to recklessly seek out the part of the battlefield where the fighting is thickest – and their eagerness for the most challenging fights often leads them to plunge into danger with a fearlessness remarkable even for Fyreslayers.\nSome Runesons will ride to battle upon the backs of flame spitting Magmadroths. These great salamanders are the descendants of Vulcatrix, the beast that died in battle with Grimnir centuries before. It is said only those who possess exceptional will and prowess can tame these creatures. Many Runesons raise their Magmadroths from infancy, seeing this as another way in which they can prove their worthiness as a potential leader. Those that ride to war",
       "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen."
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Battlesmith",
+      "name": "Battlesmith (deprecated)",
       "points": 100,
       "size": 1,
       "kind": "",
@@ -1097,11 +1107,12 @@
       "canReinforce": false,
       "flavour": "Ancestral reverence is at the centre of duardin culture, and the Fyreslayers are no different. It is the sacred task of the Battlesmith to rouse their kin, both around the fire and in the heat of battle, by chanting the great sagas of their forebears. In turn, the fyrds fight ever harder, forging their own legends for the Battlesmith to observe and record.\nOf course, to inspire the front lines in such a way demands incredible fighting prowess of the Battlesmiths. Each is handpicked by a lodge’s Runefather from amidst its finest forge workers, ensuring they possess immense strength and a knack for slicing up foes with a fyresteel axe. They are expected to strike their own icons of Grimnir to hold aloft in battle, and the sight of such fearsome totems stoke the inner flames of all Fyreslayers and rally them around it with renewed strength. Any warriors within earshot of a Battlesmith booming legends of old finds themselves rekindled in spirit, their ur-gold runes blazing with Grimnir’s power.",
       "regimentOptions": "Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Doomseeker",
+      "name": "Doomseeker (deprecated)",
       "points": 80,
       "size": 1,
       "kind": "",
@@ -1160,11 +1171,12 @@
       "canReinforce": false,
       "flavour": "Hacking through foes in an arc of fire and splattering blood, the Doomseekers fight with no regard for their own safety. These reckless warriors have sworn the barazakdum, or doom-oath in the Azyrite tongue, and have departed in search of a death worthy of legend. Each Doomseeker will make this vow for a different reason. Some will do so to restore their honour after breaking a vow or failing in their duty.\nA Doomseeker will take on any foe, no matter how outmatched they might be. Their life no longer holds any value other than to die a meaningful death, so these warriors will slash and maim until their last breath rattles in their lungs.\nBefore setting off from their lodge for the last time, a Doomseeker will forge themselves a final weapon using the ever-burning flames of their master forge. This creates a weapon that is eternally wreathed in that flame, allowing one final connection between a Doomseeker and their estranged kin. They also carry a runic war-iron in their off hand that absorbs s",
       "regimentOptions": "Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Grimhold Exile",
+      "name": "Grimhold Exile (deprecated)",
       "points": 90,
       "size": 1,
       "kind": "",
@@ -1224,11 +1236,12 @@
       "canReinforce": false,
       "flavour": "To be a Grimhold Exile is to become an orphan of war, the last survivor of a magmahold that has fallen to ruin. Whilst many Fyreslayers would break upon the advent of such tragedy, these Exiles are souls of a rarer breed: duardin whose resolve cannot be broken no matter the unthinkable grief they have suffered. They are not deathseekers, but agents of retribution, determined to ensure the legacy of their people survives.\nWhen battle is joined, Grimhold Exiles transform into roaring agents of vengeance, with each blow from their hammers carrying Grimnir’s own blazing wrath. An Exile’s hammers are imbued with a portion of the Zharrkhul – the legendary Master Flame, ignited during the ancestor-god’s violent demise, that burns at the heart of each magmahold. Along with the ur-gold runes they stamp into their bodies, the Master Flame is the closest connection Grimnir’s cult have to their fallen deity. Some Grimhold Exiles seek to one day found a new magmahold, using the fragment of the Zharrkhul they carry",
       "regimentOptions": "Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Grimwrath Berzerker",
+      "name": "Grimwrath Berzerker (deprecated)",
       "points": 110,
       "size": 1,
       "kind": "",
@@ -1287,11 +1300,12 @@
       "canReinforce": false,
       "flavour": "A Grimwrath Berzerker is the greatest warrior of their lodge, a surly champion touched by the volatile battle-fury of Grimnir. Wielding a two handed fyrestorm greataxe, these grizzled duardin cut a swathe of ruin through their foes, spitting insults and blood-curdling threats all the while.\nThese truculent warriors are solitary in nature, eschewing the camaraderie of their kin and refusing to answer to anyone but the lodge’s Runefather. This may be due to the source of their power – dozens of ur-gold runes are embedded into their bodies, imbuing them with the strength of an inferno and the divine rage of Grimnir himself. Most Fyreslayers cannot bear more than a few ur-gold runes at a time, and only the few that survive and overcome the gruelling, often lethal, Tests of Wrath are said to have the soul of a Grimwrath. The only place they truly feel at peace is in the heart of battle, entering a state of such focused fury that their greataxe becomes a fiery blur of motion.",
       "regimentOptions": "Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen."
+      "notes": "This HERO can join an eligible regiment as Grimnir’s Chosen.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Grombrindal, The White Dwarf",
+      "name": "Grombrindal, The White Dwarf (deprecated)",
       "points": 360,
       "size": 1,
       "kind": "Legends",
@@ -1368,11 +1382,12 @@
       "canReinforce": false,
       "flavour": "Reforged by Grungni to unite the duardin of the Mortal realms, Grombrindal – the White Dwarf – has become the living embodiment of his people.",
       "regimentOptions": "Any %000018858ORDER DUARDIN% units",
-      "notes": "Legends Warscroll"
+      "notes": "Legends Warscroll",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Hearthguard Berzerker with Berzerker Broadaxes",
+      "name": "Hearthguard Berzerker with Berzerker Broadaxes (deprecated)",
       "points": 100,
       "size": 5,
       "kind": "",
@@ -1430,11 +1445,12 @@
       "source": "",
       "canReinforce": true,
       "flavour": "The most skilled warriors of a magmahold are granted a place within the Hearthguard Berzerkers. These elite warriors are bodyguards to the royal family – the Auric Runefather and his Runesons. Hearthguard Berzerkers wield two-handed weapons, the better to keep the enemy at a distance from their ward. The deadly Berzerker broadaxe is a mighty weapon capable of splitting an ogor in two, while the flamestrike poleaxe features both a cleaving blade and a fiery brazier attached to the haft by a heavy chain.\nThose deemed skilled enough warriors to join the Hearthguard Berzerkers are first invited to partake in ceremonial battles. Known as the Trials of Grimfyre, they involve the slaying of a gauntlet of beasts and monsters. Those who survive are allowed to pledge their oath of service, and in return are gifted their fireblessed weapon from the Runefather himself. The trials are a reflection of the challenges that await these warriors, for they must be prepared to lay down their lives unquestioningly for thei",
-      "regimentOptions": "Duardin, Infantry"
+      "regimentOptions": "Duardin, Infantry",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Hearthguard Berzerkers with Flamestrike Poleaxes",
+      "name": "Hearthguard Berzerkers with Flamestrike Poleaxes (deprecated)",
       "points": 110,
       "size": 5,
       "kind": "",
@@ -1492,11 +1508,12 @@
       "source": "",
       "canReinforce": true,
       "flavour": "The most skilled warriors of a magmahold are granted a place within the Hearthguard Berzerkers. These elite warriors are bodyguards to the royal family – the Auric Runefather and his Runesons. Hearthguard Berzerkers wield two-handed weapons, the better to keep the enemy at a distance from their ward. The deadly Berzerker broadaxe is a mighty weapon capable of splitting an ogor in two, while the flamestrike poleaxe features both a cleaving blade and a fiery brazier attached to the haft by a heavy chain.\nThose deemed skilled enough warriors to join the Hearthguard Berzerkers are first invited to partake in ceremonial battles. Known as the Trials of Grimfyre, they involve the slaying of a gauntlet of beasts and monsters. Those who survive are allowed to pledge their oath of service, and in return are gifted their fireblessed weapon from the Runefather himself. The trials are a reflection of the challenges that await these warriors, for they must be prepared to lay down their lives unquestioningly for thei",
-      "regimentOptions": "Duardin, Infantry"
+      "regimentOptions": "Duardin, Infantry",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Magmic Battleforge",
+      "name": "Magmic Battleforge (deprecated)",
       "points": 0,
       "size": 1,
       "kind": "",
@@ -1541,11 +1558,12 @@
       "source": "",
       "canReinforce": false,
       "flavour": "Totems in Grimnir or Vulcatrix’s image have long been raised during battle to instil courage in warriors and empower the runes embedded in their flesh. The Magmic Battleforge does this on a much larger scale. Formed in moments from molten blood of the land, the Battleforge is a manifestation of Grimnir’s fury fused with the white-hot fires of Vulcatrix. It takes the form of the duardin ancestor-god, burning bright with Aqshian flames, and inspires all Fyreslayers who look upon it. This mystic furnace can be summoned to a battlefield, where its elemental heat can ignite ur-gold runes and stoke the powers of the Zharrgrim.\nDrawing upon the powerful elemental energies burning within the Magmic Battleforge, a Zharrgrim priest casts clouds of cinders adrift on the air, imbuing those of their sacred order with power afresh. In times of need, a Zharrgrim priest may expend all of the Battleforge’s power, igniting the ur gold runes of their Fyreslayer kin and infusing the warriors with supernatural strength.",
-      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Impassable, Obscuring"
+      "description": "The following universal terrain abilities apply to this terrain feature (Terrain, 1.2):\nCover, Impassable, Obscuring",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Molten Infernoth",
+      "name": "Molten Infernoth (deprecated)",
       "points": 0,
       "size": 1,
       "kind": "",
@@ -1605,11 +1623,12 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "At the peak of battle, if foes threaten to overwhelm the fyrd and the duardin are severely outnumbered, a Zharrgrim priest will begin a guttural chant with devastating results. This is the summons for a Molten Infernoth, an elemental manifestation that personifies the blazing wrath of Vulcatrix. As the war-chant grows in fury, this fiery avatar will come bursting out of the realm’s crust in a magmic swell of rock and flame.\nThis ferocious entity lumbers across the battlefield, wading through solid earth as if it were water and leaving a glowing, igneous wake. It blasts enemies with raging torrents of lava that can immolate front lines in an instant. Its likeness to the ur‑droth godbeast Vulcatrix inspires all Fyreslayers that look upon it, causing them to fight ever harder, not wanting to shame Grimnir’s memory by appearing weak in the face of his killer. This elemental manifestation will stop at nothing to vanquish the Fyreslayer’s foes. As soon as the immediate threats are dealt with, it will melt it"
+      "flavour": "At the peak of battle, if foes threaten to overwhelm the fyrd and the duardin are severely outnumbered, a Zharrgrim priest will begin a guttural chant with devastating results. This is the summons for a Molten Infernoth, an elemental manifestation that personifies the blazing wrath of Vulcatrix. As the war-chant grows in fury, this fiery avatar will come bursting out of the realm’s crust in a magmic swell of rock and flame.\nThis ferocious entity lumbers across the battlefield, wading through solid earth as if it were water and leaving a glowing, igneous wake. It blasts enemies with raging torrents of lava that can immolate front lines in an instant. Its likeness to the ur‑droth godbeast Vulcatrix inspires all Fyreslayers that look upon it, causing them to fight ever harder, not wanting to shame Grimnir’s memory by appearing weak in the face of his killer. This elemental manifestation will stop at nothing to vanquish the Fyreslayer’s foes. As soon as the immediate threats are dealt with, it will melt it",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Runic Fyrewall",
+      "name": "Runic Fyrewall (deprecated)",
       "points": 0,
       "size": 1,
       "kind": "",
@@ -1645,11 +1664,12 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "By calling upon the blazing heat of the realms beneath their feet, the Zharrgrim priests manipulate the battlefield in their allies’ favour. At a roared command, a Runic Fyrewall can be raised from the fiery chasms far beneath their soot-stained feet. These walls are formed of magma and gold that permanently lick with flames, suffused with the passionate energy of their summoner’s prayer. Glinting with runes, this scintillating barrier bars the enemy’s path and protects the flanks of the Fyreslayers’ fyrds as they press ever forward.\nThe leaping flames of a Runic Fyrewall act as a barrier that only creatures born offire can pass. The advancing fyrd can clamber through them unharmed, a flame of newfound vigour lighting within them as they do so. The Runic Fyrewall’s flames resonate with the ur-gold runes embedded in nearby Fyreslayers as well, causing them to ignite and blaze with power."
+      "flavour": "By calling upon the blazing heat of the realms beneath their feet, the Zharrgrim priests manipulate the battlefield in their allies’ favour. At a roared command, a Runic Fyrewall can be raised from the fiery chasms far beneath their soot-stained feet. These walls are formed of magma and gold that permanently lick with flames, suffused with the passionate energy of their summoner’s prayer. Glinting with runes, this scintillating barrier bars the enemy’s path and protects the flanks of the Fyreslayers’ fyrds as they press ever forward.\nThe leaping flames of a Runic Fyrewall act as a barrier that only creatures born offire can pass. The advancing fyrd can clamber through them unharmed, a flame of newfound vigour lighting within them as they do so. The Runic Fyrewall’s flames resonate with the ur-gold runes embedded in nearby Fyreslayers as well, causing them to ignite and blaze with power.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Scourge of Aqshy Auric Runeson on Magmadroth",
+      "name": "Scourge of Aqshy Auric Runeson on Magmadroth (deprecated)",
       "points": 330,
       "size": 1,
       "kind": "Scourge of Aqshy",
@@ -1758,11 +1778,12 @@
       "canReinforce": false,
       "flavour": "Heirs to the throne of their lodge, Auric Runesons are fearless duardin warriors who hunger for glory. Many of them are borne to battle by flame- spewing Magmadroths, giant reptiles that are quite at home among Aqshy’s volcanic peaks and lava plains.",
       "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, Any %000001150Fyreslayers%",
-      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack."
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Scourge of Aqshy Vulkyn Flameseekers",
+      "name": "Scourge of Aqshy Vulkyn Flameseekers (deprecated)",
       "points": 190,
       "size": 9,
       "kind": "Scourge of Aqshy",
@@ -1822,11 +1843,12 @@
       "flavour": "Vulkyn Flameseekers are beast-taming Fyreslayers who seek out Magmadroth eggs with pertinacity. It is no surprise that their quest has brought the duardin to the Realm of Fire, for the spawn of Vulcatrix are well suited to its magmatic environments.",
       "regimentOptions": "Duardin, Infantry",
       "notes": "This unit is legal for Matched Play for battles fought using the General’s Handbook 2026-27 battlepack.",
-      "description": "Each model in this unit is armed with Vulkyn Weapons.\n• 1/9 models is a Kyndledroth and must replace their weapons with Emberteeth.\n• The champion is a Vulkyn Runefather and cannot replace their weapons."
+      "description": "Each model in this unit is armed with Vulkyn Weapons.\n• 1/9 models is a Kyndledroth and must replace their weapons with Emberteeth.\n• The champion is a Vulkyn Runefather and cannot replace their weapons.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Scourge of Ghyran Auric Runeson on Magmadroth",
+      "name": "Scourge of Ghyran Auric Runeson on Magmadroth (deprecated)",
       "points": 340,
       "size": 1,
       "kind": "Scourge of Ghyran",
@@ -1935,11 +1957,12 @@
       "canReinforce": false,
       "flavour": "The sweltering jungles of Ghyran often suit the desires of lava-blooded Magmadroths, and these gigantic reptiles provide Auric Runesons with a devastating weapon with which to prove their battle-courage. Rearing up on their hind legs, they come crashing down, unleashing a fiery burst that splits the land and sends foes reeling.",
       "regimentOptions": "0-1 %000013305Grimnir’s Chosen%, Any %000001150FYRESLAYERS%",
-      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2025-26 battlepack."
+      "notes": "This HERO can join an eligible regiment as Vulcatrix’s Chosen.\nThis unit is legal for Matched Play for battles fought using the General’s Handbook 2025-26 battlepack.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "The Chosen Axes",
+      "name": "The Chosen Axes (deprecated)",
       "points": 120,
       "size": 4,
       "kind": "Legends",
@@ -2008,11 +2031,12 @@
       "canReinforce": false,
       "flavour": "The deeds of Fjul-Grimnir are spoken of by generations of Vostarg warriors. For them, he is the epitome of that which the Sons of Grimnir should aspire to, a fearless warrior who has sacrificed his body and soul in pursuit of honour and ur-gold. The Chosen Axes are the hand-picked champions of the mighty Runefather Fjul-Grimnir. Bellowing oaths and trailing sparks, these dauntless warriors launch themselves into battle alongside their beloved leader, smashing aside all in their path.",
       "notes": "This unit cannot be reinforced.",
-      "description": "The models in this unit are:\n• Fjul-Grimnir (champion, armed with a Latchkey Grandaxe)\n• Tefk Flamebearer (armed with Fyresteel Weapons)\n• Vol Orrukbane (armed with Fyresteel Weapons)\n• Mad Maegrim (armed with Fyresteel Weapons)"
+      "description": "The models in this unit are:\n• Fjul-Grimnir (champion, armed with a Latchkey Grandaxe)\n• Tefk Flamebearer (armed with Fyresteel Weapons)\n• Vol Orrukbane (armed with Fyresteel Weapons)\n• Mad Maegrim (armed with Fyresteel Weapons)",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Vulkite Berzerkers with Bladed Slingshields",
+      "name": "Vulkite Berzerkers with Bladed Slingshields (deprecated)",
       "points": 140,
       "size": 10,
       "kind": "",
@@ -2062,11 +2086,12 @@
       "source": "",
       "canReinforce": true,
       "flavour": "At the fore of the Fyreslayer fyrds come the Vulkite Berzerkers, doughty warriors that form the heart of their army. Wielding fyresteel axes and war-picks, they hurl themselves into the thick of combat, roaring and laughing as they hew their enemies apart. Even when they are riddled with arrows and bleeding from half a dozen grievous wounds, the Vulkite Berzerkers will fight on, the light of Grimnir in their eyes and wide smiles upon their blood-spattered faces.\nThe secret to these warriors’ terrifying resilience and battle-rage comes from the ur-gold runes that are ritually embedded in their flesh. These allow each Berzerker to channel the fury of Grimnir himself, augmenting the duardin’s physical prowess and resolve. When the latent power within these runes is fuelled by the rites of the Zharrgrim priests, the bearer’s martial skill reaches near supernatural levels.\nMany Vulkite Berzerkers wield weapons in each hand, the better to overwhelm their foes with a flurry of attacks. Others choose to",
-      "regimentOptions": "Duardin, Infantry"
+      "regimentOptions": "Duardin, Infantry",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Vulkite Berzerkers with Fyresteel Weapons",
+      "name": "Vulkite Berzerkers with Fyresteel Weapons (deprecated)",
       "points": 120,
       "size": 10,
       "kind": "",
@@ -2116,11 +2141,12 @@
       "source": "",
       "canReinforce": true,
       "flavour": "At the fore of the Fyreslayer fyrds come the Vulkite Berzerkers, doughty warriors that form the heart of their army. Wielding fyresteel axes and war-picks, they hurl themselves into the thick of combat, roaring and laughing as they hew their enemies apart. Even when they are riddled with arrows and bleeding from half a dozen grievous wounds, the Vulkite Berzerkers will fight on, the light of Grimnir in their eyes and wide smiles upon their blood-spattered faces.\nThe secret to these warriors’ terrifying resilience and battle-rage comes from the ur-gold runes that are ritually embedded in their flesh. These allow each Berzerker to channel the fury of Grimnir himself, augmenting a duardin’s physical prowess and resolve. When the latent power within these runes is fuelled by the rites of the Zharrgrim priests, the bearer’s martial skill reaches near supernatural levels.\nMany Vulkite Berzerkers wield weapons in each hand, the better to overwhelm their foes with a flurry of attacks. When they plunge d",
-      "regimentOptions": "Duardin, Infantry"
+      "regimentOptions": "Duardin, Infantry",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Vulkyn Flameseekers",
+      "name": "Vulkyn Flameseekers (deprecated)",
       "points": 160,
       "size": 9,
       "kind": "",
@@ -2179,11 +2205,12 @@
       "canReinforce": true,
       "flavour": "The monster-taming duardin known as Vulkyn Flameseekers will go to great lengths to acquire the progeny of Vulcatrix, the Ur-Salamander that died in battle with Grimnir. They consider Magmadroth eggs of equal importance to ur-gold. According to their creed, parts of Vulcatrix’s spirit exploded across the realms to combine with seven sacred flames known as the vulkazharr. In recovering the vulkazharr and bathing their Magmadroth eggs in this godly essence, the Flameseekers believe they can create creatures infused with Vulcatrix’s power.\nIt is little surprise that the first practitioners of the Vulkyn creed were duardin of the Lofnir lodge. As denizens of the Realm of Beasts, they understand well the role these behemoths play on the battlefield. They spend more time than any other lodge rearing Magmadroths, often all the way from birth, creating unbreakable bonds between beast and duardin.\nVulkyn Flameseekers seek their prizes with single-minded tenacity. They are marked out by drothscale armour",
       "regimentOptions": "Duardin, Infantry",
-      "description": "Each model in this unit is armed with Vulkyn Weapons.\n• 1/9 models is a Kyndledroth and must replace their weapons with Emberteeth.\n• The champion is a Vulkyn Runefather and cannot replace their weapons."
+      "description": "Each model in this unit is armed with Vulkyn Weapons.\n• 1/9 models is a Kyndledroth and must replace their weapons with Emberteeth.\n• The champion is a Vulkyn Runefather and cannot replace their weapons.",
+      "deprecated": true
     },
     {
       "faction": "Fyreslayers",
-      "name": "Zharrgron Flame-spitter",
+      "name": "Zharrgron Flame-spitter (deprecated)",
       "points": 0,
       "size": 1,
       "kind": "",
@@ -2231,7 +2258,8 @@
       },
       "source": "",
       "canReinforce": false,
-      "flavour": "By concentrating their magmic powers, a Zharrgrim priest can summon forth fiery heat from the bowels of the realm. As energy bubbles up to the surface, the battlefield cracks like an eggshell. From its depths shoots an angry geyser of flame, punching its way forth into the sky. As earthquakes rock the battlefield, the foe quickly finds themselves bombarded with molten death. Once the smoke clears, ash and melted corpses of the enemy flanks are all that remain. The fyrds are then free to cut into their foes’ main forces, rushing them from multiple angles and hacking them down with blazing fyresteel weapons.\nIn Aqshy, where fire churns under the surface of even the coldest tundras, the earth-wounds caused by Zharrgron Flame-spitters do not always close. More lava rushes forth, forming new hotspots of volcanic activity that can continue to bubble away for years. The greatest Aqshian battlefields are often pocked with magmic wounds that evidence the Fyreslayers’ past conquests."
+      "flavour": "By concentrating their magmic powers, a Zharrgrim priest can summon forth fiery heat from the bowels of the realm. As energy bubbles up to the surface, the battlefield cracks like an eggshell. From its depths shoots an angry geyser of flame, punching its way forth into the sky. As earthquakes rock the battlefield, the foe quickly finds themselves bombarded with molten death. Once the smoke clears, ash and melted corpses of the enemy flanks are all that remain. The fyrds are then free to cut into their foes’ main forces, rushing them from multiple angles and hacking them down with blazing fyresteel weapons.\nIn Aqshy, where fire churns under the surface of even the coldest tundras, the earth-wounds caused by Zharrgron Flame-spitters do not always close. More lava rushes forth, forming new hotspots of volcanic activity that can continue to bubble away for years. The greatest Aqshian battlefields are often pocked with magmic wounds that evidence the Fyreslayers’ past conquests.",
+      "deprecated": true
     }
   ]
 }

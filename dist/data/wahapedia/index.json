@@ -1,6 +1,6 @@
 {
   "edition": "Age of Sigmar 4",
-  "lastUpdate": "2026-10-22 18:12:05",
+  "lastUpdate": "2026-12-20 16:34:52",
   "factions": [
     {
       "id": "BoC",
@@ -14,7 +14,7 @@
       "name": "Blades of Khorne",
       "slug": "blades-of-khorne",
       "url": "https://wahapedia.ru/aos4/factions/blades-of-khorne",
-      "count": 44
+      "count": 45
     },
     {
       "id": "BS",
@@ -63,7 +63,8 @@
       "name": "Fyreslayers",
       "slug": "fyreslayers",
       "url": "https://wahapedia.ru/aos4/factions/fyreslayers",
-      "count": 27
+      "count": 27,
+      "deprecated": true
     },
     {
       "id": "GG",
@@ -84,14 +85,14 @@
       "name": "Helsmiths of Hashut",
       "slug": "helsmiths-of-hashut",
       "url": "https://wahapedia.ru/aos4/factions/helsmiths-of-hashut",
-      "count": 21
+      "count": 22
     },
     {
       "id": "ID",
       "name": "Idoneth Deepkin",
       "slug": "idoneth-deepkin",
       "url": "https://wahapedia.ru/aos4/factions/idoneth-deepkin",
-      "count": 26
+      "count": 27
     },
     {
       "id": "IJ",
@@ -108,12 +109,11 @@
       "count": 24
     },
     {
-      "id": "bundled:khazalite-holds",
+      "id": "KH",
       "name": "Khazalite Holds",
       "slug": "khazalite-holds",
       "url": "https://wahapedia.ru/aos4/factions/khazalite-holds",
-      "count": 38,
-      "warscrollSource": "bundled catalogue"
+      "count": 41
     },
     {
       "id": "KB",
@@ -134,7 +134,7 @@
       "name": "Maggotkin of Nurgle",
       "slug": "maggotkin-of-nurgle",
       "url": "https://wahapedia.ru/aos4/factions/maggotkin-of-nurgle",
-      "count": 40
+      "count": 41
     },
     {
       "id": "NT",
@@ -162,7 +162,7 @@
       "name": "Seraphon",
       "slug": "seraphon",
       "url": "https://wahapedia.ru/aos4/factions/seraphon",
-      "count": 40
+      "count": 43
     },
     {
       "id": "ST",
@@ -204,8 +204,8 @@
       "name": "Sylvaneth",
       "slug": "sylvaneth",
       "url": "https://wahapedia.ru/aos4/factions/sylvaneth",
-      "count": 31
+      "count": 32
     }
   ],
-  "entryCount": 1134
+  "entryCount": 1145
 }
